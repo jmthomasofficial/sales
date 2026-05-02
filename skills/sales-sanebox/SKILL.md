@@ -96,6 +96,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-clean-email` — Clean Email inbox cleanup (bulk actions, Auto Clean rules, Unsubscriber, $29.99/yr). Install:
   `npx skills add sales-skills/sales --skill sales-clean-email -a claude-code`
 - `/sales-unboxd` — Unboxd AI email secretary (action item extraction, daily briefings)
+- `/sales-unrollme` — Unroll.me free newsletter unsubscribe and digest (data-funded, not available in EU). Install:
+  `npx skills add sales-skills/sales --skill sales-unrollme -a claude-code`
 - `/sales-alfred` — alfred_ AI executive assistant (email triage, reply drafting, task extraction)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:
   `npx skills add sales-skills/sales --skill sales-do -a claude-code`

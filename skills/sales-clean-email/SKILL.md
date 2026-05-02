@@ -99,6 +99,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
   `npx skills add sales-skills/sales --skill sales-shortwave -a claude-code`
 - `/sales-unboxd` — Unboxd AI email secretary (action item extraction, daily briefings). Install:
   `npx skills add sales-skills/sales --skill sales-unboxd -a claude-code`
+- `/sales-unrollme` — Unroll.me free newsletter unsubscribe and digest (data-funded, not available in EU). Install:
+  `npx skills add sales-skills/sales --skill sales-unrollme -a claude-code`
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:
   `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
