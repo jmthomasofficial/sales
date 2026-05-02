@@ -85,6 +85,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
+- `/sales-mailman` — Mailman Gmail plugin (email batching, Do Not Disturb, unknown sender blocking, $8-10/mo). Install:
+  `npx skills add sales-skills/sales --skill sales-mailman -a claude-code`
 - `/sales-fyxer` — Fyxer AI email assistant (inbox organization, AI drafting, meeting notes). Install:
   `npx skills add sales-skills/sales --skill sales-fyxer -a claude-code`
 - `/sales-superhuman` — Superhuman email client (keyboard-driven, MCP server, CRM integrations). Install:

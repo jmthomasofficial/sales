@@ -87,6 +87,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
+- `/sales-newmail` — NewMail AI email assistant (voice-trained drafting, task extraction, daily briefings, $15-30/mo). Install:
+  `npx skills add sales-skills/sales --skill sales-newmail -a claude-code`
 - `/sales-note-taker` — Choose a dedicated AI meeting note-taker (Fathom, Fireflies, Otter, etc.). Install:
   `npx skills add sales-skills/sales --skill sales-note-taker -a claude-code`
 - `/sales-shortwave` — Shortwave AI-native Gmail client (AI filters, Ghostwriter, MCP consumer). Install:

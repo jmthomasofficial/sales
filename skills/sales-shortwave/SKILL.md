@@ -94,6 +94,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-superhuman` — Superhuman email client (keyboard-driven, MCP server, CRM integrations). Install:
   `npx skills add sales-skills/sales --skill sales-superhuman -a claude-code`
+- `/sales-newmail` — NewMail AI email assistant (voice-trained drafting, task extraction, daily briefings, $15-30/mo). Install:
+  `npx skills add sales-skills/sales --skill sales-newmail -a claude-code`
 - `/sales-spark-mail` — Spark Mail cross-platform AI email client (Smart Inbox, Gatekeeper, team collaboration, free tier). Install:
   `npx skills add sales-skills/sales --skill sales-spark-mail -a claude-code`
 - `/sales-fyxer` — Fyxer AI email assistant (inbox organization, AI drafting, meeting notes). Install:
