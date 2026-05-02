@@ -190,6 +190,7 @@ Router recommends a 4-skill sequence:
 | `/sales-fyxer` | Fyxer AI platform help — AI email assistant for inbox organization, voice-trained reply drafting, meeting notes, $22.50-50/user/mo |
 | `/sales-superhuman` | Superhuman platform help — fastest AI email client, keyboard workflow, Split Inbox, AI Write, MCP server for Claude Code, $25-40/user/mo |
 | `/sales-shortwave` | Shortwave platform help — AI-native Gmail client with natural language search, plain-English AI filters, Ghostwriter voice-learning drafts, MCP consumer, Tasklet automation, $24-100/mo |
+| `/sales-spark-mail` | Spark Mail platform help — cross-platform AI email client by Readdle, Smart Inbox categorization, Gatekeeper sender screening, AI writing/summarization, team collaboration, Free or Premium $5/mo or Teams $6.99/user/mo |
 | `/sales-hi-ai` | hi ai platform help — AI customer service email reply generator, multi-model (ChatGPT/Claude/Gemini/DeepSeek), brand voice training, Google Sheets data lookup, Free 3/day or Pro $25/mo |
 | `/sales-unboxd` | Unboxd platform help — AI email secretary that extracts action items with deadlines into daily briefings, Gmail/Outlook/IMAP, $7.50-41.67/mo |
 | `/sales-sanebox` | SaneBox platform help — server-side AI email filtering with smart folders, works with any email provider, $7-36/mo |
