@@ -98,6 +98,8 @@ Based on the user's situation, provide specific Semrush workflows:
 
 ## Related skills
 
+- `/sales-seo` — SEO strategy (tool selection, keyword research, technical audits, link building, WordPress plugin comparison). Install:
+  `npx skills add sales-skills/sales --skill sales-seo -a claude-code`
 - `/seo-audit` — General SEO audit strategy (third-party). Install:
   `npx skills add resciencelab/opc-skills --skill seo-audit`
 - `/ai-seo` — AI search optimization strategy (third-party). Install:
@@ -110,7 +112,7 @@ Based on the user's situation, provide specific Semrush workflows:
 - `/programmatic-seo` — Generate SEO pages at scale (third-party)
 - `/sales-content` — Sales content management (Seismic, Allego, Highspot)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:
-  `npx skills add sales-skills/sales --skill sales-do`
+  `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
 ## Examples
 

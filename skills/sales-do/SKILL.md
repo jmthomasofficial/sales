@@ -110,6 +110,7 @@ Strategy skills are cross-platform coordinators — they cover a problem domain 
 | `/sales-note-taker` | AI meeting note-taker / conversation-intelligence selection & API integration (Fathom, Fireflies, Avoma, Gong, Otter, Fellow, Grain, Sembly, Read.ai) |
 | `/sales-helpdesk-selection` | Help desk platform comparison (Zendesk, Freshdesk, Intercom, Help Scout, Zoho Desk, Front, Gorgias) |
 | `/sales-ccaas-selection` | CCaaS platform comparison and selection (Genesys, NICE CXone, Talkdesk, Five9, 8x8, Nextiva, Amazon Connect, Twilio Flex) |
+| `/sales-seo` | SEO strategy — tool selection, keyword research, technical audits, link building, local SEO, schema, WordPress plugin selection, AI visibility |
 
 If a strategy skill matches, hand off with the exact command: "This is a {problem domain} question — run: `/sales-{strategy-skill} {user's original question}`".
 

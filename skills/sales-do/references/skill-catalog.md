@@ -990,7 +990,8 @@
 
 | Skill | Route when... |
 |---|---|
-| `/sales-yoast` | User asks about Yoast SEO plugin, Yoast readability score, Yoast SEO score, Yoast Premium vs free, Yoast schema output, Yoast REST API, Yoast for Shopify, Yoast for WooCommerce, Yoast redirect manager, Yoast internal linking, Yoast AI meta descriptions, Yoast llms.txt, Yoast update broke my site, Yoast slow performance, yoast.com, Yoast vs Rank Math, or Yoast SEO configuration. NOT for general SEO strategy without Yoast context — route to `/sales-semrush` or `/seo-audit` |
+| `/sales-yoast` | User asks about Yoast SEO plugin, Yoast readability score, Yoast SEO score, Yoast Premium vs free, Yoast schema output, Yoast REST API, Yoast for Shopify, Yoast for WooCommerce, Yoast redirect manager, Yoast internal linking, Yoast AI meta descriptions, Yoast llms.txt, Yoast update broke my site, Yoast slow performance, yoast.com, Yoast vs Rank Math, or Yoast SEO configuration. NOT for general SEO strategy without Yoast context — route to `/sales-seo` |
+| `/sales-seo` | SEO strategy — tool-agnostic framework for keyword research, technical audits, link building, content optimization, local SEO, schema markup, AI visibility, and WordPress SEO plugin selection. Route when user asks which SEO tool to use, Semrush vs Ahrefs vs cheaper alternatives, SEO for solopreneurs, where to start with SEO, keyword research strategy, technical SEO audit priority, WordPress SEO plugin comparison (Yoast vs Rank Math vs AIOSEO), local SEO setup, or SEO budget allocation. NOT for Semrush-specific features — route to `/sales-semrush`. NOT for Yoast-specific configuration — route to `/sales-yoast` |
 
 ### Groove.cm & Platform
 

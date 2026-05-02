@@ -40,7 +40,7 @@ Skip-ahead rule: if the user's prompt already contains enough context, skip to S
 
 | Problem domain | Route to |
 |---|---|
-| General SEO strategy (not Yoast-specific) | `/sales-semrush [your SEO question]` or `/seo-audit [your question]` |
+| General SEO strategy (not Yoast-specific) | `/sales-seo [your SEO question]` |
 | AI search visibility / LLM citations | `/sales-ai-visibility [your question]` |
 | Schema markup strategy (cross-platform) | `/schema-markup [your question]` |
 | Email deliverability for marketing | `/sales-deliverability [your question]` |
@@ -83,9 +83,14 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
-- `/sales-semrush` — Semrush SEO platform (keyword research, site audits, rank tracking, backlink analysis). Install: `npx skills add sales-skills/sales --skill sales-semrush`
-- `/sales-ai-visibility` — AI visibility monitoring (track what ChatGPT, Perplexity, Gemini say about your brand). Install: `npx skills add sales-skills/sales --skill sales-ai-visibility`
-- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
+- `/sales-seo` — SEO strategy (tool selection, keyword research, technical audits, link building, WordPress plugin comparison). Install:
+  `npx skills add sales-skills/sales --skill sales-seo -a claude-code`
+- `/sales-semrush` — Semrush SEO platform (keyword research, site audits, rank tracking, backlink analysis). Install:
+  `npx skills add sales-skills/sales --skill sales-semrush -a claude-code`
+- `/sales-ai-visibility` — AI visibility monitoring (track what ChatGPT, Perplexity, Gemini say about your brand). Install:
+  `npx skills add sales-skills/sales --skill sales-ai-visibility -a claude-code`
+- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:
+  `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
 ## Examples
 
