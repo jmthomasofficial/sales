@@ -135,6 +135,15 @@
 - **Channels**: Email (Gmail only)
 - **Best fit**: Gmail teams that want more powerful automations and Kanban project management than Hiver offers, with AI email assistance
 
+## Missive
+- **Best for**: Teams wanting collaborative inbox with internal threads and co-drafting
+- **Pricing**: Starter $14 / Productive $24 / Business $36 per user/mo (annual). No free plan.
+- **Strengths**: Internal threads on conversations, collaborative drafting (co-write emails before sending), multi-channel (email + SMS + WhatsApp + Instagram + Messenger + live chat), task management, clean modern UI, 4.7+ rating across review sites
+- **Weaknesses**: No permanent free plan, search is weak (top complaint), steep learning curve for larger teams, fewer integrations than Front, archiving affects entire team
+- **AI**: AI editing assistance (BYOK — requires your own OpenAI/Anthropic API keys)
+- **Channels**: Email (Gmail, Outlook, Office 365, iCloud, IMAP), SMS, WhatsApp, Instagram, Messenger, live chat
+- **Best fit**: Small to mid-size teams (5-50 people) who need real-time email collaboration with internal discussion and co-drafting — more collaborative than Hiver, more affordable than Front
+
 ## HappyFox
 - **Best for**: Mid-market with strong automation
 - **Pricing**: Basic $14 / Team $69 / Pro $119 / Enterprise PRO custom per agent/mo

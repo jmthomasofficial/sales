@@ -89,6 +89,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-gmelius` — Gmelius platform help (Gmail AI collaboration, Meli assistant, Kanban boards, API). Install:
   `npx skills add sales-skills/sales --skill sales-gmelius -a claude-code`
+- `/sales-missive` — Missive platform help (collaborative team inbox, internal threads, co-drafting, multi-channel). Install:
+  `npx skills add sales-skills/sales --skill sales-missive -a claude-code`
 - `/sales-helpdesk-selection` — Compare help desk platforms (Zendesk, Freshdesk, Intercom, Help Scout, and more). Install:
   `npx skills add sales-skills/sales --skill sales-helpdesk-selection -a claude-code`
 - `/sales-zendesk` — Zendesk platform help (ticketing, Help Center, AI agents, API). Install:

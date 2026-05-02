@@ -1,6 +1,6 @@
 ---
 name: sales-helpdesk-selection
-description: "Help desk and customer service platform comparison and selection — choosing the right ticketing and support platform (Zendesk, Freshdesk, Intercom, Help Scout, Zoho Desk, Front, Hiver, Jira Service Management, Gorgias, Tidio, HappyFox, Kustomer, LiveAgent, Crisp, Pylon). Use when comparing help desk platforms for a support team, deciding between Zendesk vs Freshdesk vs Intercom, evaluating which support tool fits your team size and budget, choosing a help desk for e-commerce or SaaS, migrating from one help desk to another, or wondering which platform has the best AI or automation. Do NOT use for platform-specific configuration (use /sales-zendesk or the relevant platform skill), CCaaS/contact center selection (use /sales-ccaas-selection), or live chat strategy (use /sales-live-chat)."
+description: "Help desk and customer service platform comparison and selection — choosing the right ticketing and support platform (Zendesk, Freshdesk, Intercom, Help Scout, Zoho Desk, Front, Hiver, Missive, Gmelius, Jira Service Management, Gorgias, Tidio, HappyFox, Kustomer, LiveAgent, Crisp, Pylon). Use when comparing help desk platforms for a support team, deciding between Zendesk vs Freshdesk vs Intercom, evaluating which support tool fits your team size and budget, choosing a help desk for e-commerce or SaaS, migrating from one help desk to another, or wondering which platform has the best AI or automation. Do NOT use for platform-specific configuration (use /sales-zendesk or the relevant platform skill), CCaaS/contact center selection (use /sales-ccaas-selection), or live chat strategy (use /sales-live-chat)."
 argument-hint: "[describe your help desk selection question — e.g., 'compare Zendesk vs Freshdesk for a 15-person support team' or 'best help desk for Shopify store']"
 license: MIT
 version: 1.0.0
@@ -69,6 +69,7 @@ If `references/learnings.md` exists, read it first for accumulated knowledge.
 | Budget-friendly with free tier | Freshdesk | Strong feature set, free plan for up to 2 agents |
 | Conversational / product-led support | Intercom | Best messenger UX, proactive messaging, product tours |
 | Simple shared inbox | Help Scout or Hiver | Clean UI, feels like email, fast setup |
+| Collaborative inbox with co-drafting | Missive | Internal threads, co-write emails, multi-channel, $14-36/user |
 | Gmail + AI + Kanban workflow | Gmelius | Meli AI assistant, Kanban boards, powerful automations |
 | E-commerce focused | Gorgias | Native Shopify/BigCommerce, order management in tickets |
 | B2B with Slack/Teams support | Pylon or Front | Native channel support, account-level context |
@@ -112,6 +113,8 @@ Based on the user's specific situation:
   `npx skills add sales-skills/sales --skill sales-hiver -a claude-code`
 - `/sales-gmelius` — Gmelius platform help (Gmail AI collaboration, Meli assistant, Kanban boards). Install:
   `npx skills add sales-skills/sales --skill sales-gmelius -a claude-code`
+- `/sales-missive` — Missive platform help (collaborative team inbox, internal threads, co-drafting, API). Install:
+  `npx skills add sales-skills/sales --skill sales-missive -a claude-code`
 - `/sales-ccaas-selection` — CCaaS platform comparison for full contact centers
 - `/sales-live-chat` — Live chat strategy across tools
 - `/sales-chatbot` — Chatbot marketing and conversational automation
