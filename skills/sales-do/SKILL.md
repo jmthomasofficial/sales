@@ -222,6 +222,8 @@ npx skills add {org}/{repo} --skill {skill-name}
 
 For example, an uninstalled `sales-braze` resolves to the default → `npx skills add sales-skills/sales --skill sales-braze`. An uninstalled `cold-email` resolves to the `coreyhaines31/marketingskills` override → `npx skills add coreyhaines31/marketingskills --skill cold-email`.
 
+**Always include the restart requirement.** Skills load at session start — a newly installed skill is invisible until the user quits and reopens Claude Code. After every install command block, add: "After installing, quit Claude Code and reopen it for the skill to load."
+
 To browse all available third-party skills with descriptions and install commands, tell the user to run `/sales-third-party`.
 
 ### Multi-skill sequences
@@ -242,9 +244,33 @@ Generate a verbose, context-rich prompt for **every skill** in the sequence — 
 
 **However**, acknowledge that multi-skill sequences are living plans — earlier steps may surface insights that change what later steps should do. Tell the user to treat the later prompts as strong starting points, not scripts, and to adjust them based on what they actually learned in prior steps.
 
-For sequences of 3+ skills, suggest saving the full set of prompts to a temporary file so the user can return to them later:
+### Always save prompts to a file
 
-> **Tip:** This is a multi-step sequence. Want me to save all these prompts to a file so you can come back to them? Just say "save prompts" and I'll write them to a temp file you can reference as you work through each step.
+**Every prompt you generate must be written to `do-prompt.md` in the current working directory.** Installing a skill requires restarting Claude Code, which kills this conversation — if the prompt only exists in chat, it's gone. Even when skills are already installed, saving preserves context for future reference and lets users run prompts across sessions.
+
+If `do-prompt.md` already exists, append with a `---` separator.
+
+Each saved prompt must be **self-contained** — a reader with zero conversation history should understand the full task. Include all context gathered in Step 2: company names, personas, industry, constraints, goals, file paths, and decisions made. Do not write terse one-liners that only made sense in this conversation.
+
+Structure:
+
+```
+## Task: <short description>
+
+**Run this:**
+
+    /skill-name <full prompt with ALL context from this conversation>
+
+<!-- If skills need installing -->
+**Install first, then restart Claude Code:**
+
+    npx skills add <org>/<repo> --skill <name> -a claude-code
+
+After installing, quit Claude Code and reopen it for the skill to load.
+Then open this file and run the prompt above.
+```
+
+After writing, tell the user: "Your prompt has been saved to `do-prompt.md`." If skills need installing, remind them to restart before running it.
 
 ## Related skills
 - `/sales-third-party` — Browse and install skills from all repos
