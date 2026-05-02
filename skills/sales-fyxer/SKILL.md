@@ -97,6 +97,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
   `npx skills add sales-skills/sales --skill sales-inbox-zero -a claude-code`
 - `/sales-clean-email` — Clean Email inbox cleanup (bulk actions, Auto Clean rules, Unsubscriber, $29.99/yr). Install:
   `npx skills add sales-skills/sales --skill sales-clean-email -a claude-code`
+- `/sales-hi-ai` — hi ai platform help (AI customer service email reply generator, multi-model, Google Sheets data). Install:
+  `npx skills add sales-skills/sales --skill sales-hi-ai -a claude-code`
 - `/sales-alfred` — alfred_ AI executive assistant (email triage, reply drafting, task extraction)
 - `/sales-lindy` — Lindy no-code AI agent builder (email, calendar, custom workflows)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:
