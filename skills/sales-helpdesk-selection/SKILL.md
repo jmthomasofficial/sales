@@ -69,6 +69,7 @@ If `references/learnings.md` exists, read it first for accumulated knowledge.
 | Budget-friendly with free tier | Freshdesk | Strong feature set, free plan for up to 2 agents |
 | Conversational / product-led support | Intercom | Best messenger UX, proactive messaging, product tours |
 | Simple shared inbox | Help Scout or Hiver | Clean UI, feels like email, fast setup |
+| Gmail + AI + Kanban workflow | Gmelius | Meli AI assistant, Kanban boards, powerful automations |
 | E-commerce focused | Gorgias | Native Shopify/BigCommerce, order management in tickets |
 | B2B with Slack/Teams support | Pylon or Front | Native channel support, account-level context |
 | ITSM / dev team alignment | Jira Service Management | Jira integration, change management, CI/CD visibility |
@@ -107,6 +108,10 @@ Based on the user's specific situation:
 ## Related skills
 
 - `/sales-zendesk` — Zendesk platform help (ticketing, Help Center, AI agents, API)
+- `/sales-hiver` — Hiver platform help (Gmail-native shared inbox, AI copilot, SLAs). Install:
+  `npx skills add sales-skills/sales --skill sales-hiver -a claude-code`
+- `/sales-gmelius` — Gmelius platform help (Gmail AI collaboration, Meli assistant, Kanban boards). Install:
+  `npx skills add sales-skills/sales --skill sales-gmelius -a claude-code`
 - `/sales-ccaas-selection` — CCaaS platform comparison for full contact centers
 - `/sales-live-chat` — Live chat strategy across tools
 - `/sales-chatbot` — Chatbot marketing and conversational automation

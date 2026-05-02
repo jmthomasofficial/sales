@@ -126,6 +126,15 @@
 - **Channels**: Slack, Teams, Discord, email, in-app
 - **Best fit**: B2B companies whose customers expect support in Slack or Teams channels
 
+## Gmelius
+- **Best for**: Gmail teams wanting AI-powered email collaboration with Kanban
+- **Pricing**: Meli $19 / Growth $25 / Pro $40 per user/mo (annual)
+- **Strengths**: Meli AI assistant (drafts, sorts, schedules), Kanban boards for email project management, powerful multi-step automation rules (closer to Front/Zendesk than Hiver), REST API on Growth+, collision detection
+- **Weaknesses**: Gmail-only (no Outlook), performance degrades at high volume (10+ second load times reported), mobile app limited, conversation bundling inherits Gmail's threading quirks
+- **AI**: Meli AI — drafts in your tone, sorts/categorizes, dispatches to agents, meeting scheduling, daily summaries. AI Dispatching on Pro+
+- **Channels**: Email (Gmail only)
+- **Best fit**: Gmail teams that want more powerful automations and Kanban project management than Hiver offers, with AI email assistance
+
 ## HappyFox
 - **Best for**: Mid-market with strong automation
 - **Pricing**: Basic $14 / Team $69 / Pro $119 / Enterprise PRO custom per agent/mo
