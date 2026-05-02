@@ -87,6 +87,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
   `npx skills add sales-skills/sales --skill sales-gmelius -a claude-code`
 - `/sales-helpdesk-selection` — Compare help desk platforms (Zendesk, Freshdesk, Intercom, Help Scout, and more). Install:
   `npx skills add sales-skills/sales --skill sales-helpdesk-selection -a claude-code`
+- `/sales-front` — Front platform help (AI-powered shared inbox, omnichannel, Autopilot/Copilot, REST API). Install:
+  `npx skills add sales-skills/sales --skill sales-front -a claude-code`
 - `/sales-integration` — Connect tools via Zapier/Make/API pipelines
 - `/sales-live-chat` — Live chat strategy across tools
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install:

@@ -113,6 +113,8 @@ Based on the user's specific situation:
   `npx skills add sales-skills/sales --skill sales-hiver -a claude-code`
 - `/sales-gmelius` — Gmelius platform help (Gmail AI collaboration, Meli assistant, Kanban boards). Install:
   `npx skills add sales-skills/sales --skill sales-gmelius -a claude-code`
+- `/sales-front` — Front platform help (AI-powered shared inbox, omnichannel, Autopilot/Copilot, REST API). Install:
+  `npx skills add sales-skills/sales --skill sales-front -a claude-code`
 - `/sales-missive` — Missive platform help (collaborative team inbox, internal threads, co-drafting, API). Install:
   `npx skills add sales-skills/sales --skill sales-missive -a claude-code`
 - `/sales-ccaas-selection` — CCaaS platform comparison for full contact centers
@@ -135,7 +137,7 @@ Based on the user's specific situation:
 
 ### Example 3: Enterprise switching from Zendesk
 **User says**: "Our Zendesk bill is $180K/year for 80 agents and we barely use Talk or Sell. What are our options?"
-**Skill does**: Audits their usage pattern — if primarily ticketing + chat + knowledge base, compares Freshdesk Enterprise ($79/agent), Help Scout Plus ($44/user), and Front ($59/seat). Calculates annual savings. Flags migration complexity and suggests a phased pilot.
+**Skill does**: Audits their usage pattern — if primarily ticketing + chat + knowledge base, compares Freshdesk Enterprise ($79/agent), Help Scout Plus ($44/user), and Front Professional ($65/seat). Calculates annual savings. Flags migration complexity and suggests a phased pilot.
 
 ## Troubleshooting
 

@@ -87,6 +87,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-hiver` — Hiver platform help (Gmail-native help desk, AI copilot, SLAs). Install:
   `npx skills add sales-skills/sales --skill sales-hiver -a claude-code`
+- `/sales-front` — Front platform help (AI-powered shared inbox, omnichannel, Autopilot/Copilot, REST API). Install:
+  `npx skills add sales-skills/sales --skill sales-front -a claude-code`
 - `/sales-missive` — Missive platform help (collaborative team inbox, internal threads, co-drafting, multi-channel). Install:
   `npx skills add sales-skills/sales --skill sales-missive -a claude-code`
 - `/sales-helpdesk-selection` — Compare help desk platforms (Zendesk, Freshdesk, Intercom, Help Scout, and more). Install:

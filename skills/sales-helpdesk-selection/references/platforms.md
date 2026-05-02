@@ -46,13 +46,13 @@
 - **Best fit**: Teams already on Zoho CRM/suite, or anyone needing full omnichannel support on a tight budget
 
 ## Front
-- **Best for**: Teams wanting shared inbox with collaboration
-- **Pricing**: Starter $19 / Growth $59 / Scale $99 / Premier $229 per seat/mo
-- **Strengths**: Combines personal + shared email, strong internal collaboration (comments, assignments), CRM-like contact management, modern UI
-- **Weaknesses**: No built-in phone/voice, less structured than traditional ticketing, expensive at scale
-- **AI**: AI tagging, AI drafts, chatbot resolution
-- **Channels**: Email, SMS, chat, social, WhatsApp
-- **Best fit**: Teams that live in email and want collaborative inbox with CRM context, not traditional ticketing
+- **Best for**: Teams wanting shared inbox with omnichannel collaboration and AI automation
+- **Pricing**: Starter $25 / Professional $65 / Enterprise $105 per seat/mo (annual). Monthly: $35 / $85 / annual-only. AI add-ons: Copilot $20, Smart QA $20, Smart CSAT $10 per seat (included in Enterprise)
+- **Strengths**: Combines personal + shared email, omnichannel (email, SMS, chat, social, WhatsApp), strong internal collaboration (comments, assignments), full REST API with webhooks, 160+ integrations, native Salesforce/HubSpot CRM connectors, AI Autopilot for automated resolution
+- **Weaknesses**: No built-in phone/voice (integrate Aircall/Dialpad), AI add-ons expensive on lower tiers ($50/seat extra), Starter limited to 10 seats and 1 channel, API rate limits low on Starter (50 rpm)
+- **AI**: Autopilot (AI ticket resolution), Copilot (agent assist drafts), Smart QA (100% automated scoring), Smart CSAT (predicted satisfaction). Copilot/QA/CSAT are paid add-ons on Starter/Professional, included in Enterprise
+- **Channels**: Email, SMS, chat, social, WhatsApp (omnichannel on Professional+, single channel on Starter)
+- **Best fit**: Mid-market teams that need omnichannel shared inbox with CRM-like contact management, AI automation, and a strong API — willing to pay $65+/seat for full capabilities
 
 ## Hiver
 - **Best for**: Gmail-native teams
