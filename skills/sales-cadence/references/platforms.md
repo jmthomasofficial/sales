@@ -23,6 +23,7 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - [In 6sense (AI Email Agents)](#in-6sense-ai-email-agents)
 - [In Clay (Email Sequencer)](#in-clay-email-sequencer)
 - [In AiSDR](#in-aisdr)
+- [In 11x.ai (Alice)](#in-11xai-alice)
 - [In Nooks](#in-nooks)
 - [In Orum](#in-orum)
 - [In Amplemarket](#in-amplemarket)
@@ -247,6 +248,22 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - Meeting booking: Calendly integration — prospects can self-schedule directly from email
 - Credits: 1,200 AI messages/mo (Explore $900/mo), 4,500 (Grow $2,500/mo). Each AI-generated touchpoint consumes one credit
 - Best for: teams wanting fully autonomous outbound without building and managing sequences manually. Trade-off: less control over exact message content and timing vs traditional sequence tools
+
+## In 11x.ai (Alice)
+
+- Alice is an AI SDR that handles multi-channel outbound across email, LinkedIn, SMS, and WhatsApp — fully autonomous sequence execution
+- AI-personalized outreach: Alice researches each prospect (company news, tech stack, job postings, signals) and writes unique messages. Quality depends heavily on AI Strategist context input
+- Channels: email + LinkedIn + SMS + WhatsApp. No outbound phone dialer — Alice doesn't make calls. For phone, pair with Orum, Nooks, or ConnectAndSell
+- 400M+ verified contact database with real-time search and signal detection (funding, hiring, tech stack changes)
+- Smart Reply: AI reads prospect replies, analyzes tone, and generates contextual follow-ups
+- Sequence builder with playbook support, but less granular control than traditional tools (Salesloft, Outreach)
+- Lead routing: qualified leads automatically routed to the right rep
+- CRM sync: Salesforce, HubSpot, Zoho via Ampersand OAuth — all activity logs bidirectionally
+- Meeting booking: built-in scheduling (within 20 seconds of form submission via phone agent)
+- Pricing: ~$5,000/mo for ~3,000 contacts, annual commitment required. ~$1.67 per contact — significantly more expensive than AiSDR ($0.75/message) or Salesforge Agent Frank ($0.50/contact)
+- Controversy: reported gross retention below 50%, TechCrunch investigation into metrics, users report generic personalization despite claims
+- Best for: enterprise teams with budget who want autonomous multi-channel outbound including inbound phone handling. Trade-off: highest price point, annual lock-in, mixed reliability reports
+- Platform skill: `/sales-11x`
 
 ## In Revenue.io (Guided Selling)
 

@@ -158,6 +158,7 @@ For campaign optimization:
 
 ## Related skills
 
+- `/sales-11x` — 11x.ai platform help — AI digital workers Alice (SDR) and Mike/Julian (phone agent), ~$5K/mo
 - `/sales-cadence` — Design multi-channel outbound cadences with timing, A/B testing, and content
 - `/sales-deliverability` — Email deliverability — SPF/DKIM/DMARC, warmup, inbox placement
 - `/sales-prospect-list` — Build targeted B2B prospect lists using multiple data sources

@@ -6,6 +6,11 @@
 Multi-client outbound for lead gen agencies — infrastructure architecture, client isolation, domain strategy, warmup at scale, white-labeling, unified reporting, client onboarding playbooks, and cross-client operations. Use when one client's domain reputation is dragging down others, new client onboarding takes too long, mailbox warmup isn't scaling across clients, can't isolate sending infrastructure per client, or need a repeatable playbook for agency-wide reporting. Do NOT use for Smartlead-specific platform config (use /sales-smartlead), single-domain deliverability (use /sales-deliverability), or individual campaign strategy (use /sales-cadence).
 
 
+## /sales-11x
+
+11x.ai platform help — AI digital workers for revenue operations: Alice (AI SDR for multi-channel outbound via email, LinkedIn, SMS, WhatsApp) and Mike/Julian (AI phone agent for inbound calls, 24/7 qualification, meeting booking). Use when Alice's outreach personalization feels generic, campaign reply rates are below expectations, CRM sync with Salesforce or HubSpot not working, wondering if 11x is worth the annual contract cost, phone agent not handling objections well, want to connect 11x to your stack via API, or evaluating 11x vs AiSDR vs Artisan vs Salesforge for AI SDR. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability).
+
+
 ## /sales-aisdr
 
 AiSDR platform help — AI-powered SDR that automates cold email and LinkedIn outreach with deeply researched personalization. Use when AiSDR campaigns aren't getting replies, emails landing in spam, HubSpot sync not working, prospect imports failing, not sure how message credits work, wondering if AiSDR is the right AI SDR tool, or reply rates are lower than expected. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability).

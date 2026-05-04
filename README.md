@@ -326,6 +326,7 @@ Router recommends a 4-skill sequence:
 | `/sales-woodpecker` | Woodpecker — cold email campaigns, condition-based sequences, email warmup, Bounce Shield, LinkedIn automation |
 | `/sales-snov` | Snov.io — AI-powered sales automation, email finder, multichannel campaigns, LinkedIn automation, Sales CRM |
 | `/sales-aisdr` | AiSDR — AI-powered SDR, autonomous cold email + LinkedIn outreach, 700M+ contacts, email warmup, HubSpot integration |
+| `/sales-11x` | 11x.ai — AI digital workers Alice (outbound SDR) and Mike/Julian (phone agent), 400M+ contacts, multi-channel, ~$5K/mo |
 | `/sales-qualified` | Qualified — Piper AI SDR Agent, agentic marketing, real-time website chat, Signals buyer intent, Salesforce-native routing |
 | `/sales-nooks` | Nooks — AI-native parallel dialer workspace, multi-channel sequencing, AI coaching (scorecards, roleplay, battlecards, virtual salesfloor), waterfall enrichment (9 providers), ~$5K/user/yr |
 | `/sales-outreach-io` | Outreach — sales engagement sequences, Kaia conversation intelligence, deal management, forecasting, coaching, REST API, Salesforce/HubSpot sync, ~$100-160/user/mo |
