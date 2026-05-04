@@ -116,9 +116,14 @@ If a strategy skill matches, hand off with the exact command: "This is a {proble
 
 ### Route to platform catalog
 
-If no strategy skill fits (e.g., the user named a specific platform and wants platform-specific help), **read `references/skill-catalog.md`** for the complete platform catalog organized by category.
+If no strategy skill fits (e.g., the user named a specific platform and wants platform-specific help), use the two-phase catalog lookup:
 
-Scan the catalog to find the best skill match for the user's objective. If the match is ambiguous, **read `references/disambiguation-rules.md`** for detailed routing rules that resolve common conflicts. If `references/learnings.md` exists, read it for accumulated routing corrections.
+1. **Read `references/skill-index.md`** — a lightweight index mapping categories to keyword triggers
+2. **Match** the user's query keywords (platform name, problem domain) against the index rows
+3. **Read only the 1-2 matching `references/catalog/*.md` files** — each contains full skill descriptions with routing triggers and negative triggers
+4. **Scan** the loaded category file(s) for the best skill match
+
+If the match is ambiguous, **read `references/disambiguation-rules.md`** for detailed routing rules that resolve common conflicts. If `references/learnings.md` exists, read it for accumulated routing corrections.
 
 ### Fallthrough
 
@@ -149,31 +154,25 @@ Strategy hand-offs are the highest-volume case and skip reading, so the cost is 
 
 ### What to read
 
-1. **Always read the full `SKILL.md`** of each shortlisted skill.
-2. **Conditionally read one `references/*.md`** iff:
-   - the SKILL.md's `argument-hint` names a format/template file, **or**
-   - the SKILL.md body explicitly says "read `references/X.md` before generating" for the user's objective, **or**
-   - the user asked for an output format the skill stores there.
+**Always read the full `SKILL.md`** of each shortlisted skill. You need the complete skill body — not just the frontmatter — to understand the skill's steps, context questions, argument shape, and negative triggers. This is what lets you write a prompt that actually works.
+
+You do NOT need to read the skill's `references/` files — the skill will read those itself when the user runs it. Your job is just to write the invocation prompt correctly.
 
 ### How to find the skill file
 
-For each shortlisted skill:
+The user will only have `sales-do` installed — not the 400+ other skills. Always fetch from GitHub:
 
 ```
-if ~/.claude/skills/{skill}/SKILL.md exists (per Step 1's installed-skills detection):
-  Read(~/.claude/skills/{skill}/SKILL.md)
-elif {skill} starts with "sales-":
-  # This repo. URL is fixed.
+if {skill} starts with "sales-":
+  # Same repo — fixed URL pattern.
   WebFetch(https://raw.githubusercontent.com/sales-skills/sales/main/skills/{skill}/SKILL.md)
-  # e.g., sales-braze →
-  # https://raw.githubusercontent.com/sales-skills/sales/main/skills/sales-braze/SKILL.md
 else:
   # Third-party skill — look up the repo in the registry.
   resolve (org, repo, branch) from references/skill-sources.md
   WebFetch(https://raw.githubusercontent.com/{org}/{repo}/{branch}/skills/{skill}/SKILL.md)
 ```
 
-If `WebFetch` returns non-200, fall back to emitting the recommendation from the catalog entry alone — and for the non-`sales-*` case, warn the user that `references/skill-sources.md` may be stale.
+If `WebFetch` returns non-200, fall back to writing the prompt from the catalog description alone and note that the full skill couldn't be loaded.
 
 ### Re-routing loop
 

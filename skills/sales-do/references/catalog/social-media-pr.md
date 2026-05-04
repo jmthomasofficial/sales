@@ -1,0 +1,36 @@
+# Social Media, PR & Advocacy
+
+
+## /sales-audience-growth
+
+Grows an email list or newsletter audience — lead magnets, content upgrades, cross-promotion, referral programs, social-to-email conversion, SEO-to-email, viral loops, opt-in optimization. Use when subscriber growth has stalled, lead magnets aren't converting, referral program isn't driving signups, opt-in forms have low conversion rates, or social followers aren't joining your email list. Do NOT use for sending emails to your list (use /sales-email-marketing), monetizing your newsletter (use /sales-newsletter), or platform-specific setup (use /sales-kit, /sales-mailchimp, etc.).
+
+
+## /sales-brandwatch
+
+Brandwatch platform help — Consumer Intelligence (social listening, 100M+ sources, Boolean queries, sentiment, audience research), Social Media Management (formerly Falcon.io — content calendar, social inbox, publishing, engagement), Influencer Marketing (Influence module — discovery, campaigns), Search Intelligence (Trajaan — GenAI monitoring), and 6 REST APIs (Analysis, Consumer Research, Data Upload, Measure, Publish, Engage). Use when Brandwatch queries return too much noise, dashboards not showing the right data, social posts not publishing on schedule, Influence campaigns underperforming, Brandwatch API calls failing, or unsure why metrics look wrong. Do NOT use for social listening strategy across tools (use /sales-social-listening), influencer marketing strategy across tools (use /sales-influencer-marketing), media relations or journalist databases (use /sales-media-relations or /sales-meltwater), or AI visibility monitoring (use /sales-ai-visibility).
+
+
+## /sales-employee-advocacy
+
+Employee advocacy strategy — turning employees into brand ambassadors on social media. Program design, tool comparison (Sprout Social Advocacy, Hootsuite Amplify, DSMN8, GaggleAMP, EveryoneSocial, Sociabble, PostBeyond, Haiilo), content curation, compliance controls, gamification, measuring earned media value, and driving participation. Use when employees aren't sharing company content on social, you need an advocacy program but don't know where to start, participation in an existing program is low, you can't measure whether advocacy is driving results, or you're worried about compliance risks from employee posts. Do NOT use for social media management (use /sales-social-media-management), influencer marketing with external creators (use /sales-influencer-marketing), or sales enablement content (use /sales-content).
+
+
+## /sales-media-relations
+
+Media relations and PR outreach strategy across platforms — journalist databases, media list building, pitch writing, media outreach sequences, press coverage tracking, and earned media measurement. Covers platform comparison (Meltwater, Cision, Muck Rack, Prowly, Agility PR, BuzzStream), journalist research (beat coverage, recent articles, social profiles), media list building (segmentation, tiering, contact verification), pitch writing (subject lines, personalization, angles, timing), outreach sequences (initial pitch, follow-ups, exclusives, embargoes), coverage tracking (clip reports, reach, AVE alternatives, message pull-through), and PR measurement (earned media value, share of voice, sentiment). Use when journalists aren't responding to pitches, unsure which reporters cover your beat, press outreach isn't landing coverage, can't measure PR impact, or don't know which media database to pick. Do NOT use for platform-specific config (use /sales-meltwater), influencer outreach (use /sales-influencer-marketing), cold sales email outreach (use /sales-outreach or /sales-cadence), or social listening (use /sales-social-listening).
+
+
+## /sales-social-listening
+
+Social listening and brand monitoring strategy — monitoring, Boolean queries, sentiment, competitive intel, crisis detection, AI visibility monitoring, LLM brand mentions. Platform comparison (Meltwater, Brandwatch, Talkwalker, Brand24, Sprout Social, Mention, Hootsuite, BrandJet, Influencity), monitoring setup (keywords, sources, alerts), sentiment analysis, competitive benchmarking (share of voice), crisis detection (real-time alerts, escalation), consumer insights, and reporting. Use when you don't know what people are saying about your brand, competitors are getting mentioned more than you, negative sentiment is spiking and you need to understand why, you're missing PR crises until it's too late, you can't tell if your brand shows up in AI/LLM answers, or you need to pick the right social listening tool. Do NOT use for platform-specific config (use /sales-meltwater), influencer discovery (use /sales-influencer-marketing), social media publishing/scheduling, or SEO keyword research (use /sales-semrush).
+
+
+## /sales-social-media-management
+
+Social media management strategy — publishing, scheduling, content calendars, engagement workflows, analytics, team collaboration, tool comparison (Sprout Social, Hootsuite, Buffer, Agorapulse, Sendible, Later, Brandwatch, Meltwater Engage, Influencity, Pallyy, Statusbrew, Sociality.io, Loomly, Planable). Use when social posts aren't getting engagement, you're spending too much time manually publishing, your content calendar is chaotic, you don't know when to post for best reach, DMs and comments are piling up unanswered, team approval workflows are slowing you down, or you can't prove social media ROI. Do NOT use for platform-specific config (use /sales-later, /sales-sproutsocial, /sales-meltwater, /sales-brandwatch, or /sales-influencity), social listening strategy (use /sales-social-listening), influencer marketing (use /sales-influencer-marketing), or paid social ads (use /sales-retargeting or /sales-b2b-advertising).
+
+
+## /sales-sproutsocial
+
+Sprout Social platform help — Publishing, Smart Inbox, Analytics, Social Listening (add-on), Influencer Marketing, Employee Advocacy, AI Assist, API, Salesforce/HubSpot/Zendesk integrations. Use when Sprout Social posts aren't publishing on schedule, Smart Inbox is overwhelming and hard to triage, analytics reports don't show the metrics you need, social listening queries return too much noise, influencer campaigns in Sprout lack visibility, employee advocacy adoption is low, AI Assist suggestions feel off, CRM sync keeps disconnecting, or you're deciding between Sprout Social and Hootsuite/Buffer/Agorapulse. Do NOT use for social listening strategy across tools (use /sales-social-listening), influencer marketing strategy (use /sales-influencer-marketing), social media management strategy (use /sales-social-media-management), or employee advocacy strategy (use /sales-employee-advocacy).

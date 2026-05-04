@@ -100,6 +100,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
   `npx skills add sales-skills/sales --skill sales-spark-mail -a claude-code`
 - `/sales-fyxer` — Fyxer AI email assistant (inbox organization, AI drafting, meeting notes). Install:
   `npx skills add sales-skills/sales --skill sales-fyxer -a claude-code`
+- `/sales-hey` — Hey privacy-first email service by 37signals (Screener, Imbox/Feed/Paper Trail, no AI, $99/yr). Install:
+  `npx skills add sales-skills/sales --skill sales-hey -a claude-code`
+- `/sales-mimestream` — Mimestream native macOS Gmail client (Gmail API-powered, tracking prevention, no AI, $50/yr). Install:
+  `npx skills add sales-skills/sales --skill sales-mimestream -a claude-code`
 - `/sales-sanebox` — SaneBox server-side email filtering (smart folders, any email provider, $7/mo). Install:
   `npx skills add sales-skills/sales --skill sales-sanebox -a claude-code`
 - `/sales-inbox-zero` — Inbox Zero open-source AI email assistant (auto-labeling, rules API/CLI, self-hostable, $18/mo or free). Install:

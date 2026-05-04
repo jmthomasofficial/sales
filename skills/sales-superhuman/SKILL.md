@@ -105,6 +105,16 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
   `npx skills add sales-skills/sales --skill sales-shortwave -a claude-code`
 - `/sales-spark-mail` — Spark Mail cross-platform AI email client (Smart Inbox, Gatekeeper, team collaboration, free tier). Install:
   `npx skills add sales-skills/sales --skill sales-spark-mail -a claude-code`
+- `/sales-bluemail` — BlueMail cross-platform email client (free unified inbox, GemAI AI writing, clustering, Later Board, Free/$5/$12/Enterprise). Install:
+  `npx skills add sales-skills/sales --skill sales-bluemail -a claude-code`
+- `/sales-em-client` — eM Client desktop email client (cross-platform, PGP encryption, calendar/tasks, Free/€30yr/€40 one-time). Install:
+  `npx skills add sales-skills/sales --skill sales-em-client -a claude-code`
+- `/sales-hey` — Hey privacy-first email service by 37signals (Screener, Imbox/Feed/Paper Trail, no AI, $99/yr). Install:
+  `npx skills add sales-skills/sales --skill sales-hey -a claude-code`
+- `/sales-mimestream` — Mimestream native macOS Gmail client (Gmail API-powered, tracking prevention, no AI, $50/yr). Install:
+  `npx skills add sales-skills/sales --skill sales-mimestream -a claude-code`
+- `/sales-airmail` — Airmail Apple-exclusive email client (customizable actions, AppleScript automation, Privacy Mode, Free/$49yr). Install:
+  `npx skills add sales-skills/sales --skill sales-airmail -a claude-code`
 - `/sales-sanebox` — SaneBox server-side email filtering (smart folders, any email provider, $7/mo). Install:
   `npx skills add sales-skills/sales --skill sales-sanebox -a claude-code`
 - `/sales-inbox-zero` — Inbox Zero open-source AI email assistant (auto-labeling, rules API/CLI, self-hostable, $18/mo or free). Install:
