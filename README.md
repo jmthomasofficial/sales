@@ -471,6 +471,7 @@ Router recommends a 4-skill sequence:
 | Skill | What it does |
 |---|---|
 | `/sales-meltwater` | Meltwater — media intelligence, social listening, media relations, influencer marketing, Mira AI, API |
+| `/sales-mention` | Mention — real-time media monitoring, brand tracking, sentiment analysis, competitor benchmarking, review monitoring, REST API |
 | `/sales-brand24` | Brand24 — AI social listening, brand monitoring, sentiment analysis, Share of Voice, Storm Alerts, MCP server |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |

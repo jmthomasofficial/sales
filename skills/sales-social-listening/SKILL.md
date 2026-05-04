@@ -56,6 +56,7 @@ If the request maps to a platform-specific skill, route:
 - Sprout Social setup, config, or features → `/sales-sproutsocial`
 - Brandwatch setup, config, or features → `/sales-brandwatch`
 - Meltwater setup, config, or features → `/sales-meltwater`
+- Mention setup, config, or features → `/sales-mention [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -117,6 +118,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-influencity` — Influencity platform help — Monitoring module for brand tracking and competitor analysis
 - `/sales-influencer-marketing` — Influencer discovery and campaign tracking
 - `/sales-content` — Sales content management and strategy
+- `/sales-mention` — Mention platform help — real-time media monitoring, brand mention tracking, sentiment analysis, REST API
 - `/sales-brandjet` — BrandJet AI platform help — outreach, brand intelligence, AI monitoring
 - `/sales-grin` — GRIN platform help — includes social listening with hashtag monitoring and brand mention alerts
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
