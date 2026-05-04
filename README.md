@@ -188,11 +188,17 @@ Router recommends a 4-skill sequence:
 | `/sales-lindy` | Lindy platform help — no-code AI agent builder for email triage, meeting notes, calendar management, custom workflow automation, chatbots, AI phone agents, 4,000+ integrations, credit-based pricing tiers |
 | `/sales-alfred` | alfred_ platform help — AI executive assistant for autonomous email triage, reply drafting, task extraction, calendar management, $24.99/month single tier |
 | `/sales-fyxer` | Fyxer AI platform help — AI email assistant for inbox organization, voice-trained reply drafting, meeting notes, $22.50-50/user/mo |
+| `/sales-hey` | Hey platform help — opinionated privacy-first email service by 37signals, Screener sender approval, Imbox/Feed/Paper Trail, spy pixel blocking, no AI by design, $99/yr personal or $12/user/mo domains |
+| `/sales-proton-mail` | Proton Mail platform help — privacy-first encrypted email, end-to-end encryption, zero-access architecture, Bridge for IMAP/SMTP, Hide-my-Email aliases, bundled Calendar/Drive/VPN/Pass, Free 1GB or Mail Plus ~$4/mo or Unlimited ~$10/mo |
+| `/sales-airmail` | Airmail platform help — Apple-exclusive email client, customizable actions, AppleScript automation, Smart Inbox, Privacy Mode, Free/$49yr |
 | `/sales-superhuman` | Superhuman platform help — fastest AI email client, keyboard workflow, Split Inbox, AI Write, MCP server for Claude Code, $25-40/user/mo |
 | `/sales-shortwave` | Shortwave platform help — AI-native Gmail client with natural language search, plain-English AI filters, Ghostwriter voice-learning drafts, MCP consumer, Tasklet automation, $24-100/mo |
 | `/sales-mailman` | Mailman platform help — Gmail plugin for email batching, Do Not Disturb, unknown sender blocking, VIP whitelist, $8-10/mo |
 | `/sales-newmail` | NewMail AI platform help — AI email assistant with voice-trained drafting, priority sorting, task extraction, daily briefings, scheduling links, Free preview or Solo $15/mo or Pro $30/mo |
 | `/sales-spark-mail` | Spark Mail platform help — cross-platform AI email client by Readdle, Smart Inbox categorization, Gatekeeper sender screening, AI writing/summarization, team collaboration, Free or Premium $5/mo or Teams $6.99/user/mo |
+| `/sales-bluemail` | BlueMail platform help — free cross-platform email and calendar app with unified inbox, GemAI AI writing, email clustering, Later Board, Free or Plus ~$5/mo or Team ~$12/mo or Enterprise custom |
+| `/sales-mimestream` | Mimestream platform help — native macOS email client for Gmail, Gmail API-powered, tracking prevention, email templates, Markdown compose, multi-account, $50/yr |
+| `/sales-em-client` | eM Client platform help — cross-platform desktop email client with calendar, tasks, contacts, PGP/S/MIME encryption, AI writing, mass mail, Free or Personal ~€30/yr or Business ~€40/device/yr |
 | `/sales-hi-ai` | hi ai platform help — AI customer service email reply generator, multi-model (ChatGPT/Claude/Gemini/DeepSeek), brand voice training, Google Sheets data lookup, Free 3/day or Pro $25/mo |
 | `/sales-unboxd` | Unboxd platform help — AI email secretary that extracts action items with deadlines into daily briefings, Gmail/Outlook/IMAP, $7.50-41.67/mo |
 | `/sales-sanebox` | SaneBox platform help — server-side AI email filtering with smart folders, works with any email provider, $7-36/mo |
