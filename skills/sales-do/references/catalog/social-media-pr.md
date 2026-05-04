@@ -6,6 +6,11 @@
 Grows an email list or newsletter audience — lead magnets, content upgrades, cross-promotion, referral programs, social-to-email conversion, SEO-to-email, viral loops, opt-in optimization. Use when subscriber growth has stalled, lead magnets aren't converting, referral program isn't driving signups, opt-in forms have low conversion rates, or social followers aren't joining your email list. Do NOT use for sending emails to your list (use /sales-email-marketing), monetizing your newsletter (use /sales-newsletter), or platform-specific setup (use /sales-kit, /sales-mailchimp, etc.).
 
 
+## /sales-brand24
+
+Brand24 platform help — AI social listening, brand monitoring, sentiment analysis, share of voice, Storm Alerts, MCP server for AI assistants. Use when Brand24 mentions are full of irrelevant noise, keyword queries need tuning for common words, sentiment analysis results seem wrong, Storm Alerts aren't catching volume spikes, you want to connect Brand24 to Claude or ChatGPT via MCP, Share of Voice dashboard isn't reflecting real competitive position, or you need to pull Brand24 data into another tool via API or Zapier. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
 ## /sales-brandwatch
 
 Brandwatch platform help — Consumer Intelligence (social listening, 100M+ sources, Boolean queries, sentiment, audience research), Social Media Management (formerly Falcon.io — content calendar, social inbox, publishing, engagement), Influencer Marketing (Influence module — discovery, campaigns), Search Intelligence (Trajaan — GenAI monitoring), and 6 REST APIs (Analysis, Consumer Research, Data Upload, Measure, Publish, Engage). Use when Brandwatch queries return too much noise, dashboards not showing the right data, social posts not publishing on schedule, Influence campaigns underperforming, Brandwatch API calls failing, or unsure why metrics look wrong. Do NOT use for social listening strategy across tools (use /sales-social-listening), influencer marketing strategy across tools (use /sales-influencer-marketing), media relations or journalist databases (use /sales-media-relations or /sales-meltwater), or AI visibility monitoring (use /sales-ai-visibility).

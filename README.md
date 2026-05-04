@@ -187,6 +187,7 @@ Router recommends a 4-skill sequence:
 | `/sales-verbit` | Verbit platform help — enterprise AI+human transcription, live captioning, accessibility compliance (ADA/WCAG/CVAA), Gen.V AI insights, REST API (5 modules), education/legal/media/government verticals, pricing tiers |
 | `/sales-lindy` | Lindy platform help — no-code AI agent builder for email triage, meeting notes, calendar management, custom workflow automation, chatbots, AI phone agents, 4,000+ integrations, credit-based pricing tiers |
 | `/sales-alfred` | alfred_ platform help — AI executive assistant for autonomous email triage, reply drafting, task extraction, calendar management, $24.99/month single tier |
+| `/sales-fastmail` | Fastmail platform help — independent privacy-respecting email with full JMAP API, custom domains, Masked Email aliases, calendar/contacts/files, OAuth 2.0, community MCP server, Individual ~$5/mo or Business ~$5/user/mo |
 | `/sales-fyxer` | Fyxer AI platform help — AI email assistant for inbox organization, voice-trained reply drafting, meeting notes, $22.50-50/user/mo |
 | `/sales-hey` | Hey platform help — opinionated privacy-first email service by 37signals, Screener sender approval, Imbox/Feed/Paper Trail, spy pixel blocking, no AI by design, $99/yr personal or $12/user/mo domains |
 | `/sales-proton-mail` | Proton Mail platform help — privacy-first encrypted email, end-to-end encryption, zero-access architecture, Bridge for IMAP/SMTP, Hide-my-Email aliases, bundled Calendar/Drive/VPN/Pass, Free 1GB or Mail Plus ~$4/mo or Unlimited ~$10/mo |
@@ -469,6 +470,7 @@ Router recommends a 4-skill sequence:
 | Skill | What it does |
 |---|---|
 | `/sales-meltwater` | Meltwater — media intelligence, social listening, media relations, influencer marketing, Mira AI, API |
+| `/sales-brand24` | Brand24 — AI social listening, brand monitoring, sentiment analysis, Share of Voice, Storm Alerts, MCP server |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |

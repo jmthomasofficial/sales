@@ -52,6 +52,7 @@ Ask the user:
 ## Step 2 — Route or answer directly
 
 If the request maps to a platform-specific skill, route:
+- Brand24 setup, config, or features → `/sales-brand24 [question]`
 - Sprout Social setup, config, or features → `/sales-sproutsocial`
 - Brandwatch setup, config, or features → `/sales-brandwatch`
 - Meltwater setup, config, or features → `/sales-meltwater`
@@ -106,6 +107,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ## Related skills
 
+- `/sales-brand24` — Brand24 platform help — social listening, sentiment analysis, Storm Alerts, MCP server, Share of Voice
 - `/sales-sproutsocial` — Sprout Social platform help — Publishing, Smart Inbox, Analytics, Listening, Influencer, Advocacy, API
 - `/sales-brandwatch` — Brandwatch platform help — Consumer Intelligence, Social Media Management, Influence, API
 - `/sales-meltwater` — Meltwater platform help — monitoring, media relations, API, integrations
