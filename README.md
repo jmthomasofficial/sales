@@ -500,6 +500,7 @@ Router recommends a 4-skill sequence:
 | `/sales-brand24` | Brand24 — AI social listening, brand monitoring, sentiment analysis, Share of Voice, Storm Alerts, MCP server |
 | `/sales-threadlytics` | Threadlytics — Reddit-specific monitoring, 500M+ indexed conversations, keyword tracking, sentiment, Share of Voice, opportunity scoring |
 | `/sales-mentionlytics` | Mentionlytics — mid-market social listening, SIA AI advisor, sentiment analysis, Share of Voice, REST API (Pro+) |
+| `/sales-brandmentions` | BrandMentions — social listening, emotion AI sentiment, competitor intelligence, Share of Voice, white-label reports, REST API (Enterprise) |
 | `/sales-talkwalker` | Talkwalker — enterprise social listening, media monitoring, image/logo recognition, Blue Silk AI, Streaming API, Hootsuite integration |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |

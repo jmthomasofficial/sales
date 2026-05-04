@@ -1,6 +1,6 @@
 ---
 name: sales-social-listening
-description: "Social listening and brand monitoring strategy — monitoring, Boolean queries, sentiment, competitive intel, crisis detection, AI visibility monitoring, LLM brand mentions. Platform comparison (Meltwater, Brandwatch, Talkwalker, Brand24, Awario, Mentionlytics, Sprout Social, Mention, Hootsuite, BrandJet, Influencity), monitoring setup (keywords, sources, alerts), sentiment analysis, competitive benchmarking (share of voice), crisis detection (real-time alerts, escalation), consumer insights, and reporting. Use when you don't know what people are saying about your brand, competitors are getting mentioned more than you, negative sentiment is spiking and you need to understand why, you're missing PR crises until it's too late, you can't tell if your brand shows up in AI/LLM answers, or you need to pick the right social listening tool. Do NOT use for platform-specific config (use /sales-meltwater), influencer discovery (use /sales-influencer-marketing), social media publishing/scheduling, or SEO keyword research (use /sales-semrush)."
+description: "Social listening and brand monitoring strategy — monitoring, Boolean queries, sentiment, competitive intel, crisis detection, AI visibility monitoring, LLM brand mentions. Platform comparison (Meltwater, Brandwatch, Talkwalker, Brand24, Awario, Mentionlytics, BrandMentions, Sprout Social, Mention, Hootsuite, BrandJet, Influencity), monitoring setup (keywords, sources, alerts), sentiment analysis, competitive benchmarking (share of voice), crisis detection (real-time alerts, escalation), consumer insights, and reporting. Use when you don't know what people are saying about your brand, competitors are getting mentioned more than you, negative sentiment is spiking and you need to understand why, you're missing PR crises until it's too late, you can't tell if your brand shows up in AI/LLM answers, or you need to pick the right social listening tool. Do NOT use for platform-specific config (use /sales-meltwater), influencer discovery (use /sales-influencer-marketing), social media publishing/scheduling, or SEO keyword research (use /sales-semrush)."
 argument-hint: "[describe your social listening question — e.g., 'how do I track competitor mentions' or 'which social listening tool should I use']"
 license: MIT
 version: 1.0.0
@@ -61,6 +61,7 @@ If the request maps to a platform-specific skill, route:
 - Mentionlytics setup, config, API, or SIA → `/sales-mentionlytics [question]`
 - Awario setup, config, Leads, or Boolean queries → `/sales-awario [question]`
 - Threadlytics setup, config, Reddit monitoring → `/sales-threadlytics [question]`
+- BrandMentions setup, config, API, or white-label reports → `/sales-brandmentions [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -129,6 +130,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-brandjet` — BrandJet AI platform help — outreach, brand intelligence, AI monitoring
 - `/sales-grin` — GRIN platform help — includes social listening with hashtag monitoring and brand mention alerts
 - `/sales-threadlytics` — Threadlytics platform help — Reddit-specific monitoring, keyword tracking, sentiment, Share of Voice, opportunity scoring
+- `/sales-brandmentions` — BrandMentions platform help — emotion AI sentiment, competitor intelligence, Share of Voice, white-label reports, REST API (Enterprise only)
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
