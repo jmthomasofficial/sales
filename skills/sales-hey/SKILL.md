@@ -82,6 +82,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
   `npx skills add sales-skills/sales --skill sales-spark-mail -a claude-code`
 - `/sales-mimestream` — Mimestream native macOS Gmail client (Gmail API-powered, tracking prevention, no AI, $50/yr). Install:
   `npx skills add sales-skills/sales --skill sales-mimestream -a claude-code`
+- `/sales-fastmail` — Fastmail independent email with full JMAP API, custom domains, Masked Email ($5/mo). Install:
+  `npx skills add sales-skills/sales --skill sales-fastmail -a claude-code`
 - `/sales-sanebox` — SaneBox server-side email filtering (smart folders, any email provider, $7/mo). Install:
   `npx skills add sales-skills/sales --skill sales-sanebox -a claude-code`
 - `/sales-clean-email` — Clean Email inbox cleanup (bulk actions, Auto Clean rules, Unsubscriber, $29.99/yr). Install:

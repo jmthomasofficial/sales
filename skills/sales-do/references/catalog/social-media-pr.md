@@ -21,6 +21,21 @@ Brandwatch platform help — Consumer Intelligence (social listening, 100M+ sour
 Employee advocacy strategy — turning employees into brand ambassadors on social media. Program design, tool comparison (Sprout Social Advocacy, Hootsuite Amplify, DSMN8, GaggleAMP, EveryoneSocial, Sociabble, PostBeyond, Haiilo), content curation, compliance controls, gamification, measuring earned media value, and driving participation. Use when employees aren't sharing company content on social, you need an advocacy program but don't know where to start, participation in an existing program is low, you can't measure whether advocacy is driving results, or you're worried about compliance risks from employee posts. Do NOT use for social media management (use /sales-social-media-management), influencer marketing with external creators (use /sales-influencer-marketing), or sales enablement content (use /sales-content).
 
 
+## /sales-threadlytics
+
+Threadlytics platform help — Reddit-specific monitoring with 500M+ indexed conversations, keyword tracking, sentiment analysis, Share of Voice, opportunity scoring, SERP tracking. Use when Threadlytics keyword alerts are returning too much noise and you need to tune context keywords, mention quota is filling up before the month ends, sentiment analysis results don't match what you see on Reddit, opportunity scores aren't surfacing the right threads to engage with, you need to track how often competitors get mentioned on Reddit vs your brand, SERP tracking isn't picking up your Reddit URLs in Google, or you want to monitor Reddit after GummySearch shut down. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
+
+
+## /sales-awario
+
+Awario platform help — social listening, brand monitoring, Boolean search, Awario Leads social selling, sentiment analysis, competitive Share of Voice, Reddit monitoring. Use when Awario mentions are full of irrelevant noise and you need to tighten Boolean queries, mention quota is filling up before the month ends, Awario Leads isn't surfacing good prospects, sentiment analysis results seem inaccurate for your industry, you want to compare your brand's Share of Voice against competitors, you need to pull Awario data into another tool via the API or Zapier, or Awario alerts aren't catching mentions you know exist. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
+## /sales-mentionlytics
+
+Mentionlytics platform help — AI social listening, brand monitoring, sentiment analysis, SIA advisor, Boolean queries, Share of Voice, competitor tracking, REST API (read-only). Use when Mentionlytics mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is filling up before the month ends, sentiment analysis results seem inaccurate for your industry, SIA (Social Intelligence Advisor) recommendations don't seem actionable, you want to compare your brand's Share of Voice against competitors, you need to pull Mentionlytics data into a dashboard or CRM via the API, or Mentionlytics alerts aren't catching mentions you know exist. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
 ## /sales-mention
 
 Mention platform help — real-time media monitoring, brand mention tracking, sentiment analysis, competitor benchmarking, review monitoring, REST API. Use when Mention alerts are returning too much noise and irrelevant results, mention limits are filling up before the month ends, sentiment analysis results seem inaccurate or missing, you need to pull Mention data into your CRM or dashboard via the API, Boolean search queries aren't catching the right conversations, you want to track competitor share of voice in Mention, or review monitoring isn't picking up sites you care about. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
@@ -29,6 +44,11 @@ Mention platform help — real-time media monitoring, brand mention tracking, se
 ## /sales-media-relations
 
 Media relations and PR outreach strategy across platforms — journalist databases, media list building, pitch writing, media outreach sequences, press coverage tracking, and earned media measurement. Covers platform comparison (Meltwater, Cision, Muck Rack, Prowly, Agility PR, BuzzStream), journalist research (beat coverage, recent articles, social profiles), media list building (segmentation, tiering, contact verification), pitch writing (subject lines, personalization, angles, timing), outreach sequences (initial pitch, follow-ups, exclusives, embargoes), coverage tracking (clip reports, reach, AVE alternatives, message pull-through), and PR measurement (earned media value, share of voice, sentiment). Use when journalists aren't responding to pitches, unsure which reporters cover your beat, press outreach isn't landing coverage, can't measure PR impact, or don't know which media database to pick. Do NOT use for platform-specific config (use /sales-meltwater), influencer outreach (use /sales-influencer-marketing), cold sales email outreach (use /sales-outreach or /sales-cadence), or social listening (use /sales-social-listening).
+
+
+## /sales-talkwalker
+
+Talkwalker platform help — enterprise social listening, media monitoring, consumer intelligence, image/logo recognition, Blue Silk AI, Streaming API, Hootsuite integration. Use when Talkwalker search queries return too much noise and need Boolean refinement, image recognition isn't detecting your logo in visual content, Streaming API connection drops or stops delivering results, data export restrictions are blocking your reporting pipeline, API credit consumption is higher than expected, you need to pull Talkwalker data into your CRM or BI tool via REST API, or the Talkwalker dashboard feels overwhelming and you don't know where to start. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
 
 
 ## /sales-social-listening

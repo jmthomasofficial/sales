@@ -82,6 +82,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 ## Related skills
 
+- `/sales-fastmail` — Fastmail independent email with full JMAP API, custom domains, Masked Email ($5/mo). Install:
+  `npx skills add sales-skills/sales --skill sales-fastmail -a claude-code`
 - `/sales-hey` — Hey privacy-first email service (Screener, Imbox/Feed/Paper Trail, no AI, $99/yr). Install:
   `npx skills add sales-skills/sales --skill sales-hey -a claude-code`
 - `/sales-em-client` — eM Client desktop email client (PGP encryption, calendar/tasks, works with Proton Bridge). Install:

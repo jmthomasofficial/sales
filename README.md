@@ -39,6 +39,30 @@ YOLO Every skill for Claude Code, copy instead of symlink, no confirmation:
 npx skills add sales-skills/sales --skill '*' -a claude-code --copy -y
 ```
 
+## Use without coding
+
+Download skills as files and use them in any AI chat app — no terminal or `npx` required.
+
+### Claude Desktop / claude.ai
+
+1. Go to [Releases](../../releases/latest) and download the `.zip` for the skill you want (start with `sales-do.zip`)
+2. **Settings > Features > Skills > + > Upload** and drag the `.zip` file in
+
+### ChatGPT
+
+1. Go to [Releases](../../releases/latest) and download the `.zip`, then unzip it
+2. Create a **Project** (or Custom GPT), click **Add files**, and upload `SKILL.md` plus everything in `references/`
+
+### Google Gemini
+
+1. Go to [Releases](../../releases/latest) and download the `.zip`, then unzip it
+2. Create a new **Gem**, upload `SKILL.md` and the `references/` files, and save
+
+### Perplexity
+
+1. Go to [Releases](../../releases/latest) and download the `.zip`, then unzip it
+2. Create a **Space**, go to **Files > +**, and upload `SKILL.md` plus the `references/` files
+
 ## Why sales-do skill?
 
 - You're copy-pasting the same cold email structure for every campaign
@@ -472,7 +496,11 @@ Router recommends a 4-skill sequence:
 |---|---|
 | `/sales-meltwater` | Meltwater — media intelligence, social listening, media relations, influencer marketing, Mira AI, API |
 | `/sales-mention` | Mention — real-time media monitoring, brand tracking, sentiment analysis, competitor benchmarking, review monitoring, REST API |
+| `/sales-awario` | Awario — budget social listening, Boolean search, Awario Leads social selling, Reddit monitoring, REST API (Enterprise) |
 | `/sales-brand24` | Brand24 — AI social listening, brand monitoring, sentiment analysis, Share of Voice, Storm Alerts, MCP server |
+| `/sales-threadlytics` | Threadlytics — Reddit-specific monitoring, 500M+ indexed conversations, keyword tracking, sentiment, Share of Voice, opportunity scoring |
+| `/sales-mentionlytics` | Mentionlytics — mid-market social listening, SIA AI advisor, sentiment analysis, Share of Voice, REST API (Pro+) |
+| `/sales-talkwalker` | Talkwalker — enterprise social listening, media monitoring, image/logo recognition, Blue Silk AI, Streaming API, Hootsuite integration |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |
