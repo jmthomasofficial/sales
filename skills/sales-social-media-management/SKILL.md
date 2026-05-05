@@ -1,6 +1,6 @@
 ---
 name: sales-social-media-management
-description: "Social media management strategy — publishing, scheduling, content calendars, engagement workflows, analytics, team collaboration, tool comparison (Sprout Social, Hootsuite, Buffer, Agorapulse, Sendible, Later, Brandwatch, Meltwater Engage, Influencity, Pallyy, Statusbrew, Sociality.io, Loomly, Planable). Use when social posts aren't getting engagement, you're spending too much time manually publishing, your content calendar is chaotic, you don't know when to post for best reach, DMs and comments are piling up unanswered, team approval workflows are slowing you down, or you can't prove social media ROI. Do NOT use for platform-specific config (use /sales-later, /sales-sproutsocial, /sales-meltwater, /sales-brandwatch, or /sales-influencity), social listening strategy (use /sales-social-listening), influencer marketing (use /sales-influencer-marketing), or paid social ads (use /sales-retargeting or /sales-b2b-advertising)."
+description: "Social media management strategy — publishing, scheduling, content calendars, engagement workflows, analytics, team collaboration, tool comparison (Sprout Social, Hootsuite, Buffer, Agorapulse, Sendible, Later, Brandwatch, Meltwater Engage, Influencity, Vista Social, Pallyy, Statusbrew, Sociality.io, Loomly, Planable). Use when social posts aren't getting engagement, you're spending too much time manually publishing, your content calendar is chaotic, you don't know when to post for best reach, DMs and comments are piling up unanswered, team approval workflows are slowing you down, or you can't prove social media ROI. Do NOT use for platform-specific config (use /sales-later, /sales-sproutsocial, /sales-meltwater, /sales-brandwatch, or /sales-influencity), social listening strategy (use /sales-social-listening), influencer marketing (use /sales-influencer-marketing), or paid social ads (use /sales-retargeting or /sales-b2b-advertising)."
 argument-hint: "[describe your social media management question — e.g., 'which tool for my 3-person team' or 'how to set up a content approval workflow']"
 license: MIT
 version: 1.0.0
@@ -56,6 +56,7 @@ If the request maps to a platform-specific skill, route:
 - Sprout Social setup, config, or features → `/sales-sproutsocial`
 - Meltwater Engage or social publishing in Meltwater → `/sales-meltwater`
 - Brandwatch social media management → `/sales-brandwatch`
+- Vista Social setup, config, scheduling, or integrations → `/sales-vistasocial [question]`
 - Influencity Social Hub or influencer marketing → `/sales-influencity`
 - Social listening (monitoring, sentiment, crisis) → `/sales-social-listening`
 - Influencer marketing → `/sales-influencer-marketing`
@@ -113,6 +114,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-influencity` — Influencity platform help — influencer marketing + Social Hub (content calendar, inbox, approval workflows)
 - `/sales-social-listening` — Social listening strategy — monitoring, sentiment, crisis detection, tool comparison
 - `/sales-employee-advocacy` — Employee advocacy programs — content curation, gamification, compliance
+- `/sales-vistasocial` — Vista Social platform help — all-in-one social media management with publishing (15+ networks), unified inbox, analytics, social listening add-on, review management, Zapier/Make
 - `/sales-influencer-marketing` — Influencer marketing strategy — discovery, vetting, campaigns, ROI
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

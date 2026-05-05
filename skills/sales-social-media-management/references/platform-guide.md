@@ -2,17 +2,17 @@
 
 ## Platform comparison
 
-| Feature | Sprout Social | Hootsuite | Buffer | Agorapulse | Sendible | Later | Planable | Statusbrew | Influencity |
-|---|---|---|---|---|---|---|---|---|---|
-| **Networks** | IG, FB, LI, X, TikTok, Pinterest, Threads, Reddit, Bluesky, WhatsApp | 30+ networks | IG, FB, LI, X, TikTok, Pinterest, Threads, Bluesky, YouTube, Mastodon | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, Pinterest, YouTube | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, YouTube, Google Business, Pinterest | IG, TikTok, YouTube (via Social Hub) |
-| **Smart Inbox** | Yes (unified) | Yes (unified) | Basic | Yes (unified) | Yes | No | No | Yes (unified) | Yes (Social Media Inbox) |
-| **Content Calendar** | Visual drag-and-drop | Visual calendar | Visual calendar | Visual calendar | Visual calendar | Visual grid + calendar | Visual with drag-and-drop | Visual calendar | Yes (Content Planner) |
-| **Approval Workflows** | Advanced+ plan | Business+ plan | No | Yes (all plans) | Yes | No | Yes (core feature) | Yes | Yes (Social Hub) |
-| **Social Listening** | Add-on ($999+/mo) | Talkwalker integration | No | Basic monitoring | Basic monitoring | No | No | Basic monitoring | Yes (100M+ sources, Business+) |
-| **Analytics** | Deep (Premium add-on) | Custom reports | Basic | Detailed | Standard | Basic | No | Detailed | Social Media Analytics |
-| **AI Features** | AI Assist (copy, replies) | OwlyWriter AI | AI Assistant | AI writing | AI | AI caption writer | AI copywriting | AI suggestions | AI-powered creator discovery |
-| **Best for** | Data-driven teams, enterprise | Multi-channel power users | Solo/small teams, simplicity | Agencies, mid-market | Agencies (white-label) | Visual brands, Instagram-first | Content approval teams | Budget-conscious teams | Teams needing influencer + social in one |
-| **Starting price** | $199/seat/mo | $99/mo (1 user) | $6/mo per channel | $49/mo | $29/mo | $25/mo | $33/mo per workspace | $69/mo | ~$318/mo (annual) |
+| Feature | Sprout Social | Hootsuite | Buffer | Agorapulse | Sendible | Later | Planable | Statusbrew | Influencity | Vista Social |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Networks** | IG, FB, LI, X, TikTok, Pinterest, Threads, Reddit, Bluesky, WhatsApp | 30+ networks | IG, FB, LI, X, TikTok, Pinterest, Threads, Bluesky, YouTube, Mastodon | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, Pinterest, YouTube | IG, FB, LI, X, TikTok, YouTube, Google Business | IG, FB, LI, X, TikTok, YouTube, Google Business, Pinterest | IG, TikTok, YouTube (via Social Hub) | IG, FB, LI, X, TikTok, YouTube, Pinterest, Reddit, Threads, Bluesky, Tumblr, Snapchat |
+| **Smart Inbox** | Yes (unified) | Yes (unified) | Basic | Yes (unified) | Yes | No | No | Yes (unified) | Yes (Social Media Inbox) | Yes (unified — comments, DMs, reviews, mentions) |
+| **Content Calendar** | Visual drag-and-drop | Visual calendar | Visual calendar | Visual calendar | Visual calendar | Visual grid + calendar | Visual with drag-and-drop | Visual calendar | Yes (Content Planner) | Visual calendar |
+| **Approval Workflows** | Advanced+ plan | Business+ plan | No | Yes (all plans) | Yes | No | Yes (core feature) | Yes | Yes (Social Hub) | Yes (Advanced+ for advanced workflows) |
+| **Social Listening** | Add-on ($999+/mo) | Talkwalker integration | No | Basic monitoring | Basic monitoring | No | No | Basic monitoring | Yes (100M+ sources, Business+) | Add-on ($75/mo per listener) |
+| **Analytics** | Deep (Premium add-on) | Custom reports | Basic | Detailed | Standard | Basic | No | Detailed | Social Media Analytics | Detailed (white-label on Scale+) |
+| **AI Features** | AI Assist (copy, replies) | OwlyWriter AI | AI Assistant | AI writing | AI | AI caption writer | AI copywriting | AI suggestions | AI-powered creator discovery | ChatGPT AI Assistant + AI Training (Advanced+) |
+| **Best for** | Data-driven teams, enterprise | Multi-channel power users | Solo/small teams, simplicity | Agencies, mid-market | Agencies (white-label) | Visual brands, Instagram-first | Content approval teams | Budget-conscious teams | Teams needing influencer + social in one | Growing brands wanting bundled pricing with review management |
+| **Starting price** | $199/seat/mo | $99/mo (1 user) | $6/mo per channel | $49/mo | $29/mo | $25/mo | $33/mo per workspace | $69/mo | ~$318/mo (annual) | $79/mo (15 profiles, 3 users) |
 
 ### When to choose each platform
 
@@ -25,6 +25,7 @@
 - **Planable** — best for teams where content approval is the bottleneck. Visual approval workflows are the core feature. No analytics or inbox — purely a content collaboration tool.
 - **Statusbrew** — best for teams wanting Sprout-level features at 30-40% lower cost. Strong analytics and unified inbox. Good alternative when Sprout pricing is prohibitive.
 - **Influencity** — best for teams that need influencer marketing and social media management in one platform. Social Hub covers content planning, inbox, and approval workflows for your own channels alongside influencer discovery (200M+ profiles), campaign management, and social listening (100M+ sources, Business+ only). The social management features are secondary to the influencer marketing core — if you only need social scheduling without influencer marketing, dedicated tools like Sprout or Agorapulse are stronger. Starting ~$318/mo annual.
+- **Vista Social** — best for growing brands and small agencies wanting the most features-per-dollar in social management. Bundled pricing (not per-seat) makes it much cheaper than Sprout for teams. Supports 15+ networks including Threads, Bluesky, and Reddit. Unique differentiators: built-in review management (Google, Yelp, TripAdvisor, OpenTable, Trustpilot), DM automations with lead collection (Advanced+), Vista Page link-in-bio, and $75/mo social listening add-on. G2 rating 4.8/5 (1,071 reviews). Starts at $79/mo for 15 profiles + 3 users. Zapier/Make/n8n on Advanced+ ($149/mo). X/Twitter is an extra add-on. No native CRM connectors.
 
 ## Setting up a publishing workflow
 

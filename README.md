@@ -506,6 +506,7 @@ Router recommends a 4-skill sequence:
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |
+| `/sales-vistasocial` | Vista Social — all-in-one social media management (15+ networks), unified inbox, analytics, social listening add-on, review management, DM automations, Zapier/Make |
 | `/sales-sproutsocial` | Sprout Social — Publishing, Smart Inbox, Analytics, Social Listening, Influencer Marketing, Employee Advocacy, API |
 | `/sales-social-media-management` | Social media management strategy — publishing, scheduling, engagement, analytics, tool comparison |
 | `/sales-employee-advocacy` | Employee advocacy strategy — content curation, gamification, compliance, tool comparison |
