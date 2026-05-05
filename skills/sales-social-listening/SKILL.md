@@ -75,6 +75,7 @@ If the request maps to a platform-specific skill, route:
 - ThreadRadar setup, keyword monitoring, AI replies, or Quora tracking → `/sales-threadradar [question]`
 - RedditMentions setup, email digests, Slack alerts, or keyword limits → `/sales-redditmentions [question]`
 - RedShip setup, relevance scoring, SEO posts, AI reply drafts, API, or webhooks → `/sales-redship [question]`
+- ReplyGuy setup, reply quality, account bans, auto-reply mode, or multi-platform mentions → `/sales-replyguy [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -159,6 +160,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-threadradar` — ThreadRadar platform help — Reddit + Quora keyword monitoring with AI-drafted replies for engagement and lead generation
 - `/sales-redditmentions` — RedditMentions platform help — cheapest Reddit keyword monitoring (€4.49/mo), email digests + Slack alerts, no API
 - `/sales-redship` — RedShip platform help — AI-scored Reddit monitoring with SEO post discovery, relevance scoring (0-100), REST API + webhooks on all plans, $19/mo
+- `/sales-replyguy` — ReplyGuy platform help — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring and auto-reply (Twitter) or semi-manual (Reddit/LinkedIn)
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
