@@ -2,18 +2,19 @@
 
 ## Platform comparison
 
-| Feature | Meltwater | Cision | Muck Rack | Prowly | Agility PR | BuzzStream |
-|---|---|---|---|---|---|---|
-| **Database size** | Large (global) | 850K+ contacts, 190 countries | Large (auto-verified) | 1M+ contacts | 1M+ contacts (99.6% accuracy) | None (BYO lists) |
-| **Contact verification** | Manual curation | Manual + auto | Auto-verified from published articles | Auto-verified | Daily verification | N/A |
-| **Outreach tools** | Built-in pitching + tracking | Built-in (CisionOne) | Built-in email pitching | Built-in email pitching | Built-in distribution | Outreach CRM + templates |
-| **Media monitoring** | Full suite (news + social + broadcast) | CisionOne monitoring | News + social monitoring | Basic monitoring | Basic monitoring | No |
-| **Social listening** | Yes | Limited | No | No | No | No |
-| **Coverage tracking** | Comprehensive | Comprehensive | Auto-detected coverage | Basic | Basic | Link monitoring |
-| **Influencer marketing** | Yes | No | No | No | No | No |
-| **API** | Yes | Yes | Yes | Yes | Yes | Yes |
-| **Starting price** | ~$6K/yr (sales call) | ~$7K/yr (sales call) | ~$5K/yr (sales call) | $259/mo | ~$400/mo | $24/mo |
-| **Best for** | Enterprise PR teams wanting monitoring + outreach + influencers | Largest database, global enterprise | Auto-verified contacts, AI features | Mid-market teams wanting simple pitching | Mid-market wanting verified contacts | Link builders and digital PR |
+| Feature | Meltwater | Cision | Muck Rack | Prowly | Agility PR | BuzzStream | BuzzSumo |
+|---|---|---|---|---|---|---|---|
+| **Database size** | Large (global) | 850K+ contacts, 190 countries | Large (auto-verified) | 1M+ contacts | 1M+ contacts (99.6% accuracy) | None (BYO lists) | 700K journalists (330K active monthly) |
+| **Contact verification** | Manual curation | Manual + auto | Auto-verified from published articles | Auto-verified | Daily verification | N/A | Monthly profile updates |
+| **Outreach tools** | Built-in pitching + tracking | Built-in (CisionOne) | Built-in email pitching | Built-in email pitching | Built-in distribution | Outreach CRM + templates | AI-powered pitching tool |
+| **Media monitoring** | Full suite (news + social + broadcast) | CisionOne monitoring | News + social monitoring | Basic monitoring | Basic monitoring | No | Keyword + brand alerts |
+| **Social listening** | Yes | Limited | No | No | No | No | No (content intelligence, not social listening) |
+| **Coverage tracking** | Comprehensive | Comprehensive | Auto-detected coverage | Basic | Basic | Link monitoring | Coverage Reports (PR & Comms+) |
+| **Influencer marketing** | Yes | No | No | No | No | No | Influencer search (content sharers on X, FB, YT, TikTok) |
+| **Content research** | No | No | No | No | No | No | Yes (8B+ articles, trending topics, competitor content analysis) |
+| **API** | Yes | Yes | Yes | Yes | Yes | Yes | Yes (Search + Account + Backlinks, 100 Search calls/mo free) |
+| **Starting price** | ~$6K/yr (sales call) | ~$7K/yr (sales call) | ~$5K/yr (sales call) | $259/mo | ~$400/mo | $24/mo | $299/mo (PR & Comms — media database requires this plan) |
+| **Best for** | Enterprise PR teams wanting monitoring + outreach + influencers | Largest database, global enterprise | Auto-verified contacts, AI features | Mid-market teams wanting simple pitching | Mid-market wanting verified contacts | Link builders and digital PR | Content marketers who also need journalist access + content performance data |
 
 ### When to choose each platform
 
@@ -23,6 +24,7 @@
 - **Prowly** — best for mid-market teams wanting a modern, affordable alternative to Cision/Meltwater. 1M+ contacts at $259/mo. Owned by Semrush. Good for digital PR and link building.
 - **Agility PR** — best for teams that prioritize contact accuracy (99.6% verified daily). Mid-market pricing. Good for teams that need reliable data without enterprise costs.
 - **BuzzStream** — best for digital PR and link building teams. Not a journalist database — it's an outreach CRM for managing relationships. Lowest entry price at $24/mo. Bring your own contact lists.
+- **BuzzSumo** — best for content marketers who also need journalist access. Unique differentiator: combines a 700K journalist database with content intelligence (trending topics, competitor content performance, influencer discovery). The journalist database requires the PR & Comms plan at $299/mo. Not a traditional media relations tool — its core strength is content research, with journalist outreach as a secondary capability. Choose BuzzSumo when you need both "what content performs well" AND "who covers this topic" in one tool. If journalist outreach is your primary need, dedicated tools (Muck Rack, Prowly, Agility PR) offer deeper database features.
 
 ## Building media lists
 

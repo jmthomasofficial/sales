@@ -509,6 +509,9 @@ Router recommends a 4-skill sequence:
 | `/sales-xpoz` | Xpoz — social data API and MCP server for AI agents, 1.5B+ indexed posts across Twitter/X, Instagram, TikTok, Reddit, TypeScript/Python SDKs, free tier |
 | `/sales-keymentions` | KeyMentions — Reddit keyword monitoring with AI comment generation and auto-publish for lead generation, virality detection |
 | `/sales-syften` | Syften — AI-filtered keyword monitoring across Reddit, HN, X, Bluesky, Mastodon, GitHub, YouTube, Stack Exchange, Dev.to, 15+ community platforms, sub-minute alerts, REST API, webhooks |
+| `/sales-reddinbox` | Reddinbox — AI audience intelligence across Reddit, X, Bluesky, HN, YouTube, Facebook, natural language queries, purchase intent scoring, market briefs, idea validation |
+| `/sales-sparktoro` | SparkToro — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery |
+| `/sales-buzzsumo` | BuzzSumo — content intelligence, trending topics, content performance research, journalist database (700K+), influencer identification, REST APIs |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |
