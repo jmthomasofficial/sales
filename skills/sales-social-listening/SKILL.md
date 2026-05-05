@@ -70,6 +70,10 @@ If the request maps to a platform-specific skill, route:
 - Konnect Insights setup, unified inbox, CRM sync, Zapier, or crisis alerts → `/sales-konnectinsights [question]`
 - KeyMentions setup, Reddit keyword monitoring, AI comments, or auto-publish → `/sales-keymentions [question]`
 - Syften setup, keyword filters, AI filtering, API, webhooks, or alert routing → `/sales-syften [question]`
+- Reddinbox setup, intent scoring, market briefs, or audience research → `/sales-reddinbox [question]`
+- PainOnSocial setup, pain point scoring, subreddit selection, or idea validation → `/sales-painonsocial [question]`
+- ThreadRadar setup, keyword monitoring, AI replies, or Quora tracking → `/sales-threadradar [question]`
+- SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -147,6 +151,10 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-konnectinsights` — Konnect Insights platform help — omnichannel CXM, social listening, unified inbox (30+ channels), publishing, Zapier, REST API, native CRM connectors
 - `/sales-keymentions` — KeyMentions platform help — Reddit keyword monitoring with AI comment generation and auto-publish for lead generation
 - `/sales-syften` — Syften platform help — AI-filtered keyword monitoring across Reddit, HN, X, Bluesky, GitHub, Dev.to, 15+ community platforms, sub-minute Reddit alerts, Boolean search, REST API, webhooks (PRO)
+- `/sales-reddinbox` — Reddinbox platform help — AI audience intelligence across Reddit, X, Bluesky, HN, YouTube, Facebook, natural language queries, intent scoring, market briefs
+- `/sales-sparktoro` — SparkToro platform help — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery
+- `/sales-painonsocial` — PainOnSocial platform help — AI-scored Reddit pain point discovery for idea validation, frequency/severity ranking, evidence quotes, solution generation
+- `/sales-threadradar` — ThreadRadar platform help — Reddit + Quora keyword monitoring with AI-drafted replies for engagement and lead generation
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
