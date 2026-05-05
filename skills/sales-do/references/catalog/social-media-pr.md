@@ -81,6 +81,21 @@ Vista Social platform help — all-in-one social media management with publishin
 Octolens platform help — developer-first social listening across Reddit, GitHub, Hacker News, X, LinkedIn, Bluesky, Stack Overflow, DEV.to, podcasts, newsletters, TikTok, YouTube, and news. AI relevance scoring, sentiment analysis, MCP server for Claude/Cursor, REST API, webhooks. Use when Octolens keyword limits feel too restrictive, mentions are running out before month end, webhook or API calls aren't delivering data, MCP server connection isn't working, you want to build a custom dashboard from Octolens data, or you need to monitor multiple projects in one workspace. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
 
 
+## /sales-socialhose
+
+Socialhose platform help — social listening and media monitoring with real-time and high-frequency monitoring modes, crisis detection, competitor analysis, webhook integrations (Pro+), no annual contracts. Use when Socialhose mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is filling up before the month ends, smart alerts aren't catching the spikes you care about, webhook integrations aren't delivering payloads to your endpoint, high-frequency monitoring seems delayed or inconsistent, you want to upgrade from Starter to Pro or Agency and need to understand feature differences, or crisis mode isn't activating when it should. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
+## /sales-konnectinsights
+
+Konnect Insights platform help — omnichannel CXM with social listening, social CRM, unified inbox (30+ channels), analytics, publishing, crisis management, Zapier integration, REST API. Use when Konnect Insights mentions are full of irrelevant noise and you need to tighten keyword queries, the unified inbox is overwhelming and you need to organize ticket routing, social listening dashboards don't show the metrics your stakeholders care about, Zapier triggers aren't firing for new mentions or tickets, API authentication isn't working with your account token and user token, or you need to connect Konnect Insights to your CRM (Salesforce, HubSpot, Zoho). Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
+## /sales-xpoz
+
+Xpoz platform help — social data API and MCP server for AI agents, searching Twitter/X, Instagram, TikTok, Reddit via natural language queries, 1.5B+ indexed posts, OAuth 2.1, TypeScript/Python SDKs, CSV exports. Use when Xpoz MCP server isn't connecting or authenticating, search results are returning irrelevant posts and you need better queries, CSV exports are timing out or returning incomplete data, you want to build a brand monitoring pipeline using the Xpoz SDK, you're hitting the 100K free tier limit and need to understand upgrade options, or you need to compare Xpoz vs Octolens vs Brand24 for developer-first social listening. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
 ## /sales-sproutsocial
 
 Sprout Social platform help — Publishing, Smart Inbox, Analytics, Social Listening (add-on), Influencer Marketing, Employee Advocacy, AI Assist, API, Salesforce/HubSpot/Zendesk integrations. Use when Sprout Social posts aren't publishing on schedule, Smart Inbox is overwhelming and hard to triage, analytics reports don't show the metrics you need, social listening queries return too much noise, influencer campaigns in Sprout lack visibility, employee advocacy adoption is low, AI Assist suggestions feel off, CRM sync keeps disconnecting, or you're deciding between Sprout Social and Hootsuite/Buffer/Agorapulse. Do NOT use for social listening strategy across tools (use /sales-social-listening), influencer marketing strategy (use /sales-influencer-marketing), social media management strategy (use /sales-social-media-management), or employee advocacy strategy (use /sales-employee-advocacy).

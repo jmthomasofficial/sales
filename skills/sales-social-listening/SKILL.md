@@ -1,6 +1,6 @@
 ---
 name: sales-social-listening
-description: "Social listening and brand monitoring strategy — monitoring, Boolean queries, sentiment, competitive intel, crisis detection, AI visibility monitoring, LLM brand mentions. Platform comparison (Meltwater, Brandwatch, Talkwalker, Brand24, Awario, Mentionlytics, BrandMentions, YouScan, Vista Social, Sprout Social, Mention, Hootsuite, BrandJet, Influencity), monitoring setup (keywords, sources, alerts), sentiment analysis, competitive benchmarking (share of voice), crisis detection (real-time alerts, escalation), consumer insights, and reporting. Use when you don't know what people are saying about your brand, competitors are getting mentioned more than you, negative sentiment is spiking and you need to understand why, you're missing PR crises until it's too late, you can't tell if your brand shows up in AI/LLM answers, or you need to pick the right social listening tool. Do NOT use for platform-specific config (use /sales-meltwater), influencer discovery (use /sales-influencer-marketing), social media publishing/scheduling, or SEO keyword research (use /sales-semrush)."
+description: "Social listening and brand monitoring strategy — monitoring, Boolean queries, sentiment, competitive intel, crisis detection, AI visibility monitoring, LLM brand mentions. Platform comparison (Meltwater, Brandwatch, Talkwalker, Brand24, Awario, Mentionlytics, BrandMentions, YouScan, Vista Social, Socialhose, Konnect Insights, Sprout Social, Mention, Hootsuite, BrandJet, Influencity), monitoring setup (keywords, sources, alerts), sentiment analysis, competitive benchmarking (share of voice), crisis detection (real-time alerts, escalation), consumer insights, and reporting. Use when you don't know what people are saying about your brand, competitors are getting mentioned more than you, negative sentiment is spiking and you need to understand why, you're missing PR crises until it's too late, you can't tell if your brand shows up in AI/LLM answers, or you need to pick the right social listening tool. Do NOT use for platform-specific config (use /sales-meltwater), influencer discovery (use /sales-influencer-marketing), social media publishing/scheduling, or SEO keyword research (use /sales-semrush)."
 argument-hint: "[describe your social listening question — e.g., 'how do I track competitor mentions' or 'which social listening tool should I use']"
 license: MIT
 version: 1.0.0
@@ -65,6 +65,9 @@ If the request maps to a platform-specific skill, route:
 - YouScan setup, config, Visual Insights, API, or webhooks → `/sales-youscan [question]`
 - Vista Social setup, config, listening add-on, or integrations → `/sales-vistasocial [question]`
 - Octolens setup, config, API, MCP server, or webhooks → `/sales-octolens [question]`
+- Socialhose setup, config, webhooks, or monitoring speeds → `/sales-socialhose [question]`
+- Xpoz setup, MCP connection, SDK, or social data API → `/sales-xpoz [question]`
+- Konnect Insights setup, unified inbox, CRM sync, Zapier, or crisis alerts → `/sales-konnectinsights [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -137,6 +140,9 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-youscan` — YouScan platform help — AI visual analytics (logo/scene/object detection in images), Insights Copilot AI agent, social listening, webhooks, REST API (Unlimited only)
 - `/sales-vistasocial` — Vista Social platform help — all-in-one social media management with publishing (15+ networks), unified inbox, analytics, social listening add-on, review management, Zapier/Make
 - `/sales-octolens` — Octolens platform help — developer-first social listening (Reddit, GitHub, HN, X, LinkedIn, Bluesky, Stack Overflow, DEV.to), AI relevance scoring, MCP server for Claude/Cursor, REST API, webhooks
+- `/sales-socialhose` — Socialhose platform help — social listening with transparent pricing, no annual contracts, flexible monitoring speeds (daily/high-frequency/crisis), webhooks (Pro+)
+- `/sales-xpoz` — Xpoz platform help — social data API and MCP server for AI agents, 1.5B+ indexed posts across Twitter/X, Instagram, TikTok, Reddit, TypeScript/Python SDKs, free tier
+- `/sales-konnectinsights` — Konnect Insights platform help — omnichannel CXM, social listening, unified inbox (30+ channels), publishing, Zapier, REST API, native CRM connectors
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
