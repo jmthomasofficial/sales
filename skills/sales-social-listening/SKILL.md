@@ -68,6 +68,8 @@ If the request maps to a platform-specific skill, route:
 - Socialhose setup, config, webhooks, or monitoring speeds → `/sales-socialhose [question]`
 - Xpoz setup, MCP connection, SDK, or social data API → `/sales-xpoz [question]`
 - Konnect Insights setup, unified inbox, CRM sync, Zapier, or crisis alerts → `/sales-konnectinsights [question]`
+- KeyMentions setup, Reddit keyword monitoring, AI comments, or auto-publish → `/sales-keymentions [question]`
+- Syften setup, keyword filters, AI filtering, API, webhooks, or alert routing → `/sales-syften [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -143,6 +145,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-socialhose` — Socialhose platform help — social listening with transparent pricing, no annual contracts, flexible monitoring speeds (daily/high-frequency/crisis), webhooks (Pro+)
 - `/sales-xpoz` — Xpoz platform help — social data API and MCP server for AI agents, 1.5B+ indexed posts across Twitter/X, Instagram, TikTok, Reddit, TypeScript/Python SDKs, free tier
 - `/sales-konnectinsights` — Konnect Insights platform help — omnichannel CXM, social listening, unified inbox (30+ channels), publishing, Zapier, REST API, native CRM connectors
+- `/sales-keymentions` — KeyMentions platform help — Reddit keyword monitoring with AI comment generation and auto-publish for lead generation
+- `/sales-syften` — Syften platform help — AI-filtered keyword monitoring across Reddit, HN, X, Bluesky, GitHub, Dev.to, 15+ community platforms, sub-minute Reddit alerts, Boolean search, REST API, webhooks (PRO)
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
