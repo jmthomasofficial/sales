@@ -511,6 +511,8 @@ Router recommends a 4-skill sequence:
 | `/sales-syften` | Syften — AI-filtered keyword monitoring across Reddit, HN, X, Bluesky, Mastodon, GitHub, YouTube, Stack Exchange, Dev.to, 15+ community platforms, sub-minute alerts, REST API, webhooks |
 | `/sales-reddinbox` | Reddinbox — AI audience intelligence across Reddit, X, Bluesky, HN, YouTube, Facebook, natural language queries, purchase intent scoring, market briefs, idea validation |
 | `/sales-painonsocial` | PainOnSocial — AI-powered Reddit pain point discovery with frequency/severity scoring, evidence quotes, solution generation, idea validation |
+| `/sales-redditmentions` | RedditMentions — cheapest Reddit keyword monitoring (€4.49/mo), email digests + Slack alerts, 30-min scan interval, negative keywords |
+| `/sales-redship` | RedShip — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, REST API + webhooks, $19/mo |
 | `/sales-threadradar` | ThreadRadar — Reddit + Quora keyword monitoring with AI-drafted replies for lead generation, brand engagement, competitor tracking |
 | `/sales-sparktoro` | SparkToro — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery |
 | `/sales-buzzsumo` | BuzzSumo — content intelligence, trending topics, content performance research, journalist database (700K+), influencer identification, REST APIs |

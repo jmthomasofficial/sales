@@ -73,6 +73,8 @@ If the request maps to a platform-specific skill, route:
 - Reddinbox setup, intent scoring, market briefs, or audience research → `/sales-reddinbox [question]`
 - PainOnSocial setup, pain point scoring, subreddit selection, or idea validation → `/sales-painonsocial [question]`
 - ThreadRadar setup, keyword monitoring, AI replies, or Quora tracking → `/sales-threadradar [question]`
+- RedditMentions setup, email digests, Slack alerts, or keyword limits → `/sales-redditmentions [question]`
+- RedShip setup, relevance scoring, SEO posts, AI reply drafts, API, or webhooks → `/sales-redship [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -155,6 +157,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-sparktoro` — SparkToro platform help — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery
 - `/sales-painonsocial` — PainOnSocial platform help — AI-scored Reddit pain point discovery for idea validation, frequency/severity ranking, evidence quotes, solution generation
 - `/sales-threadradar` — ThreadRadar platform help — Reddit + Quora keyword monitoring with AI-drafted replies for engagement and lead generation
+- `/sales-redditmentions` — RedditMentions platform help — cheapest Reddit keyword monitoring (€4.49/mo), email digests + Slack alerts, no API
+- `/sales-redship` — RedShip platform help — AI-scored Reddit monitoring with SEO post discovery, relevance scoring (0-100), REST API + webhooks on all plans, $19/mo
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
