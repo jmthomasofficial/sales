@@ -503,6 +503,7 @@ Router recommends a 4-skill sequence:
 | `/sales-brandmentions` | BrandMentions — social listening, emotion AI sentiment, competitor intelligence, Share of Voice, white-label reports, REST API (Enterprise) |
 | `/sales-youscan` | YouScan — AI visual analytics (logo/scene/object detection in images), social listening, Insights Copilot AI agent, webhooks, REST API (Unlimited) |
 | `/sales-talkwalker` | Talkwalker — enterprise social listening, media monitoring, image/logo recognition, Blue Silk AI, Streaming API, Hootsuite integration |
+| `/sales-octolens` | Octolens — developer-first social listening (Reddit, GitHub, HN, X, LinkedIn, Bluesky, Stack Overflow, DEV.to), AI relevance scoring, MCP server, REST API, webhooks |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |

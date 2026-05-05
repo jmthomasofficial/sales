@@ -64,6 +64,7 @@ If the request maps to a platform-specific skill, route:
 - BrandMentions setup, config, API, or white-label reports → `/sales-brandmentions [question]`
 - YouScan setup, config, Visual Insights, API, or webhooks → `/sales-youscan [question]`
 - Vista Social setup, config, listening add-on, or integrations → `/sales-vistasocial [question]`
+- Octolens setup, config, API, MCP server, or webhooks → `/sales-octolens [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
 - Email marketing analytics → `/sales-email-marketing`
@@ -135,6 +136,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-brandmentions` — BrandMentions platform help — emotion AI sentiment, competitor intelligence, Share of Voice, white-label reports, REST API (Enterprise only)
 - `/sales-youscan` — YouScan platform help — AI visual analytics (logo/scene/object detection in images), Insights Copilot AI agent, social listening, webhooks, REST API (Unlimited only)
 - `/sales-vistasocial` — Vista Social platform help — all-in-one social media management with publishing (15+ networks), unified inbox, analytics, social listening add-on, review management, Zapier/Make
+- `/sales-octolens` — Octolens platform help — developer-first social listening (Reddit, GitHub, HN, X, LinkedIn, Bluesky, Stack Overflow, DEV.to), AI relevance scoring, MCP server for Claude/Cursor, REST API, webhooks
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
