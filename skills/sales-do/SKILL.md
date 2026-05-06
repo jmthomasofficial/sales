@@ -187,7 +187,7 @@ If the candidate is a poor fit:
 
 ### Multi-skill sequences (3+)
 
-Read **all** shortlisted SKILL.md files upfront before writing any prompt. Later steps in a sequence often constrain earlier ones (e.g., `/sales-cadence` expects the enriched-contact shape produced by `/sales-enrich`). Writing prompts progressively loses this cross-step coherence. For 3+ skill sequences, the existing "save prompts to a file" offer in Step 3 already covers the downstream UX.
+Read **all** shortlisted SKILL.md files upfront before writing any prompt. Later steps in a sequence often constrain earlier ones (e.g., `/sales-cadence` expects the enriched-contact shape produced by `/sales-enrich`). Writing prompts progressively loses this cross-step coherence.
 
 ## Step 3 — Recommend and generate
 
@@ -239,37 +239,53 @@ Example:
 > 5. `/sales-meeting-scheduler` — Wire up meeting booking into the cadence CTAs
 > 6. `/sales-forecast` — Track pipeline and deal health from the meetings booked
 
-Generate a verbose, context-rich prompt for **every skill** in the sequence — not just the first one. The user should be able to run them all in order without re-explaining context. Each prompt should reference the expected output of the previous step where relevant (e.g., "Using the positioning doc from the previous step...").
+Generate a verbose, context-rich prompt for **every skill** in the sequence — not just the first one. Each step gets its own numbered file (`do-1-sales-prospect-list.md`, `do-2-sales-enrich.md`, etc.) so the user can edit and discuss each step independently.
 
 **However**, acknowledge that multi-skill sequences are living plans — earlier steps may surface insights that change what later steps should do. Tell the user to treat the later prompts as strong starting points, not scripts, and to adjust them based on what they actually learned in prior steps.
 
-### Always save prompts to a file
+### Always save prompts to files
 
-**Every prompt you generate must be written to `do-prompt.md` in the current working directory.** Installing a skill requires restarting Claude Code, which kills this conversation — if the prompt only exists in chat, it's gone. Even when skills are already installed, saving preserves context for future reference and lets users run prompts across sessions.
+**Every prompt you generate must be written to its own file in the current working directory.** Installing a skill requires restarting Claude Code, which kills this conversation — if the prompt only exists in chat, it's gone. Even when skills are already installed, saving lets users edit, discuss, and refine the prompt before running it.
 
-If `do-prompt.md` already exists, append with a `---` separator.
+**One file per skill.** For single-skill recommendations, write one file. For multi-skill sequences, write one file per step — numbered so the order is clear.
 
-Each saved prompt must be **self-contained** — a reader with zero conversation history should understand the full task. Include all context gathered in Step 2: company names, personas, industry, constraints, goals, file paths, and decisions made. Do not write terse one-liners that only made sense in this conversation.
+**File naming:**
+- Single skill: `do-<skill-name>.md` (e.g., `do-sales-cadence.md`)
+- Sequence: `do-1-sales-prospect-list.md`, `do-2-sales-enrich.md`, `do-3-sales-cadence.md`, etc.
 
-Structure:
+Each file has three sections in this order:
 
 ```
-## Task: <short description>
-
-**Run this:**
-
-    /skill-name <full prompt with ALL context from this conversation>
-
-<!-- If skills need installing -->
-**Install first, then restart Claude Code:**
+<!-- Section 1: Install (only if the skill is not already installed) -->
+## Install
 
     npx skills add <org>/<repo> --skill <name> -a claude-code
 
 After installing, quit Claude Code and reopen it for the skill to load.
-Then open this file and run the prompt above.
+Then come back to this file.
+
+<!-- Section 2: Context — everything the new session needs to know -->
+## Context
+
+<All relevant context gathered during this conversation: company name,
+product, personas, industry, constraints, goals, what's been tried,
+decisions made, outputs from prior steps in a sequence, file paths, etc.
+Written as plain prose — a reader with zero conversation history should
+fully understand the situation after reading this section.>
+
+<!-- Section 3: The prompt to run -->
+## Run
+
+    /skill-name <full prompt with ALL context packed in>
 ```
 
-After writing, tell the user: "Your prompt has been saved to `do-prompt.md`." If skills need installing, remind them to restart before running it.
+**Rules:**
+- The **Install** section is omitted entirely if the skill is already installed.
+- The **Context** section must be **self-contained** — include everything from Step 2. Do not write terse notes that only make sense in this conversation. This section exists so the user can copy-paste it after a restart to catch a new session up.
+- The **Run** section contains the exact slash command. Be verbose — pack all context into the prompt argument so the skill has everything it needs.
+- For sequences, each file's Context section should reference the other files in the sequence by name (e.g., "See `do-1-sales-prospect-list.md` for how the prospect list was built and `do-2-sales-enrich.md` for the enrichment step"). This lets the user or a new session read across files for full context.
+
+After writing, tell the user which files were created and what to do next. If skills need installing, remind them to install, restart, then open the file.
 
 ## Related skills
 - `/sales-third-party` — Browse and install skills from all repos

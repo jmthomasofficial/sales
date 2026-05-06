@@ -78,6 +78,9 @@ If the request maps to a platform-specific skill, route:
 - ReplyGuy setup, reply quality, account bans, auto-reply mode, or multi-platform mentions → `/sales-replyguy [question]`
 - ParseStream setup, auto-reply safety, AI reply quality, or multi-platform keyword alerts → `/sales-parsestream [question]`
 - Bazzly setup, AI message quality, credit optimization, intent scoring, or Chrome extension → `/sales-bazzly [question]`
+- Devi setup, Facebook group monitoring, keyword noise, webhook integration, or AI outreach drafts → `/sales-devi [question]`
+- Devta setup, Persona configuration, Networking Agent, proactive community engagement, or credit optimization → `/sales-devta [question]`
+- Subreddit Signals setup, intent scoring, Comment Builder voice training, lead tokens, or engagement queue → `/sales-subredditsignals [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -165,6 +168,9 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-replyguy` — ReplyGuy platform help — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring and auto-reply (Twitter) or semi-manual (Reddit/LinkedIn)
 - `/sales-parsestream` — ParseStream platform help — multi-platform keyword monitoring (Reddit, X, LinkedIn, Quora, HN) with AI reply drafts and auto-reply, ~$29-79/mo, no API
 - `/sales-bazzly` — Bazzly platform help — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension, Reply Boost, $19-99/mo, no API
+- `/sales-devi` — Devi AI platform help — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection and outreach drafts
+- `/sales-devta` — Devta platform help — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based authentic commenting, DM nurturing, Draft Posts, credit-based pricing
+- `/sales-subredditsignals` — Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

@@ -515,6 +515,9 @@ Router recommends a 4-skill sequence:
 | `/sales-redship` | RedShip — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, REST API + webhooks, $19/mo |
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
 | `/sales-bazzly` | Bazzly — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension sending, Reply Boost, credit-based model, $19-99/mo |
+| `/sales-devta` | Devta — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based commenting, DM nurturing, Draft Posts, credit-based pay-as-you-go |
+| `/sales-subredditsignals` | Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue, $29-59/mo |
+| `/sales-devi` | Devi AI — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection, ChatGPT outreach drafts, $49/mo |
 | `/sales-parsestream` | ParseStream — multi-platform keyword monitoring (Reddit, X, LinkedIn, Quora, HN) with AI reply drafts and Reddit auto-reply, ~$29-79/mo |
 | `/sales-threadradar` | ThreadRadar — Reddit + Quora keyword monitoring with AI-drafted replies for lead generation, brand engagement, competitor tracking |
 | `/sales-sparktoro` | SparkToro — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery |
