@@ -83,6 +83,11 @@ If the request maps to a platform-specific skill, route:
 - Subreddit Signals setup, intent scoring, Comment Builder voice training, lead tokens, or engagement queue → `/sales-subredditsignals [question]`
 - Leadlee setup, lead quality scores, AI reply tuning, auto-reply safety, or Chrome extension → `/sales-leadlee [question]`
 - Reddily setup, thread analysis, batch processing, credit optimization, or Chrome extension → `/sales-reddily [question]`
+- Prems AI setup, intent scoring tuning, AI Pitcher quality, auto-pilot scans, multi-platform monitoring, or webhook setup → `/sales-prems [question]`
+- Trend Seeker setup, idea validation scoring, API integration, or idea discovery → `/sales-trendseeker [question]`
+- CatchIntent setup, listener tuning, relevance scoring, CRM push, MCP server, or webhooks → `/sales-catchintent [question]`
+- Leadverse setup, keyword tuning, lead scoring, AI reply suggestions, or multi-platform lead discovery → `/sales-leadverse [question]`
+- ForumScout setup, AI filtering, scouts, competitive intelligence, sentiment, auto-replies, API Direct, or webhooks → `/sales-forumscout [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -175,6 +180,11 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-subredditsignals` — Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue
 - `/sales-leadlee` — Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta
 - `/sales-reddily` — Reddily — AI-powered Reddit thread analysis for market research with sentiment, pain points, feature requests, competitor mentions, batch processing, Chrome extension
+- `/sales-trendseeker` — Trend Seeker — Reddit-based business idea discovery and validation with evidence scoring, demand signals, public REST API
+- `/sales-catchintent` — CatchIntent — AI-powered intent detection across Reddit, X, HN, Bluesky with relevance scoring, lead enrichment, CRM integrations, MCP server, webhooks
+- `/sales-leadverse` — Leadverse — AI-powered lead discovery across Reddit, X, LinkedIn with keyword tracking, lead scoring, AI reply suggestions, $19-39/mo, no API
+- `/sales-prems` — Prems AI — multi-platform lead generation across 15 platforms with AI intent scoring (0-100), personalized reply drafts, auto-pilot, webhooks
+- `/sales-forumscout` — ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, $19-129/mo, API/MCP via apidirect.io
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

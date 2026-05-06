@@ -504,12 +504,17 @@ Router recommends a 4-skill sequence:
 | `/sales-redship` | RedShip — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, REST API + webhooks, $19/mo |
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
 | `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
+| `/sales-forumscout` | ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, sentiment, competitive intel, API/MCP via apidirect.io, $19-129/mo |
+| `/sales-leadverse` | Leadverse — AI-powered lead discovery across Reddit, X, LinkedIn with keyword tracking, lead scoring, AI reply suggestions, Slack/email alerts, $19-39/mo |
 | `/sales-bazzly` | Bazzly — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension sending, Reply Boost, credit-based model, $19-99/mo |
 | `/sales-devta` | Devta — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based commenting, DM nurturing, Draft Posts, credit-based pay-as-you-go |
 | `/sales-reddily` | Reddily — AI-powered Reddit thread analysis for market research with sentiment, pain points, feature requests, competitor mentions, batch processing, Chrome extension, pay-per-analysis ~$0.27/thread |
+| `/sales-trendseeker` | Trend Seeker — Reddit-based business idea discovery and validation with evidence scoring, demand signals, public REST API |
+| `/sales-catchintent` | CatchIntent — AI-powered intent detection across Reddit, X, HN, Bluesky with relevance scoring (0-100), lead enrichment, CRM integrations, MCP server, webhooks, $49-69/mo |
 | `/sales-subredditsignals` | Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue, $29-59/mo |
 | `/sales-devi` | Devi AI — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection, ChatGPT outreach drafts, $49/mo |
 | `/sales-parsestream` | ParseStream — multi-platform keyword monitoring (Reddit, X, LinkedIn, Quora, HN) with AI reply drafts and Reddit auto-reply, ~$29-79/mo |
+| `/sales-prems` | Prems AI — multi-platform lead generation across 15 platforms (Reddit, X, LinkedIn, HN, Quora, Facebook, Indie Hackers, Dev.to, Stack Overflow, YouTube, Product Hunt, Bluesky, Medium, GitHub, Substack) with AI intent scoring (0-100), AI Pitcher reply drafts, auto-pilot, webhooks, $49/mo |
 | `/sales-threadradar` | ThreadRadar — Reddit + Quora keyword monitoring with AI-drafted replies for lead generation, brand engagement, competitor tracking |
 | `/sales-sparktoro` | SparkToro — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery |
 | `/sales-buzzsumo` | BuzzSumo — content intelligence, trending topics, content performance research, journalist database (700K+), influencer identification, REST APIs |
