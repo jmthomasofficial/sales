@@ -24,20 +24,9 @@
 ```bash
 npx skills add sales-skills/sales --skill sales-do
 ```
+Restart the session after install to pick up the new skill.
 
-Not sure which skill you need? Just run `/sales-do` and describe what you're trying to accomplish — it routes you to the right skill.
-
-Want every skill at once?  You probably don't, there are hundreds, so it may overwhelm your context.  But if you want to sort throught them manually anyway...
-
-```bash
-npx skills add sales-skills/sales
-```
-
-YOLO Every skill for Claude Code, copy instead of symlink, no confirmation:
-
-```bash
-npx skills add sales-skills/sales --skill '*' -a claude-code --copy -y
-```
+Not sure which skill you need? Just run `/sales-do` and describe what you're trying to accomplish — it routes you to the right sales, GTM, or marketing skill.
 
 ## Use without coding
 
@@ -517,6 +506,7 @@ Router recommends a 4-skill sequence:
 | `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
 | `/sales-bazzly` | Bazzly — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension sending, Reply Boost, credit-based model, $19-99/mo |
 | `/sales-devta` | Devta — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based commenting, DM nurturing, Draft Posts, credit-based pay-as-you-go |
+| `/sales-reddily` | Reddily — AI-powered Reddit thread analysis for market research with sentiment, pain points, feature requests, competitor mentions, batch processing, Chrome extension, pay-per-analysis ~$0.27/thread |
 | `/sales-subredditsignals` | Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue, $29-59/mo |
 | `/sales-devi` | Devi AI — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection, ChatGPT outreach drafts, $49/mo |
 | `/sales-parsestream` | ParseStream — multi-platform keyword monitoring (Reddit, X, LinkedIn, Quora, HN) with AI reply drafts and Reddit auto-reply, ~$29-79/mo |
