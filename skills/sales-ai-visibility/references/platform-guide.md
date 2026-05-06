@@ -54,6 +54,7 @@ Use these across ChatGPT, Claude, Perplexity, and Gemini:
 | **LLMrefs** | Multiple LLMs | Maps SEO keywords to AI visibility | Varies | SEO-first teams bridging to AI monitoring |
 | **Semrush** | ChatGPT, Google AI Overviews | AI Visibility Toolkit (part of larger SEO suite) | Part of Semrush plan (from $139/mo) | Teams already using Semrush for SEO |
 | **Ahrefs Brand Radar** | AI search + Reddit | Tracks brands across AI and community platforms | Part of Ahrefs plan | Teams already using Ahrefs for SEO |
+| **Serplock** | ChatGPT, Perplexity, Gemini, Claude | AI search visibility with prompt ranking, brand wiki, entity mapping, content engineering | From $49/mo (Startup) to $299/mo (Enterprise) | Brands wanting visibility tracking + content generation + entity strategy in one tool |
 | **Meltwater** | ChatGPT | Enterprise media intelligence with ChatGPT monitoring | Enterprise pricing (~$6K+/yr) | Enterprise PR teams with existing Meltwater |
 
 ### When to Choose Each Approach
@@ -66,6 +67,7 @@ Use these across ChatGPT, Claude, Perplexity, and Gemini:
 - **LLMrefs** — you already have an SEO keyword strategy and want to see how those keywords translate to AI visibility.
 - **Semrush AI Visibility** — you already use Semrush and want AI monitoring added to your existing SEO workflow without a new vendor.
 - **Ahrefs Brand Radar** — you already use Ahrefs and want AI + Reddit monitoring integrated into your existing SEO tools.
+- **Serplock** — you want AI visibility tracking combined with content engineering, entity mapping, and brand perception monitoring in one tool. Includes AI content generation trained on your brand style.
 - **Meltwater** — you are an enterprise with an existing Meltwater contract and want to add ChatGPT monitoring to your media intelligence.
 
 ## Understanding AI Citations

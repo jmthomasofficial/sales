@@ -1,6 +1,6 @@
 ---
 name: sales-ai-visibility
-description: "AI visibility monitoring strategy — tracking what ChatGPT, Claude, Perplexity, Gemini, and other LLMs say about your brand. Covers manual monitoring (prompt templates), tool selection (BrandJet AI, Otterly.ai, Topify, Sight AI, LLMrefs, Semrush, Ahrefs Brand Radar, Meltwater), keyword and competitor tracking, understanding AI citations, improving AI visibility (content strategy, Reddit/forum presence, entity optimization), and measuring impact over time. Use when you don't know what ChatGPT or Perplexity says about your brand, competitors are showing up in AI answers but you're not, unsure which AI visibility tool to use, or want to improve how LLMs describe your product. Do NOT use for traditional social listening (use /sales-social-listening), SEO-specific help (use /sales-semrush), BrandJet platform help (use /sales-brandjet), or Meltwater platform help (use /sales-meltwater)."
+description: "AI visibility monitoring strategy — tracking what ChatGPT, Claude, Perplexity, Gemini, and other LLMs say about your brand. Covers manual monitoring (prompt templates), tool selection (BrandJet AI, Otterly.ai, Topify, Sight AI, LLMrefs, Serplock, Semrush, Ahrefs Brand Radar, Meltwater), keyword and competitor tracking, understanding AI citations, improving AI visibility (content strategy, Reddit/forum presence, entity optimization), and measuring impact over time. Use when you don't know what ChatGPT or Perplexity says about your brand, competitors are showing up in AI answers but you're not, unsure which AI visibility tool to use, or want to improve how LLMs describe your product. Do NOT use for traditional social listening (use /sales-social-listening), SEO-specific help (use /sales-semrush), BrandJet platform help (use /sales-brandjet), Serplock platform help (use /sales-serplock), or Meltwater platform help (use /sales-meltwater)."
 argument-hint: "[describe your AI visibility question — e.g., 'what does ChatGPT say about my brand' or 'how do I improve my presence in AI search results']"
 license: MIT
 version: 1.0.0
@@ -53,6 +53,7 @@ Ask the user:
 
 If the request maps to a platform-specific skill, route:
 - BrandJet AI setup, config, or features → `/sales-brandjet`
+- Serplock Prompt Rank, Brand Wiki, Topic Graph, Content Engineering → `/sales-serplock`
 - Semrush AI Visibility Toolkit → `/sales-semrush`
 - Meltwater ChatGPT monitoring → `/sales-meltwater`
 - Traditional social listening (not AI-specific) → `/sales-social-listening`
@@ -110,6 +111,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-semrush` — Semrush platform help — SEO, AI Visibility Toolkit
 - `/sales-meltwater` — Meltwater platform help — media intelligence
 - `/sales-yoast` — Yoast SEO platform help — llms.txt generation (Shopify), Schema Aggregation for AI. Install: `npx skills add sales-skills/sales --skill sales-yoast`
+- `/sales-serplock` — Serplock platform help — AI search visibility with Prompt Rank, Brand Wiki, Topic Graph, Content Engineering
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples

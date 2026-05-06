@@ -672,6 +672,7 @@ Router recommends a 4-skill sequence:
 | `/sales-seo` | SEO strategy — tool selection, keyword research, technical audits, link building, WordPress plugin comparison, local SEO, AI visibility |
 | `/sales-semrush` | Semrush — leading SEO platform (27B keywords, 43T backlinks), AI Visibility Toolkit, MCP server, API |
 | `/sales-yoast` | Yoast SEO — WordPress/Shopify SEO plugin (13M+ installs), content analysis, readability, schema, REST API, AI meta, llms.txt |
+| `/sales-serplock` | Serplock — AI search visibility with Prompt Rank, Brand Wiki, Topic Graph, Content Engineering, Reddit Mentions add-on |
 
 </details>
 
