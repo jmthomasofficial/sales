@@ -88,6 +88,7 @@ If the request maps to a platform-specific skill, route:
 - CatchIntent setup, listener tuning, relevance scoring, CRM push, MCP server, or webhooks → `/sales-catchintent [question]`
 - Leadverse setup, keyword tuning, lead scoring, AI reply suggestions, or multi-platform lead discovery → `/sales-leadverse [question]`
 - ForumScout setup, AI filtering, scouts, competitive intelligence, sentiment, auto-replies, API Direct, or webhooks → `/sales-forumscout [question]`
+- Prospy setup, lead scoring tuning, AI reply suggestions, brand monitoring, competitor tracking, or project configuration → `/sales-prospy [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -185,6 +186,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-leadverse` — Leadverse — AI-powered lead discovery across Reddit, X, LinkedIn with keyword tracking, lead scoring, AI reply suggestions, $19-39/mo, no API
 - `/sales-prems` — Prems AI — multi-platform lead generation across 15 platforms with AI intent scoring (0-100), personalized reply drafts, auto-pilot, webhooks
 - `/sales-forumscout` — ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, $19-129/mo, API/MCP via apidirect.io
+- `/sales-prospy` — Prospy — AI social listening and lead generation across Twitter/X, Reddit, Bluesky, HN with AI lead scoring, brand monitoring, competitor tracking, $24/mo, no API
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

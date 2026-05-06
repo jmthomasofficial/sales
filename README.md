@@ -505,6 +505,7 @@ Router recommends a 4-skill sequence:
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
 | `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
 | `/sales-forumscout` | ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, sentiment, competitive intel, API/MCP via apidirect.io, $19-129/mo |
+| `/sales-prospy` | Prospy — AI social listening and lead generation across Twitter/X, Reddit, Bluesky, HN with AI lead scoring, brand monitoring, competitor tracking, AI reply suggestions, $24/mo, no API |
 | `/sales-leadverse` | Leadverse — AI-powered lead discovery across Reddit, X, LinkedIn with keyword tracking, lead scoring, AI reply suggestions, Slack/email alerts, $19-39/mo |
 | `/sales-bazzly` | Bazzly — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension sending, Reply Boost, credit-based model, $19-99/mo |
 | `/sales-devta` | Devta — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based commenting, DM nurturing, Draft Posts, credit-based pay-as-you-go |
