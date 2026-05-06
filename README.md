@@ -514,6 +514,7 @@ Router recommends a 4-skill sequence:
 | `/sales-redditmentions` | RedditMentions — cheapest Reddit keyword monitoring (€4.49/mo), email digests + Slack alerts, 30-min scan interval, negative keywords |
 | `/sales-redship` | RedShip — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, REST API + webhooks, $19/mo |
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
+| `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
 | `/sales-bazzly` | Bazzly — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension sending, Reply Boost, credit-based model, $19-99/mo |
 | `/sales-devta` | Devta — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based commenting, DM nurturing, Draft Posts, credit-based pay-as-you-go |
 | `/sales-subredditsignals` | Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue, $29-59/mo |

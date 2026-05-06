@@ -81,6 +81,7 @@ If the request maps to a platform-specific skill, route:
 - Devi setup, Facebook group monitoring, keyword noise, webhook integration, or AI outreach drafts → `/sales-devi [question]`
 - Devta setup, Persona configuration, Networking Agent, proactive community engagement, or credit optimization → `/sales-devta [question]`
 - Subreddit Signals setup, intent scoring, Comment Builder voice training, lead tokens, or engagement queue → `/sales-subredditsignals [question]`
+- Leadlee setup, lead quality scores, AI reply tuning, auto-reply safety, or Chrome extension → `/sales-leadlee [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -171,6 +172,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-devi` — Devi AI platform help — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection and outreach drafts
 - `/sales-devta` — Devta platform help — AI Networking Agent for proactive community engagement on Reddit, LinkedIn, Upwork with Persona-based authentic commenting, DM nurturing, Draft Posts, credit-based pricing
 - `/sales-subredditsignals` — Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue
+- `/sales-leadlee` — Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
