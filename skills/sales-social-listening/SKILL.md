@@ -93,6 +93,7 @@ If the request maps to a platform-specific skill, route:
 - F5Bot setup, keyword filtering, hit limits, API, webhooks, RSS/JSON feeds, or AI semantic alerts → `/sales-f5bot [question]`
 - KWatch setup, keyword alerts, webhook integration, LinkedIn monitoring, AI sentiment, conversation tracking, or API → `/sales-kwatch [question]`
 - Buska setup, intent scoring, ICP matching, Reply Studio, Prospect Finder, API, MCP, or webhooks → `/sales-buska [question]`
+- CommunityTracker setup, intent scoring, share of voice, team workflows, API, or webhooks → `/sales-communitytracker [question]`
 - MentionDrop setup, keyword context, AI summaries, sentiment, webhooks, or API → `/sales-mentiondrop [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
@@ -197,6 +198,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-kwatch` — KWatch.io platform help — multi-platform keyword monitoring (Reddit, HN, X, LinkedIn, Facebook, YouTube), AI sentiment, Slack/webhook alerts, REST API (Business+)
 - `/sales-buska` — Buska platform help — AI social listening for lead gen across 30+ platforms, buying intent scoring (0-100), ICP matching, Reply Studio, REST API, MCP server, webhooks
 - `/sales-mentiondrop` — MentionDrop platform help — budget web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks, Slack
+- `/sales-communitytracker` — CommunityTracker platform help — community intelligence for GTM teams, high-intent buyer signals across Reddit/Slack/Discord/LinkedIn/X/GitHub/HN, intent scoring, share of voice, team workflows, REST API, webhooks
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
