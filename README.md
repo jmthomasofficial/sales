@@ -507,6 +507,7 @@ Router recommends a 4-skill sequence:
 | `/sales-forumscout` | ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, sentiment, competitive intel, API/MCP via apidirect.io, $19-129/mo |
 | `/sales-f5bot` | F5Bot — free Reddit/HN/Lobsters keyword monitoring (200 free keywords, 50 hits/day), email alerts within minutes, advanced filtering, AI semantic alerts (Ultra), REST API + webhooks (Ultra), RSS/JSON feeds (Power+), $0-58/mo |
 | `/sales-kwatch` | KWatch.io — multi-platform keyword monitoring (Reddit, HN, X, LinkedIn, Facebook, YouTube), AI sentiment, real-time email/Slack/webhook alerts, REST API (Business+), conversation tracking, $0-199/mo |
+| `/sales-buska` | Buska — AI social listening for lead generation across 30+ platforms, buying intent scoring (0-100), ICP matching, Reply Studio, Prospect Finder enrichment, REST API (Growth+), MCP server (Scale), webhooks, native CRM/outreach connectors, $49-249/mo |
 | `/sales-prospy` | Prospy — AI social listening and lead generation across Twitter/X, Reddit, Bluesky, HN with AI lead scoring, brand monitoring, competitor tracking, AI reply suggestions, $24/mo, no API |
 | `/sales-buzzabout` | Buzzabout — AI-powered social media intelligence analyzing conversations across Reddit, TikTok, YouTube, Instagram, LinkedIn, X for audience insights, sentiment with motivation analysis, trend/narrative tracking, synthetic audience segmentation, $49/mo |
 | `/sales-leadverse` | Leadverse — AI-powered lead discovery across Reddit, X, LinkedIn with keyword tracking, lead scoring, AI reply suggestions, Slack/email alerts, $19-39/mo |
@@ -530,6 +531,7 @@ Router recommends a 4-skill sequence:
 | `/sales-social-media-management` | Social media management strategy — publishing, scheduling, engagement, analytics, tool comparison |
 | `/sales-employee-advocacy` | Employee advocacy strategy — content curation, gamification, compliance, tool comparison |
 | `/sales-social-listening` | Social listening strategy — brand monitoring, sentiment analysis, competitive intelligence, crisis detection |
+| `/sales-mentiondrop` | MentionDrop — web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks |
 | `/sales-ai-visibility` | AI visibility monitoring — track brand mentions in ChatGPT, Claude, Perplexity, Gemini, AI Overviews |
 | `/sales-media-relations` | Media relations strategy — journalist databases, PR pitching, press outreach, coverage tracking |
 
