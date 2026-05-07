@@ -91,6 +91,7 @@ If the request maps to a platform-specific skill, route:
 - Prospy setup, lead scoring tuning, AI reply suggestions, brand monitoring, competitor tracking, or project configuration → `/sales-prospy [question]`
 - Buzzabout setup, credit optimization, AI analysis, narrative tracking, synthetic audiences, or competitive research → `/sales-buzzabout [question]`
 - F5Bot setup, keyword filtering, hit limits, API, webhooks, RSS/JSON feeds, or AI semantic alerts → `/sales-f5bot [question]`
+- KWatch setup, keyword alerts, webhook integration, LinkedIn monitoring, AI sentiment, conversation tracking, or API → `/sales-kwatch [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -191,6 +192,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-prospy` — Prospy — AI social listening and lead generation across Twitter/X, Reddit, Bluesky, HN with AI lead scoring, brand monitoring, competitor tracking, $24/mo, no API
 - `/sales-buzzabout` — Buzzabout — AI-powered social media intelligence analyzing conversations across Reddit, TikTok, YouTube, Instagram, LinkedIn, X for audience insights, sentiment, trends, competitive research, $49/mo
 - `/sales-f5bot` — F5Bot platform help — free Reddit/HN/Lobsters keyword monitoring, 200 free keywords, email alerts, REST API + webhooks (Ultra), RSS/JSON feeds (Power+), AI semantic alerts (Ultra)
+- `/sales-kwatch` — KWatch.io platform help — multi-platform keyword monitoring (Reddit, HN, X, LinkedIn, Facebook, YouTube), AI sentiment, Slack/webhook alerts, REST API (Business+)
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
