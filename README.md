@@ -535,6 +535,7 @@ Router recommends a 4-skill sequence:
 | `/sales-social-media-management` | Social media management strategy — publishing, scheduling, engagement, analytics, tool comparison |
 | `/sales-employee-advocacy` | Employee advocacy strategy — content curation, gamification, compliance, tool comparison |
 | `/sales-social-listening` | Social listening strategy — brand monitoring, sentiment analysis, competitive intelligence, crisis detection |
+| `/sales-snitchfeed` | SnitchFeed — intent-based social listening across Reddit, X, LinkedIn, Bluesky with AI relevance scoring, intent tagging, webhooks |
 | `/sales-trigify` | Trigify — AI agent-powered LinkedIn signal intelligence with AI workflows, competitor engagement tracking, CRM integrations, outreach sequencing |
 | `/sales-mentiondrop` | MentionDrop — web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks |
 | `/sales-ai-visibility` | AI visibility monitoring — track brand mentions in ChatGPT, Claude, Perplexity, Gemini, AI Overviews |

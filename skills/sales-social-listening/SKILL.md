@@ -99,6 +99,7 @@ If the request maps to a platform-specific skill, route:
 - Redreach setup, keyword discovery, relevance scoring, Google-ranking posts, AI replies, Outbound DMs, or webhooks → `/sales-redreach [question]`
 - SocListener setup, Reddit lead discovery, AI comment drafts, DM outreach, or credit optimization → `/sales-soclistener [question]`
 - Trigify setup, LinkedIn signal intelligence, AI workflows, competitor engagement tracking, CRM sync, or credit optimization → `/sales-trigify [question]`
+- SnitchFeed setup, keyword-level relevance tuning, AI intent tagging, webhook integration, sentiment scoring, or alert configuration → `/sales-snitchfeed [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -207,6 +208,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-redreach` — Redreach platform help — AI-powered Reddit lead generation with keyword auto-discovery, Google-ranking post detection, AI reply suggestions, Chrome extension DM automation, webhook alerts
 - `/sales-soclistener` — SocListener — Reddit lead gen with AI context matching, personalized comment/DM drafting, credit-based pricing
 - `/sales-trigify` — Trigify — AI agent-powered LinkedIn signal intelligence with custom AI workflows, CRM integrations, outreach sequencing
+- `/sales-snitchfeed` — SnitchFeed — intent-based social listening for startups across Reddit, X, LinkedIn, Bluesky with AI relevance scoring, intent tagging, webhooks (Pro+)
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
