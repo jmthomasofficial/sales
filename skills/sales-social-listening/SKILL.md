@@ -94,7 +94,11 @@ If the request maps to a platform-specific skill, route:
 - KWatch setup, keyword alerts, webhook integration, LinkedIn monitoring, AI sentiment, conversation tracking, or API → `/sales-kwatch [question]`
 - Buska setup, intent scoring, ICP matching, Reply Studio, Prospect Finder, API, MCP, or webhooks → `/sales-buska [question]`
 - CommunityTracker setup, intent scoring, share of voice, team workflows, API, or webhooks → `/sales-communitytracker [question]`
+- Clearcue setup, signal stacking, AI qualification, MCP integration, Audiences, Researcher, or webhooks → `/sales-clearcue [question]`
 - MentionDrop setup, keyword context, AI summaries, sentiment, webhooks, or API → `/sales-mentiondrop [question]`
+- Redreach setup, keyword discovery, relevance scoring, Google-ranking posts, AI replies, Outbound DMs, or webhooks → `/sales-redreach [question]`
+- SocListener setup, Reddit lead discovery, AI comment drafts, DM outreach, or credit optimization → `/sales-soclistener [question]`
+- Trigify setup, LinkedIn signal intelligence, AI workflows, competitor engagement tracking, CRM sync, or credit optimization → `/sales-trigify [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -199,6 +203,10 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-buska` — Buska platform help — AI social listening for lead gen across 30+ platforms, buying intent scoring (0-100), ICP matching, Reply Studio, REST API, MCP server, webhooks
 - `/sales-mentiondrop` — MentionDrop platform help — budget web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks, Slack
 - `/sales-communitytracker` — CommunityTracker platform help — community intelligence for GTM teams, high-intent buyer signals across Reddit/Slack/Discord/LinkedIn/X/GitHub/HN, intent scoring, share of voice, team workflows, REST API, webhooks
+- `/sales-clearcue` — Clearcue platform help — GTM signal engine for real-time buyer intent across LinkedIn, X, Reddit, news, jobs, events with signal stacking, AI qualification, MCP server, webhooks
+- `/sales-redreach` — Redreach platform help — AI-powered Reddit lead generation with keyword auto-discovery, Google-ranking post detection, AI reply suggestions, Chrome extension DM automation, webhook alerts
+- `/sales-soclistener` — SocListener — Reddit lead gen with AI context matching, personalized comment/DM drafting, credit-based pricing
+- `/sales-trigify` — Trigify — AI agent-powered LinkedIn signal intelligence with custom AI workflows, CRM integrations, outreach sequencing
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

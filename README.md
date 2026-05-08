@@ -501,6 +501,7 @@ Router recommends a 4-skill sequence:
 | `/sales-reddinbox` | Reddinbox — AI audience intelligence across Reddit, X, Bluesky, HN, YouTube, Facebook, natural language queries, purchase intent scoring, market briefs, idea validation |
 | `/sales-painonsocial` | PainOnSocial — AI-powered Reddit pain point discovery with frequency/severity scoring, evidence quotes, solution generation, idea validation |
 | `/sales-redditmentions` | RedditMentions — cheapest Reddit keyword monitoring (€4.49/mo), email digests + Slack alerts, 30-min scan interval, negative keywords |
+| `/sales-redreach` | Redreach — AI-powered Reddit lead generation with keyword auto-discovery, Google-ranking post detection, AI reply suggestions, Chrome extension DM automation, webhook alerts, ~$19/mo |
 | `/sales-redship` | RedShip — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, REST API + webhooks, $19/mo |
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
 | `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
@@ -508,6 +509,7 @@ Router recommends a 4-skill sequence:
 | `/sales-f5bot` | F5Bot — free Reddit/HN/Lobsters keyword monitoring (200 free keywords, 50 hits/day), email alerts within minutes, advanced filtering, AI semantic alerts (Ultra), REST API + webhooks (Ultra), RSS/JSON feeds (Power+), $0-58/mo |
 | `/sales-kwatch` | KWatch.io — multi-platform keyword monitoring (Reddit, HN, X, LinkedIn, Facebook, YouTube), AI sentiment, real-time email/Slack/webhook alerts, REST API (Business+), conversation tracking, $0-199/mo |
 | `/sales-buska` | Buska — AI social listening for lead generation across 30+ platforms, buying intent scoring (0-100), ICP matching, Reply Studio, Prospect Finder enrichment, REST API (Growth+), MCP server (Scale), webhooks, native CRM/outreach connectors, $49-249/mo |
+| `/sales-clearcue` | Clearcue — GTM signal engine for real-time buyer intent across LinkedIn, X, Reddit, news, jobs, podcasts, events with signal stacking, AI qualification, dynamic audiences, MCP server, webhooks (Pro+), CRM (Scale+), €79-439/mo |
 | `/sales-communitytracker` | CommunityTracker — community intelligence for GTM teams, high-intent buyer signals across Reddit/Slack/Discord/LinkedIn/X/GitHub/HN, intent scoring, share of voice, team workflows, REST API (Pro+), webhooks, $29-199/mo |
 | `/sales-prospy` | Prospy — AI social listening and lead generation across Twitter/X, Reddit, Bluesky, HN with AI lead scoring, brand monitoring, competitor tracking, AI reply suggestions, $24/mo, no API |
 | `/sales-buzzabout` | Buzzabout — AI-powered social media intelligence analyzing conversations across Reddit, TikTok, YouTube, Instagram, LinkedIn, X for audience insights, sentiment with motivation analysis, trend/narrative tracking, synthetic audience segmentation, $49/mo |
@@ -520,6 +522,7 @@ Router recommends a 4-skill sequence:
 | `/sales-subredditsignals` | Subreddit Signals — Reddit lead generation with 7-dimension buyer intent classification, AI Comment Builder with voice training, Engagement Queue, $29-59/mo |
 | `/sales-devi` | Devi AI — Chrome extension for social media lead monitoring across Facebook groups, LinkedIn, X, Reddit, WhatsApp, Telegram with AI buying intent detection, ChatGPT outreach drafts, $49/mo |
 | `/sales-parsestream` | ParseStream — multi-platform keyword monitoring (Reddit, X, LinkedIn, Quora, HN) with AI reply drafts and Reddit auto-reply, ~$29-79/mo |
+| `/sales-soclistener` | SocListener — Reddit lead gen with AI context matching (not just keywords), personalized comment/DM drafting, credit-based pricing |
 | `/sales-prems` | Prems AI — multi-platform lead generation across 15 platforms (Reddit, X, LinkedIn, HN, Quora, Facebook, Indie Hackers, Dev.to, Stack Overflow, YouTube, Product Hunt, Bluesky, Medium, GitHub, Substack) with AI intent scoring (0-100), AI Pitcher reply drafts, auto-pilot, webhooks, $49/mo |
 | `/sales-threadradar` | ThreadRadar — Reddit + Quora keyword monitoring with AI-drafted replies for lead generation, brand engagement, competitor tracking |
 | `/sales-sparktoro` | SparkToro — audience intelligence revealing where audiences spend attention (websites, podcasts, YouTube channels, subreddits, social accounts), persona development, channel discovery |
@@ -532,6 +535,7 @@ Router recommends a 4-skill sequence:
 | `/sales-social-media-management` | Social media management strategy — publishing, scheduling, engagement, analytics, tool comparison |
 | `/sales-employee-advocacy` | Employee advocacy strategy — content curation, gamification, compliance, tool comparison |
 | `/sales-social-listening` | Social listening strategy — brand monitoring, sentiment analysis, competitive intelligence, crisis detection |
+| `/sales-trigify` | Trigify — AI agent-powered LinkedIn signal intelligence with AI workflows, competitor engagement tracking, CRM integrations, outreach sequencing |
 | `/sales-mentiondrop` | MentionDrop — web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks |
 | `/sales-ai-visibility` | AI visibility monitoring — track brand mentions in ChatGPT, Claude, Perplexity, Gemini, AI Overviews |
 | `/sales-media-relations` | Media relations strategy — journalist databases, PR pitching, press outreach, coverage tracking |
