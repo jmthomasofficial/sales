@@ -103,6 +103,7 @@ If the request maps to a platform-specific skill, route:
 - ReplyAgent setup, managed account posting, AI comment quality, Google-ranking posts, UTM tracking, or API integration → `/sales-replyagent [question]`
 - Replymer setup, human-written replies, SEO Replies, keyword tuning, mention-to-reply rate, or API integration → `/sales-replymer [question]`
 - ReddGrow setup, AI Visibility Scanning, GEO strategy, AI comment drafting, Chrome extension posting, karma warmup, or API/CLI integration → `/sales-reddgrow [question]`
+- Commentions setup, auto-commenting on LinkedIn/X/YouTube/Quora, brand voice tuning, engagement analytics, or comment quality → `/sales-commentions [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -215,6 +216,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-replyagent` — ReplyAgent — Reddit marketing automation with managed account posting, AI comment generation, Google-ranking post detection, UTM tracking, minimal REST API
 - `/sales-replymer` — Replymer — managed Reddit/X reply marketing with human-written replies, SEO Replies, REST API, $99-1,999/mo
 - `/sales-reddgrow` — ReddGrow — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning, AI comment drafting, Chrome extension, REST API, CLI
+- `/sales-commentions` — Commentions — automated brand mention commenting across LinkedIn, X, YouTube, Quora with AI comment generation, post discovery, engagement analytics
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
