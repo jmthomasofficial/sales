@@ -105,6 +105,7 @@ If the request maps to a platform-specific skill, route:
 - ReddGrow setup, AI Visibility Scanning, GEO strategy, AI comment drafting, Chrome extension posting, karma warmup, or API/CLI integration → `/sales-reddgrow [question]`
 - Commentions setup, auto-commenting on LinkedIn/X/YouTube/Quora, brand voice tuning, engagement analytics, or comment quality → `/sales-commentions [question]`
 - ReplierAI setup, Reddit monitoring, AI reply quality, Chrome extension, brand voice, or workflow configuration → `/sales-replierai [question]`
+- Opencord AI setup, AI agent configuration, credit optimization, keyword targeting, or reply quality → `/sales-opencordai [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -219,6 +220,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-reddgrow` — ReddGrow — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning, AI comment drafting, Chrome extension, REST API, CLI
 - `/sales-commentions` — Commentions — automated brand mention commenting across LinkedIn, X, YouTube, Quora with AI comment generation, post discovery, engagement analytics
 - `/sales-replierai` — ReplierAI — AI-powered Reddit monitoring and reply tool with Chrome extension, brand voice customization, sentiment analysis, $10-50/mo
+- `/sales-opencordai` — Opencord AI — AI agent-powered social engagement on Twitter/X and Reddit with autonomous reply generation, credit-based pricing, $0-96/mo
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
