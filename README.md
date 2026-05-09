@@ -506,6 +506,7 @@ Router recommends a 4-skill sequence:
 | `/sales-reddgrow` | ReddGrow — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning (220+ countries, 4+ AI platforms), AI comment drafting, Chrome extension posting, karma warmup, REST API, CLI, $59-299/mo |
 | `/sales-replyagent` | ReplyAgent — Reddit marketing automation with managed account posting, AI comment generation, Google-ranking post detection, UTM tracking, pay-per-post ($3/comment) |
 | `/sales-replymer` | Replymer — managed Reddit/X reply marketing with human-written replies, SEO Replies targeting Google-ranking posts, REST API, $99-1,999/mo |
+| `/sales-replierai` | ReplierAI — AI-powered Reddit monitoring and reply tool with Chrome extension, brand voice customization, sentiment analysis, $10-50/mo (introductory) |
 | `/sales-replyguy` | ReplyGuy — AI reply generation across Twitter, Reddit, LinkedIn with keyword monitoring, auto-reply (Twitter), semi-manual (Reddit/LinkedIn), $49/mo |
 | `/sales-leadlee` | Leadlee — cheapest Reddit lead generation with AI replies ($12/mo), quality scoring, Chrome extension, auto-reply beta, free tier (15 leads) |
 | `/sales-forumscout` | ForumScout — AI social listening across 10M+ forums, Reddit, X, LinkedIn, YouTube, Instagram, Bluesky, HN, Facebook with natural language AI filtering, sentiment, competitive intel, API/MCP via apidirect.io, $19-129/mo |
