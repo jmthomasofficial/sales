@@ -100,6 +100,9 @@ If the request maps to a platform-specific skill, route:
 - SocListener setup, Reddit lead discovery, AI comment drafts, DM outreach, or credit optimization → `/sales-soclistener [question]`
 - Trigify setup, LinkedIn signal intelligence, AI workflows, competitor engagement tracking, CRM sync, or credit optimization → `/sales-trigify [question]`
 - SnitchFeed setup, keyword-level relevance tuning, AI intent tagging, webhook integration, sentiment scoring, or alert configuration → `/sales-snitchfeed [question]`
+- ReplyAgent setup, managed account posting, AI comment quality, Google-ranking posts, UTM tracking, or API integration → `/sales-replyagent [question]`
+- Replymer setup, human-written replies, SEO Replies, keyword tuning, mention-to-reply rate, or API integration → `/sales-replymer [question]`
+- ReddGrow setup, AI Visibility Scanning, GEO strategy, AI comment drafting, Chrome extension posting, karma warmup, or API/CLI integration → `/sales-reddgrow [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -209,6 +212,9 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-soclistener` — SocListener — Reddit lead gen with AI context matching, personalized comment/DM drafting, credit-based pricing
 - `/sales-trigify` — Trigify — AI agent-powered LinkedIn signal intelligence with custom AI workflows, CRM integrations, outreach sequencing
 - `/sales-snitchfeed` — SnitchFeed — intent-based social listening for startups across Reddit, X, LinkedIn, Bluesky with AI relevance scoring, intent tagging, webhooks (Pro+)
+- `/sales-replyagent` — ReplyAgent — Reddit marketing automation with managed account posting, AI comment generation, Google-ranking post detection, UTM tracking, minimal REST API
+- `/sales-replymer` — Replymer — managed Reddit/X reply marketing with human-written replies, SEO Replies, REST API, $99-1,999/mo
+- `/sales-reddgrow` — ReddGrow — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning, AI comment drafting, Chrome extension, REST API, CLI
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

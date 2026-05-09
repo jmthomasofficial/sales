@@ -146,6 +146,11 @@ SparkToro platform help — audience intelligence revealing where target audienc
 RedditMentions platform help — budget Reddit keyword monitoring with email digests and Slack alerts, scans every 30 minutes. Use when RedditMentions alerts are too noisy and you need to narrow down keywords or subreddits, you're not sure which subreddits to monitor for your niche, daily email digests aren't arriving or have wrong timing, Slack integration isn't sending notifications to your channel, you hit the 5-keyword limit on Standard and need to decide whether Pro is worth it, you want to compare RedditMentions vs other Reddit monitoring tools, or you're looking for the cheapest Reddit mention alert after GummySearch shut down. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
 
 
+## /sales-reddgrow
+
+ReddGrow platform help — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning across 220+ countries and 4+ AI platforms, AI comment drafting with human review, Chrome extension posting, karma warmup, brand monitoring, subreddit discovery, community management, REST API and CLI for AI agent workflows. Use when ReddGrow AI drafts sound too generic or template-like, your brand is missing from AI answers citing Reddit, you want to track which Reddit threads ChatGPT or Perplexity cite, subreddit targeting is surfacing irrelevant conversations, you need to use the ReddGrow API or CLI for automated Reddit intelligence, or you want to compare ReddGrow vs Redreach vs ReplyAgent vs Replymer for Reddit marketing. Do NOT use for social listening strategy across tools (use /sales-social-listening) or AI visibility strategy across tools (use /sales-ai-visibility).
+
+
 ## /sales-redreach
 
 Redreach platform help — AI-powered Reddit lead generation with keyword auto-discovery, relevance scoring, Google-ranking post detection, AI reply suggestions, competitor monitoring, Chrome extension DM automation (Outbound), and webhook alerts. Use when Redreach isn't catching relevant Reddit posts you find manually, AI reply suggestions sound generic and don't match your product voice, keyword auto-discovery from your website is missing important terms, Google-ranking post detection isn't surfacing SEO opportunities, Reddit DM outbound is getting your account flagged or banned, webhook alerts aren't firing to Slack or Telegram, you want to compare Redreach vs RedShip vs Subreddit Signals vs KeyMentions for Reddit lead gen, or competitor monitoring is too noisy. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
@@ -159,6 +164,16 @@ SocListener platform help — Reddit lead generation with AI-powered context mat
 ## /sales-redship
 
 RedShip platform help — AI-powered Reddit monitoring with relevance scoring (0-100), SEO post discovery, real-time alerts, AI reply drafts, webhooks, and REST API. Use when RedShip relevance scores don't match what you'd consider a good lead, SEO scan isn't finding posts that rank for your keywords, real-time alerts are delayed or missing posts you see manually, AI reply suggestions sound generic and don't match your voice, webhook notifications aren't firing to your endpoint, you want to pull RedShip inbox data into your CRM or dashboard via the API, auto DMs are hitting daily limits too fast, or you're comparing RedShip vs KeyMentions vs ThreadRadar for Reddit engagement. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
+
+
+## /sales-replyagent
+
+ReplyAgent platform help — AI-powered Reddit marketing automation with managed account posting, subreddit monitoring, AI comment generation, Google-ranking post detection, UTM tracking, and approval workflows. Use when ReplyAgent AI comments sound too polished or template-like, managed account posts keep getting removed by moderators, you want to track ROI from Reddit engagement with UTM parameters, subreddit targeting is surfacing irrelevant threads, you need to import Reddit posts via the API for custom workflows, or you want to compare ReplyAgent vs Redreach vs Subreddit Signals vs ReplyGuy for Reddit lead gen. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
+
+
+## /sales-replymer
+
+Replymer platform help — managed Reddit and X reply marketing with human-written replies, 24/7 keyword monitoring, SEO Replies targeting Google-ranking posts, project-based analytics, and REST API. Use when Replymer replies sound too generic or off-brand, you want to track which keywords generate the most published replies, SEO Replies aren't targeting the right Google-ranking posts, your mention-to-reply conversion rate is low, you need to automate project setup or pull analytics via the API, or you want to compare Replymer vs ReplyAgent vs ReplyGuy vs CrowdReply for managed Reddit posting. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
 
 
 ## /sales-replyguy
