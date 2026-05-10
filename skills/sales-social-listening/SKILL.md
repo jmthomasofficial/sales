@@ -112,6 +112,7 @@ If the request maps to a platform-specific skill, route:
 - Subtle AI setup, campaign keywords, AI response quality, subreddit targeting, or browser extension → `/sales-subtle [question]`
 - Pluggo setup, Slack alert tuning, AI copilot feedback, community discovery, or reply templates → `/sales-pluggo [question]`
 - Reppit AI setup, intent scoring, keyword discovery, AI reply drafts, or subreddit targeting → `/sales-reppit [question]`
+- Tydal setup, auto-posting, subreddit targeting limits, scan interval, viral templates, or reply quality → `/sales-tydal [question]`
 - mention.click setup, similarity scoring, vectorization, keyword extraction, subreddit targeting, or reply quality → `/sales-mentionclick [question]`
 - ReplyDaddy setup, relevance scoring, persona tuning, BYOK API costs, or response quality → `/sales-replydaddy [question]`
 - Leedlime setup, credit optimization, AI reply quality, lead management, or Slack/Discord alerts → `/sales-leedlime [question]`
@@ -240,6 +241,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-opportunai` — OpportunAI — AI-powered Reddit lead generation with opportunity scoring, sentiment analysis, business profile analysis, free tier + $29/mo, no API
 - `/sales-pluggo` — Pluggo — AI-powered multi-platform social listening (Reddit, X, HN, Bluesky, Facebook, LinkedIn) with Slack-delivered opportunities, AI copilot, $0-41.58/mo, no API
 - `/sales-reppit` — Reppit AI — Reddit-only lead generation with AI keyword discovery from product URL, 0-100 buying intent scoring, AI reply drafts, manual posting only, ~$25-29/mo, no API
+- `/sales-tydal` — Tydal — AI-powered Reddit lead generation with auto-posting, 50+ viral templates, intent scoring, 5-subreddit limit, 48h scan interval, $29/mo, no API
 - `/sales-mentionclick` — mention.click — AI-powered Reddit intelligence with semantic vectorization, 0-10 similarity scoring, auto-keyword extraction, 5-min scan intervals, $99/mo, no confirmed API
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

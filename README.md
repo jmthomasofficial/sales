@@ -522,6 +522,7 @@ Router recommends a 4-skill sequence:
 | `/sales-leedlime` | Leedlime — AI-powered Reddit lead generation with intent scoring, lead management dashboard, credit-based pay-per-lead pricing ($0.09-0.20/lead), Slack/Discord alerts, no API |
 | `/sales-opportunai` | OpportunAI — AI-powered Reddit lead generation with opportunity scoring, sentiment analysis, business profile analysis, free tier + $29/mo Pro, no API |
 | `/sales-reppit` | Reppit AI — Reddit-only lead generation with AI keyword discovery from product URL, 0-100 buying intent scoring, AI reply drafts, manual posting only, ~$25-29/mo, no API |
+| `/sales-tydal` | Tydal — AI-powered Reddit lead generation with auto-posting, AI comment drafts, 50+ viral templates, intent scoring, 5-subreddit limit, 48h scan interval, $29/mo, no API |
 | `/sales-mentionclick` | mention.click — AI-powered Reddit intelligence with semantic vectorization, 0-10 similarity scoring, auto-keyword extraction from product description, 5-min scan intervals, $99/mo, no confirmed API |
 | `/sales-pluggo` | Pluggo — AI-powered multi-platform social listening (Reddit, X, HN, Bluesky, Facebook, LinkedIn) with Slack-delivered opportunities, AI copilot, $0-41.58/mo, no API |
 | `/sales-leadmore` | Leadmore AI — safe Reddit marketing via managed high-karma accounts, subreddit discovery with strategy recommendations, lead tracking, pay-per-post ($4/comment, $7/post), no API |
