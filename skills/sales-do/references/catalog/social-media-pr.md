@@ -31,6 +31,11 @@ Clearcue platform help — GTM signal engine for real-time buyer intent detectio
 Commentions platform help — automated brand mention commenting across LinkedIn, X, YouTube, Quora with AI comment generation, post discovery, and engagement analytics. Use when Commentions comments sound too promotional or spammy, you want to optimize keyword targeting for higher-quality post matches, engagement metrics are low and comments aren't driving clicks, you need to set up brand voice and tone for natural-sounding comments, you're worried about account safety with automated commenting, or you want to compare Commentions vs PowerIn vs ReplyGuy vs ParseStream for auto-commenting. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit-only engagement (use /sales-replyguy or /sales-replyagent).
 
 
+## /sales-crowdreply
+
+CrowdReply platform help — AI search visibility tracking across ChatGPT, Perplexity, Gemini, Claude combined with managed Reddit/Quora/Facebook engagement via trusted community profiles. Use when CrowdReply engagement credits are running out faster than expected, managed account comments keep getting removed by Reddit moderators, AI search visibility scores aren't improving despite active engagement, you want to understand which prompts trigger brand mentions in AI models, engagement credit costs feel too high for the ROI you're seeing, or you want to compare CrowdReply vs ReddGrow vs Replymer vs ReplyAgent for managed Reddit posting. Do NOT use for social listening strategy across tools (use /sales-social-listening) or AI visibility strategy across tools (use /sales-ai-visibility).
+
+
 ## /sales-communitytracker
 
 CommunityTracker platform help — community intelligence for GTM teams finding buyer signals across Reddit, Slack, Discord, LinkedIn, X, GitHub, HN with AI intent scoring, share of voice, unified inbox, team workflows, REST API, webhooks. Use when alerts return too many irrelevant signals, intent scoring misses buying conversations, you want to push signals to CRM via API or webhooks, keyword quota fills up before month end, share of voice tracking needs setup, AI summaries aren't actionable, or you're comparing CommunityTracker vs Buska vs Octolens vs Syften. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between platforms (use /sales-social-listening).
@@ -234,6 +239,11 @@ Devi AI platform help — Chrome extension for social media lead monitoring acro
 ## /sales-leadverse
 
 Leadverse platform help — AI-powered lead discovery across Reddit, X, and LinkedIn with keyword tracking, lead scoring, AI reply suggestions, competitor analysis, and Slack/email alerts. Use when Leadverse lead scoring shows too many irrelevant matches and you need to tune keywords, AI reply suggestions are hard to find or sound generic, the 7-day date range feels too short for historical prospecting, you want to set up multi-platform monitoring but aren't sure which platforms to prioritize, leads aren't converting and you need to improve outreach quality, you're comparing Leadverse vs Prems vs CatchIntent vs ParseStream for multi-platform lead generation, or you want to optimize keyword selection to find higher-intent prospects. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening).
+
+
+## /sales-leadmore
+
+Leadmore AI platform help — safe Reddit marketing via managed high-karma accounts with subreddit discovery, lead tracking, AI compliance checks, and pay-per-post pricing. Use when Leadmore costs are escalating beyond budget at $4/comment and $7/post, managed account posts keep getting removed despite compliance checks, subreddit discovery recommendations don't match your product niche, you can't export leads from Leadmore to your CRM or email tool, the 10-30 minute publishing delay is making you miss time-sensitive threads, or you want to compare Leadmore vs ReplyAgent vs Redreach vs CrowdReply for managed Reddit posting. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
 
 
 ## /sales-leadlee
