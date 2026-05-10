@@ -57,6 +57,7 @@ If the request maps to a platform-specific skill, route:
 - Semrush AI Visibility Toolkit → `/sales-semrush`
 - Meltwater ChatGPT monitoring → `/sales-meltwater`
 - ReddGrow setup, Reddit GEO, AI Visibility Scanning, AI comment drafting, or Chrome extension → `/sales-reddgrow [question]`
+- CrowdReply setup, AI search visibility tracking, engagement credits, managed Reddit posting, citation intelligence, or prompt tracking → `/sales-crowdreply [question]`
 - Traditional social listening (not AI-specific) → `/sales-social-listening`
 
 Otherwise, answer directly from the strategy knowledge below.
@@ -113,6 +114,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-meltwater` — Meltwater platform help — media intelligence
 - `/sales-yoast` — Yoast SEO platform help — llms.txt generation (Shopify), Schema Aggregation for AI. Install: `npx skills add sales-skills/sales --skill sales-yoast`
 - `/sales-reddgrow` — ReddGrow — Reddit marketing for AI search visibility (GEO) with AI Visibility Scanning, AI comment drafting, Chrome extension, REST API
+- `/sales-crowdreply` — CrowdReply — AI search visibility tracking + managed Reddit engagement via trusted community profiles, citation source intelligence, $99-499+/mo
 - `/sales-serplock` — Serplock platform help — AI search visibility with Prompt Rank, Brand Wiki, Topic Graph, Content Engineering
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
