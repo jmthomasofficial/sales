@@ -108,6 +108,8 @@ If the request maps to a platform-specific skill, route:
 - Opencord AI setup, AI agent configuration, credit optimization, keyword targeting, or reply quality → `/sales-opencordai [question]`
 - CrowdReply setup, AI search visibility tracking, engagement credits, managed Reddit posting, citation intelligence, or prompt tracking → `/sales-crowdreply [question]`
 - Leadmore AI setup, managed account posting, subreddit discovery, lead tracking, cost optimization, or compliance checks → `/sales-leadmore [question]`
+- Leado setup, AI lead discovery, opportunity scoring, Karma Builder, Viral Template Library, or compliance → `/sales-leado [question]`
+- Subtle AI setup, campaign keywords, AI response quality, subreddit targeting, or browser extension → `/sales-subtle [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -225,6 +227,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-opencordai` — Opencord AI — AI agent-powered social engagement on Twitter/X and Reddit with autonomous reply generation, credit-based pricing, $0-96/mo
 - `/sales-crowdreply` — CrowdReply — AI search visibility tracking + managed Reddit/Quora/Facebook engagement via trusted community profiles, $99-499+/mo
 - `/sales-leadmore` — Leadmore AI — safe Reddit marketing via managed high-karma accounts, subreddit discovery, lead tracking, pay-per-post ($4/comment, $7/post)
+- `/sales-leado` — Leado — AI-powered Reddit lead generation with buying intent scoring (0-100), AI reply drafts, Karma Builder, Viral Template Library, $0-29.99/mo
+- `/sales-subtle` — Subtle AI — Reddit lead generation for SaaS with campaign-based post discovery, AI response generation, browser extension, $20-120/mo, no API
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 

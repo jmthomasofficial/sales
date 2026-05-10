@@ -516,6 +516,8 @@ Router recommends a 4-skill sequence:
 | `/sales-clearcue` | Clearcue — GTM signal engine for real-time buyer intent across LinkedIn, X, Reddit, news, jobs, podcasts, events with signal stacking, AI qualification, dynamic audiences, MCP server, webhooks (Pro+), CRM (Scale+), €79-439/mo |
 | `/sales-commentions` | Commentions — automated brand mention commenting across LinkedIn, X, YouTube, Quora with AI comment generation, post discovery, engagement analytics, $59-149/mo |
 | `/sales-crowdreply` | CrowdReply — AI search visibility tracking + managed Reddit/Quora/Facebook engagement via trusted community profiles, citation source intelligence, prompt tracking, $99-499+/mo |
+| `/sales-leado` | Leado — AI-powered Reddit lead generation with buying intent scoring (0-100), AI reply drafts, Karma Builder, Viral Template Library, compliance engine, $0-29.99/mo, no API |
+| `/sales-subtle` | Subtle AI — Reddit lead generation for SaaS with campaign-based post discovery, AI response generation, browser extension, $20-120/mo, no API |
 | `/sales-leadmore` | Leadmore AI — safe Reddit marketing via managed high-karma accounts, subreddit discovery with strategy recommendations, lead tracking, pay-per-post ($4/comment, $7/post), no API |
 | `/sales-opencordai` | Opencord AI — AI agent-powered social engagement on Twitter/X and Reddit with autonomous reply generation, keyword-based opportunity discovery, credit-based pricing, $0-96/mo |
 | `/sales-communitytracker` | CommunityTracker — community intelligence for GTM teams, high-intent buyer signals across Reddit/Slack/Discord/LinkedIn/X/GitHub/HN, intent scoring, share of voice, team workflows, REST API (Pro+), webhooks, $29-199/mo |
