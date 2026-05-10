@@ -191,6 +191,11 @@ ReplyAgent platform help — AI-powered Reddit marketing automation with managed
 Replymer platform help — managed Reddit and X reply marketing with human-written replies, 24/7 keyword monitoring, SEO Replies targeting Google-ranking posts, project-based analytics, and REST API. Use when Replymer replies sound too generic or off-brand, you want to track which keywords generate the most published replies, SEO Replies aren't targeting the right Google-ranking posts, your mention-to-reply conversion rate is low, you need to automate project setup or pull analytics via the API, or you want to compare Replymer vs ReplyAgent vs ReplyGuy vs CrowdReply for managed Reddit posting. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
 
 
+## /sales-replydaddy
+
+ReplyDaddy platform help — Reddit marketing co-pilot with AI-powered post discovery, multi-factor relevance scoring, response generation, persona-based engagement, BYOK AI model. Use when ReplyDaddy's relevance scoring is surfacing too many irrelevant posts, AI-generated responses sound generic or too promotional, you're unsure whether the LTD or subscription pricing is better value, API token costs are adding up beyond the base price, you want to connect ReplyDaddy leads to your CRM but there's no integration, or you're comparing ReplyDaddy vs Reppit AI vs Subtle AI vs Leadlee for Reddit marketing. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
+
+
 ## /sales-replierai
 
 ReplierAI platform help — AI-powered Reddit monitoring and reply tool with Chrome extension, brand voice customization, sentiment analysis, and workflow automation. Use when ReplierAI AI replies sound too generic or don't match your brand voice, keyword monitoring is returning too much noise or missing relevant threads, you want to optimize reply volume for better engagement, you're comparing ReplierAI vs ReplyGuy vs Leadlee vs Bazzly for Reddit reply tools, or you need help setting up workflows and alert preferences. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit lead gen with managed accounts (use /sales-replyagent).
@@ -309,6 +314,26 @@ Trend Seeker platform help — Reddit-based business idea discovery and validati
 ## /sales-bazzly
 
 Bazzly platform help — AI-powered Reddit lead generation with intent scoring (0-100%), contextual DM/reply drafting, Chrome extension sending, Reply Boost for visibility, credit-based engagement model. Use when Bazzly AI-drafted messages sound generic and need heavy rewriting before posting, false positive leads are wasting your outreach credits, you want to reduce Reddit ban risk when using Bazzly DMs, subreddit limits on your plan are too restrictive for your niche, the Chrome extension isn't detecting leads in subreddits you've configured, you need to optimize credit usage across comments and Reply Boosts, or you're comparing Bazzly vs KeyMentions vs RedShip vs ReplyGuy for Reddit lead generation. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening).
+
+
+## /sales-leedlime
+
+Leedlime platform help — AI-powered Reddit lead generation with intent scoring, lead management dashboard, AI reply suggestions, credit-based pay-per-lead pricing (not subscription), Slack/Discord alerts, Chrome extension. Use when Leedlime credits are running out too fast and you need to optimize keyword targeting, AI-generated replies sound generic or aren't matching your brand voice, you want to track lead status from discovery through conversion, Slack/Discord alerts are too noisy or missing high-intent conversations, you can't figure out how to export leads to your CRM since there's no direct integration, competitor alerts aren't surfacing the right mentions, or you're comparing Leedlime vs Leadlee vs Bazzly vs Subreddit Signals for Reddit lead gen on a budget. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit marketing with managed accounts (use /sales-replyagent or /sales-leadmore).
+
+
+## /sales-opportunai
+
+OpportunAI platform help — AI-powered Reddit lead generation with opportunity scoring, sentiment analysis, AI reply drafting, business profile analysis, free tier + $29/mo Pro plan. Use when OpportunAI opportunity scores don't match actual lead quality, AI-generated replies sound too promotional for Reddit communities, you need to optimize subreddit targeting to find better leads, you want to understand how OpportunAI analyzes your business profile for matching, Slack or email alerts are too noisy with irrelevant Reddit threads, you're comparing OpportunAI vs Redreach vs Leedlime vs Bazzly for Reddit lead gen, or you can't tell which Reddit conversations are worth engaging. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit marketing with managed accounts (use /sales-replyagent or /sales-leadmore).
+
+
+## /sales-reppit
+
+Reppit AI platform help — Reddit-only lead generation with AI keyword discovery from product URL, 0-100 buying intent scoring, AI reply drafts, subreddit targeting, manual posting only. Use when Reppit AI isn't finding relevant Reddit threads for your product, buying intent scores don't match actual lead quality, AI-drafted replies sound too generic or promotional for Reddit, you want to optimize keyword or subreddit targeting for higher-intent conversations, you're comparing Reppit AI vs Redreach vs Subreddit Signals vs Leadlee for Reddit lead gen, or you need a GummySearch replacement with intent scoring. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit marketing with managed accounts (use /sales-replyagent or /sales-leadmore).
+
+
+## /sales-pluggo
+
+Pluggo platform help — AI-powered multi-platform social listening with Slack-delivered opportunities across Reddit, X, HN, Bluesky, Facebook, LinkedIn, automatic community discovery, AI opportunity scoring, smart reply templates. Use when Pluggo Slack alerts are too noisy and surfacing irrelevant conversations, AI copilot isn't improving recommendation quality after feedback, you need to tune keywords or community targeting for better lead matches, reply templates sound too generic for Reddit or HN communities, you want to understand how Pluggo's AI scoring decides what's a high-intent conversation, or you're comparing Pluggo vs Octolens vs Buska vs Syften for multi-platform social monitoring. Do NOT use for social listening strategy across tools (use /sales-social-listening) or Reddit-only lead generation (use /sales-redreach or /sales-leedlime).
 
 
 ## /sales-parsestream

@@ -110,6 +110,11 @@ If the request maps to a platform-specific skill, route:
 - Leadmore AI setup, managed account posting, subreddit discovery, lead tracking, cost optimization, or compliance checks → `/sales-leadmore [question]`
 - Leado setup, AI lead discovery, opportunity scoring, Karma Builder, Viral Template Library, or compliance → `/sales-leado [question]`
 - Subtle AI setup, campaign keywords, AI response quality, subreddit targeting, or browser extension → `/sales-subtle [question]`
+- Pluggo setup, Slack alert tuning, AI copilot feedback, community discovery, or reply templates → `/sales-pluggo [question]`
+- Reppit AI setup, intent scoring, keyword discovery, AI reply drafts, or subreddit targeting → `/sales-reppit [question]`
+- ReplyDaddy setup, relevance scoring, persona tuning, BYOK API costs, or response quality → `/sales-replydaddy [question]`
+- Leedlime setup, credit optimization, AI reply quality, lead management, or Slack/Discord alerts → `/sales-leedlime [question]`
+- OpportunAI setup, opportunity scoring, business profile, AI reply quality, or subreddit targeting → `/sales-opportunai [question]`
 - SparkToro setup, audience discovery, podcast/channel targeting, or affinity data → `/sales-sparktoro [question]`
 - Influencity Monitoring or influencer marketing → `/sales-influencity`
 - Influencer discovery or campaign tracking → `/sales-influencer-marketing`
@@ -229,6 +234,11 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-leadmore` — Leadmore AI — safe Reddit marketing via managed high-karma accounts, subreddit discovery, lead tracking, pay-per-post ($4/comment, $7/post)
 - `/sales-leado` — Leado — AI-powered Reddit lead generation with buying intent scoring (0-100), AI reply drafts, Karma Builder, Viral Template Library, $0-29.99/mo
 - `/sales-subtle` — Subtle AI — Reddit lead generation for SaaS with campaign-based post discovery, AI response generation, browser extension, $20-120/mo, no API
+- `/sales-replydaddy` — ReplyDaddy — Reddit marketing co-pilot with AI post discovery, relevance scoring, response generation, BYOK AI model, $0-799/mo or ~$59 LTD + API costs, no API
+- `/sales-leedlime` — Leedlime — AI-powered Reddit lead generation with intent scoring, lead management dashboard, credit-based pay-per-lead pricing ($0.09-0.20/lead), Slack/Discord alerts, no API
+- `/sales-opportunai` — OpportunAI — AI-powered Reddit lead generation with opportunity scoring, sentiment analysis, business profile analysis, free tier + $29/mo, no API
+- `/sales-pluggo` — Pluggo — AI-powered multi-platform social listening (Reddit, X, HN, Bluesky, Facebook, LinkedIn) with Slack-delivered opportunities, AI copilot, $0-41.58/mo, no API
+- `/sales-reppit` — Reppit AI — Reddit-only lead generation with AI keyword discovery from product URL, 0-100 buying intent scoring, AI reply drafts, manual posting only, ~$25-29/mo, no API
 - `/sales-ai-visibility` — AI visibility monitoring — track what LLMs say about your brand
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
