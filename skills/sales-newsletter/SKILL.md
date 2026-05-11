@@ -88,6 +88,7 @@ Ask the user:
 **Finding sponsors**:
 - Direct outreach to brands your audience uses
 - Sponsorship marketplaces: Paved (3,000+ publishers, Marketplace + Ad Network), Swapstack, Letterhead
+- Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
 
 **Sponsorship rate card elements**:
@@ -242,6 +243,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 - `/sales-sparkloop` — SparkLoop platform help (referral programs, paid recommendations, partner programs, cross-promotion)
 - `/sales-paved` — Paved platform help (newsletter sponsorship marketplace, Ad Network, Booker, Radar)
+- `/sales-reletter` — Reletter platform help (newsletter search engine, 7M+ publications, subscriber data, creator contacts, API)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
 - `/sales-digital-products` — Selling digital products (ebooks, courses, templates)

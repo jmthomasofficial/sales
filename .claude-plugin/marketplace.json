@@ -141,6 +141,7 @@
         "./skills/sales-newsletter",
         "./skills/sales-omnisend",
         "./skills/sales-paved",
+        "./skills/sales-reletter",
         "./skills/sales-postmark",
         "./skills/sales-sendgrid",
         "./skills/sales-sendpulse",

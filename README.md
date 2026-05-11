@@ -722,6 +722,7 @@ Router recommends a 4-skill sequence:
 | `/sales-email-marketing` | Opt-in email marketing — broadcasts, nurture sequences, automation, segmentation |
 | `/sales-newsletter` | Newsletter monetization — paid subscriptions, sponsorships, ad sales, premium tiers |
 | `/sales-paved` | Paved — newsletter sponsorship marketplace, Ad Network, Booker direct-deal management, Radar lead enrichment |
+| `/sales-reletter` | Reletter — newsletter search engine, 7M+ publications, subscriber data, creator contacts, keyword monitoring, Python SDK, MCP server |
 | `/sales-substack` | Substack — newsletter publishing, paid subscriptions, Notes, discovery network, custom domains, podcast, migration |
 | `/sales-listmonk` | Listmonk — open-source self-hosted newsletter, mailing list manager, transactional email, multi-SMTP, REST API |
 | `/sales-sparkloop` | SparkLoop — newsletter referral programs, paid recommendations, partner programs, cross-promotion, Upscribe widget, API |
