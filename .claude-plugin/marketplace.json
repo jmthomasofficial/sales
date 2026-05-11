@@ -145,6 +145,7 @@
         "./skills/sales-sendpulse",
         "./skills/sales-sms-marketing",
         "./skills/sales-sparkloop",
+        "./skills/sales-substack",
         "./skills/sales-transactional-email"
       ],
       "strict": false

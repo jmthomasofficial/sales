@@ -249,6 +249,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-kit` — Kit platform help (Kit-specific setup and configuration)
 - `/sales-mailchimp` — Mailchimp platform help
 - `/sales-buttondown` — Buttondown platform help (newsletter publishing, paid subscriptions, Markdown, API, CLI)
+- `/sales-substack` — Substack platform help (publishing, paid subscriptions, Notes, discovery network, custom domains, migration)
 - `/sales-ghost` — Ghost platform help (publishing, newsletters, memberships, Stripe, Mailgun, API, migration)
 - `/sales-beehiiv` — Beehiiv platform help (publishing, growth, monetization, ad network, API)
 - `/sales-content` — Sales content management (creating compelling content)
