@@ -147,6 +147,8 @@
         "./skills/sales-sendpulse",
         "./skills/sales-sms-marketing",
         "./skills/sales-sparkloop",
+        "./skills/sales-sponsorgap",
+        "./skills/sales-sponsorleads",
         "./skills/sales-substack",
         "./skills/sales-transactional-email"
       ],

@@ -91,6 +91,16 @@ Omnisend platform help — email campaigns, SMS marketing, web push notification
 Paved platform help — newsletter sponsorship marketplace, programmatic Ad Network, Booker direct-deal management, Radar lead enrichment, ESP monetization integrations. Use when can't find newsletter sponsors, newsletter ad revenue is too low, sponsors aren't renewing, unsure how to price newsletter ad placements, need to set up programmatic newsletter ads, or want to connect your ESP to a sponsorship marketplace. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or email marketing campaigns (use /sales-email-marketing).
 
 
+## /sales-sponsorgap
+
+SponsorGap platform help — newsletter sponsorship intelligence with 38K+ brand database, GPT-powered sponsor matching, verified decision-maker contacts, competitor monitoring, spend trends, and API. Use when you can't find brands that sponsor newsletters in your niche, need verified email contacts for sponsor decision-makers, want to monitor which brands are sponsoring competitor newsletters, unsure how to price your newsletter sponsorships, need sponsor spend trend data to time your outreach, or want to build a sponsor prospecting pipeline with outreach tracking. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
+
+
+## /sales-sponsorleads
+
+SponsorLeads platform help — curated Airtable database of companies actively sponsoring newsletters, with decision-maker emails and LinkedIn profiles, weekly new leads, filtering and export. Use when you need a list of companies that sponsor newsletters, want decision-maker contacts for sponsor outreach, trying to figure out which brands are spending on newsletter ads, unsure whether SponsorLeads is worth $97/mo vs free alternatives like SponsorGap or Paved, or need to export sponsor leads into your outreach tool. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
+
+
 ## /sales-reletter
 
 Reletter platform help — newsletter search engine indexing 7M+ publications with subscriber data, creator contacts, engagement metrics, keyword monitoring, Python SDK, CLI, MCP server, and REST API. Use when you need to find newsletters to sponsor but don't know where to start, want contact info for newsletter creators for PR or partnerships, need to monitor when your brand gets mentioned in newsletters, looking for newsletters in a specific niche with audience size data, want to build a target list of newsletters for sponsorship outreach, or need to search newsletters programmatically via API or MCP. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).

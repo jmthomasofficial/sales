@@ -88,6 +88,8 @@ Ask the user:
 **Finding sponsors**:
 - Direct outreach to brands your audience uses
 - Sponsorship marketplaces: Paved (3,000+ publishers, Marketplace + Ad Network), Swapstack, Letterhead
+- Sponsor intelligence: SponsorGap (38K+ brand database with verified contacts, spend trends, competitor monitoring — `/sales-sponsorgap`)
+- Sponsor lead lists: SponsorLeads (curated Airtable database of 4,318+ companies actively sponsoring newsletters with decision-maker contacts — `/sales-sponsorleads`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
 
@@ -243,6 +245,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 - `/sales-sparkloop` — SparkLoop platform help (referral programs, paid recommendations, partner programs, cross-promotion)
 - `/sales-paved` — Paved platform help (newsletter sponsorship marketplace, Ad Network, Booker, Radar)
+- `/sales-sponsorgap` — SponsorGap sponsor intelligence (38K+ brands, verified contacts, competitor monitoring, spend trends, API)
+- `/sales-sponsorleads` — SponsorLeads sponsor lead lists (4,318+ companies, decision-maker contacts, Airtable database)
 - `/sales-reletter` — Reletter platform help (newsletter search engine, 7M+ publications, subscriber data, creator contacts, API)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
