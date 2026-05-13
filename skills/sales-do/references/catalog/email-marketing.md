@@ -96,6 +96,11 @@ Paved platform help — newsletter sponsorship marketplace, programmatic Ad Netw
 SponsorGap platform help — newsletter sponsorship intelligence with 38K+ brand database, GPT-powered sponsor matching, verified decision-maker contacts, competitor monitoring, spend trends, and API. Use when you can't find brands that sponsor newsletters in your niche, need verified email contacts for sponsor decision-makers, want to monitor which brands are sponsoring competitor newsletters, unsure how to price your newsletter sponsorships, need sponsor spend trend data to time your outreach, or want to build a sponsor prospecting pipeline with outreach tracking. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
 
 
+## /sales-sponsy
+
+Sponsy platform help — newsletter sponsorship operations with ad inventory calendar, sponsor CRM, advertiser portals, automated reporting, and workflow automation. Use when managing newsletter sponsorships in spreadsheets is unsustainable, sponsor asset collection is chaotic and manual, ad performance reports take too long to generate, you need a visual calendar of which ad slots are booked vs available, sponsors aren't renewing because they don't see results, or Zapier triggers for Sponsy slots aren't firing. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or finding new sponsors to pitch (use /sales-sponsorgap or /sales-paved).
+
+
 ## /sales-sponsorleads
 
 SponsorLeads platform help — curated Airtable database of companies actively sponsoring newsletters, with decision-maker emails and LinkedIn profiles, weekly new leads, filtering and export. Use when you need a list of companies that sponsor newsletters, want decision-maker contacts for sponsor outreach, trying to figure out which brands are spending on newsletter ads, unsure whether SponsorLeads is worth $97/mo vs free alternatives like SponsorGap or Paved, or need to export sponsor leads into your outreach tool. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
