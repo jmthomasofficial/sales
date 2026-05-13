@@ -87,7 +87,7 @@ Ask the user:
 
 **Finding sponsors**:
 - Direct outreach to brands your audience uses
-- Sponsorship marketplaces: Paved (3,000+ publishers, Marketplace + Ad Network), Swapstack, Letterhead
+- Sponsorship marketplaces: Paved (3,000+ publishers, Marketplace + Ad Network), OhMyNewst (400+ newsletters, Spain & LATAM — `/sales-ohmynewst`), Swapstack, Letterhead
 - Sponsorship operations: Sponsy (ad inventory calendar, sponsor CRM, customer portals, automated reporting — `/sales-sponsy`)
 - Sponsor intelligence: SponsorGap (38K+ brand database with verified contacts, spend trends, competitor monitoring — `/sales-sponsorgap`)
 - Sponsor lead lists: SponsorLeads (curated Airtable database of 4,318+ companies actively sponsoring newsletters with decision-maker contacts — `/sales-sponsorleads`)
@@ -245,6 +245,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related skills
 
 - `/sales-sponsy` — Sponsy platform help (sponsorship operations — ad inventory, sponsor CRM, customer portals, reporting)
+- `/sales-ohmynewst` — OhMyNewst platform help (newsletter sponsorship marketplace for Spain & LATAM, 400+ newsletters)
 - `/sales-sparkloop` — SparkLoop platform help (referral programs, paid recommendations, partner programs, cross-promotion)
 - `/sales-paved` — Paved platform help (newsletter sponsorship marketplace, Ad Network, Booker, Radar)
 - `/sales-sponsorgap` — SponsorGap sponsor intelligence (38K+ brands, verified contacts, competitor monitoring, spend trends, API)

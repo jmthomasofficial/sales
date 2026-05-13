@@ -86,6 +86,11 @@ Newsletter monetization — paid subscriptions, sponsorships, ad sales, paid rec
 Omnisend platform help — email campaigns, SMS marketing, web push notifications, marketing automation workflows, popups/forms, segmentation, product recommendations, reporting, Shopify/WooCommerce/BigCommerce integrations, API. Use when Omnisend emails aren't reaching inboxes, automation workflows aren't triggering, SMS campaigns aren't delivering, popups aren't converting, ecommerce integration isn't syncing orders, or Omnisend API calls are failing. Do NOT use for cross-platform email marketing strategy (use /sales-email-marketing), cross-platform SMS strategy (use /sales-sms-marketing), cross-platform deliverability (use /sales-deliverability), cross-platform push strategy (use /sales-push-notification), or connecting tools (use /sales-integration).
 
 
+## /sales-ohmynewst
+
+OhMyNewst platform help — newsletter sponsorship marketplace for Spain and Latin America with 400+ newsletters across 50+ categories, centralized campaign management, and unified payments. Use when you need sponsors for a Spanish-language newsletter, want to advertise in newsletters targeting Spanish or LATAM audiences, existing US-centric marketplaces like Paved don't have newsletters in your market, need a marketplace with zero platform fee for advertisers, or want to manage multiple newsletter sponsorships from one dashboard. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or finding sponsors via intelligence databases (use /sales-sponsorgap).
+
+
 ## /sales-paved
 
 Paved platform help — newsletter sponsorship marketplace, programmatic Ad Network, Booker direct-deal management, Radar lead enrichment, ESP monetization integrations. Use when can't find newsletter sponsors, newsletter ad revenue is too low, sponsors aren't renewing, unsure how to price newsletter ad placements, need to set up programmatic newsletter ads, or want to connect your ESP to a sponsorship marketplace. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or email marketing campaigns (use /sales-email-marketing).
