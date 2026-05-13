@@ -88,6 +88,7 @@ Ask the user:
 **Finding sponsors**:
 - Direct outreach to brands your audience uses
 - Sponsorship marketplaces: Paved (3,000+ publishers, Marketplace + Ad Network), OhMyNewst (400+ newsletters, Spain & LATAM — `/sales-ohmynewst`), Swapstack, Letterhead
+- Contextual ad networks: BuySellAds (200+ publishers, managed sales, Carbon Ads for dev/design — `/sales-buysellads`)
 - Sponsorship operations: Sponsy (ad inventory calendar, sponsor CRM, customer portals, automated reporting — `/sales-sponsy`)
 - Sponsor intelligence: SponsorGap (38K+ brand database with verified contacts, spend trends, competitor monitoring — `/sales-sponsorgap`)
 - Sponsor lead lists: SponsorLeads (curated Airtable database of 4,318+ companies actively sponsoring newsletters with decision-maker contacts — `/sales-sponsorleads`)
@@ -113,77 +114,9 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-### In Kit
-- **Paid newsletters**: Commerce feature — create a subscription product, gate sequences/content behind purchase
-- **Paid recommendations**: Creator Recommendations network — set a budget per subscriber, appears on confirmation pages
-- **Free recommendations**: Cross-promote with aligned creators at no cost
-- **Newsletter referral system** (Pro plan): Reward subscribers who refer friends
-- **Subscriber segments**: Create "paid" vs "free" segments to gate content in broadcasts
-- **Pricing**: 0.6% Kit transaction fee + Stripe fees on paid subscriptions
-- **Setup**: Earn → Products → New subscription product → connect Stripe → create gated content
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, and BuySellAds.
 
-### In Substack
-- **Paid subscriptions**: Built-in paywall with free/paid post toggle
-- **Pricing**: 10% Substack fee + Stripe fees
-- **Strengths**: Built-in discovery network, simple setup, social features
-- **Limitations**: Limited design control, no automation, 10% fee is high at scale
-
-### In Beehiiv
-- **Paid subscriptions**: Premium tiers with paywall toggle per post. 0% beehiiv take rate — only Stripe fees (~2.9% + $0.30). Requires Scale plan ($43/mo).
-- **Ad Network**: Beehiiv's native ad network matches sponsors to your newsletter automatically. You approve/reject each ad. Revenue depends on list size, niche, and engagement. Requires Scale plan.
-- **Boosts**: Earn $1–$3 per subscriber from other newsletters promoting yours (and vice versa). Like Kit's paid recommendations but beehiiv-native. Requires Scale plan.
-- **Referral program**: Built-in milestone-based system (like Morning Brew's). Subscribers share a referral link, earn rewards at milestone tiers. Requires Scale plan.
-- **Sponsorship storefront**: Self-serve sponsor booking page for direct deals. Requires Max plan ($96/mo).
-- **Digital products**: Sell digital downloads directly. Requires Scale plan.
-- **Pricing advantage**: 0% platform fee (vs Substack's 10%, Kit's 0.6%). At scale, this saves thousands.
-- **Setup**: Settings > Payments > Connect Stripe > Configure premium tiers > Toggle paywall in posts
-
-### In Ghost
-- **Paid memberships**: Built-in Stripe integration, tiered access (free/paid/premium), 0% Ghost fee
-- **Pricing**: Self-hosted = free (+ hosting + Mailgun costs), Ghost(Pro) from $15/mo but paid subs require Publisher plan ($29/mo)
-- **Strengths**: Full website + newsletter in one, no transaction fees, complete data ownership, native email delivery on Ghost(Pro)
-- **Limitations**: Mailgun-only for self-hosted email, no digest newsletters (one email per post), Starter plan can't accept payments
-
-### In Paved
-- **Marketplace**: List your newsletter for curated sponsor bookings — Paved handles invoices, contracts, and payouts. Requires 5,000+ subscribers and ESP integration for verified badge.
-- **Ad Network**: Insert a code snippet in your ESP template for automated CPC-based ads (~$1.45 avg per click). Lower effort, lower CPM than direct Marketplace placements.
-- **Booker**: Manage your own direct sponsor relationships through Paved — they handle billing and insertion orders while you keep control of sponsor selection.
-- **Radar**: Lead enrichment to identify potential sponsors and do outbound sponsor outreach with data-backed targeting.
-- **Pricing**: 30% commission on Marketplace sponsorships. CPM typically $15–$100 depending on niche (B2B/finance at top, general interest at bottom).
-- **ESP integrations**: ActiveCampaign, AWeber, Beehiiv, Brevo, Campaign Monitor, Constant Contact, ConvertKit, EmailOctopus, GetResponse, Mailchimp, MailJet, MailerLite, Zoho.
-- **Best strategy**: Use both Marketplace (premium placements, 1-2 per issue) and Ad Network (fill remaining inventory) to maximize revenue.
-
-### In Buttondown
-- **Paid subscriptions**: Stripe integration with paywall toggle per email. Requires Paid Subscriptions add-on ($9/mo). No Buttondown transaction fee — only Stripe's ~2.9% + $0.30.
-- **Pricing models**: Fixed price, pay-what-you-want, or free tier + paid tier. Gift subscriptions supported.
-- **Base pricing**: Free (100 subs), Basic $9/mo (1K), Standard $29/mo (5K), Professional $79/mo (10K). Add-ons cost extra.
-- **Sponsorships**: No built-in ad network or sponsor marketplace. Use Paved or direct outreach. Buttondown's hosted archives support custom HTML blocks for sponsor placements.
-- **Strengths**: 0% platform fee (vs Substack's 10%), native Markdown editor, excellent REST API (all plans), privacy-first analytics, free concierge migration.
-- **Limitations**: No discovery network (unlike Substack or Beehiiv Boosts), no built-in referral program, most features are paid add-ons ($9-$79/mo each), smaller ecosystem.
-- **Best for**: Developers, privacy-conscious creators, writers who want Markdown, anyone who wants minimal fees on paid subscriptions.
-
-### In MailerLite
-- **Paid newsletter subscriptions**: Built-in Stripe integration for recurring payments. Gate content to paid subscribers vs free. Manage subscriber tiers directly in MailerLite.
-- **Pricing**: No MailerLite transaction fee (just Stripe ~2.9% + $0.30). 1 paid subscription product on Free, 3 on Growing Business ($10/mo), unlimited on Advanced ($20/mo).
-- **Sponsorships**: Use content blocks and templates for consistent sponsor placement. MailerLite is listed as a supported ESP on Paved (Ad Network + Marketplace).
-- **Strengths**: Cheapest option for paid newsletters — no platform fee on subscriptions, just Stripe. Landing pages included for subscriber growth. Simple automation for welcome/onboarding.
-- **Limitations**: No built-in referral system (use SparkLoop). No discovery network (unlike Substack or Beehiiv). Basic automation compared to Kit or Beehiiv. No built-in ad network or boost marketplace.
-- **Setup**: Account > Billing > Stripe integration > Create subscription product > Set price > Create gated content with subscriber groups
-
-### In SparkLoop
-- **Paid recommendations**: Earn $2–$7+ per confirmed subscriber by recommending other newsletters. Post-opt-in placement and in-email widgets. SparkLoop takes 20% commission + 3.5% fees.
-- **Free recommendations**: Unpaid cross-promotion with matched newsletters — no cost, drives mutual growth.
-- **Referral program** ($2K/year add-on): Subscriber reward system — readers share a referral link and earn rewards at milestones. Automated digital and physical reward fulfillment. Free for Kit Creator Pro users.
-- **Partner program** ($2K/month min): Get other newsletters to recommend yours. Set engagement criteria so you only pay for engaged subscribers.
-- **Upscribe widget**: Post-opt-in recommendation widget with auto-pilot mode. Full API for custom implementations.
-- **Integrations**: Works with 25+ ESPs (Kit, Mailchimp, ActiveCampaign, HubSpot, Klaviyo, MailerLite, Brevo, etc.). Does NOT work with Ghost, Substack, or Flodesk.
-- **Best for**: Newsletter operators on any supported ESP who want to monetize via recommendations and/or grow via referral programs. Strongest option for cross-ESP recommendation networks.
-
-### In Mailchimp
-- **No native paid newsletter**: Use Stripe + Zapier to manage paid subscribers via tags/groups
-- **Sponsorships**: Use content blocks and templates for consistent sponsor placement
-- **Strengths**: Strong email design tools, good for ad-supported newsletters
-- **Limitations**: Not built for paid subscriptions — requires workarounds
+Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
 ## Step 4 — Actionable guidance
 
@@ -258,6 +191,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-whosponsorsstuff` — Who Sponsors Stuff sponsor intelligence (8,000+ sponsors, ad creative screenshots, decision-maker contacts, email alerts)
 - `/sales-openrates` — Open Rates sponsor prospecting database (10,000+ active sponsors, decision-maker contacts, niche filtering)
 - `/sales-hecto` — Hecto newsletter advertising marketplace (self-serve, transparent pricing, direct creator messaging)
+- `/sales-buysellads` — BuySellAds contextual advertising marketplace (managed ad sales, Carbon Ads, Ad Serving API, newsletter integration)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
 - `/sales-digital-products` — Selling digital products (ebooks, courses, templates)
