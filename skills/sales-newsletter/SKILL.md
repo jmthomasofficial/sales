@@ -251,6 +251,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-sponsorgap` — SponsorGap sponsor intelligence (38K+ brands, verified contacts, competitor monitoring, spend trends, API)
 - `/sales-sponsorleads` — SponsorLeads sponsor lead lists (4,318+ companies, decision-maker contacts, Airtable database)
 - `/sales-reletter` — Reletter platform help (newsletter search engine, 7M+ publications, subscriber data, creator contacts, API)
+- `/sales-passionfroot` — Passionfroot platform help (AI-powered creator marketing for B2B, Zest AI agent, storefronts, FrootWallet payments)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
 - `/sales-digital-products` — Selling digital products (ebooks, courses, templates)

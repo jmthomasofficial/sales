@@ -83,6 +83,7 @@ If the request maps to a platform-specific skill, route:
 - GRIN setup, config, or features → `/sales-grin`
 - PlutoBa vetting, PlutoBa Score, brand safety, rate benchmarks → `/sales-plutoba`
 - FansRevenue setup, creator monetization, or brand partnerships → `/sales-fansrevenue`
+- Passionfroot setup, Zest AI agent, creator storefronts, FrootWallet → `/sales-passionfroot`
 - Affiliate program design (not influencer-specific) → `/sales-affiliate-program`
 - UGC galleries / shoppable content → `/sales-tagshop`
 - Ad campaign strategy → `/sales-retargeting` or `/sales-b2b-advertising`
@@ -166,6 +167,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-tagshop` — UGC video ads and shoppable galleries for ecommerce
 - `/sales-affiliate-program` — Affiliate and referral program design (strategy, not platform-specific)
 - `/sales-fansrevenue` — FansRevenue platform help — creator monetization through affiliate brand promotion, CrakRevenue network
+- `/sales-passionfroot` — Passionfroot platform help — AI-powered B2B creator marketing, Zest AI agent, storefronts, FrootWallet, cross-platform analytics
 - `/sales-plutoba` — PlutoBa platform help — AI influencer vetting, fake follower detection, brand safety scoring, rate benchmarks
 - `/sales-zoomd` — Zoomd platform help — mobile UA with integrated CGC creator content production
 - `/sales-retargeting` — Retargeting campaign audiences from influencer content
