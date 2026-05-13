@@ -730,6 +730,7 @@ Router recommends a 4-skill sequence:
 | `/sales-whosponsorsstuff` | Who Sponsors Stuff — newsletter sponsor intelligence, 8,000+ sponsors across 500+ newsletters, ad creative screenshots, decision-maker contacts, email alerts |
 | `/sales-openrates` | Open Rates — newsletter sponsor prospecting database, 10,000+ active sponsors, decision-maker contacts, niche filtering |
 | `/sales-hecto` | Hecto — self-serve newsletter advertising marketplace, transparent pricing, direct creator messaging, inventory management |
+| `/sales-megahit` | Megahit — B2B newsletter subscriber enrichment, LinkedIn data (job titles, employers, profiles), sponsor decision-maker identification, ESP integrations |
 | `/sales-buysellads` | BuySellAds — contextual advertising marketplace for websites, newsletters, and podcasts, Ad Serving API, Advertiser API, Carbon Ads, Zapier |
 | `/sales-ohmynewst` | OhMyNewst — newsletter sponsorship marketplace for Spain & LATAM, 400+ newsletters, 50+ categories, zero advertiser fee |
 | `/sales-substack` | Substack — newsletter publishing, paid subscriptions, Notes, discovery network, custom domains, podcast, migration |

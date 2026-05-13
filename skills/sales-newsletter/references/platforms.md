@@ -13,6 +13,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [MailerLite](#in-mailerlite)
 - [SparkLoop](#in-sparkloop)
 - [Mailchimp](#in-mailchimp)
+- [Megahit](#in-megahit)
 - [BuySellAds](#in-buysellads)
 
 ---
@@ -88,6 +89,17 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Sponsorships**: Use content blocks and templates for consistent sponsor placement
 - **Strengths**: Strong email design tools, good for ad-supported newsletters
 - **Limitations**: Not built for paid subscriptions — requires workarounds
+
+## In Megahit
+- **Subscriber enrichment**: Enriches newsletter subscriber emails with LinkedIn data — job titles, employers, LinkedIn profiles. Identifies sponsorship decision-makers already in your audience.
+- **Inside-out sponsor discovery**: Unlike SponsorGap or Who Sponsors Stuff (which search external databases), Megahit finds potential sponsors *within* your existing subscriber list. Warm leads with higher reply rates.
+- **Auto-enrichment**: New subscribers are automatically enriched upon signup after initial configuration.
+- **ESP integrations**: Beehiiv, Kit, Campaign Monitor, EmailOctopus, Ghost, HubSpot, Mailchimp, SendGrid, Substack.
+- **Privacy**: Runs on customer-controlled servers — Megahit never stores or accesses your email list.
+- **Pricing**: $600 one-time fee. No subscription, no free plan, no trial. Book a demo first.
+- **Limitations**: No API, no webhooks, no Zapier/Make. UI-only. Gmail-heavy lists will have lower match rates than work-email lists. Solo founder product.
+- **Best for**: B2B newsletter publishers with 5,000+ subscribers who want to monetize by finding warm sponsor leads in their own audience before doing cold outreach.
+- **Platform skill**: `/sales-megahit` for enrichment workflows, ESP setup, and comparison with sponsor intelligence tools.
 
 ## In BuySellAds
 - **Ad network**: Contextual advertising marketplace connecting advertisers with publishers across websites, newsletters, and podcasts. 200+ publishers in the network.
