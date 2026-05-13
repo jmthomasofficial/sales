@@ -732,6 +732,7 @@ Router recommends a 4-skill sequence:
 | `/sales-hecto` | Hecto — self-serve newsletter advertising marketplace, transparent pricing, direct creator messaging, inventory management |
 | `/sales-megahit` | Megahit — B2B newsletter subscriber enrichment, LinkedIn data (job titles, employers, profiles), sponsor decision-maker identification, ESP integrations |
 | `/sales-buysellads` | BuySellAds — contextual advertising marketplace for websites, newsletters, and podcasts, Ad Serving API, Advertiser API, Carbon Ads, Zapier |
+| `/sales-socialpresence` | Social Presence — AI-powered newsletter advertising marketplace, discovery dashboard, Ad Library competitor monitoring, managed sales, publisher storefronts |
 | `/sales-ohmynewst` | OhMyNewst — newsletter sponsorship marketplace for Spain & LATAM, 400+ newsletters, 50+ categories, zero advertiser fee |
 | `/sales-substack` | Substack — newsletter publishing, paid subscriptions, Notes, discovery network, custom domains, podcast, migration |
 | `/sales-listmonk` | Listmonk — open-source self-hosted newsletter, mailing list manager, transactional email, multi-SMTP, REST API |

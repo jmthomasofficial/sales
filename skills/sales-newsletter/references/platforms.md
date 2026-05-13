@@ -113,3 +113,14 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No guaranteed fill rate, 25% commission is higher than some alternatives, API key requires contacting account manager, advertiser pricing not transparent.
 - **Best for**: Developer/design/crypto publishers with established traffic who want managed ad sales and premium brand partnerships. Not ideal for small newsletters (<10K subscribers) due to low fill rates.
 - **Platform skill**: `/sales-buysellads` for API integration, troubleshooting, and platform-specific help.
+
+## In Social Presence
+- **AI-powered marketplace**: Newsletter advertising marketplace at socialpresence.io connecting advertisers with publishers through AI-powered discovery. 5,000+ publishers claimed, 300M+ subscribers.
+- **Discovery Dashboard**: 26-point filtering by talking points, audience demographics, and firmographics. AI-matched publisher recommendations for advertisers.
+- **Ad Library**: Competitor campaign monitoring — live feed of which brands are sponsoring which newsletters. Useful for positioning and targeting strategy.
+- **Ad formats**: Dedicated email (full issue sponsorship), Main Sponsor (prominent placement), Secondary Sponsor (native integration).
+- **Managed sales**: Each publisher gets a dedicated category expert who handles advertiser outreach and sales admin.
+- **Pricing**: Commission-only — no subscription fees for publishers. Exact commission percentage not publicly disclosed. Advertiser pricing not transparent.
+- **Limitations**: No API, no webhooks, no Zapier/Make. UI-only. No G2/Capterra reviews for independent validation.
+- **Best for**: Advertisers wanting AI-powered newsletter discovery across a large publisher network. Publishers who want managed sales support rather than self-serve listing.
+- **Platform skill**: `/sales-socialpresence` for storefront setup, campaign management, and platform-specific help.

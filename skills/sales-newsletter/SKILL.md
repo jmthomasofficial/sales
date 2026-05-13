@@ -95,6 +95,7 @@ Ask the user:
 - Sponsor intelligence with ad creative: Who Sponsors Stuff (8,000+ sponsors across 500+ newsletters, ad screenshots, decision-maker contacts — `/sales-whosponsorsstuff`)
 - Sponsor prospecting database: Open Rates (10,000+ active sponsors with decision-maker contacts, niche filtering — `/sales-openrates`)
 - Self-serve marketplace: Hecto (transparent pricing, direct creator messaging, indie-focused — `/sales-hecto`)
+- AI-powered marketplace: Social Presence (26-point discovery, Ad Library competitor monitoring, managed sales — `/sales-socialpresence`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
@@ -115,7 +116,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, and BuySellAds.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, and Social Presence.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -194,6 +195,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-openrates` — Open Rates sponsor prospecting database (10,000+ active sponsors, decision-maker contacts, niche filtering)
 - `/sales-hecto` — Hecto newsletter advertising marketplace (self-serve, transparent pricing, direct creator messaging)
 - `/sales-buysellads` — BuySellAds contextual advertising marketplace (managed ad sales, Carbon Ads, Ad Serving API, newsletter integration)
+- `/sales-socialpresence` — Social Presence AI-powered newsletter advertising marketplace (discovery dashboard, Ad Library, managed sales, publisher storefronts)
 - `/sales-megahit` — Megahit subscriber enrichment (LinkedIn data enrichment to find sponsors in your subscriber list)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
