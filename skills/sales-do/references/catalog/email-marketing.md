@@ -101,6 +101,11 @@ Paved platform help — newsletter sponsorship marketplace, programmatic Ad Netw
 SponsorGap platform help — newsletter sponsorship intelligence with 38K+ brand database, GPT-powered sponsor matching, verified decision-maker contacts, competitor monitoring, spend trends, and API. Use when you can't find brands that sponsor newsletters in your niche, need verified email contacts for sponsor decision-makers, want to monitor which brands are sponsoring competitor newsletters, unsure how to price your newsletter sponsorships, need sponsor spend trend data to time your outreach, or want to build a sponsor prospecting pipeline with outreach tracking. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
 
 
+## /sales-whosponsorsstuff
+
+Who Sponsors Stuff platform help — newsletter sponsor intelligence database tracking 500+ newsletters and 8,000+ sponsors with decision-maker contacts, ad creative screenshots, CSV exports, and email alerts. Use when you need to find brands actively sponsoring newsletters in your niche, want to see what ads sponsors are running in competitor newsletters, need verified decision-maker contacts for sponsor outreach, trying to decide between Who Sponsors Stuff Sales Pro and alternatives like SponsorGap or SponsorLeads, or want daily alerts when new sponsors enter the market. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
+
+
 ## /sales-sponsy
 
 Sponsy platform help — newsletter sponsorship operations with ad inventory calendar, sponsor CRM, advertiser portals, automated reporting, and workflow automation. Use when managing newsletter sponsorships in spreadsheets is unsustainable, sponsor asset collection is chaotic and manual, ad performance reports take too long to generate, you need a visual calendar of which ad slots are booked vs available, sponsors aren't renewing because they don't see results, or Zapier triggers for Sponsy slots aren't firing. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or finding new sponsors to pitch (use /sales-sponsorgap or /sales-paved).

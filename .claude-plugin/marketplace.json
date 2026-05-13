@@ -152,6 +152,7 @@
         "./skills/sales-sponsorleads",
         "./skills/sales-sponsy",
         "./skills/sales-substack",
+        "./skills/sales-whosponsorsstuff",
         "./skills/sales-transactional-email"
       ],
       "strict": false

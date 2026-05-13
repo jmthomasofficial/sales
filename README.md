@@ -727,6 +727,7 @@ Router recommends a 4-skill sequence:
 | `/sales-sponsorgap` | SponsorGap — newsletter sponsorship intelligence, 38K+ brand database, verified contacts, competitor monitoring, spend trends, API |
 | `/sales-sponsorleads` | SponsorLeads — curated Airtable database of newsletter sponsors, 4,318+ companies, decision-maker contacts, weekly new leads |
 | `/sales-sponsy` | Sponsy — newsletter sponsorship operations, ad inventory calendar, sponsor CRM, customer portals, automated reporting, Zapier |
+| `/sales-whosponsorsstuff` | Who Sponsors Stuff — newsletter sponsor intelligence, 8,000+ sponsors across 500+ newsletters, ad creative screenshots, decision-maker contacts, email alerts |
 | `/sales-ohmynewst` | OhMyNewst — newsletter sponsorship marketplace for Spain & LATAM, 400+ newsletters, 50+ categories, zero advertiser fee |
 | `/sales-substack` | Substack — newsletter publishing, paid subscriptions, Notes, discovery network, custom domains, podcast, migration |
 | `/sales-listmonk` | Listmonk — open-source self-hosted newsletter, mailing list manager, transactional email, multi-SMTP, REST API |
