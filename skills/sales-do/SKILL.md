@@ -38,6 +38,18 @@ Use multiple-choice where possible. Ask in batches of 2-4. Keep asking until you
 
 If the user explicitly lists multiple skills or stages, acknowledge the sequence and only ask for missing details — don't re-gather what they already said.
 
+### When the request involves multiple platforms with a repeated workflow
+
+Detect this pattern when the user wants to repeat a workflow across N platforms (e.g., "create a PRD for each note-taker", "set up integrations for these 5 CRMs", "research all newsletter sponsorship tools").
+
+1. **Identify the research skill per platform** — each platform has its own `/sales-{platform}` skill that provides API docs, gotchas, and integration context
+2. **Identify the action skill** that consumes the research output (e.g., `/pm:prd-new`, a plan template, or a custom skill)
+3. **Check installed vs uninstalled** from Step 1
+4. **Output a batch install command** for all uninstalled skills (see "Batch install consolidation" in Step 3)
+5. **Generate one do-file per platform** using the research-then-action template (see Step 3)
+
+File naming: `do-add-{platform}.md` (e.g., `do-add-fathom.md`, `do-add-meetgeek.md`)
+
 ### Route to a strategy skill first
 
 Strategy skills cover problem domains across every tool. **Check these before the platform catalog.** If the user's objective matches a domain, route to the strategy skill — it will route further to a platform if needed.
@@ -102,6 +114,17 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-seo` | SEO strategy — tool selection, keyword research, technical audits, link building, local SEO, schema, WordPress plugin selection, AI visibility |
 
 If a strategy skill matches, route directly: "Run: `/sales-{strategy-skill} {user's question with full context}`"
+
+#### Look-ahead installs for strategy skills
+
+Strategy skills often reference platform skills the user will need next. Before handing off to a strategy skill, **look ahead**:
+
+1. Read the strategy skill's SKILL.md (from GitHub — see Step 2.5 for how)
+2. Scan its "Related skills" section for platform skills it references
+3. Check which of those are installed (from Step 1)
+4. If the user's request implies they'll need multiple platform skills (e.g., "integrate all note-taker providers"), include a batch install command for the strategy skill AND the platform skills BEFORE the hand-off
+
+This avoids a restart loop where the user installs the strategy skill, restarts, runs it, discovers platform skills needed, installs those, and restarts again. When unsure which platforms the user will need, install the ones the strategy skill lists as most common or that match the user's context.
 
 ### Route to platform catalog
 
@@ -212,6 +235,24 @@ with zero history should fully understand the situation.>
 - **Context** must be self-contained. For sequences, reference other files by name.
 - **Run** contains the exact slash command.
 
+#### Research-then-action chains
+
+When a do-file chains a research skill (e.g., `/sales-fathom`) into an action skill (e.g., `/pm:prd-new`), the Run section contains both commands in sequence:
+
+```
+## Run
+
+First, use the platform skill to gather API details, auth, webhooks, and gotchas:
+
+    /sales-fathom <research prompt — e.g., "Show me the full API surface: endpoints, auth methods, webhook payload schema, rate limits, and SDK options. I need this to write a PRD for a Fathom transcript integration.">
+
+Then, with the platform context loaded in the conversation, create the artifact:
+
+    /pm:prd-new <action prompt — e.g., "Write a PRD for a Fathom meeting transcript integration that pulls transcripts into our data warehouse via webhooks, with HMAC verification and a polling reconciliation fallback.">
+```
+
+The Context section must explain both steps so a reader with zero history understands why two commands exist and that the second depends on the first.
+
 After writing files, tell the user what was created and what to do next.
 
 ### Install hints
@@ -219,6 +260,14 @@ After writing files, tell the user what was created and what to do next.
 Check the installed skills list from Step 1. Only show install commands for skills NOT already installed. Install commands come from `references/skill-sources.md`. Always remind: "After installing, quit Claude Code and reopen it for the skill to load."
 
 To browse all available skills: "Run `/sales-third-party`".
+
+#### Batch install consolidation
+
+When generating multiple do-files that need skills from the **same repo**, output a single consolidated install command before the individual files:
+
+    npx skills add sales-skills/sales --skill sales-fathom --skill sales-meetgeek --skill sales-fireflies -a claude-code
+
+Individual do-files still include their own Install section (for standalone use), but the consolidated command up front lets the user install everything in one shot and restart once. When skills span multiple repos, output one command per repo.
 
 ## Related skills
 - `/sales-third-party` — Browse and install skills from all repos
