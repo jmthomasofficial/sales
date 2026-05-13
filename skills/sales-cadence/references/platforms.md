@@ -340,3 +340,13 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - **Champion re-engagement cadences**: Pair champion tracking (job change alerts) with Scribe to quickly write warm re-engagement emails. Since you have prior relationship context, Scribe output is more accurate for these touches
 - **Best for**: Teams that need AI assistance writing personalized first touches at scale, used alongside a dedicated sequence tool (Salesloft, Outreach, Smartlead, etc.). Not a replacement for a cadence platform
 - **Platform skill**: `/sales-leadiq`
+
+## In Swan
+
+- **AI-built sequences**: Swan builds LinkedIn + email outreach sequences from natural language prompts. Describe your target audience and messaging intent — Swan drafts personalized messages and executes multi-channel cadences autonomously.
+- **Owly agent (LinkedIn intent outbound)**: Detects LinkedIn engagement signals → enriches profiles → researches context → drafts personalized connection requests and messages → sends automatically.
+- **Multi-channel execution**: Swan handles both LinkedIn connection requests/messages and email sequences within the same workflow. No need for separate sequence tools.
+- **Credit cost**: Each outreach action (message send, connection request) costs 1 credit. A 5-touch sequence to 100 prospects = ~500 credits.
+- **Limitations**: Not a dedicated cold outreach tool — no email warmup, no mailbox rotation, no deliverability monitoring. For high-volume cold email (1,000+/day), use Smartlead or Lemlist. Swan is best for personalized, lower-volume sequences tied to intent signals.
+- **Best for**: Teams wanting outreach triggered by intent signals (website visits, LinkedIn engagement) with AI-personalized messaging. Not for bulk cold outreach.
+- **Platform skill**: `/sales-swan`

@@ -116,6 +116,16 @@ Megahit platform help — B2B newsletter subscriber enrichment with LinkedIn dat
 Social Presence platform help — AI-powered newsletter advertising marketplace connecting advertisers with publishers via discovery dashboard, ad library, campaign management, and publisher storefronts. Use when you want to list your newsletter on Social Presence to attract sponsors, need help setting up your publisher storefront with ad inventory, want to find and sponsor newsletters as an advertiser, trying to monitor competitor newsletter ad campaigns, or wondering how Social Presence compares to Paved or Hecto for newsletter advertising. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence databases (use /sales-sponsorgap or /sales-whosponsorsstuff).
 
 
+## /sales-admailr
+
+Admailr platform help — programmatic email ad server for newsletter publishers with automated ad insertion, campaign management REST API, CPM+CPC revenue model, and ESP integrations. Use when you want to monetize your newsletter with automated display or native ads, Admailr ads aren't rendering correctly in dark mode or across email clients, campaign API calls are returning errors or banners aren't uploading, ad revenue is too low and fill rates are poor, trying to decide between Admailr and alternatives like Paved or Jeeng for programmatic newsletter ads, or need help integrating Admailr ad tags into your ESP template. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
+
+
+## /sales-adlynews
+
+adly.news platform help — two-sided newsletter advertising marketplace connecting publishers with advertisers, featuring verified ESP metrics, in-app negotiation, ad slot management, and Stripe payments. Use when you want to list your newsletter on adly.news to attract sponsors, need help setting up ad slots with pricing and availability, want to browse and buy newsletter ad placements as an advertiser, trying to decide between adly.news and alternatives like Hecto or Paved for newsletter sponsorship, or wondering how to negotiate ad pricing with publishers on adly.news. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence and prospecting databases (use /sales-sponsorgap or /sales-whosponsorsstuff).
+
+
 ## /sales-hecto
 
 Hecto platform help — self-serve newsletter advertising marketplace for buying, selling, and managing ad placements with transparent pricing, direct creator messaging, and date-specific inventory management. Use when you want to list your newsletter on Hecto to attract sponsors, need help setting up ad inventory with pricing and availability dates, want to browse and buy newsletter ad placements as an advertiser, trying to decide between Hecto and alternatives like Paved or SponsorGap for newsletter sponsorship, or wondering how to manage campaigns across multiple newsletters on Hecto. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence and prospecting databases (use /sales-sponsorgap or /sales-whosponsorsstuff).

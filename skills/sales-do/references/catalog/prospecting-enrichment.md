@@ -101,6 +101,11 @@ Retention.com platform help — ecommerce identity resolution that identifies an
 SafetyMails platform help — bulk email verification (up to 2M emails, 19-step algorithm), real-time API validation (JavaScript embed for forms), Email Finder (B2B corporate lookup), list cleaning, spamtrap/disposable/catch-all detection, integrations. Use when your email list has too many bounces, SafetyMails verification results look wrong, the JavaScript embed isn't catching bad emails on your forms, Email Finder isn't returning corporate addresses, or integrations aren't syncing verified results. Do NOT use for general deliverability strategy across tools (use /sales-deliverability), general enrichment strategy (use /sales-enrich), building prospect lists (use /sales-prospect-list), or connecting tools generically (use /sales-integration).
 
 
+## /sales-swan
+
+Swan platform help — AI GTM Engineer that turns natural language prompts into autonomous workflows for lead research, enrichment, qualification, outbound sequences, CRM automation, and pipeline monitoring. Use when your GTM workflows take days to build across Clay, Zapier, and HubSpot, credits are depleting too fast on Swan, website visitor identification isn't qualifying leads correctly, LinkedIn or email sequences built by Swan aren't performing, or you want to automate pipeline health monitoring and deal alerts via Slack. Do NOT use for general enrichment strategy across tools (use /sales-enrich), outbound cadence strategy (use /sales-cadence), or CRM selection (use /sales-crm-selection).
+
+
 ## /sales-seamless
 
 Seamless.AI platform help — Prospector, Buyer Intent, Job Changes, CRM Enrich, Pitch Intelligence, Engagement Hub (email, calling, social), AI Agents, Autopilot, Chrome extension, API. Use when Seamless.AI searches return bad data, contact credits are burning too fast, Buyer Intent isn't surfacing relevant accounts, Pitch Intelligence suggestions feel generic, AI Agents aren't performing as expected, or the Seamless.AI API isn't returning results. Do NOT use for building prospect lists (use /sales-prospect-list), enriching contacts across tools (use /sales-enrich), interpreting buying signals across tools (use /sales-intent), cadence strategy (use /sales-cadence), cross-platform deliverability (use /sales-deliverability), or sales content strategy (use /sales-content).

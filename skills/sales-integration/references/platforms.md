@@ -215,6 +215,16 @@ Platform-specific webhook configurations, API integrations, and native connector
 - **API**: REST API at skrapp.io/api — email finder, email verifier, company info, account and list management. X-Access-Key header auth. API access requires Professional+ plan.
 - **Export**: CSV/XLSX export from any list. Direct CRM sync available for supported platforms.
 
+### Swan integrations
+- **Native CRM**: HubSpot (deepest — creates/updates contacts, companies, deals automatically), Salesforce, Pipedrive, Attio.
+- **Sales engagement**: Salesloft, Outreach — push enriched contacts into sequences.
+- **Data providers**: Apollo, ZoomInfo, 6sense, RB2B — Swan aggregates enrichment from multiple providers via its own layer.
+- **Communication**: LinkedIn (outbound sequences), Email (sequences), Slack (copilot + real-time notifications).
+- **Other**: Gong, Marketo, ActiveCampaign.
+- **API**: REST API at `api.orchestra.inc/v1` — 3 endpoints: research company, research person, exclude company. `x-api-key` header auth.
+- **No webhooks, no Zapier/Make**: All integrations are native. Workflow orchestration happens inside Swan — no middleware needed.
+- **Best for**: Teams that want to connect enrichment, CRM, and outreach in a single autonomous workflow rather than stitching together Zapier/Make automations.
+
 ### OpenWeb Ninja integrations
 - **API-only platform**: OpenWeb Ninja is a developer API stack — no native CRM integrations, no Zapier connector, no webhooks. All integration is via direct REST API calls.
 - **30+ REST APIs**: Each API is a separate product with its own subscription, endpoints, and rate limits. Sales-relevant: Website Contacts Scraper, Email Search, Local Business Data, Social Links Search, Real-Time Web Search, JSearch, Web Unblocker.

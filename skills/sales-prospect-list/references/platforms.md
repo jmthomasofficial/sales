@@ -307,6 +307,15 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Built-in database**: AiSDR provides access to 700M+ contacts — search by title, seniority, industry, company size, and buying signals. No separate prospecting tool needed.
 - **ICP filtering**: Define your Ideal Customer Profile in AiSDR and the AI finds matching prospects automatically. Filters include persona, company attributes, and intent signals.
 - **HubSpot import**: Sync HubSpot lists directly into AiSDR campaigns — no CSV export/import. Bi-directional sync keeps contacts updated.
+
+### Building prospect lists in Swan
+
+- **Lookalike prospecting**: Swan's Doggo agent analyzes closed-won deals to find similar companies by industry, size, and technology stack. Automatically identifies buying committees and enriches contacts.
+- **Website visitor lists**: Gatto agent deanonymizes website visitors, qualifies against ICP, and builds prospect lists from high-intent visitors.
+- **Natural language list building**: Describe your ideal prospect in plain English — Swan finds, researches, qualifies, and enriches matching companies and contacts.
+- **Credit cost**: Each prospect discovered and enriched costs ~3-5 credits (research + qualification + enrichment). 4,000 credits/mo can build ~800-1,300 enriched prospects.
+- **Best for**: Teams wanting autonomous list building tied to intent signals or deal patterns rather than manual database searching. For bulk database access, Apollo or ZoomInfo offer more direct search.
+- **Platform skill**: `/sales-swan`
 - **No CSV import for external lists**: AiSDR is designed to use its own database or CRM imports. For lists built in other tools (Apollo, ZoomInfo, Clay), import into HubSpot first, then sync to AiSDR.
 - **Lead search credits**: 1,200/mo on Explore ($900/mo), 4,500/mo on Grow ($2,500/mo). Credits consumed when adding prospects to campaigns.
 - **AI enrichment**: AiSDR researches each prospect individually — company news, tech stack, job postings, LinkedIn activity — for personalized outreach. This happens automatically as part of campaign execution.

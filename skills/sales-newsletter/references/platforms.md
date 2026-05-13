@@ -15,6 +15,8 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Mailchimp](#in-mailchimp)
 - [Megahit](#in-megahit)
 - [BuySellAds](#in-buysellads)
+- [Admailr](#in-admailr)
+- [adly.news](#in-adlynews)
 
 ---
 
@@ -113,6 +115,29 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No guaranteed fill rate, 25% commission is higher than some alternatives, API key requires contacting account manager, advertiser pricing not transparent.
 - **Best for**: Developer/design/crypto publishers with established traffic who want managed ad sales and premium brand partnerships. Not ideal for small newsletters (<10K subscribers) due to low fill rates.
 - **Platform skill**: `/sales-buysellads` for API integration, troubleshooting, and platform-specific help.
+
+## In adly.news
+- **Two-sided marketplace**: Newsletter advertising marketplace at adly.news connecting publishers with advertisers. Dual discovery — publishers list ad slots, advertisers create campaigns describing their ideal audience.
+- **Verified metrics**: Subscriber count, open rate, and CTR are pulled automatically from ESPs (Beehiiv, Kit) and verified. Sponsors see the same data publishers see.
+- **Bidding & negotiation**: Advertisers can book at listed prices or make offers. Publishers can accept, reject, or counter. Built-in in-app messaging for coordination.
+- **Campaign feature**: Advertisers create campaigns describing target audience and budget. Newsletters browse and apply. Useful for brands that don't know which newsletters exist.
+- **Pricing**: Free to join both sides. Commission on transactions (% not publicly disclosed). Ad prices start at ~$50 for smaller newsletters. No minimum budget for advertisers.
+- **Payments**: Stripe-powered. Funds held until the ad runs. Automated payouts to publishers.
+- **Limitations**: No API, no webhooks, no Zapier/Make. UI-only. Newer/smaller marketplace than Paved or Hecto. Commission rate not transparent.
+- **Best for**: Indie publishers who want verified metrics and negotiation flexibility. Advertisers who want to create campaigns and let newsletters come to them.
+- **Platform skill**: `/sales-adlynews` for listing setup, campaign creation, and platform-specific help.
+
+## In Admailr
+- **Programmatic ad server**: Email-native ad server that automatically inserts display and native ads into newsletters. Patent-pending targeting algorithm matches ads to reader behavior and content context.
+- **Revenue model**: CPM + CPC hybrid — earn from both impressions and clicks. Variable rates per ad depending on advertiser bids and audience quality.
+- **Ad formats**: Display banners (multiple sizes), native ads, sponsored content. Custom ad sizes supported.
+- **No subscriber minimum**: Any newsletter size can join. Best for small-to-mid publishers wanting automated monetization without managing sponsor relationships.
+- **ESP integrations**: ActiveCampaign (native partner app), Mailchimp, Constant Contact, AWeber. Integration via HTML ad tag snippet in your ESP template.
+- **API**: REST API at api.admailr.com with ~15 endpoints for campaign and banner management. API key auth.
+- **Payment**: $100 minimum payout threshold. Monthly on the 20th via PayPal, ACH, or check.
+- **Limitations**: No webhooks, no Zapier/Make. Revenue analytics are UI-only (no reporting API). Fill rates may be low for niche or small audiences — use backfill strategy. Native ads only outside US.
+- **Best for**: Publishers who want hands-off automated ad revenue without managing sponsor relationships. Complements direct sponsorship tools (Paved, Hecto, Sponsy) for unsold inventory.
+- **Platform skill**: `/sales-admailr` for API integration, ESP setup, troubleshooting, and optimization.
 
 ## In Social Presence
 - **AI-powered marketplace**: Newsletter advertising marketplace at socialpresence.io connecting advertisers with publishers through AI-powered discovery. 5,000+ publishers claimed, 300M+ subscribers.

@@ -66,3 +66,12 @@ Detailed per-platform scoring setup — configuration, automation triggers, scor
 - **Threshold actions**: When a contact crosses a score threshold, automations can: send an internal notification to sales, add the contact to a CRM pipeline as a deal, move them to a new list, or trigger a targeted email sequence.
 - **Segment by score**: Create segments based on score ranges (e.g., "Hot leads: score > 80", "Warm: 40-80", "Cold: < 40"). Use these for targeted campaigns and CRM prioritization.
 - **Best practice**: Start with two scoring models — one for engagement (behavioral) and one for fit (demographic/firmographic). Use engagement score for sales follow-up triggers and fit score for segmentation. Review score distributions monthly — if most contacts cluster at similar scores, your model needs more differentiation.
+
+## In Swan
+
+- **ICP-based qualification**: Swan qualifies leads against ICP criteria as part of autonomous workflows. Define your ICP in natural language — Swan researches, enriches, and scores leads automatically.
+- **Gatto agent (website visitors)**: Deanonymizes visitors → qualifies against ICP → routes qualified leads to reps → launches personalized outreach. Qualification happens autonomously based on your ICP definition.
+- **Contextual scoring**: Swan's AI agents reason about lead quality using enriched data, intent signals, and your ICP rules. Not a traditional point-based scoring model — more like an AI analyst reviewing each lead.
+- **Limitations**: No configurable point-based scoring model. No score decay or threshold automation. Qualification is binary (fits ICP or doesn't) rather than graduated. For granular scoring with weights and thresholds, use HubSpot, Salesforce, or ActiveCampaign's built-in scoring.
+- **Best for**: Teams that want AI-driven lead qualification without building manual scoring models. Good for qualifying inbound leads and website visitors before they reach sales.
+- **Platform skill**: `/sales-swan`

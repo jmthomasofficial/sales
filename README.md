@@ -383,6 +383,7 @@ Router recommends a 4-skill sequence:
 | `/sales-customersai` | Customers.ai — X-Ray identity resolution for Shopify + Klaviyo, Alfred AI intent scoring, Inboxer deliverability, ad retargeting recovery |
 | `/sales-6sense` | 6sense — Signalverse Intent Data (1T+ signals), Predictive Analytics, Sales Intelligence, AI Email Agents |
 | `/sales-clay` | Clay — Waterfall Enrichment (150+ providers), Claygent AI agents, Sculptor, Signals, CRM Sync |
+| `/sales-swan` | Swan — AI GTM Engineer, prompt-to-pipeline workflows, lead research, enrichment, qualification, LinkedIn + email outreach, pipeline monitoring, API |
 | `/sales-leadmagic` | LeadMagic — Email Finder, Mobile Finder, Company Search, Job Change Detector, MCP Server, CLI |
 | `/sales-outscraper` | Outscraper — Google Maps/Reviews scraping, email/contact extraction, multi-platform review scraping, API |
 | `/sales-lobstr` | Lobstr.io — 50+ no-code scrapers (Google Maps, LinkedIn, Twitter, YouTube), MCP Server, Python SDK |
@@ -730,6 +731,8 @@ Router recommends a 4-skill sequence:
 | `/sales-sponsy` | Sponsy — newsletter sponsorship operations, ad inventory calendar, sponsor CRM, customer portals, automated reporting, Zapier |
 | `/sales-whosponsorsstuff` | Who Sponsors Stuff — newsletter sponsor intelligence, 8,000+ sponsors across 500+ newsletters, ad creative screenshots, decision-maker contacts, email alerts |
 | `/sales-openrates` | Open Rates — newsletter sponsor prospecting database, 10,000+ active sponsors, decision-maker contacts, niche filtering |
+| `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
+| `/sales-adlynews` | adly.news — two-sided newsletter advertising marketplace, verified ESP metrics, bidding/negotiation, campaign recruitment |
 | `/sales-hecto` | Hecto — self-serve newsletter advertising marketplace, transparent pricing, direct creator messaging, inventory management |
 | `/sales-megahit` | Megahit — B2B newsletter subscriber enrichment, LinkedIn data (job titles, employers, profiles), sponsor decision-maker identification, ESP integrations |
 | `/sales-buysellads` | BuySellAds — contextual advertising marketplace for websites, newsletters, and podcasts, Ad Serving API, Advertiser API, Carbon Ads, Zapier |

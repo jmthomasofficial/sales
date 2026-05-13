@@ -134,3 +134,12 @@ Forecasting capabilities and integration details for each platform that feeds in
 - **CRM auto-sync of deal signals**: Methodology scores (MEDDIC/BANT/SPIN/GAP) auto-captured from calls and synced to CRM opportunity fields (Premium). Managers can validate forecast categories against actual conversation evidence.
 - **Limitations**: Rafiki does NOT have a dedicated forecast submission workflow (like Clari). No weighted pipeline module — forecast roll-ups must live in CRM or a dedicated tool. Deal intelligence is conversational (based on what was discussed) not activity-based (email/meeting frequency). Gen AI Reports use add-on credits on Premium. No API access below Enterprise — can't pipe deal intelligence to BI tools. For forecast governance, use Clari or Salesforce native forecasting. For activity-backed pipeline data, use People.ai.
 - **Best for**: SMB/mid-market teams ($19-49/user/mo) whose forecast inaccuracy traces back to reps not accurately reflecting deal reality in CRM. Rafiki's conversation-backed deal signals give managers a second source of truth beyond rep self-reports. Common stack: Rafiki (conversation signals) + CRM native forecasting (roll-ups). Not a standalone forecasting tool — it's a forecast accuracy improver through conversation intelligence.
+
+### In Swan
+
+- **Penguini agent (pipeline health)**: Monitors for stale deals, flags missing next steps, identifies at-risk opportunities, and suggests recovery actions. AI-driven analysis of deal health based on CRM data and engagement patterns.
+- **Autonomous alerts**: Swan notifies via Slack when deals stall, stages regress, or close dates slip. No manual pipeline review needed — the agent monitors continuously.
+- **CRM-connected**: Works with HubSpot (primary) and Salesforce to read deal data and update records.
+- **Limitations**: Swan does NOT have dedicated forecasting workflows (commit numbers, forecast submissions, weighted pipeline). It's a pipeline health monitor, not a forecast governance tool. For formal forecasting, pair with Clari or CRM native forecasting.
+- **Best for**: Small teams wanting autonomous pipeline monitoring and deal alerts without a dedicated RevOps analyst. Not a standalone forecasting tool — it's a pipeline health companion.
+- **Platform skill**: `/sales-swan`
