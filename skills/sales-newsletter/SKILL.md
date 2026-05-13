@@ -93,6 +93,7 @@ Ask the user:
 - Sponsor lead lists: SponsorLeads (curated Airtable database of 4,318+ companies actively sponsoring newsletters with decision-maker contacts — `/sales-sponsorleads`)
 - Sponsor intelligence with ad creative: Who Sponsors Stuff (8,000+ sponsors across 500+ newsletters, ad screenshots, decision-maker contacts — `/sales-whosponsorsstuff`)
 - Sponsor prospecting database: Open Rates (10,000+ active sponsors with decision-maker contacts, niche filtering — `/sales-openrates`)
+- Self-serve marketplace: Hecto (transparent pricing, direct creator messaging, indie-focused — `/sales-hecto`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
 
@@ -256,6 +257,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-passionfroot` — Passionfroot platform help (AI-powered creator marketing for B2B, Zest AI agent, storefronts, FrootWallet payments)
 - `/sales-whosponsorsstuff` — Who Sponsors Stuff sponsor intelligence (8,000+ sponsors, ad creative screenshots, decision-maker contacts, email alerts)
 - `/sales-openrates` — Open Rates sponsor prospecting database (10,000+ active sponsors, decision-maker contacts, niche filtering)
+- `/sales-hecto` — Hecto newsletter advertising marketplace (self-serve, transparent pricing, direct creator messaging)
 - `/sales-email-marketing` — Email marketing strategy (sending campaigns, automation, segmentation)
 - `/sales-audience-growth` — Growing your subscriber list (lead magnets, cross-promotion, referrals)
 - `/sales-digital-products` — Selling digital products (ebooks, courses, templates)

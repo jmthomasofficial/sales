@@ -106,6 +106,11 @@ Paved platform help — newsletter sponsorship marketplace, programmatic Ad Netw
 SponsorGap platform help — newsletter sponsorship intelligence with 38K+ brand database, GPT-powered sponsor matching, verified decision-maker contacts, competitor monitoring, spend trends, and API. Use when you can't find brands that sponsor newsletters in your niche, need verified email contacts for sponsor decision-makers, want to monitor which brands are sponsoring competitor newsletters, unsure how to price your newsletter sponsorships, need sponsor spend trend data to time your outreach, or want to build a sponsor prospecting pipeline with outreach tracking. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
 
 
+## /sales-hecto
+
+Hecto platform help — self-serve newsletter advertising marketplace for buying, selling, and managing ad placements with transparent pricing, direct creator messaging, and date-specific inventory management. Use when you want to list your newsletter on Hecto to attract sponsors, need help setting up ad inventory with pricing and availability dates, want to browse and buy newsletter ad placements as an advertiser, trying to decide between Hecto and alternatives like Paved or SponsorGap for newsletter sponsorship, or wondering how to manage campaigns across multiple newsletters on Hecto. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence and prospecting databases (use /sales-sponsorgap or /sales-whosponsorsstuff).
+
+
 ## /sales-whosponsorsstuff
 
 Who Sponsors Stuff platform help — newsletter sponsor intelligence database tracking 500+ newsletters and 8,000+ sponsors with decision-maker contacts, ad creative screenshots, CSV exports, and email alerts. Use when you need to find brands actively sponsoring newsletters in your niche, want to see what ads sponsors are running in competitor newsletters, need verified decision-maker contacts for sponsor outreach, trying to decide between Who Sponsors Stuff Sales Pro and alternatives like SponsorGap or SponsorLeads, or want daily alerts when new sponsors enter the market. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved).
