@@ -154,6 +154,7 @@ Router recommends a 4-skill sequence:
 | `/sales-deal-room` | Design multi-stakeholder Qwilr deal rooms for complex B2B deals |
 | `/sales-qwilr-automation` | Build automations connecting Qwilr to CRM via API, Zapier, or native integrations |
 | `/sales-proposal-template` | Design reusable Qwilr proposal templates for your whole sales team |
+| `/sales-getaccept` | GetAccept — AI-powered digital sales room with proposals, e-signatures, contract management, CPQ, mutual action plans, buyer engagement tracking, REST API (Enterprise) |
 
 </details>
 

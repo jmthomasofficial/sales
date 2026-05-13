@@ -56,6 +56,11 @@ Email deliverability for outbound sales — SPF/DKIM/DMARC authentication, mailb
 Email engagement tracking for sales — open tracking, click tracking, attachment views, real-time notifications, follow-up timing, and engagement analytics. Use when you can't tell if prospects are opening emails, open data looks inflated or unreliable (Apple MPP, pixel blocking), you don't know when to follow up based on engagement, tracking isn't set up yet and you need to pick a tool, or click/attachment tracking isn't working as expected. For Yesware-specific help, use /sales-yesware. Do NOT use for email deliverability (use /sales-deliverability), cadence design (use /sales-cadence), buying intent signals beyond email (use /sales-intent), SendGrid-specific config (use /sales-sendgrid), Postmark-specific config (use /sales-postmark), Customer.io-specific config (use /sales-customerio), Mailgun-specific config (use /sales-mailgun), Klaviyo-specific config (use /sales-klaviyo), or ActiveCampaign-specific config (use /sales-activecampaign).
 
 
+## /sales-getaccept
+
+GetAccept platform help — AI-powered digital sales room with proposals, e-signatures, contract management, CPQ, mutual action plans, and buyer engagement tracking. Use when your proposals aren't getting viewed or signed, digital sales room setup isn't working, e-signature workflow is broken, CRM integration with GetAccept isn't syncing deals, contract templates are inflexible and force duplicating documents, or GetAccept API calls are failing. Do NOT use for general proposal writing strategy (use /sales-proposal-page) or comparing digital sales room platforms (describe your need to /sales-do).
+
+
 ## /sales-forecast
 
 Builds and validate revenue forecasts with pipeline coverage and gap analysis. Use when you're not confident in your commit number, pipeline coverage looks thin, a forecast call is coming and you need to tighten the number, weighted pipeline doesn't match gut feel, or there's a gap between target and what's realistic. Do NOT use for individual deal analysis (use /sales-deal-inspect), portfolio pipeline management (use /sales-pipeline), or building outbound cadences (use /sales-cadence).

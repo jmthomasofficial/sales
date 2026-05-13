@@ -484,6 +484,7 @@
         "./skills/sales-data-hygiene",
         "./skills/sales-deal-inspect",
         "./skills/sales-deal-room",
+        "./skills/sales-getaccept",
         "./skills/sales-deliverability",
         "./skills/sales-email-tracking",
         "./skills/sales-forecast",
