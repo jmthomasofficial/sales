@@ -149,3 +149,14 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No API, no webhooks, no Zapier/Make. UI-only. No G2/Capterra reviews for independent validation.
 - **Best for**: Advertisers wanting AI-powered newsletter discovery across a large publisher network. Publishers who want managed sales support rather than self-serve listing.
 - **Platform skill**: `/sales-socialpresence` for storefront setup, campaign management, and platform-specific help.
+
+## In Kevel
+- **API-first ad server**: Kevel (formerly Adzerk) is ad server infrastructure — you build your own custom ad platform using their APIs. Server-to-server architecture, not a plug-and-play ad network. Powers Home Depot, PayPal, Lyft. 3B+ daily API requests.
+- **Email ad serving**: Serves image-only creatives in newsletters via static HTML tags. No JS/iFrame support in email. Campaign → Flight → Creative hierarchy.
+- **Gmail workarounds required**: Gmail caches identical image URLs across recipients (breaks impression counting) and proxies image requests through their own IPs (breaks geo-targeting). Fix: append unique per-subscriber segment to image URL + `?key={userKey}` parameter.
+- **Revenue model**: You control pricing — CPM, CPC, CPA, or flat rate. Kevel provides the ad decisioning engine; you set the business terms.
+- **Targeting**: Geo, keyword, custom properties, user-level (via UserDB), audience segments (via Kevel Audience). Frequency capping and ad pacing at flight level.
+- **Pricing**: Custom only — no published tiers. Based on features + monthly request volume. Free trial available.
+- **Integrations**: No native Zapier/Make. SDKs for JavaScript and Ruby. OpenAPI spec available. Full REST API.
+- **Best for**: Engineering teams building custom ad platforms for marketplaces, publisher networks, or apps. Overkill for simple newsletter ad monetization — use Admailr or Paved instead.
+- **Platform skill**: `/sales-kevel` for API integration, email ad setup, campaign management, and troubleshooting.

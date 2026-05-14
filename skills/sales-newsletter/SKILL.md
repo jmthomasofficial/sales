@@ -98,6 +98,7 @@ Ask the user:
 - Two-sided marketplace: adly.news (verified ESP metrics, bidding/negotiation, campaign recruitment — `/sales-adlynews`)
 - AI-powered marketplace: Social Presence (26-point discovery, Ad Library competitor monitoring, managed sales — `/sales-socialpresence`)
 - Programmatic ad server: Admailr (automated display/native ad insertion, CPM+CPC revenue, no subscriber minimum, API — `/sales-admailr`)
+- API-first ad server infrastructure: Kevel (build your own custom ad platform with Decision API, email ad serving with cache-busting — `/sales-kevel`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
@@ -118,7 +119,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, and adly.news.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, and Kevel.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -212,6 +213,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-listmonk` — Listmonk platform help (open-source self-hosted newsletter, multi-SMTP, transactional email, REST API)
 - `/sales-ghost` — Ghost platform help (publishing, newsletters, memberships, Stripe, Mailgun, API, migration)
 - `/sales-beehiiv` — Beehiiv platform help (publishing, growth, monetization, ad network, API)
+- `/sales-kevel` — Kevel API-first ad server infrastructure (build custom ad platforms, email ad serving, Decision API)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
