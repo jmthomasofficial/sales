@@ -116,9 +116,19 @@ Megahit platform help — B2B newsletter subscriber enrichment with LinkedIn dat
 Social Presence platform help — AI-powered newsletter advertising marketplace connecting advertisers with publishers via discovery dashboard, ad library, campaign management, and publisher storefronts. Use when you want to list your newsletter on Social Presence to attract sponsors, need help setting up your publisher storefront with ad inventory, want to find and sponsor newsletters as an advertiser, trying to monitor competitor newsletter ad campaigns, or wondering how Social Presence compares to Paved or Hecto for newsletter advertising. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence databases (use /sales-sponsorgap or /sales-whosponsorsstuff).
 
 
+## /sales-passendo
+
+Passendo platform help — European email ad server and SSP for newsletter publishers with programmatic exchange, direct-sold campaigns, first-party data targeting, priority waterfall (guaranteed deals, exchange, house ads), and 15+ demand partners. Use when setting up Passendo to monetize your newsletter with programmatic or direct-sold ads, fill rates are low and you need to optimize demand strategy, ad tags are breaking email deliverability or not rendering, trying to decide between Passendo and alternatives like Admailr or LiveIntent for email ad serving, or need help integrating Passendo ad tags into your ESP template. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
+
+
 ## /sales-kevel
 
 Kevel platform help — API-first ad server infrastructure for building custom ad platforms (sponsored listings, native ads, email ads, retail media networks), Decision API, Campaign Management API, Inventory API, UserDB, Audience segmentation, Forecast API. Use when setting up Kevel to serve ads in your newsletter or app, Decision API requests are returning empty or wrong ads, campaign management API calls are failing or flights aren't pacing correctly, email ad impressions are inaccurate due to Gmail caching or image proxying, ad reporting is too basic and you need custom analytics from raw logs, or building a custom ad server for your marketplace or publisher network. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or programmatic email ads without engineering resources (use /sales-admailr or /sales-paved).
+
+
+## /sales-postapex
+
+PostApex platform help — email newsletter ad network connecting advertisers with 500+ publishers across 50+ categories, native ads, affiliate ads (beta), CPC-based revenue model, publisher analytics dashboard. Use when you want to monetize your newsletter with PostApex ads but aren't getting fill, PostApex clicks seem underreported compared to your ESP stats, payments aren't arriving or earnings are stuck below the payout threshold, trying to decide between PostApex and alternatives like Paved or Admailr for newsletter ad revenue, or need help optimizing ad placement and CPC earnings in your newsletter. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
 
 
 ## /sales-admailr

@@ -17,6 +17,8 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [BuySellAds](#in-buysellads)
 - [Admailr](#in-admailr)
 - [adly.news](#in-adlynews)
+- [Passendo](#in-passendo)
+- [PostApex](#in-postapex)
 
 ---
 
@@ -150,6 +152,18 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Best for**: Advertisers wanting AI-powered newsletter discovery across a large publisher network. Publishers who want managed sales support rather than self-serve listing.
 - **Platform skill**: `/sales-socialpresence` for storefront setup, campaign management, and platform-specific help.
 
+## In Passendo
+- **Email ad server + SSP**: Passendo is a full-stack email ad server with a built-in programmatic exchange (SSP). Purpose-built for email since 2016, serving 250M+ monthly ad impressions across 150+ premium international publishers.
+- **Priority waterfall**: Automated ad decisioning — guaranteed direct-sold deals fill first, then programmatic exchange demand (15+ partners), then house ads. Maximizes revenue by prioritizing highest-value commitments.
+- **Direct-sold campaigns**: Full campaign management — A/B testing, CPM/CPC/CPA models, sponsorship deals with SOV delivery, inclusion/exclusion filters.
+- **First-party data targeting**: Cookie-free targeting based on email address and subscriber data. GDPR-compliant.
+- **CNAME integration**: All ESP integrations use CNAME DNS records — ad images load from your domain, preserving deliverability.
+- **Pricing**: Volume-based CPM tiers with minimum monthly commitment plus one-time onboarding fee. No published prices — custom quotes only.
+- **Onboarding**: Not self-serve — Passendo provides dedicated human onboarding (2-4 weeks average). They handle tag setup, CNAME config, and demand partner connections.
+- **Limitations**: No Zapier/Make/MCP. API exists but docs not publicly accessible. Image-only creatives (no HTML/CSS customization). Image size upload limits reported.
+- **Best for**: Mid-to-large publishers (100K+ monthly opens) wanting managed programmatic email ad serving with premium exchange demand. Too heavy for small newsletters — use Admailr (no minimum) or Paved Ad Network instead.
+- **Platform skill**: `/sales-passendo` for ad server setup, fill rate optimization, ESP integration, and platform-specific help.
+
 ## In Kevel
 - **API-first ad server**: Kevel (formerly Adzerk) is ad server infrastructure — you build your own custom ad platform using their APIs. Server-to-server architecture, not a plug-and-play ad network. Powers Home Depot, PayPal, Lyft. 3B+ daily API requests.
 - **Email ad serving**: Serves image-only creatives in newsletters via static HTML tags. No JS/iFrame support in email. Campaign → Flight → Creative hierarchy.
@@ -160,3 +174,15 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Integrations**: No native Zapier/Make. SDKs for JavaScript and Ruby. OpenAPI spec available. Full REST API.
 - **Best for**: Engineering teams building custom ad platforms for marketplaces, publisher networks, or apps. Overkill for simple newsletter ad monetization — use Admailr or Paved instead.
 - **Platform skill**: `/sales-kevel` for API integration, email ad setup, campaign management, and troubleshooting.
+
+## In PostApex
+- **CPC ad network**: PostApex is an email newsletter ad network connecting advertisers with 500+ publishers across 50+ categories, reaching 100M+ subscribers. London-based, founded 2022.
+- **Ad formats**: Native ads (blend with newsletter content), Affiliate ads (beta — action-based payouts), Programmatic ads (coming soon — not yet available).
+- **Revenue model**: CPC-only — publishers earn per click, not per impression. Advertisers set their own CPC bid. PostApex takes a $0.05–$0.30 spread per dollar.
+- **Earnings example**: 10K subscribers × 5% CTR × $1.50 avg CPC = $750 per campaign. Smaller newsletters earn proportionally less.
+- **Publisher workflow**: Manual — browse approved ads in dashboard, copy tracking links, style into your ESP template. No automated ad insertion.
+- **Pricing**: Free for both publishers and advertisers. No platform fees, no signup costs, no withdrawal charges.
+- **Payment**: Earnings accumulate in wallet. ~$100 minimum payout threshold (user-reported). Payment schedule and methods not publicly documented.
+- **Limitations**: No API, no webhooks, no Zapier/Make/MCP. Completely UI-only. Click underreporting has been reported by users. Support responsiveness varies.
+- **Best for**: Small publishers wanting zero-cost entry into newsletter ad revenue with no subscriber minimum. Good for backfill alongside premium sponsors. Not ideal if you need automated ad insertion (use Admailr) or direct sponsor relationships (use Paved/Hecto).
+- **Platform skill**: `/sales-postapex` for publisher setup, revenue optimization, troubleshooting, and ad network comparison.
