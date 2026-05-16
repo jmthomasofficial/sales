@@ -19,6 +19,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [adly.news](#in-adlynews)
 - [Passendo](#in-passendo)
 - [PostApex](#in-postapex)
+- [AdButler](#in-adbutler)
 
 ---
 
@@ -186,3 +187,15 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No API, no webhooks, no Zapier/Make/MCP. Completely UI-only. Click underreporting has been reported by users. Support responsiveness varies.
 - **Best for**: Small publishers wanting zero-cost entry into newsletter ad revenue with no subscriber minimum. Good for backfill alongside premium sponsors. Not ideal if you need automated ad insertion (use Admailr) or direct sponsor relationships (use Paved/Hecto).
 - **Platform skill**: `/sales-postapex` for publisher setup, revenue optimization, troubleshooting, and ad network comparison.
+
+## In AdButler
+- **Full-stack ad server**: AdButler is a managed ad server (25+ years, 1,000+ clients) with display, video, mobile, native, and email ad serving, plus a self-serve advertiser portal and programmatic SSP. Independent alternative to Google Ad Manager.
+- **Email ad serving**: Create email-type zones, upload image-only creatives, generate zone tags with your ESP's EUID macro, paste into template. Ads can be updated after send (images resolve dynamically from CDN).
+- **Self-serve portal**: Let advertisers create, manage, and pay for their own campaigns through a white-labeled portal. Approval workflows, payment processing included.
+- **Revenue model**: You set your own pricing — CPM, CPC, flat rate. Direct deals + programmatic auctions + self-serve in one platform.
+- **API & MCP**: REST API at `api.adbutler.com/v2/` (Bearer token auth). JSON ad serving API at `servedbyadbutler.com/adserve` (no auth). MCP server for Claude/Cursor (`@adbutler/mcp-server`). PHP and Node.js SDKs.
+- **Pricing**: Essentials $179/mo (1M requests, 10 zones), Standard $682/mo (10M requests, 100 zones). API Access and Targeting are paid add-ons. Free trial available.
+- **Infrastructure**: 99.99% uptime SLA, sub-100ms response, 300+ global edge locations.
+- **Limitations**: API Access is a paid add-on on all base plans. Email zones are image-only. Essentials caps at 10 zones and 10 advertisers. No Zapier/Make. No webhooks documented. UI feels dated (G2 reviewer feedback).
+- **Best for**: Mid-to-large publishers wanting a managed ad server with self-serve portal and email ad support without building from scratch. Too expensive for small newsletters — use Admailr (no minimum, free) or PostApex (free CPC network) instead.
+- **Platform skill**: `/sales-adbutler` for ad server setup, API integration, MCP server, email ad serving, and troubleshooting.

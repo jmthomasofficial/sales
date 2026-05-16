@@ -124,6 +124,7 @@
       "description": "Email marketing and transactional email",
       "skills": [
         "./skills/sales-activecampaign",
+        "./skills/sales-adbutler",
         "./skills/sales-admailr",
         "./skills/sales-adlynews",
         "./skills/sales-beehiiv",
