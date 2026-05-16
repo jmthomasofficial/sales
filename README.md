@@ -732,6 +732,7 @@ Router recommends a 4-skill sequence:
 | `/sales-whosponsorsstuff` | Who Sponsors Stuff — newsletter sponsor intelligence, 8,000+ sponsors across 500+ newsletters, ad creative screenshots, decision-maker contacts, email alerts |
 | `/sales-openrates` | Open Rates — newsletter sponsor prospecting database, 10,000+ active sponsors, decision-maker contacts, niche filtering |
 | `/sales-adbutler` | AdButler — full-stack ad server, display/video/mobile/native/email ads, self-serve advertiser portal, programmatic SSP, REST API + MCP server |
+| `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
 | `/sales-passendo` | Passendo — European email ad server + SSP, programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration |
 | `/sales-kevel` | Kevel — API-first ad server infrastructure, build custom ad platforms, Decision API, email ad serving, retail media networks |

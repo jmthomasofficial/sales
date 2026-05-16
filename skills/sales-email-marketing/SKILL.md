@@ -87,7 +87,7 @@ These benchmarks vary by industry — e-commerce and media tend to have lower op
 
 ## Step 3 — Platform-specific guidance
 
-For platform-specific email marketing configuration (automation builders, segmentation tools, campaign setup, and platform features for Ghost, Buttondown, Mailchimp, ActiveCampaign, Kit, Klaviyo, and others), see `references/platforms.md`.
+For platform-specific email marketing configuration (automation builders, segmentation tools, campaign setup, and platform features for Ghost, Buttondown, Mailchimp, ActiveCampaign, Kit, Klaviyo, Moosend, and others), see `references/platforms.md`.
 
 ## Step 4 — Actionable guidance
 
@@ -214,6 +214,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **/sales-newsletter** — Newsletter monetization (paid subscriptions, sponsorships, premium tiers)
 - **/sales-audience-growth** — Growing an email list (lead magnets, cross-promotion, referral programs)
 - **/sales-digital-products** — Selling digital products (ebooks, courses, templates)
+- **/sales-moosend** — Moosend platform help (budget ESP, automations, ecommerce AI recommendations, landing pages, API)
 - **/sales-cadence** — Cold outbound email cadences and sequences (NOT opt-in marketing)
 - **/sales-deliverability** — SPF, DKIM, DMARC, domain warm-up, and inbox placement
 - **/sales-funnel** — Funnel strategy and page design (landing pages that feed your email list)

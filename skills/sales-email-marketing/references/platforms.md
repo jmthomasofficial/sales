@@ -25,6 +25,7 @@ Detailed per-platform email marketing configuration — automation builders, seg
 - [In Retention.com](#in-retentioncom)
 - [In Buttondown](#in-buttondown)
 - [In Beehiiv](#in-beehiiv)
+- [In Moosend](#in-moosend)
 
 ### In Groove.cm (GrooveMail)
 
@@ -529,4 +530,53 @@ Beehiiv is a newsletter-first platform with email marketing capabilities built a
 - Webhooks for real-time events (Scale plan+).
 
 **Best for**: Newsletter operators who want publishing + growth + monetization in one platform. Email marketing features are adequate for newsletter workflows but less powerful than dedicated ESPs (Kit, ActiveCampaign, Klaviyo) for complex automation and advanced segmentation.
+
+---
+
+### In Moosend
+
+Moosend is a budget ESP with unlimited sends on all plans, visual automation workflows, and AI-powered ecommerce product recommendations. Acquired by Sitecore in 2021. Pro starts at $7/mo (annual) for 500 subscribers.
+
+**Campaigns**
+- Drag-and-drop editor with responsive templates.
+- A/B testing for subject line, content, and sender name.
+- Scheduling with timezone-based delivery.
+- Campaign-level analytics: opens, clicks, bounces, unsubscribes, complaints.
+
+**Automation**
+- Visual workflow builder with 30+ pre-built recipes (welcome, cart abandonment, re-engagement, birthday, etc.).
+- Triggers: subscription, email opened/clicked, link clicked, cart abandoned, product purchased, date-based, custom event.
+- Conditional splits based on subscriber data, behavior, or segment membership.
+- Automation triggers cannot be changed after creation — must recreate for a different trigger.
+
+**Segmentation**
+- Behavioral segments (opened campaign X, clicked link Y, purchased product Z).
+- Demographic segments (custom fields, location).
+- Conditional segments update in near-real-time.
+- Available via API (`/v3/lists/{id}/segments`).
+
+**Landing pages & forms** (Pro+ only)
+- Drag-and-drop landing page builder with templates.
+- Subscription forms: pop-up, inline, floating bar, full-page.
+- Custom domains for landing pages.
+
+**Ecommerce AI recommendations**
+- Product recommendation engine with cross-sell, upsell, weather-based, and recently viewed algorithms.
+- Requires Moosend website tracking JS installed on your store.
+- Native integrations: Shopify, WooCommerce, Magento, BigCommerce, PrestaShop, OpenCart.
+
+**API** (all plans including trial)
+- REST v3 at `https://api.moosend.com/v3/`, API key as query parameter.
+- ~50 endpoints: Campaigns (20), Mailing Lists (10), Segments (8), Subscribers (12).
+- Page-based pagination (1-indexed, max 500 per page).
+- SDKs: PHP, Java, .NET (no official Python/JS).
+- Zapier triggers + actions available.
+
+**Pricing**
+- No free plan — 30-day trial only.
+- Pro: $7/mo annual ($9/mo monthly) for 500 subs, scales by list size.
+- Unlimited sends on all plans.
+- Dedicated IP requires Moosend+ (custom pricing).
+
+**Best for**: Solopreneurs and small teams who need affordable unlimited-send email marketing with solid automation and ecommerce features. Less powerful than ActiveCampaign or Klaviyo for complex multi-channel automation, but significantly cheaper for basic email marketing workflows.
 

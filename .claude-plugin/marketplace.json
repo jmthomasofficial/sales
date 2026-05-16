@@ -145,6 +145,7 @@
         "./skills/sales-mailchimp",
         "./skills/sales-mailerlite",
         "./skills/sales-mailgun",
+        "./skills/sales-moosend",
         "./skills/sales-newsletter",
         "./skills/sales-ohmynewst",
         "./skills/sales-openrates",
