@@ -104,6 +104,7 @@ Ask the user:
 - Full-stack ad server: AdButler (managed ad server with self-serve portal, email ad zones, programmatic SSP, REST API + MCP — `/sales-adbutler`)
 - Hosted ad server + white-label DSP: Epom (API included on all plans, RTB free for publishers, 40+ analytics metrics, auto-optimization — `/sales-epom`)
 - Direct-sold ad manager for local/B2B publishers: Broadstreet (newsletter ad zones, sponsored content tracking, automated PDF reports, WordPress plugin — `/sales-broadstreet`)
+- Budget ad server with email ads: AdPlugg (free-$79/mo, WordPress/Ghost plugins, email ad tags on Business plan — `/sales-adplugg`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
@@ -124,7 +125,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, and Broadstreet.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, and AdPlugg.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -224,6 +225,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-adbutler` — AdButler full-stack ad server (managed dashboard, self-serve portal, email ad zones, REST API + MCP)
 - `/sales-epom` — Epom hosted ad server + white-label DSP (API included, RTB free for publishers, 40+ analytics metrics, auto-optimization)
 - `/sales-broadstreet` — Broadstreet ad manager for local/B2B publishers (newsletter ad zones, sponsored content tracking, automated reports, WordPress plugin)
+- `/sales-adplugg` — AdPlugg budget ad server (free-$79/mo, WordPress/Ghost plugins, email ad tags, rotation, scheduling)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

@@ -22,6 +22,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [AdButler](#in-adbutler)
 - [Epom](#in-epom)
 - [Broadstreet](#in-broadstreet)
+- [AdPlugg](#in-adplugg)
 
 ---
 
@@ -227,3 +228,15 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No programmatic/RTB (direct-sold only). Newsletter ads are image-only (no JS/dynamic formats). Campaign de-duplication doesn't work in email (requires JS). No Zapier/Make. No webhooks. API docs are JS-rendered.
 - **Best for**: Local news, regional magazine, and B2B publishers with direct sales teams who want purpose-built ad management with newsletter integration and automated reporting. For programmatic, use Epom or AdButler. For self-serve advertiser portal, use AdButler.
 - **Platform skill**: `/sales-broadstreet` for ad server setup, newsletter zone integration, API usage, WordPress plugin, and troubleshooting.
+
+## In AdPlugg
+- **Budget ad server + ad manager**: AdPlugg is a cloud-based ad server with plugins for WordPress, Ghost, Drupal, Joomla, Squarespace, Wix, Weebly, and Blogger. Targets bloggers and small publishers who want simple ad management at low cost.
+- **Email newsletter ads**: Available on the Business plan ($79/mo). Create ads in the dashboard, get an Email Tag (static image URL — no JavaScript), paste into Ghost HTML cards or ESP templates. Email Tags work on both your website and in newsletters.
+- **Ad formats**: Image ads (Free), plus bar, HTML5, text, dialog, slide-in, interstitial, video (Pro+), plus in-stream video and email ads (Business+).
+- **Rotation and scheduling**: All plans include automatic ad rotation across zones and start/end date scheduling.
+- **Targeting**: Zone and path targeting on all plans. Open Graph tag targeting on Pro+. Geotargeting, frequency capping, and ad groups on Business+.
+- **A/B testing**: Available on Business plan — assign multiple ads to the same zone and AdPlugg automatically splits traffic.
+- **Pricing**: Free (100K impressions/mo, image ads only), Pro $10/mo (all web ad formats, downloadable reports), Business $79/mo (email ads, geotargeting, frequency capping, A/B testing, automated reports).
+- **Limitations**: No API, no webhooks, no Zapier/Make. All management is through the web dashboard. No programmatic/RTB. No self-serve advertiser portal. No sponsored content tracking. Flash ads listed but deprecated.
+- **Best for**: Bloggers and small publishers wanting the cheapest way to manage their own display and email ads. Too basic for mid-large publishers — use AdButler (self-serve portal, API) or Broadstreet (direct-sold, reports) instead.
+- **Platform skill**: `/sales-adplugg` for WordPress/Ghost setup, email ad configuration, and troubleshooting.
