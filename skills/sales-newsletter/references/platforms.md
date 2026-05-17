@@ -21,6 +21,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [PostApex](#in-postapex)
 - [AdButler](#in-adbutler)
 - [Epom](#in-epom)
+- [Broadstreet](#in-broadstreet)
 
 ---
 
@@ -212,3 +213,17 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No self-serve advertiser portal (unlike AdButler). No MCP server. No webhooks. UI is complex for newcomers (800+ features). White-labeling requires premium package.
 - **Best for**: Mid-market publishers and ad networks wanting a customizable ad server with API and RTB included in the base price. For self-serve portal, use AdButler. For API-first custom builds, use Kevel. For automated email ads without setup, use Admailr.
 - **Platform skill**: `/sales-epom` for ad server setup, API integration, DSP configuration, and troubleshooting.
+
+## In Broadstreet
+- **Direct-sold ad manager**: Broadstreet is an ad manager built for local news, regional magazines, and B2B publishers who sell ads directly to advertisers. #1 rated on G2 for local/B2B publisher ad servers. No programmatic/RTB — purely direct-sold.
+- **Newsletter ad zones**: Create zones in the Broadstreet dashboard, get static zone code, paste into your ESP template. Supports MailChimp, ActiveCampaign, ConstantContact, HubSpot. Static code method preferred over RSS merge.
+- **Gmail cachebusting**: Append ESP-specific merge tags to zone URLs to prevent Gmail from caching the same image for all subscribers. For MailChimp: `?*|CAMPAIGN_UID|**|UNIQID|*`.
+- **Position numbering**: When using the same zone multiple times, increment the position: `/click/0`, `/click/1`, `/click/2`. Without this, ads may duplicate.
+- **Keyword targeting**: Add `kw=tech,software&skw=true` to zone URLs for content-based ad matching. `skw=true` enables soft matching (non-tagged ads also eligible).
+- **Overflow handling**: Add `overflow=0` to show a blank pixel instead of duplicating when a zone has no ad assigned.
+- **Sponsored content tracking**: Native click tracking with timestamp and location data on WordPress posts. Broadstreet tracks independently of Google Analytics — advertisers don't need GA access.
+- **Automated PDF reports**: Client-ready reports combining web, newsletter, and sponsored content data. Scheduled delivery by email.
+- **Pricing**: Manual $299/mo (1-2 users), Automatic $399/mo, Enterprise custom, Premier $2,999/mo. No free plan or trial. Valet service $10 per 15 minutes.
+- **Limitations**: No programmatic/RTB (direct-sold only). Newsletter ads are image-only (no JS/dynamic formats). Campaign de-duplication doesn't work in email (requires JS). No Zapier/Make. No webhooks. API docs are JS-rendered.
+- **Best for**: Local news, regional magazine, and B2B publishers with direct sales teams who want purpose-built ad management with newsletter integration and automated reporting. For programmatic, use Epom or AdButler. For self-serve advertiser portal, use AdButler.
+- **Platform skill**: `/sales-broadstreet` for ad server setup, newsletter zone integration, API usage, WordPress plugin, and troubleshooting.

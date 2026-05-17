@@ -737,6 +737,7 @@ https://www.heavecorp.com/
 | `/sales-openrates` | Open Rates — newsletter sponsor prospecting database, 10,000+ active sponsors, decision-maker contacts, niche filtering |
 | `/sales-adbutler` | AdButler — full-stack ad server, display/video/mobile/native/email ads, self-serve advertiser portal, programmatic SSP, REST API + MCP server |
 | `/sales-epom` | Epom — hosted ad server + white-label DSP, direct and programmatic ads, 40+ analytics metrics, REST API included, RTB free for publishers |
+| `/sales-broadstreet` | Broadstreet — ad manager for local news and B2B publishers, direct-sold newsletter ad zones, sponsored content tracking, automated PDF reports, WordPress plugin, REST API |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
 | `/sales-passendo` | Passendo — European email ad server + SSP, programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration |
