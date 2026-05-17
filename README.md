@@ -739,6 +739,7 @@ Router recommends a 4-skill sequence:
 | `/sales-epom` | Epom — hosted ad server + white-label DSP, direct and programmatic ads, 40+ analytics metrics, REST API included, RTB free for publishers |
 | `/sales-broadstreet` | Broadstreet — ad manager for local news and B2B publishers, direct-sold newsletter ad zones, sponsored content tracking, automated PDF reports, WordPress plugin, REST API |
 | `/sales-adplugg` | AdPlugg — budget ad server + ad manager, WordPress/Ghost/Drupal plugins, email newsletter ad tags, ad rotation, scheduling, A/B testing |
+| `/sales-revive` | Revive Adserver — free open-source self-hosted ad server, email/newsletter zones, geo-targeting, frequency capping, XML-RPC API, multi-advertiser management |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
 | `/sales-passendo` | Passendo — European email ad server + SSP, programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration |

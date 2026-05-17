@@ -23,6 +23,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Epom](#in-epom)
 - [Broadstreet](#in-broadstreet)
 - [AdPlugg](#in-adplugg)
+- [Revive Adserver](#in-revive-adserver)
 
 ---
 
@@ -240,3 +241,16 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No API, no webhooks, no Zapier/Make. All management is through the web dashboard. No programmatic/RTB. No self-serve advertiser portal. No sponsored content tracking. Flash ads listed but deprecated.
 - **Best for**: Bloggers and small publishers wanting the cheapest way to manage their own display and email ads. Too basic for mid-large publishers — use AdButler (self-serve portal, API) or Broadstreet (direct-sold, reports) instead.
 - **Platform skill**: `/sales-adplugg` for WordPress/Ghost setup, email ad configuration, and troubleshooting.
+
+## In Revive Adserver
+- **Free open-source ad server**: Revive Adserver is a self-hosted ad serving system (GPL v2+) — zero platform fees, unlimited ad requests, full control over your infrastructure. Formerly OpenX Source.
+- **Email/newsletter zones**: Dedicated zone type for email ads. Image-only banners, no JavaScript, no cookies. Click tracking via `ck.php` redirect, impression tracking via image pixel.
+- **One-banner limitation**: Only one active banner can serve per email zone by default. For rotating multiple banners, purchase the "Multiple Ads in an Email Zone" plugin from reviveadservermod.com.
+- **Email zone tag**: `<a href="{REVIVE_URL}/ck.php?n={ZONE_ID}"><img src="{REVIVE_URL}/avw.php?zoneid={ZONE_ID}&cb={CACHEBUSTER}" /></a>` — works with any ESP that supports raw HTML.
+- **Geo-targeting**: Country, region, and city targeting via MaxMind GeoLite2 database (free MaxMind account required for download).
+- **Frequency capping**: Limit impressions per visitor per campaign or per session.
+- **API**: Built-in XML-RPC v2 API with 80+ methods across 11 services. Manage advertisers, campaigns, banners, zones, and pull statistics programmatically. Third-party REST API plugin available (paid).
+- **Pricing**: Free (self-hosted). Hosted edition at revive-adserver.net from $10/mo (1M ad requests) at $0.01 CPM.
+- **Limitations**: Self-hosting requires server management (PHP, MySQL, Apache/Nginx). No managed hosting on free tier. No Zapier/Make, no MCP server. PHP version compatibility is strict (v5.x needs PHP 7.x, v6.x needs PHP 8+). Email zones only support image banners.
+- **Best for**: Technical publishers and solopreneurs who want full control over ad serving at zero cost and can manage their own server. For managed hosting without ops burden, use AdButler or Epom instead.
+- **Platform skill**: `/sales-revive` for installation, email zone setup, API usage, and troubleshooting.
