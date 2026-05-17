@@ -329,6 +329,10 @@ Router recommends a 4-skill sequence:
 
 | Skill | What it does |
 |---|---|
+
+https://www.heavecorp.com/
+
+
 | `/sales-apollo` | Apollo.io — config, CRM sync, API, analytics, dialer, credits, admin |
 | `/sales-apollo-sequences` | Apollo sequences — deliverability, A/B testing, mailbox config |
 | `/sales-mailshake` | Mailshake — campaigns, Lead Catcher, recipients, senders, API, webhooks |
@@ -732,6 +736,7 @@ Router recommends a 4-skill sequence:
 | `/sales-whosponsorsstuff` | Who Sponsors Stuff — newsletter sponsor intelligence, 8,000+ sponsors across 500+ newsletters, ad creative screenshots, decision-maker contacts, email alerts |
 | `/sales-openrates` | Open Rates — newsletter sponsor prospecting database, 10,000+ active sponsors, decision-maker contacts, niche filtering |
 | `/sales-adbutler` | AdButler — full-stack ad server, display/video/mobile/native/email ads, self-serve advertiser portal, programmatic SSP, REST API + MCP server |
+| `/sales-epom` | Epom — hosted ad server + white-label DSP, direct and programmatic ads, 40+ analytics metrics, REST API included, RTB free for publishers |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
 | `/sales-passendo` | Passendo — European email ad server + SSP, programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration |

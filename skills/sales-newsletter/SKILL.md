@@ -102,6 +102,7 @@ Ask the user:
 - Enterprise email ad server + SSP: Passendo (programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration — `/sales-passendo`)
 - CPC ad network: PostApex (500+ newsletters, 50+ categories, free for publishers, no subscriber minimum — `/sales-postapex`)
 - Full-stack ad server: AdButler (managed ad server with self-serve portal, email ad zones, programmatic SSP, REST API + MCP — `/sales-adbutler`)
+- Hosted ad server + white-label DSP: Epom (API included on all plans, RTB free for publishers, 40+ analytics metrics, auto-optimization — `/sales-epom`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
@@ -122,7 +123,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, and AdButler.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, and Epom.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -220,6 +221,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-passendo` — Passendo email ad server + SSP (programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration)
 - `/sales-kevel` — Kevel API-first ad server infrastructure (build custom ad platforms, email ad serving, Decision API)
 - `/sales-adbutler` — AdButler full-stack ad server (managed dashboard, self-serve portal, email ad zones, REST API + MCP)
+- `/sales-epom` — Epom hosted ad server + white-label DSP (API included, RTB free for publishers, 40+ analytics metrics, auto-optimization)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

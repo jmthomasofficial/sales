@@ -20,6 +20,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Passendo](#in-passendo)
 - [PostApex](#in-postapex)
 - [AdButler](#in-adbutler)
+- [Epom](#in-epom)
 
 ---
 
@@ -199,3 +200,15 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: API Access is a paid add-on on all base plans. Email zones are image-only. Essentials caps at 10 zones and 10 advertisers. No Zapier/Make. No webhooks documented. UI feels dated (G2 reviewer feedback).
 - **Best for**: Mid-to-large publishers wanting a managed ad server with self-serve portal and email ad support without building from scratch. Too expensive for small newsletters — use Admailr (no minimum, free) or PostApex (free CPC network) instead.
 - **Platform skill**: `/sales-adbutler` for ad server setup, API integration, MCP server, email ad serving, and troubleshooting.
+
+## In Epom
+- **Hosted ad server + white-label DSP**: Epom is a hosted ad server and white-label DSP founded in 2010, serving 350+ clients across 40+ countries. Manages direct and programmatic ad inventory across web, mobile, in-app, and CTV channels.
+- **Email ad serving**: Create email-type zones with image-only creatives. Generate ad tags and paste into your ESP template. Ads resolve dynamically from Epom's CDN.
+- **Key differentiator**: API access, RTB module, white-labeling, and support are included on all plans — competitors (AdButler, Kevel) charge extra for some of these.
+- **Revenue model**: You set pricing — CPC, CPM, CPA. Direct-sold campaigns plus RTB module (free for publishers) for programmatic backfill.
+- **API**: REST API included on all plans (HMAC auth). 60+ endpoints for campaigns, advertisers, targeting, analytics, banners, zones. No webhooks or Zapier/Make.
+- **Analytics**: 40+ real-time and historical metrics with multidimensional custom reporting. Export to CSV, XLS, PDF, HTML, JSON.
+- **Pricing**: Ad server from $250/mo (~$224/mo per 10M impressions). DSP Light $250/mo or 5% spend. 14-day free trial (30M monthly impressions).
+- **Limitations**: No self-serve advertiser portal (unlike AdButler). No MCP server. No webhooks. UI is complex for newcomers (800+ features). White-labeling requires premium package.
+- **Best for**: Mid-market publishers and ad networks wanting a customizable ad server with API and RTB included in the base price. For self-serve portal, use AdButler. For API-first custom builds, use Kevel. For automated email ads without setup, use Admailr.
+- **Platform skill**: `/sales-epom` for ad server setup, API integration, DSP configuration, and troubleshooting.
