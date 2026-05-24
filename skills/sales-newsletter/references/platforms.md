@@ -24,6 +24,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Broadstreet](#in-broadstreet)
 - [AdPlugg](#in-adplugg)
 - [Revive Adserver](#in-revive-adserver)
+- [AdvertServe](#in-advertserve)
 
 ---
 
@@ -268,3 +269,17 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: Self-hosting requires server management (PHP, MySQL, Apache/Nginx). No managed hosting on free tier. No Zapier/Make, no MCP server. PHP version compatibility is strict (v5.x needs PHP 7.x, v6.x needs PHP 8+). Email zones only support image banners.
 - **Best for**: Technical publishers and solopreneurs who want full control over ad serving at zero cost and can manage their own server. For managed hosting without ops burden, use AdButler or Epom instead.
 - **Platform skill**: `/sales-revive` for installation, email zone setup, API usage, and troubleshooting.
+
+## In AdvertServe
+- **Feature-rich hosted ad server**: AdvertServe is a cloud-hosted ad server operating since 1998, serving 30,000+ sites across 60+ countries. Unified platform for web, mobile, email, and video ad serving. Targets B2B and niche publishers with direct sales teams.
+- **Email newsletter ads**: Use the Code Wizard to generate "E-mail" code for Banner zones. Produces a static `<a>` + `<img>` tag pair — no JavaScript. Works with any ESP that supports raw HTML (Mailchimp, ActiveCampaign, etc.).
+- **Image-only creatives**: Email ads must use JPEG, GIF, or PNG images. Code-based images and HTML5 creatives are not accepted for email zones.
+- **101-tier zone system**: Each zone supports 101 priority tiers (0-100). Assign premium sponsors to high tiers, backfill to low tiers. Header bidding via Prebid.js can fill mid-level tiers programmatically.
+- **Targeting**: Geographic (continent to zip code), keyword, contextual (full-text indexing), weather, frequency capping, custom fields (up to 10). Weather targeting is unique among ad servers in this category.
+- **Video support**: VAST 2.0/3.0/4.0 and VPAID 2.0 — pre/mid/post-roll, companion banners. Compatible with Brightcove, JW Player, Kaltura, Video.js.
+- **API**: REST API with 17 modules (Zones, Campaigns, Advertisers, Media, Reports, Code Wizard, etc.). HTTP GET/POST, JSON or XML responses, secret key auth. No rate limit documented. No webhooks.
+- **White-label**: Custom domains and UI branding included on all plans (no extra cost).
+- **Pricing**: Single "ONE" plan starting at $299/mo for 2M impressions. Scales to $0.003 CPM at 10B impressions. 45-day free trial. No contracts.
+- **Limitations**: No webhooks, no Zapier/Make, no MCP server. Email ads are image-only. Documentation is technical (may be challenging for non-coders). No self-serve advertiser portal (use AdButler for that).
+- **Best for**: Mid-to-large publishers needing a feature-rich hosted ad server with video, display, email, header bidding, and white-label in one platform. Too expensive for small publishers — use AdSpeed ($9.95/mo) or Revive (free) instead. For self-serve portal, use AdButler.
+- **Platform skill**: `/sales-advertserve` for ad server setup, email ad configuration, API usage, and troubleshooting.
