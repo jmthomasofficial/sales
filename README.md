@@ -740,6 +740,7 @@ Router recommends a 4-skill sequence:
 | `/sales-broadstreet` | Broadstreet — ad manager for local news and B2B publishers, direct-sold newsletter ad zones, sponsored content tracking, automated PDF reports, WordPress plugin, REST API |
 | `/sales-adplugg` | AdPlugg — budget ad server + ad manager, WordPress/Ghost/Drupal plugins, email newsletter ad tags, ad rotation, scheduling, A/B testing |
 | `/sales-revive` | Revive Adserver — free open-source self-hosted ad server, email/newsletter zones, geo-targeting, frequency capping, XML-RPC API, multi-advertiser management |
+| `/sales-adglare` | AdGlare — cloud-based ad server, display/native/VAST video/CTV/catalog ads, cookieless targeting, 220+ CDN nodes, REST API v2 (Enterprise only) |
 | `/sales-adspeed` | AdSpeed — affordable hosted ad server, email newsletter zones, display/video/mobile ad serving, REST API with MD5 auth, sliding-scale pricing from $9.95/mo |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
