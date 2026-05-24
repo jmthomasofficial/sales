@@ -106,6 +106,7 @@ Ask the user:
 - Direct-sold ad manager for local/B2B publishers: Broadstreet (newsletter ad zones, sponsored content tracking, automated PDF reports, WordPress plugin — `/sales-broadstreet`)
 - Budget ad server with email ads: AdPlugg (free-$79/mo, WordPress/Ghost plugins, email ad tags on Business plan — `/sales-adplugg`)
 - Free open-source self-hosted ad server: Revive Adserver (zero cost, XML-RPC API, email/newsletter zones, geo-targeting — `/sales-revive`)
+- Affordable hosted ad server: AdSpeed (email newsletter zones, REST API, sliding-scale pricing from $9.95/mo, MailChimp merge tag support — `/sales-adspeed`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
@@ -126,7 +127,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, and Revive Adserver.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, and AdSpeed.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -228,6 +229,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-broadstreet` — Broadstreet ad manager for local/B2B publishers (newsletter ad zones, sponsored content tracking, automated reports, WordPress plugin)
 - `/sales-adplugg` — AdPlugg budget ad server (free-$79/mo, WordPress/Ghost plugins, email ad tags, rotation, scheduling)
 - `/sales-revive` — Revive Adserver open-source self-hosted ad server (free, XML-RPC API, email/newsletter zones, geo-targeting)
+- `/sales-adspeed` — AdSpeed affordable hosted ad server (email newsletter zones, REST API, sliding-scale pricing from $9.95/mo)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

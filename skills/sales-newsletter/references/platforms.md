@@ -242,6 +242,20 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Best for**: Bloggers and small publishers wanting the cheapest way to manage their own display and email ads. Too basic for mid-large publishers — use AdButler (self-serve portal, API) or Broadstreet (direct-sold, reports) instead.
 - **Platform skill**: `/sales-adplugg` for WordPress/Ghost setup, email ad configuration, and troubleshooting.
 
+## In AdSpeed
+- **Affordable hosted ad server**: AdSpeed is a hosted ad server established in 2000, serving publishers, advertisers, agencies, and ad networks. Starts at $9.95/mo for 100K impressions with sliding scale pricing. All plans include email newsletter zones and REST API access.
+- **Email newsletter ads**: Create an Email/Newsletter zone type. Only image banner ads are supported — no HTML, no rich media. Ad tag is a static `<a>` + `<img>` pair (no JavaScript). Paste into any ESP HTML template.
+- **Unique pair matching**: If your ESP supports merge tags (e.g., MailChimp `*|EMAIL_UID|*`), add `&pair=em@{MERGE_TAG}` to both the click URL and image URL. This enables multiple active ads in one zone with per-recipient impression-to-click tracking.
+- **Without merge tags**: Keep only one active ad per zone at a time. Switch ads via deactivation or start/end date scheduling.
+- **Keyword targeting**: Add `&keywords=brandname` to serve specific ads based on subscriber segment.
+- **API**: REST API at `api.adspeed.com` with MD5 signature auth. ~50+ endpoints for zones, ads, campaigns, advertisers, websites, channels, and stats. 600 req/hr, XML responses.
+- **Targeting**: Geo, time-of-day, keyword, and competitive/companion positioning. Ad optimization by CTR, revenue, conversion, or eCPM.
+- **Pricing**: Premium 100 at $9.95/mo (100K impressions), slider-based scaling. Up to 20% discount with annual prepayment. Add-ons: White Label $60/mo, Ad Network $100/mo. Free 10-day trial, 30-day money-back guarantee.
+- **Limitations**: API responses are XML only (no JSON). No webhooks, no Zapier/Make, no MCP server. Email zones only support image banners. Costs grow linearly with impressions.
+- **Affiliate program**: $50 flat per referral (90-day retention required).
+- **Best for**: Budget-conscious publishers who want hosted ad serving with email newsletter support and API access without managing their own server. For self-hosted free, use Revive. For self-serve advertiser portal, use AdButler. For direct-sold local, use Broadstreet.
+- **Platform skill**: `/sales-adspeed` for ad server setup, email zone configuration, API usage, and troubleshooting.
+
 ## In Revive Adserver
 - **Free open-source ad server**: Revive Adserver is a self-hosted ad serving system (GPL v2+) — zero platform fees, unlimited ad requests, full control over your infrastructure. Formerly OpenX Source.
 - **Email/newsletter zones**: Dedicated zone type for email ads. Image-only banners, no JavaScript, no cookies. Click tracking via `ck.php` redirect, impression tracking via image pixel.
