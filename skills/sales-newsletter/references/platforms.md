@@ -28,6 +28,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [AdvertServe](#in-advertserve)
 - [Lettergrowth](#in-lettergrowth)
 - [Refind](#in-refind)
+- [Sponsor This Newsletter](#in-sponsor-this-newsletter)
 
 ---
 
@@ -316,3 +317,16 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No public API, no webhooks, no Zapier/Make. Low daily volume (few subscribers/day). No subscriber quality screening beyond open tracking. High eCPAs reported for non-tech niches.
 - **Best for**: Tech and knowledge newsletters wanting a low-effort growth supplement. Not suitable as a primary growth engine due to low volume. For higher volume paid growth, use SparkLoop or Beehiiv Boosts.
 - **Platform skill**: `/sales-refind` for Refind Ads setup, CPA optimization, cross-promotion, publisher earning, and troubleshooting.
+
+## In Sponsor This Newsletter
+- **Newsletter sponsorship discovery database**: Curated Airtable database of 530+ newsletters that accept sponsorships, built by MakerBox. One-time purchase with lifetime access.
+- **Database stats**: avg 5,030 subscribers, median $70 ad price, 44% open rate, 6% CTR. 91% open for cross-promotion, 73% open for affiliate marketing.
+- **For brands/founders**: This is for the advertiser side — you want to find newsletters to buy ad placements in. Not for publishers looking for sponsors.
+- **Cross-promotion indicator**: 91% of listed newsletters are flagged as open to cross-promotion swaps — useful for growth without spending.
+- **Affiliate marketing indicator**: 73% are open to affiliate deals — propose performance-based compensation instead of flat sponsorship fees.
+- **No API**: Airtable-only access. Export to CSV for import into outreach tools (Lemlist, Mailshake, etc.).
+- **Static data**: One-time snapshot — verify newsletter stats before outreach. Unlike SponsorGap or Reletter, no real-time monitoring.
+- **Pricing**: One-time payment (~$49-97 range based on launch data). Includes training bonus on sponsorship funnel building.
+- **Limitations**: Small database (530 vs Reletter's 7M+). No automation, no webhooks, no API. Data goes stale.
+- **Best for**: Startup founders wanting a quick, curated starting list of sponsorship-ready newsletters without subscription fees. Supplement with Reletter (comprehensive search) or Paved (marketplace) for broader coverage.
+- **Platform skill**: `/sales-sponsorthis` for database filtering, outreach workflow, comparison with alternatives, and troubleshooting.
