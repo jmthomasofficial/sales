@@ -742,6 +742,7 @@ Router recommends a 4-skill sequence:
 | `/sales-revive` | Revive Adserver — free open-source self-hosted ad server, email/newsletter zones, geo-targeting, frequency capping, XML-RPC API, multi-advertiser management |
 | `/sales-adglare` | AdGlare — cloud-based ad server, display/native/VAST video/CTV/catalog ads, cookieless targeting, 220+ CDN nodes, REST API v2 (Enterprise only) |
 | `/sales-adspeed` | AdSpeed — affordable hosted ad server, email newsletter zones, display/video/mobile ad serving, REST API with MD5 auth, sliding-scale pricing from $9.95/mo |
+| `/sales-adserver-online` | Adserver.Online — cloud-hosted ad server for ad networks, display/video/native/email/programmatic ad serving, OpenRTB/Prebid, multicurrency bidding, retargeting, white-label, REST API v2, from $49/mo |
 | `/sales-advertserve` | AdvertServe — feature-rich hosted ad server since 1998, display/video/mobile/email ad serving, 101-tier zones, header bidding via Prebid.js, weather targeting, white-label, 17-module REST API, from $299/mo |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |

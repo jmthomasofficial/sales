@@ -24,6 +24,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Broadstreet](#in-broadstreet)
 - [AdPlugg](#in-adplugg)
 - [Revive Adserver](#in-revive-adserver)
+- [Adserver.Online](#in-adserver-online)
 - [AdvertServe](#in-advertserve)
 
 ---
@@ -269,6 +270,17 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: Self-hosting requires server management (PHP, MySQL, Apache/Nginx). No managed hosting on free tier. No Zapier/Make, no MCP server. PHP version compatibility is strict (v5.x needs PHP 7.x, v6.x needs PHP 8+). Email zones only support image banners.
 - **Best for**: Technical publishers and solopreneurs who want full control over ad serving at zero cost and can manage their own server. For managed hosting without ops burden, use AdButler or Epom instead.
 - **Platform skill**: `/sales-revive` for installation, email zone setup, API usage, and troubleshooting.
+
+## In Adserver.Online
+- **Cloud-hosted ad server for ad networks**: Adserver.Online is an ad tech platform for building ad networks, ad serving, and ad tracking. Supports display, video, native, email, and programmatic (OpenRTB/Prebid) ad serving with multicurrency bidding.
+- **Email newsletter ads**: Requires Premium plan ($199/mo). Create a campaign with an image banner, create a zone, select "Email" code type, choose your ESP from the dropdown, copy the generated `<a>` + `<img>` tag into your template.
+- **Unique message ID required**: Each email send must include a unique per-message ID via your ESP's merge tag macro. Without it, tracking breaks.
+- **Custom attribute targeting**: Append `&attr[zipcode]=foo&attr[tier]=premium` to the image URL for segment-based ad selection in email.
+- **API**: REST API v2.4.0 at `api.adsrv.net/v2` with Bearer token auth. Full CRUD for campaigns, ads, zones, sites, users, and stats. 100 req/min rate limit. Premium+ plan required.
+- **Pricing**: Starter $49/mo (1M requests, no email/API), Premium $199/mo (10M, email/video/API/RTB), Ultimate $599/mo (50M, Prebid/white-label/SLA). 14-day free trial.
+- **Limitations**: No webhooks, no Zapier/Make, no MCP server. Email ads are image-only. No self-serve advertiser portal. No CORS (server-side only).
+- **Best for**: Ad network operators and publishers wanting RTB + email + video in one platform at competitive pricing. For self-serve portal, use AdButler. For API-first custom builds, use Kevel. For free self-hosted, use Revive.
+- **Platform skill**: `/sales-adserver-online` for ad server setup, email ad configuration, API usage, and troubleshooting.
 
 ## In AdvertServe
 - **Feature-rich hosted ad server**: AdvertServe is a cloud-hosted ad server operating since 1998, serving 30,000+ sites across 60+ countries. Unified platform for web, mobile, email, and video ad serving. Targets B2B and niche publishers with direct sales teams.
