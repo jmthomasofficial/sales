@@ -111,6 +111,7 @@ Ask the user:
 - Feature-rich hosted ad server: AdvertServe (email IMG tags via Code Wizard, video + display + email in one platform, header bidding, white-label, API — `/sales-advertserve`)
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
+- Cross-promotion directory: Lettergrowth (1,300+ newsletters searchable by category/size, free — `/sales-lettergrowth`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
 
 **Sponsorship rate card elements**:
@@ -129,7 +130,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, and AdvertServe.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, AdvertServe, and Lettergrowth.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -234,6 +235,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-adspeed` — AdSpeed affordable hosted ad server (email newsletter zones, REST API, sliding-scale pricing from $9.95/mo)
 - `/sales-adserver-online` — Adserver.Online cloud-hosted ad server (RTB + email + video, multicurrency, REST API v2, from $199/mo)
 - `/sales-advertserve` — AdvertServe hosted ad server (email IMG tags, video + display, header bidding, white-label, 17-module API, from $299/mo)
+- `/sales-lettergrowth` — Lettergrowth platform help (free cross-promotion directory, 1,300+ newsletters, partner discovery)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

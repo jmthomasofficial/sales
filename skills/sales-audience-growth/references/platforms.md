@@ -19,6 +19,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In SendPulse](#in-sendpulse)
 - [In AdRoll](#in-adroll)
 - [In Buttondown](#in-buttondown)
+- [In Lettergrowth](#in-lettergrowth)
 
 ### In Kit
 - **Landing pages**: Unlimited on all plans (including free) — use for lead magnets
@@ -219,6 +220,20 @@ Buttondown is a minimal newsletter platform focused on simplicity, privacy, and 
 - No referral rewards/milestones (unlike Kit Pro or Beehiiv)
 
 **Best for**: Developers and technical writers who prefer API-driven signups, Markdown editing, and minimal tooling. Pair with SparkLoop for referral programs or Paved for sponsor-driven growth.
+
+### In Lettergrowth
+
+Lettergrowth is a free directory of 1,300+ newsletters open to cross-promotion. For full platform help, use `/sales-lettergrowth`.
+
+- **Newsletter directory**: Browse 1,300+ newsletters searchable by category, subscriber count, or recency at app.lettergrowth.com
+- **Profile creation**: List your newsletter with description, audience, subscriber count, and ideal partner criteria
+- **Cross-promotion types**: Mutual shoutouts, dedicated recommendations, newsletter takeovers, co-created content, competitions/giveaways
+- **Partner evaluation**: Look for newsletters 0.5x–2x your size in adjacent (not identical) niches. Ask for their open rate before committing.
+- **Tracking**: No built-in analytics — use UTM tags (`?utm_source=lettergrowth&utm_medium=crosspromo&utm_campaign={partner}`) and tag swap-sourced subscribers in your ESP
+- **Scalability limit**: Manual swaps work well under 10K subscribers. Above that, transition to SparkLoop paid recommendations or Beehiiv Boosts for automated growth.
+- **Alternatives**: Collab Match (200+ newsletters), Refind Ads (CPA-based paid acquisition), Beehiiv Boosts (automated, Beehiiv-only), Kit Creator Recommendations (Kit-only), SparkLoop (25+ ESPs)
+- **Limitations**: No API, no webhooks, no Zapier/Make. All outreach is manual. Acquired by The Wisdom Group — feature set may evolve.
+- **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps. Pair with SparkLoop or Beehiiv Boosts as you scale.
 
 ### In Customers.ai
 

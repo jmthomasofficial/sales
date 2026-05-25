@@ -26,6 +26,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Revive Adserver](#in-revive-adserver)
 - [Adserver.Online](#in-adserver-online)
 - [AdvertServe](#in-advertserve)
+- [Lettergrowth](#in-lettergrowth)
 
 ---
 
@@ -295,3 +296,11 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: No webhooks, no Zapier/Make, no MCP server. Email ads are image-only. Documentation is technical (may be challenging for non-coders). No self-serve advertiser portal (use AdButler for that).
 - **Best for**: Mid-to-large publishers needing a feature-rich hosted ad server with video, display, email, header bidding, and white-label in one platform. Too expensive for small publishers — use AdSpeed ($9.95/mo) or Revive (free) instead. For self-serve portal, use AdButler.
 - **Platform skill**: `/sales-advertserve` for ad server setup, email ad configuration, API usage, and troubleshooting.
+
+## In Lettergrowth
+- **Cross-promotion directory**: Free directory of 1,300+ newsletters open to cross-promotion partnerships. Search by category, subscriber count, or recency at app.lettergrowth.com.
+- **How it connects to monetization**: Cross-promotion grows your subscriber base, which directly increases sponsorship CPM value and paid subscription revenue potential. Use Lettergrowth to find swap partners, then monetize the larger audience via sponsorships (`/sales-paved`, `/sales-hecto`) or paid subscriptions.
+- **No direct monetization**: Lettergrowth itself doesn't generate revenue — it's a partner discovery tool. The monetization happens through the audience you build.
+- **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps before investing in paid recommendation networks.
+- **Limitations**: No API, no automation, no built-in tracking. All outreach and arrangement is manual.
+- **Platform skill**: `/sales-lettergrowth` for profile setup, partner evaluation, outreach templates, and cross-promotion strategy.
