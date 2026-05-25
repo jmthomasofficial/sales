@@ -27,6 +27,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Adserver.Online](#in-adserver-online)
 - [AdvertServe](#in-advertserve)
 - [Lettergrowth](#in-lettergrowth)
+- [Refind](#in-refind)
 
 ---
 
@@ -304,3 +305,14 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps before investing in paid recommendation networks.
 - **Limitations**: No API, no automation, no built-in tracking. All outreach and arrangement is manual.
 - **Platform skill**: `/sales-lettergrowth` for profile setup, partner evaluation, outreach templates, and cross-promotion strategy.
+
+## In Refind
+- **CPA-based newsletter ad network**: Refind is a content curation platform with 488K subscribers that runs a performance-based ad network for newsletter growth and publisher monetization.
+- **Growth (advertiser side)**: Promote your newsletter to Refind's audience. Set your CPA bid (min $1.50), pay only for engaged subscribers who open your emails. Average billing rate is ~41% of subscribers sent.
+- **Earning (publisher side)**: Promote other newsletters to your audience and earn per engaged subscriber. Average payout is $1.91 per click.
+- **Cross-promotion**: Free reciprocal visitor exchange. Mention Refind in your newsletter using your referral link, and Refind sends equal unique visitors back. 100+ newsletters have cross-promoted this way.
+- **Audience profile**: Tech, data science, innovation, general knowledge. Higher education skew (BA, Masters, PhD). 11x higher click rate than subscribers from other newsletters (per Refind claims).
+- **ESP sync**: Beehiiv API integration tracks which subscribers open — determines "engaged" status for CPA billing. No other ESP integrations.
+- **Limitations**: No public API, no webhooks, no Zapier/Make. Low daily volume (few subscribers/day). No subscriber quality screening beyond open tracking. High eCPAs reported for non-tech niches.
+- **Best for**: Tech and knowledge newsletters wanting a low-effort growth supplement. Not suitable as a primary growth engine due to low volume. For higher volume paid growth, use SparkLoop or Beehiiv Boosts.
+- **Platform skill**: `/sales-refind` for Refind Ads setup, CPA optimization, cross-promotion, publisher earning, and troubleshooting.

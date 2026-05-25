@@ -20,6 +20,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In AdRoll](#in-adroll)
 - [In Buttondown](#in-buttondown)
 - [In Lettergrowth](#in-lettergrowth)
+- [In Refind](#in-refind)
 
 ### In Kit
 - **Landing pages**: Unlimited on all plans (including free) — use for lead magnets
@@ -234,6 +235,20 @@ Lettergrowth is a free directory of 1,300+ newsletters open to cross-promotion. 
 - **Alternatives**: Collab Match (200+ newsletters), Refind Ads (CPA-based paid acquisition), Beehiiv Boosts (automated, Beehiiv-only), Kit Creator Recommendations (Kit-only), SparkLoop (25+ ESPs)
 - **Limitations**: No API, no webhooks, no Zapier/Make. All outreach is manual. Acquired by The Wisdom Group — feature set may evolve.
 - **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps. Pair with SparkLoop or Beehiiv Boosts as you scale.
+
+### In Refind
+
+Refind is a CPA-based newsletter ad network with 488K curated-content readers. For full platform help, use `/sales-refind`.
+
+- **Paid growth (Refind Ads)**: Your newsletter signup link is promoted across Refind's platform and partner newsletters. You set a CPA bid (min $1.50) and only pay for engaged subscribers (~41% of those sent).
+- **Cross-promotion (free)**: Reciprocal visitor exchange — mention Refind in your newsletter with your referral link, and Refind sends equal unique visitors back to your signup page.
+- **Audience fit**: Tech, data science, innovation, general knowledge. Not ideal for B2B enterprise or non-tech niches.
+- **Volume**: Low — expect a few subscribers per day. Best as a supplement, not primary growth channel.
+- **Earning side**: Promote other newsletters and earn avg $1.91/click. Can offset your growth spend.
+- **Quality tracking**: Tag Refind subscribers with UTM parameters. Compare 30-day open rates vs organic. Sunset non-openers after 30 days.
+- **No automation**: No API, no webhooks, no Zapier/Make. Only integration is Beehiiv API sync for engagement tracking.
+- **Limitations**: High eCPAs for non-tech niches ($10-20/sub reported). No subscriber quality screening beyond open tracking. Low daily volume.
+- **Best for**: Tech/knowledge newsletters under 10K subscribers wanting a set-and-forget growth supplement. For higher-volume paid growth, use SparkLoop (any ESP) or Beehiiv Boosts (Beehiiv only).
 
 ### In Customers.ai
 
