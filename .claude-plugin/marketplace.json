@@ -166,6 +166,7 @@
         "./skills/sales-refind",
         "./skills/sales-reletter",
         "./skills/sales-revive",
+        "./skills/sales-sender",
         "./skills/sales-postmark",
         "./skills/sales-sendgrid",
         "./skills/sales-sendpulse",

@@ -26,6 +26,7 @@ Detailed per-platform email marketing configuration — automation builders, seg
 - [In Buttondown](#in-buttondown)
 - [In Beehiiv](#in-beehiiv)
 - [In Moosend](#in-moosend)
+- [In Sender](#in-sender)
 
 ### In Groove.cm (GrooveMail)
 
@@ -579,4 +580,54 @@ Moosend is a budget ESP with unlimited sends on all plans, visual automation wor
 - Dedicated IP requires Moosend+ (custom pricing).
 
 **Best for**: Solopreneurs and small teams who need affordable unlimited-send email marketing with solid automation and ecommerce features. Less powerful than ActiveCampaign or Klaviyo for complex multi-channel automation, but significantly cheaper for basic email marketing workflows.
+
+### In Sender
+
+Sender (sender.net) is a budget ESP with a genuine free tier (2,500 subscribers, 15K emails/mo) and premium features included at no cost.
+
+**Campaigns**
+- Drag-and-drop editor with 1,600+ responsive templates.
+- A/B testing for subject lines, content, sender name, and send time.
+- HTML builder for custom designs.
+- Auto-followup: automatically resend to non-openers after 12-168 hours.
+
+**Automation**
+- Visual workflow builder with pre-made sequences.
+- Unlimited automation workflows on ALL plans including free.
+- Triggers: form submission, group membership change, custom events via API.
+
+**SMS**
+- SMS campaigns integrated with email workflows (Standard+ plan).
+
+**Landing pages & forms**
+- Drag-and-drop landing page builder (included on free plan).
+- Signup forms: popup, inline, floating bar.
+
+**Transactional email**
+- Template-based or raw HTML sending via API.
+- Included on free plan.
+
+**Segmentation**
+- Basic filters: opened, clicked, subscribed date, custom field values.
+- No advanced behavioral logic or real-time triggers (unlike ActiveCampaign/Klaviyo).
+
+**API** (all plans including free)
+- REST v2 at `https://api.sender.net/v2/`, Bearer token auth.
+- ~61 endpoints: Subscribers (9), Groups (6), Segments (4), Fields (4), Campaigns (10), Transactional (7), Statistics (8), Workflows (6), Custom Events (1), Webhooks (6).
+- Webhooks: paid plans only, subscriber events (new-subscriber, unsubscribed).
+- Zapier triggers + actions available.
+
+**Pricing**
+- Free Forever: 2,500 subs, 15K emails/mo, includes automation + landing pages + transactional.
+- Standard: from $7/mo, no branding, SMS, A/B testing.
+- Professional: from ~$15/mo, dedicated IPs (20K+ subs), advanced reports, priority support.
+- Enterprise: custom (SSO, SLA, phone support).
+
+**Gotchas**
+- No deliverability dashboard — use external tools for inbox placement visibility.
+- Free plan includes Sender branding in footer.
+- Webhooks are paid-only (Standard+).
+- Segmentation is basic — no advanced behavioral triggers.
+
+**Best for**: Solopreneurs and small teams who want a generous free tier with automation included. More features on the free plan than Mailchimp or MailerLite. Less powerful segmentation and automation logic than ActiveCampaign or Klaviyo, but significantly cheaper for straightforward email marketing.
 
