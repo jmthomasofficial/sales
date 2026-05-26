@@ -27,6 +27,7 @@ Detailed per-platform email marketing configuration — automation builders, seg
 - [In Beehiiv](#in-beehiiv)
 - [In Moosend](#in-moosend)
 - [In Sender](#in-sender)
+- [In Constant Contact](#in-constant-contact)
 
 ### In Groove.cm (GrooveMail)
 
@@ -630,4 +631,34 @@ Sender (sender.net) is a budget ESP with a genuine free tier (2,500 subscribers,
 - Segmentation is basic — no advanced behavioral triggers.
 
 **Best for**: Solopreneurs and small teams who want a generous free tier with automation included. More features on the free plan than Mailchimp or MailerLite. Less powerful segmentation and automation logic than ActiveCampaign or Klaviyo, but significantly cheaper for straightforward email marketing.
+
+### In Constant Contact
+
+Constant Contact (est. 1995) is a well-known ESP targeting small businesses and nonprofits. Its unique differentiator is built-in event management with ticket sales, registrations, and check-ins — a feature most competitors lack. V3 REST API (OAuth 2.0) covers contacts, campaigns, events, and reporting. Deliverability ranks 2nd in independent tests (88-90%). Overpriced compared to newer competitors with relatively basic automation.
+
+**Key email marketing features**
+- Drag-and-drop email builder with ~200 templates
+- A/B testing on subject lines and content (Standard+ only)
+- Contact segmentation by behavior and demographics (Standard+ only)
+- Pre-built automations: welcome, birthday, anniversary, click-based
+- Custom automation paths (Premium only — $80/mo+)
+- Social posting (Facebook, Instagram, LinkedIn) integrated with campaigns
+- Event management: registrations, ticket sales (PayPal/Stripe), check-ins (5.4% + $0.80 per transaction)
+- SMS campaigns (US only, Premium only)
+- 300+ integrations (Shopify, WooCommerce, WordPress, Salesforce, Canva)
+
+**Pricing**
+- Lite: $12/mo (500 contacts), 1 user, basic campaigns, 1 welcome automation.
+- Standard: $35/mo (500 contacts), 3 users, A/B testing, segmentation, pre-built automations.
+- Premium: $80/mo (500 contacts), unlimited users, custom automation, SMS, dynamic content.
+- No free plan. Annual prepayment saves 15%.
+
+**Gotchas**
+- All contacts count toward billing — including unsubscribed and bounced. Must manually delete to reduce bill.
+- No free plan — MailerLite and Sender offer comparable features free.
+- Cancellation requires a phone call during Eastern business hours.
+- Automation is basic on Lite/Standard — no conditional logic or branching.
+- No dedicated IPs, no warm-up guidance, no deliverability dashboard.
+
+**Best for**: Small businesses already on Constant Contact who use event management for ticket sales and registrations. If you don't need events, newer ESPs (MailerLite, Sender, Brevo) offer better value with stronger automation at lower prices. For `/sales-constantcontact` platform help.
 

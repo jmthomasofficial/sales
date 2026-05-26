@@ -21,6 +21,11 @@ Brevo platform help — email/SMS/WhatsApp campaigns, marketing automation (jour
 Buttondown platform help — newsletter publishing, paid subscriptions via Stripe, automations, subscriber management, tags, RSS-to-email, custom domains, Markdown editor, CLI, REST API. Use when Buttondown emails aren't sending, paid subscriptions not working, automation not triggering, subscribers not importing, Stripe payments failing, custom domain not resolving, API calls returning errors, or migrating to Buttondown from another platform. Do NOT use for cross-platform email marketing strategy (use /sales-email-marketing), newsletter monetization strategy (use /sales-newsletter), audience growth strategy (use /sales-audience-growth), or cross-platform deliverability (use /sales-deliverability).
 
 
+## /sales-constantcontact
+
+Constant Contact platform help — email marketing with event management, drag-and-drop campaigns, basic automation, social posting, SMS (US), landing pages, and V3 REST API. Use when Constant Contact emails are landing in spam or deliverability dropped, automation workflows aren't triggering or are too basic for your needs, event registration or ticket sales aren't working in Constant Contact, Constant Contact API calls returning OAuth errors or connection resets, contacts not importing or segments not filtering correctly, migrating to or away from Constant Contact, or Constant Contact billing is counting unsubscribed contacts toward your limit. Do NOT use for cross-platform email marketing strategy (use /sales-email-marketing) or cross-platform deliverability strategy (use /sales-deliverability).
+
+
 ## /sales-customerio
 
 Customer.io platform help — customer engagement and marketing automation for behavior-based multi-channel messaging (email, SMS, push, in-app, WhatsApp). Use when automations aren't triggering on the right behavior, transactional messages are failing or delayed, segments aren't updating as expected, journeys need debugging or restructuring, Data Pipelines or reverse ETL aren't syncing, custom object relationships aren't working, or API calls to Track/App/Transactional endpoints are erroring. Do NOT use for general email marketing strategy (use /sales-email-marketing), cross-platform email deliverability (use /sales-deliverability), or email open/click tracking strategy (use /sales-email-tracking).
