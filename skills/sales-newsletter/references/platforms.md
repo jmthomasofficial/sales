@@ -29,6 +29,8 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Lettergrowth](#in-lettergrowth)
 - [Refind](#in-refind)
 - [Sponsor This Newsletter](#in-sponsor-this-newsletter)
+- [Ad Slots](#in-ad-slots)
+- [Jeeng](#in-jeeng)
 
 ---
 
@@ -330,3 +332,27 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Limitations**: Small database (530 vs Reletter's 7M+). No automation, no webhooks, no API. Data goes stale.
 - **Best for**: Startup founders wanting a quick, curated starting list of sponsorship-ready newsletters without subscription fees. Supplement with Reletter (comprehensive search) or Paved (marketplace) for broader coverage.
 - **Platform skill**: `/sales-sponsorthis` for database filtering, outreach workflow, comparison with alternatives, and troubleshooting.
+
+## In Ad Slots
+- **Calendar-based ad management**: Visual monthly calendar showing ad slots as booked, pending, or fulfilled. Prevents double-booking. Supports daily and weekly newsletter frequencies.
+- **Sponsor CRM**: Dashboard tracks revenue per sponsor, fulfillment progress (slots completed vs total), contact details, notes, and payment status. Instant search across all sponsors.
+- **Stripe invoicing** (Growth plan only): One-click Stripe connection. Auto-generates and sends invoices when you book a sponsor. Payment status updates via Stripe webhooks.
+- **AI ad copy generator**: Input sponsor talking points, generate multiple copy variations. Edit for your newsletter's voice, then copy-paste into your ESP.
+- **Pricing**: Starter (free — 5 active sponsors, 25 AI ads/month) / Growth ($49/mo — unlimited sponsors, Stripe, unlimited AI, priority support).
+- **No ESP integration**: Copy-paste workflow. Direct Beehiiv and Substack integrations are on the roadmap but not available yet.
+- **No API, no webhooks, no Zapier/Make**: Entirely UI-driven. If you need automation or external integrations, consider Sponsy (`/sales-sponsy`) instead.
+- **Best for**: Solo newsletter creators managing 1-10 sponsors who want a free/cheap upgrade from spreadsheets. Not suitable for publishers needing advertiser portals, automated reporting, or API access.
+- **Platform skill**: `/sales-adslots` for setup, Stripe configuration, AI copy workflow, and comparison with Sponsy.
+
+## In Jeeng
+- **AI-powered multi-channel ad monetization**: Jeeng (formerly PowerInbox, acquired by OpenWeb 2023) delivers AI-targeted ads across email newsletters, push notifications, and newsreader applications. 150M+ unique opt-in subscribers across 650+ publishers.
+- **Products**: AdFill (automatic backfill of vacant ad slots), AdServe (extend direct-sold campaigns into email via GAM), AdMarket (connects advertisers to publisher inventory), Renderer (GAM workflow optimization).
+- **Revenue share**: 70-85% to publisher depending on traffic volume and services used. Custom pricing only — no public tiers.
+- **Google Ad Manager integration**: Full GAM integration with ad units, waterfall prioritization, sizing, key-values, and native templates. AdServe extends GAM direct campaigns into email.
+- **Multi-channel**: Email ads (primary), push notifications, newsreader monetization. Layer channels for incremental revenue.
+- **API**: OAuth 2.0 via Microsoft Azure AD. Publisher reporting (containers, placements, performance) and advertiser management (campaign lines, creatives, reporting). Credentials provisioned by account manager — no self-serve.
+- **No self-serve onboarding**: Must contact Jeeng sales team. Account manager configures integration, provisions API credentials, and manages demand allocation.
+- **Payment**: Via Tipalti, global methods. Jeeng covers transfer fees up to $5.
+- **Limitations**: No public pricing, no self-serve signup, no webhooks, no Zapier/Make, no MCP server. Enterprise-focused — higher traffic publishers prioritized.
+- **Best for**: Mid-to-large publishers already using Google Ad Manager who want AI-optimized ad backfill and multi-channel monetization. Not suitable for small newsletters without established traffic.
+- **Platform skill**: `/sales-jeeng` for setup, GAM integration, API reporting, push notification configuration, and network comparison.

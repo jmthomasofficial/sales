@@ -747,6 +747,8 @@ Router recommends a 4-skill sequence:
 | `/sales-lettergrowth` | Lettergrowth — free newsletter cross-promotion directory, 1,300+ newsletters, search by category/size/recency, partner discovery for swaps |
 | `/sales-refind` | Refind — CPA-based newsletter ad network, 488K curated readers, pay only for engaged subscribers, free cross-promotion, publisher earning |
 | `/sales-sponsorthis` | Sponsor This Newsletter — curated Airtable database of 530+ newsletters accepting sponsorships, ad pricing, cross-promotion/affiliate indicators, one-time purchase |
+| `/sales-adslots` | Ad Slots — calendar-based newsletter ad management, Stripe invoicing, sponsor CRM dashboard, AI ad copy generation, free/$49/mo |
+| `/sales-jeeng` | Jeeng (OpenWeb) — AI-powered multi-channel ad monetization for email publishers, AdFill/AdServe/AdMarket, 150M+ opt-in subscribers, GAM integration, push + newsreader |
 | `/sales-moosend` | Moosend — budget email marketing, drag-and-drop campaigns, automation workflows, ecommerce AI product recommendations, REST API |
 | `/sales-admailr` | Admailr — programmatic email ad server, automated ad insertion, CPM+CPC, campaign management REST API, ESP integrations |
 | `/sales-passendo` | Passendo — European email ad server + SSP, programmatic exchange, direct-sold campaigns, 15+ demand partners, CNAME integration |

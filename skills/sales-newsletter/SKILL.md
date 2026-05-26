@@ -114,6 +114,8 @@ Ask the user:
 - Cross-promotion directory: Lettergrowth (1,300+ newsletters searchable by category/size, free — `/sales-lettergrowth`)
 - Newsletter sponsorship discovery database: Sponsor This Newsletter (530+ curated newsletters with ad pricing, cross-promo and affiliate openness indicators — `/sales-sponsorthis`)
 - CPA-based newsletter ad network: Refind (488K curated readers, pay only for engaged subscribers, cross-promotion — `/sales-refind`)
+- Budget ad management: Ad Slots (calendar-based scheduling, Stripe invoicing, AI ad copy generation, free-$49/mo — `/sales-adslots`)
+- AI-powered multi-channel ad monetization: Jeeng (AdFill backfill, AdServe direct campaigns, AdMarket 150M+ subscribers, GAM integration, push + newsreader — `/sales-jeeng`)
 - Affiliate → sponsor pipeline: pitch brands whose affiliates already convert
 
 **Sponsorship rate card elements**:
@@ -132,7 +134,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, AdvertServe, Lettergrowth, Refind, and Sponsor This Newsletter.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, AdvertServe, Lettergrowth, Refind, Sponsor This Newsletter, Ad Slots, and Jeeng.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -240,6 +242,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-lettergrowth` — Lettergrowth platform help (free cross-promotion directory, 1,300+ newsletters, partner discovery)
 - `/sales-refind` — Refind platform help (CPA-based newsletter ad network, 488K curated readers, cross-promotion, publisher earning)
 - `/sales-sponsorthis` — Sponsor This Newsletter (530+ curated newsletters with ad pricing, cross-promo/affiliate indicators, one-time purchase)
+- `/sales-adslots` — Ad Slots platform help (calendar-based ad management, Stripe invoicing, AI ad copy, sponsor CRM)
+- `/sales-jeeng` — Jeeng (OpenWeb) platform help (AI-powered multi-channel ad monetization, AdFill, AdServe, GAM integration, 150M+ subscribers)
 - `/sales-content` — Sales content management (creating compelling content)
 - `/sales-checkout` — Checkout optimization (payment flows, upsells)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

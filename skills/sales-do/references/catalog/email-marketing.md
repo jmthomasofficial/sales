@@ -181,6 +181,11 @@ AdButler platform help — full-stack ad server for display, video, mobile, nati
 Epom platform help — hosted ad server and white-label DSP for managing direct and programmatic advertising across web, mobile, and CTV with 40+ analytics metrics, auto-optimization, and REST API included on all plans. Use when setting up Epom Ad Server to monetize your website or newsletter with display ads, white-label DSP campaigns aren't delivering or spend is off target, Epom analytics reports don't match third-party tracking numbers, API calls to campaign or advertiser endpoints are failing with auth errors, ad targeting rules aren't applying correctly or geo-targeting is inaccurate, trying to decide between Epom and AdButler or Kevel for your ad server, or setting up the RTB module to sell inventory programmatically. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
 
 
+## /sales-adslots
+
+Ad Slots platform help — calendar-based newsletter ad management with Stripe invoicing, sponsor CRM dashboard, and AI ad copy generation for replacing spreadsheet-based sponsorship tracking. Use when managing newsletter sponsors in spreadsheets is getting chaotic, you keep double-booking ad slots or forgetting to invoice sponsors, need a visual calendar showing which newsletter ad placements are booked vs available, Stripe invoices for newsletter sponsors aren't syncing or tracking correctly, or AI-generated ad copy from sponsor briefs doesn't match your newsletter tone. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or finding new sponsors to pitch (use /sales-sponsorgap or /sales-paved).
+
+
 ## /sales-admailr
 
 Admailr platform help — programmatic email ad server for newsletter publishers with automated ad insertion, campaign management REST API, CPM+CPC revenue model, and ESP integrations. Use when you want to monetize your newsletter with automated display or native ads, Admailr ads aren't rendering correctly in dark mode or across email clients, campaign API calls are returning errors or banners aren't uploading, ad revenue is too low and fill rates are poor, trying to decide between Admailr and alternatives like Paved or Jeeng for programmatic newsletter ads, or need help integrating Admailr ad tags into your ESP template. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
@@ -189,6 +194,11 @@ Admailr platform help — programmatic email ad server for newsletter publishers
 ## /sales-adlynews
 
 adly.news platform help — two-sided newsletter advertising marketplace connecting publishers with advertisers, featuring verified ESP metrics, in-app negotiation, ad slot management, and Stripe payments. Use when you want to list your newsletter on adly.news to attract sponsors, need help setting up ad slots with pricing and availability, want to browse and buy newsletter ad placements as an advertiser, trying to decide between adly.news and alternatives like Hecto or Paved for newsletter sponsorship, or wondering how to negotiate ad pricing with publishers on adly.news. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or sponsor intelligence and prospecting databases (use /sales-sponsorgap or /sales-whosponsorsstuff).
+
+
+## /sales-jeeng
+
+Jeeng (OpenWeb) platform help — AI-powered multi-channel ad monetization for email publishers with AdFill vacant slot backfill, AdServe direct campaign extension, AdMarket advertiser marketplace (150M+ opt-in subscribers), Google Ad Manager integration, push notification and newsreader monetization. Use when setting up Jeeng to monetize your newsletter with display or native ads, ad fill rates are low and vacant slots aren't generating revenue, Jeeng ad tags aren't rendering correctly in your email template, trying to integrate Jeeng with Google Ad Manager for waterfall or header bidding, push notification ads aren't reaching subscribers, or comparing Jeeng to Paved or Admailr or LiveIntent for email ad monetization. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved or /sales-hecto).
 
 
 ## /sales-hecto
