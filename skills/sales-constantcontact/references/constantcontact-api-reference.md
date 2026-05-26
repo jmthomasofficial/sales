@@ -1,17 +1,44 @@
 <!-- Source: https://developer.constantcontact.com/api_guide/v3_technical_overview.html -->
 <!-- Source: https://v3.developer.constantcontact.com/ -->
+<!-- Source: https://developer.constantcontact.com/api_guide/rate_limits.html -->
+<!-- Source: https://developer.constantcontact.com/api_guide/auth_overview.html -->
 
 # Constant Contact V3 API Reference
 
 ## Authentication
 
-OAuth 2.0 only — no API keys. Supports Authorization Code, PKCE, Device, and Implicit flows.
+OAuth 2.0 only — no API keys for standard calls. All requests require TLS 1.2+ with AES encryption.
 
-**OAuth flow (server-side):**
-1. Register app at developer.constantcontact.com → get `client_id` and `client_secret`
-2. Redirect user to: `https://authz.constantcontact.com/oauth2/default/v1/authorize?client_id={id}&redirect_uri={uri}&response_type=code&scope=contact_data+campaign_data+offline_access&state={random}`
-3. Exchange authorization code for tokens: `POST https://authz.constantcontact.com/oauth2/default/v1/token`
-4. Use access token in requests; refresh before expiry
+### OAuth 2.0 Flows
+
+| Flow | Use Case | Refresh Tokens |
+|---|---|---|
+| Authorization Code | Server-side web apps | Yes |
+| PKCE | SPAs, mobile apps (no client secret) | Yes |
+| Device Authorization | Input-constrained devices (TV, CLI) | No |
+| Implicit | Legacy browser apps | No |
+
+### Endpoints
+
+```
+Authorization:  https://authz.constantcontact.com/oauth2/default/v1/authorize
+Token:          https://authz.constantcontact.com/oauth2/default/v1/token
+Device Auth:    https://authz.constantcontact.com/oauth2/default/v1/device/authorize
+```
+
+### Scopes
+
+| Scope | Grants |
+|---|---|
+| `contact_data` | Read/write contacts, view contact reports |
+| `campaign_data` | Read/write email campaigns |
+| `offline_access` | Required for refresh tokens (Authorization Code + PKCE only) |
+
+### Token Details
+
+- **Access token lifetime:** 1,440 minutes (24 hours)
+- **Refresh token lifetime:** 180 days if unused; rotates on each use (recommended) or long-lived
+- **Access token format:** JWT (Bearer), 1,000-1,200 characters
 
 **Token exchange cURL:**
 ```bash
@@ -35,7 +62,7 @@ curl -X POST "https://authz.constantcontact.com/oauth2/default/v1/token" \
 https://api.cc.email/v3
 ```
 
-All requests require HTTPS with TLS v1.2+. JSON only for request/response payloads.
+All requests require HTTPS with TLS v1.2+. JSON only for request/response payloads. Resource IDs use UUID format (36 characters).
 
 **Required headers:**
 ```
@@ -46,10 +73,30 @@ Accept: application/json
 
 ## Rate Limits
 
-- **Per-second:** 4 requests/second (~240/minute)
-- **Daily quota:** 10,000 requests/day (higher limits via Technology Partners program)
-- **Throttled response:** HTTP 429 with `error_key: "throttled"` and `error_message: "Too Many Requests"`
-- **Quota exceeded:** HTTP 429 with `error_key: "quota_exceeded"` and `error_message: "Limit Exceeded"`
+### Standard Accounts
+
+| Limit | Threshold | Reset |
+|---|---|---|
+| Per-second | 4 requests/second | Rolling |
+| Daily quota | 10,000 requests/day | UTC 00:00:00 |
+| Queued activities | 1,000 queued bulk activities | Per account |
+
+### Technology Partner Accounts
+
+| Limit | Threshold |
+|---|---|
+| Per-second | 10 requests/second |
+| Daily quota | 250,000 requests/day |
+
+### Rate Limit Errors
+
+Both return HTTP 429:
+```json
+{ "error_key": "throttled", "error_message": "Too Many Requests" }
+{ "error_key": "quota_exceeded", "error_message": "Limit Exceeded" }
+```
+
+No `X-RateLimit-*` headers documented. Retry with exponential backoff on 429; for daily quota, resume after UTC midnight.
 
 **Retry strategy:**
 ```python
@@ -60,7 +107,7 @@ def api_call_with_retry(url, headers, max_retries=3):
     for attempt in range(max_retries):
         resp = requests.get(url, headers=headers)
         if resp.status_code == 429:
-            wait = 2 ** attempt  # exponential backoff: 1s, 2s, 4s
+            wait = 2 ** attempt  # 1s, 2s, 4s
             time.sleep(wait)
             continue
         return resp
@@ -74,16 +121,16 @@ Cursor-based. Use `limit` param (max 500) and follow `_links.next.href` in respo
 ```json
 {
   "contacts": [...],
-  "contacts_count": 150,
   "_links": {
     "next": {
-      "href": "/v3/contacts?cursor=CURSOR_TOKEN&limit=50"
+      "href": "/v3/contacts?cursor=abc123&limit=500"
     }
   }
 }
 ```
 
-**Pagination example:**
+When `_links.next` is absent, you've reached the last page. Multiple query filters are ANDed. Dates use ISO-8601 UTC: `YYYY-MM-DDThh:mm:ss.sZ`.
+
 ```python
 def get_all_contacts(headers):
     url = "https://api.cc.email/v3/contacts?limit=500&status=active"
@@ -99,25 +146,21 @@ def get_all_contacts(headers):
 
 ## Error Handling
 
-Standard HTTP codes with JSON error arrays:
-
+JSON error array format:
 ```json
-[
-  {
-    "error_key": "contacts.api.not_found",
-    "error_message": "contact_id is in an invalid format."
-  }
-]
+[{ "error_key": "contacts.api.not_found", "error_message": "contact_id is in an invalid format." }]
 ```
 
-Common errors:
-- 400: Bad request (invalid JSON, missing required field)
-- 401: Unauthorized (expired/invalid access token)
-- 403: Forbidden (insufficient scope)
-- 404: Resource not found
-- 409: Conflict (duplicate contact email)
-- 429: Rate limited
-- 500: Server error
+| Code | Meaning |
+|---|---|
+| 200/201/202/204 | Success |
+| 400 | Bad request (invalid JSON, missing field) |
+| 401 | Unauthorized (expired/invalid token) |
+| 403 | Forbidden (insufficient scope) |
+| 404 | Resource not found |
+| 409 | Conflict (duplicate contact email) |
+| 429 | Rate limited |
+| 500/503 | Server error |
 
 ## Endpoints
 
@@ -125,24 +168,27 @@ Common errors:
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/account/summary` | Get account summary details |
-| PUT | `/v3/account/summary` | Update account summary |
-| GET | `/v3/account/summary/physical_address` | Get physical address |
-| PUT | `/v3/account/summary/physical_address` | Update physical address |
-| POST | `/v3/account/emails` | Add account email address |
-| GET | `/v3/account/emails` | Get account email addresses |
-| GET | `/v3/account/user/privileges` | Get user privileges |
+| GET | `/account/summary` | Get account details |
+| PUT | `/account/summary` | Update account details |
+| GET | `/account/summary/physical_address` | Get physical address |
+| PUT | `/account/summary/physical_address` | Update physical address |
+| POST | `/account/summary/physical_address` | Add physical address |
+| GET | `/account/emails` | Get account email addresses |
+| POST | `/account/emails` | Add an email address |
+| GET | `/account/user/privileges` | Get user role privileges |
 
 ### Contacts
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/contacts` | Get contacts collection (filterable) |
-| POST | `/v3/contacts` | Create a contact |
-| GET | `/v3/contacts/{contact_id}` | Get a specific contact |
-| PUT | `/v3/contacts/{contact_id}` | Update a contact |
-| DELETE | `/v3/contacts/{contact_id}` | Delete a contact |
-| GET | `/v3/contacts/sms_engagement_history/{contact_id}` | Get SMS engagement history |
+| GET | `/contacts` | Get contacts (filterable by email, list, tag, segment, dates, SMS status) |
+| POST | `/contacts` | Create a contact |
+| GET | `/contacts/{contact_id}` | Get a single contact |
+| PUT | `/contacts/{contact_id}` | Update a contact |
+| DELETE | `/contacts/{contact_id}` | Delete a contact |
+| POST | `/contacts/sign_up_form` | Upsert contact by email (no prior existence check needed) |
+| GET | `/contacts/counts` | Get consent-state counts |
+| GET | `/contacts/sms_engagement_history/{contact_id}` | Get SMS engagement history |
 
 **Create contact request:**
 ```json
@@ -154,6 +200,9 @@ Common errors:
   "first_name": "Jane",
   "last_name": "Smith",
   "list_memberships": ["LIST_UUID"],
+  "custom_fields": [{ "custom_field_id": "cf-uuid", "value": "Premium" }],
+  "phone_numbers": [{ "phone_number": "+15551234567", "kind": "mobile" }],
+  "taggings": ["tag-uuid-1"],
   "create_source": "Account"
 }
 ```
@@ -178,141 +227,222 @@ Common errors:
 ```
 <!-- Constructed from docs — verify against live API -->
 
+**Key query parameters for GET /contacts:**
+
+| Parameter | Description |
+|---|---|
+| `email` | Filter by exact email address |
+| `lists` | Filter by list UUID |
+| `tags` | Filter by tag IDs |
+| `segment_id` | Filter by segment |
+| `status` | `active`, `optout`, `removed` |
+| `include` | Subresources: `custom_fields`, `taggings`, `notes`, `phone_numbers`, `street_addresses`, `sms_channel` |
+| `limit` | Page size |
+
 ### Contact Lists
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/contact_lists` | Get all lists |
-| POST | `/v3/contact_lists` | Create a list |
-| GET | `/v3/contact_lists/{list_id}` | Get a specific list |
-| PUT | `/v3/contact_lists/{list_id}` | Update a list |
-| DELETE | `/v3/contact_lists/{list_id}` | Delete a list |
+| GET | `/contact_lists` | Get all lists |
+| POST | `/contact_lists` | Create a list |
+| GET | `/contact_lists/{list_id}` | Get a specific list |
+| PUT | `/contact_lists/{list_id}` | Update a list |
+| DELETE | `/contact_lists/{list_id}` | Delete a list |
 
 ### Tags
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/contact_tags` | Get all tags |
-| POST | `/v3/contact_tags` | Create a tag |
-| GET | `/v3/contact_tags/{tag_id}` | Get a specific tag |
-| PUT | `/v3/contact_tags/{tag_id}` | Rename a tag |
-| DELETE | `/v3/contact_tags/{tag_id}` | Delete a tag |
+| GET | `/contact_tags` | Get all tags |
+| POST | `/contact_tags` | Create a tag |
+| GET | `/contact_tags/{tag_id}` | Get a specific tag |
+| PUT | `/contact_tags/{tag_id}` | Rename a tag |
+| DELETE | `/contact_tags/{tag_id}` | Delete a tag |
 
 ### Custom Fields
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/contact_custom_fields` | Get all custom fields |
-| POST | `/v3/contact_custom_fields` | Create a custom field |
-| GET | `/v3/contact_custom_fields/{custom_field_id}` | Get a specific custom field |
-| PUT | `/v3/contact_custom_fields/{custom_field_id}` | Update a custom field |
-| DELETE | `/v3/contact_custom_fields/{custom_field_id}` | Delete a custom field |
+| GET | `/contact_custom_fields` | Get all custom fields (max 100/account) |
+| POST | `/contact_custom_fields` | Create a custom field |
+| GET | `/contact_custom_fields/{custom_field_id}` | Get a custom field |
+| PUT | `/contact_custom_fields/{custom_field_id}` | Update a custom field |
+| DELETE | `/contact_custom_fields/{custom_field_id}` | Delete a custom field |
+
+Field types: `text`, `date`, `datetime`, `currency`, `text_area`, `number`, `boolean`, `single_select`, `multi_select`.
 
 ### Segments
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/segments` | Get all segments |
-| POST | `/v3/segments` | Create a segment |
-| GET | `/v3/segments/{segment_id}` | Get a specific segment |
-| PUT | `/v3/segments/{segment_id}` | Update a segment |
-| DELETE | `/v3/segments/{segment_id}` | Delete a segment |
+| GET | `/segments` | Get all segments |
+| POST | `/segments` | Create a segment |
+| GET | `/segments/{segment_id}` | Get a segment |
+| PUT | `/segments/{segment_id}` | Update a segment |
+| PATCH | `/segments/{segment_id}/name` | Rename a segment |
+| DELETE | `/segments/{segment_id}` | Delete a segment |
 
 ### Email Campaigns
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/emails` | Get all campaigns |
-| POST | `/v3/emails` | Create a campaign |
-| GET | `/v3/emails/{campaign_id}` | Get a campaign |
-| DELETE | `/v3/emails/{campaign_id}` | Delete a campaign |
-| GET | `/v3/emails/activities/{campaign_activity_id}` | Get campaign activity |
-| PUT | `/v3/emails/activities/{campaign_activity_id}` | Update campaign activity |
-| POST | `/v3/emails/activities/{campaign_activity_id}/tests` | Send test email |
-| POST | `/v3/emails/activities/{campaign_activity_id}/schedules` | Schedule campaign |
-| GET | `/v3/emails/activities/{campaign_activity_id}/schedules` | Get schedule |
-| DELETE | `/v3/emails/activities/{campaign_activity_id}/schedules` | Unschedule campaign |
-| POST | `/v3/emails/activities/{campaign_activity_id}/non_opener_resends` | Resend to non-openers |
-| POST | `/v3/emails/activities/{campaign_activity_id}/abtest` | Create A/B test |
+| GET | `/emails` | Get all campaigns (filterable by date, name) |
+| POST | `/emails` | Create a campaign |
+| GET | `/emails/{campaign_id}` | Get a campaign |
+| PATCH | `/emails/{campaign_id}` | Rename a campaign |
+| DELETE | `/emails/{campaign_id}` | Delete a campaign (not if Scheduled) |
+| GET | `/emails/activities/{id}` | Get campaign activity details |
+| PUT | `/emails/activities/{id}` | Update campaign content/targets |
+| POST | `/emails/activities/{id}/schedules` | Schedule send (`"0"` = immediately) |
+| GET | `/emails/activities/{id}/schedules` | Get scheduled time |
+| DELETE | `/emails/activities/{id}/schedules` | Unschedule |
+| POST | `/emails/activities/{id}/tests` | Test send (up to 5 recipients) |
+| GET | `/emails/activities/{id}/previews` | HTML preview |
+| POST | `/emails/activities/{id}/abtest` | Create A/B test |
+| GET | `/emails/activities/{id}/abtest` | Get A/B test details |
+| DELETE | `/emails/activities/{id}/abtest` | Delete A/B test |
+| POST | `/emails/activities/{id}/non_opener_resends` | Resend to non-openers |
+
+**Create campaign request:**
+```json
+{
+  "name": "May Newsletter",
+  "email_campaign_activities": [{
+    "format_type": 5,
+    "from_name": "Your Name",
+    "from_email": "you@yourdomain.com",
+    "reply_to_email": "you@yourdomain.com",
+    "subject": "May Updates",
+    "html_content": "<html><body><h1>May Newsletter</h1></body></html>",
+    "contact_list_ids": ["LIST_UUID"],
+    "segment_ids": ["SEGMENT_UUID"]
+  }]
+}
+```
+<!-- Constructed from docs — verify against live API -->
+
+`format_type: 5` = custom code email (supports segments + personalization tags).
 
 ### Email Reporting
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/reports/email_reports/{campaign_activity_id}` | Campaign performance summary |
-| GET | `/v3/reports/email_reports/{id}/tracking/sends` | Get sends |
-| GET | `/v3/reports/email_reports/{id}/tracking/opens` | Get opens |
-| GET | `/v3/reports/email_reports/{id}/tracking/clicks` | Get clicks |
-| GET | `/v3/reports/email_reports/{id}/tracking/bounces` | Get bounces |
-| GET | `/v3/reports/email_reports/{id}/tracking/forwards` | Get forwards |
-| GET | `/v3/reports/email_reports/{id}/tracking/optouts` | Get opt-outs |
-| GET | `/v3/reports/email_reports/{id}/tracking/links` | Get link clicks |
+| GET | `/reports/email_reports/{id}/tracking/sends` | Sends |
+| GET | `/reports/email_reports/{id}/tracking/opens` | Opens |
+| GET | `/reports/email_reports/{id}/tracking/unique_opens` | Unique opens |
+| GET | `/reports/email_reports/{id}/tracking/clicks` | Clicks |
+| GET | `/reports/email_reports/{id}/tracking/bounces` | Bounces |
+| GET | `/reports/email_reports/{id}/tracking/optouts` | Opt-outs |
+| GET | `/reports/email_reports/{id}/tracking/forwards` | Forwards |
+| GET | `/reports/email_reports/{id}/tracking/didnotopens` | Did-not-opens |
+| GET | `/reports/email_reports/{id}/links` | Link clicks |
+| GET | `/reports/stats/email_campaign_activities/{ids}` | Aggregate stats |
+| GET | `/reports/summary_reports/email_campaign_summaries` | Campaign summaries |
 
 ### Contact Reporting
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/reports/contact_reports/{contact_id}/activity_summary` | Contact activity summary |
-| GET | `/v3/reports/contact_reports/{contact_id}/activity_details` | Contact activity details |
-
-### Events
-
-| Method | Path | Description |
-|---|---|---|
-| GET | `/v3/eventspot/events` | Get all events |
-| POST | `/v3/eventspot/events` | Create an event |
-| GET | `/v3/eventspot/events/{event_id}` | Get a specific event |
-| PUT | `/v3/eventspot/events/{event_id}` | Update an event |
-| PATCH | `/v3/eventspot/events/{event_id}` | Partially update an event |
-| DELETE | `/v3/eventspot/events/{event_id}` | Delete an event |
-
-### Social
-
-| Method | Path | Description |
-|---|---|---|
-| POST | `/v3/partner/accounts/{encoded_account_id}/social/posts` | Create social post |
-| GET | `/v3/partner/accounts/{encoded_account_id}/social/profiles` | Get social profiles |
-| GET | `/v3/partner/accounts/{encoded_account_id}/social/connections` | Get social connections |
-
-### Bulk Activities
-
-| Method | Path | Description |
-|---|---|---|
-| POST | `/v3/activities/contacts_file_import` | Import contacts from file |
-| POST | `/v3/activities/contacts_json_import` | Import contacts from JSON |
-| POST | `/v3/activities/contact_exports` | Export contacts |
-| POST | `/v3/activities/contact_delete` | Bulk delete contacts |
-| POST | `/v3/activities/list_membership_add` | Add contacts to lists |
-| POST | `/v3/activities/list_membership_remove` | Remove contacts from lists |
-| POST | `/v3/activities/contacts_taggings_add` | Add tags to contacts |
-| POST | `/v3/activities/contacts_taggings_remove` | Remove tags from contacts |
-| GET | `/v3/activities/{activity_id}` | Get activity status |
-| GET | `/v3/activities` | Get all recent activities |
+| GET | `/reports/contact_reports/{id}/open_and_click_rates` | Contact open/click rates |
+| GET | `/reports/contact_reports/{id}/tracking/count` | Tracking event count |
+| GET | `/reports/contact_reports/{id}/tracking` | Full contact tracking report |
 
 ### Landing Page Reporting
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/reports/landing_pages/campaign_details/{campaign_activity_id}` | Landing page performance |
+| GET | `/reports/landing_pages/contacts_adds` | Contacts added |
+| GET | `/reports/landing_pages/unique_contact_clicks` | Unique clicks |
+| GET | `/reports/landing_pages/unique_contact_sms_opt_ins` | SMS opt-ins |
 
 ### SMS Reporting
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/reports/sms_campaign_summaries` | SMS campaign summaries |
+| GET | `/reports/summary_reports/sms_campaign_summaries` | SMS campaign summaries |
+
+### Events
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/events` | Get all events |
+| POST | `/events/default` | Create event with default settings |
+| GET | `/events/{event_id}` | Get a single event |
+| PATCH | `/events/{event_id}` | Update an event |
+| POST | `/events/{event_id}/copy` | Duplicate an event |
+| POST | `/events/{event_id}/check_in/tickets` | Check in tickets |
+| POST | `/events/{event_id}/undo_check_in/tickets` | Reverse check-ins |
+| GET | `/events/{event_id}/tracks/{track_key}/registrations` | Get registrations |
+| GET | `/events/{event_id}/tracks/{track_id}/registrations/{reg_id}` | Get single registration |
+| PUT | `/events/{event_id}/tracks/{track_id}/registrations` | Update registration status |
+| PUT | `/events/{event_id}/tracks/{track_id}/registrations/payment_status` | Update payment status |
+
+### Social
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/social/profiles` | Get connected social profiles |
+| GET | `/social/connections` | List connected networks |
+| GET | `/social/hashtags/groups` | Get saved hashtag groups |
+| POST | `/social/posts` | Create social posts (multi-profile) |
+
+### Bulk Activities
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/activities` | Get all activities |
+| GET | `/activities/{activity_id}` | Get activity status |
+| POST | `/activities/contacts_json_import` | Import contacts via JSON (max 39,999) |
+| POST | `/activities/contacts_file_import` | Import contacts via CSV |
+| POST | `/activities/contact_exports` | Export contacts |
+| POST | `/activities/add_list_memberships` | Add contacts to lists |
+| POST | `/activities/remove_list_memberships` | Remove from lists |
+| POST | `/activities/contact_delete` | Bulk delete contacts (500+) |
+| POST | `/activities/contacts_taggings_add` | Add tags |
+| POST | `/activities/contacts_taggings_remove` | Remove tags |
+| GET | `/activities/{activity_id}/csv` | Download exported CSV |
+
+Bulk activities are asynchronous — poll `GET /activities/{activity_id}` for status. Max 1,000 queued per account.
 
 ## Webhooks
 
-Webhooks are available **only through the Technology Partners program** — not for regular API users.
+**Technology Partner-only** — standard accounts cannot subscribe to webhooks.
 
-For regular users, use Zapier triggers as a webhook alternative:
-- New Contact trigger → webhook POST to your endpoint
-- Contact Unsubscribed trigger → notification
-- New List trigger → notification
+### Supported Event Topics
+
+| Topic ID | Event |
+|---|---|
+| `tier.increase` | Billing tier upgrade |
+| `tier.decrease` | Billing tier downgrade |
+| `account.cancel` | Account cancelled |
+| `account.disable` | Account disabled |
+
+### Webhook Payload
+
+```json
+{
+  "url": "https://api.cc.email/v3/partner/accounts/{account_id}/plan",
+  "api_key": "{api_key}",
+  "event_type": "tier.increase"
+}
+```
+
+The payload is a notification pointer — call the `url` for full event data. Retries every 60 seconds for up to 1 hour.
+
+For regular users, use **Zapier triggers** as webhook alternatives:
+- New Contact → webhook POST
+- Contact Unsubscribed → notification
+- New List → notification
+
+## SDKs
+
+- Ruby: [github.com/constantcontact/constant-contact-v3api-client-ruby](https://github.com/constantcontact/constant-contact-v3api-client-ruby)
+- C#: [github.com/constantcontact/constant-contact-v3api-client-csharp](https://github.com/constantcontact/constant-contact-v3api-client-csharp)
+- PHP: available (released September 2025)
+- Interactive reference: [developer.constantcontact.com/api_reference/index.html](https://developer.constantcontact.com/api_reference/index.html)
 
 ## Gaps
 
-- Interactive API reference at `developer.constantcontact.com/api_reference/index.html` is JS-rendered — full endpoint details could not be scraped
-- Webhook payload schemas not publicly documented (Technology Partners only)
-- Event sub-resources (registrants, fees, check-ins) endpoint paths not fully documented in fetchable pages
-- SMS campaign creation endpoints not documented in accessible pages (Premium plan, UI-only creation suspected)
+- Interactive API reference is JS-rendered — full endpoint details could not be scraped
+- Webhook payload schemas limited (Technology Partners only, notification pointers not data payloads)
+- SMS campaign creation endpoints not documented in accessible pages (Premium, UI-only suspected)
