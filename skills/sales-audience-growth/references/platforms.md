@@ -23,6 +23,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In Collab Match](#in-collab-match)
 - [In InboxReads](#in-inboxreads)
 - [In MutualGro](#in-mutualgro)
+- [In ReferralKit](#in-referralkit)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -283,6 +284,20 @@ MutualGro is a UK-based creator collaboration platform with AI-powered partner m
 - **Limitations**: No API, no webhooks, no Zapier/Make/MCP. UK-based indie team — feature velocity is faster than support response
 - **Differentiator**: Accepts non-newsletter projects (indie SaaS founder collabs, joint launches) AND bundles social posting automation — neither Lettergrowth, Collab Match, nor InboxReads do both
 - **Best for**: Multi-project creators wanting matching + scheduled posting in one £3.99/mo tool; indie SaaS founders wanting non-newsletter swap partners
+
+### In ReferralKit
+
+ReferralKit (referralkit.co — NOT .io) is a no-code newsletter referral program tool by Copyhackers. Subscribers refer friends via unique merge-tag-driven links inserted into your existing email body; rewards trigger at configurable milestones. For full platform help, use `/sales-referralkit`.
+
+- **Email-body merge-tag insertion**: Unique referral URL rendered via merge tags directly inside your campaign — no separate landing page or JavaScript widget
+- **Milestone-based rewards**: Set rewards at any threshold (3, 10, 25 referrals — Morning Brew / The Hustle style)
+- **Referral count in-email merge tag**: Show subscribers their current count to drive engagement
+- **Live ESP integrations**: Mailchimp, ConvertKit (Kit), MailerLite, AWeber
+- **Planned ESP integrations** (not live): Drip, Ghost, Campaign Monitor, ActiveCampaign — workaround is manual UTM-tagged URLs
+- **Pricing**: 100% free for first 10,000 leads (homepage as of 2026-05). Premium tiers exist but /pricing returned 404 — verify with support. Older sources mention "$19/mo for 3K subs" with a 30-day trial; pricing model appears to have shifted
+- **Limitations**: No API, no webhooks, no Zapier/Make/MCP. Merge-tag flow means broadcast templates that strip merge tags will fail — use subscriber-targeted sends
+- **Domain warning**: `referralkit.io` is dead (ECONNREFUSED). Always use `referralkit.co`
+- **Best for**: Newsletter operators under 10K subscribers on a natively supported ESP wanting a free Morning Brew-style referral program without engineering work
 
 ### In Refind
 

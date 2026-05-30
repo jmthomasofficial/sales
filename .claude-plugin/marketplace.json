@@ -172,6 +172,7 @@
         "./skills/sales-revive",
         "./skills/sales-sender",
         "./skills/sales-postmark",
+        "./skills/sales-referralkit",
         "./skills/sales-sendgrid",
         "./skills/sales-sendpulse",
         "./skills/sales-socialpresence",
