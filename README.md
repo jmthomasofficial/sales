@@ -5,7 +5,7 @@
 [![Skills](https://img.shields.io/badge/skills-hundreds-blue)](https://skills.sh/sales-skills/sales)
 [![Platforms](https://img.shields.io/badge/platforms-dozens-green)](https://skills.sh/sales-skills/sales)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
-[![Install](https://img.shields.io/badge/install-npx%20skills%20add%20sales--skills%2Fsales-black)](https://skills.sh/sales-skills/sales)
+[![Install](https://img.shields.io/badge/install-npx%20skills%20add%20sales--skills%2Fsales%20--skill%20sales--do%20-a%20claude--code-black)](https://skills.sh/sales-skills/sales)
 
 <p align="center">
   <img src="assets/demo.gif" alt="Sales Skills demo — install, route, and run" width="600">
@@ -22,7 +22,7 @@
 ## Quick Start and Best Practice for 99% of users
 
 ```bash
-npx skills add sales-skills/sales --skill sales-do
+npx skills add sales-skills/sales --skill sales-do -a claude-code
 ```
 Restart the session after install to pick up the new skill.
 

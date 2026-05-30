@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/{org}/{repo}/{branch}/skills/{skill}/SKILL.md
 To install:
 
 ```
-npx skills add {org}/{repo} --skill {skill}
+npx skills add {org}/{repo} --skill {skill} -a claude-code
 ```
 
 ## Default

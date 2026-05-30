@@ -1,6 +1,8 @@
 ---
 name: sales-do
-description: "Routes any sales, marketing, or GTM objective to the right specialized skill. Covers prospecting, outbound cadences, deals, proposals, forecasting, deliverability, enrichment, intent signals, content, coaching, CRO, SEO, launch directories, newsletters, email marketing, SMS, chatbots, influencer marketing, social media, employee advocacy, media relations, reviews, data hygiene, B2B advertising, retargeting, affiliate programs, loyalty, digital products, memberships, webinars, checkout optimization, and platform-specific help across sales and marketing tools. Use when you have a sales or marketing question and are not sure which skill to use. Do NOT use to solve problems directly — this skill only routes."
+description: "Routes any sales, marketing, ad, or GTM objective to the right specialized skill and outputs the install command for that skill plus a ready-to-paste prompt packed with the user's context. Asks clarifying questions when the objective is ambiguous, then hands back a copy-paste-runnable next step. Covers prospecting, outbound cadences, deals, proposals, forecasting, deliverability, enrichment, intent, content, coaching, CRO, SEO, launch directories, newsletters, email/SMS/push marketing, chatbots, influencer marketing, social media, employee advocacy, media relations, reviews, data hygiene, B2B advertising, retargeting, affiliate, loyalty, digital products, memberships, webinars, checkout, and platform-specific help. Use when the user has a sales or marketing question and isn't sure which skill to use, or wants a multi-skill sequence with a batch install command. Do NOT use to solve problems directly — this skill only routes."
+argument-hint: "[describe the sales, marketing, or GTM problem you need help with]"
+license: MIT
 version: 1.0.0
 tags: [sales, router, skill-discovery]
 ---
@@ -16,7 +18,7 @@ ls ~/.claude/skills/ 2>/dev/null || echo "Could not detect installed skills"
 
 ## Step 2 — Understand and route
 
-If the user wants to **browse or discover skills**, hand off immediately: "Run: `/sales-third-party`" — and stop.
+If the user wants to **browse or discover skills**, hand off to `/sales-third-party`. If Step 1 shows it isn't installed, emit the install command (`npx skills add sales-skills/sales --skill sales-third-party -a claude-code`) and the slash command together — bare slash commands fail for skills the user doesn't have. Then stop.
 
 ### When you can route immediately
 
@@ -141,9 +143,9 @@ If the match is ambiguous, **read `references/disambiguation-rules.md`**. If `re
 
 **Re-entry.** If a prior skill sent the user back, acknowledge it, re-gather what's missing, and route again.
 
-**No match.** If no skill covers the need, say so and hand off: "Run: `/sales-request-skill {description}`". Do NOT ask more questions when the topic is clear but unmatched — fall through immediately.
+**No match.** If no skill covers the need, say so and hand off to `/sales-request-skill {description}`. If Step 1 shows it isn't installed, emit the install command (`npx skills add sales-skills/sales --skill sales-request-skill -a claude-code`) and the slash command together. Do NOT ask more questions when the topic is clear but unmatched — fall through immediately.
 
-When handing off to another router skill, your entire response is the hand-off command — no catalogs, no commentary.
+When handing off to another router skill, your entire response is the hand-off command (preceded by an install command only when Step 1 shows the target isn't installed) — no catalogs, no commentary.
 
 ## Step 2.5 — Read candidate skills
 
