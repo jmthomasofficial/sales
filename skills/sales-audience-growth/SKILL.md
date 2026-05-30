@@ -128,7 +128,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, Refind, Customers.ai, etc.), see references/platforms.md.
+For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, InboxReads, Refind, Customers.ai, etc.), see references/platforms.md.
 
 ## Step 4 — Actionable guidance
 
@@ -219,6 +219,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-beehiiv` — Beehiiv platform help (publishing, growth, monetization, ad network, API)
 - `/sales-lettergrowth` — Lettergrowth platform help (free cross-promotion directory, 1,300+ newsletters, partner discovery)
 - `/sales-collabmatch` — Collab Match platform help (niche cross-promotion directory, ~200 newsletters, Web3/tech skew, weekly matching)
+- `/sales-inboxreads` — InboxReads platform help (5,600+ newsletter directory, 1-click cross-promo swaps, Opportunities Board, Live Media Kits, ad pricing suggestions, free/$8-58/mo)
 - `/sales-refind` — Refind platform help (CPA-based newsletter ad network, 488K curated readers, cross-promotion, publisher earning)
 - `/sales-retargeting` — Retargeting strategy (using ads to drive visitors back to signup pages)
 - `/sales-b2b-advertising` — account-based advertising (WebSights feeds retargeting audiences)

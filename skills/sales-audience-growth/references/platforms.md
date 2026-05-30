@@ -21,6 +21,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In Buttondown](#in-buttondown)
 - [In Lettergrowth](#in-lettergrowth)
 - [In Collab Match](#in-collab-match)
+- [In InboxReads](#in-inboxreads)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -250,6 +251,22 @@ Collab Match is a niche newsletter cross-promotion directory of ~200 newsletters
 - **Confusable products**: `collab.match.app` (creator/brand matching, separate product) and `collabmatch.app` (YouTube creator collabs) are NOT the same
 - **Scalability limit**: Manual workflow caps useful activity around ~10K subs — switch to SparkLoop, Beehiiv Boosts, or Kit Creator Recs at that scale
 - **Best for**: Web3, crypto, and tech newsletters under 5K subscribers; secondary niche-coverage layer on top of Lettergrowth
+
+### In InboxReads
+
+InboxReads is a 5,600+ newsletter directory + growth platform with cross-promotion swaps, an Opportunities Board, and Live Media Kits. For full platform help, use `/sales-inboxreads`.
+
+- **Newsletter directory**: 5,600+ newsletters across 40+ topics, 12K+ registered creators. Filter by niche, subscriber count, open rate (Pro analytics)
+- **1-Click Cross Promotions** (Lite+): Swap setup directly from the dashboard. Capped at 10 messages/month on Lite
+- **Opportunities Board**: Marketplace for sponsorships, software deals, and cross-promo — both publisher and advertiser sides
+- **Live Media Kits**: Auto-generated, shareable URL with current metrics — replaces static PDFs in sponsor outreach
+- **Ad Pricing Suggestions**: Suggests sponsorship rates based on your subs/open rate/niche — useful first-time pricing reference
+- **Competitor Tool Analysis**: Shows tools used by similar newsletters that you're not using
+- **Trending Newsletter Topics**: Surfaces high-demand niches with growth potential
+- **Plans**: Free (browse) / Lite $8/mo or $90/yr / Basic $33/mo or $400/yr (Recommended, unlimited messages/searches, 5 exports) / Team $58/mo or $700/yr (5 seats)
+- **Tracking**: No auto-UTM on swaps — append `?utm_source=inboxreads&utm_medium=crosspromo&utm_campaign={partner}` yourself
+- **Limitations**: No API, no webhooks, no Zapier/Make/MCP. CSV exports (Basic+) are the only data-out path. Pro analytics are creator-submitted/scraped and can lag reality
+- **Best for**: Solo publishers 1K-50K subs wanting discovery + cross-promo + sponsor pitching + Media Kits in one dashboard
 
 ### In Refind
 

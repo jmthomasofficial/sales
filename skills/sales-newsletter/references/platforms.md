@@ -28,6 +28,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [AdvertServe](#in-advertserve)
 - [Lettergrowth](#in-lettergrowth)
 - [Collab Match](#in-collab-match)
+- [InboxReads](#in-inboxreads)
 - [Refind](#in-refind)
 - [Sponsor This Newsletter](#in-sponsor-this-newsletter)
 - [Ad Slots](#in-ad-slots)
@@ -319,6 +320,17 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Small indie project**: Site has shown intermittent availability; verify the founder is actively maintaining it before investing time in profile setup. Confusable products `collab.match.app` and `collabmatch.app` are NOT the same.
 - **Best for**: Web3, crypto, and tech newsletter operators under 5K subscribers wanting niche-specific swap partners; useful layered on top of Lettergrowth for broader coverage.
 - **Platform skill**: `/sales-collabmatch` for profile setup, niche fit evaluation, public directory outreach, and comparison with Lettergrowth/SparkLoop/Beehiiv Boosts.
+
+## In InboxReads
+- **Directory + growth platform**: 5,600+ newsletter directory across 40+ topics with 12K+ registered creators. Pairs discovery with creator tools (cross-promo swaps, Opportunities Board, Live Media Kits, ad pricing suggestions).
+- **How it connects to monetization**: Drives sponsorships via the Opportunities Board (sponsorship + cross-promo + software deal marketplace) and Live Media Kits (auto-generated, shareable URL with current metrics — replaces static PDF media kits). Ad Pricing Suggestions give first-time sellers a starting range.
+- **Pricing tiers**: Free (browse) / Lite $8/mo or $90/yr (10 messages, 100 searches, 1 collection, 1 alert) / Basic $33/mo or $400/yr ("Recommended" — unlimited messages/searches, 5 exports/mo, read receipts, custom subjects, 5 templates) / Team $58/mo or $700/yr (5 seats, unlimited everything).
+- **1-Click Cross Promotions**: Swap setup directly from the dashboard, but no automatic UTM tagging — append `?utm_source=inboxreads&utm_medium=crosspromo&utm_campaign={partner}` yourself.
+- **Acquisition marketplace**: "Newsletters for Sale" listings — creator-claimed metrics, always require proof before transacting.
+- **Tools directory**: 100+ newsletter tools catalogued with reviews and "alternatives" comparisons — treat as curated content surface, not unbiased reviews.
+- **No API, no webhooks, no Zapier/Make/MCP**: Confirmed against changelog. CSV exports (Basic+) are the only data-out path.
+- **Best for**: Solo publishers 1K-50K subs wanting discovery + sponsor pitching + Media Kits in one dashboard. Also useful for advertisers researching newsletters to sponsor.
+- **Platform skill**: `/sales-inboxreads` for plan selection, Opportunities Board tuning, Media Kit setup, CSV-export CRM patterns, and comparison with Lettergrowth/Paved/Sponsy/Reletter.
 
 ## In Refind
 - **CPA-based newsletter ad network**: Refind is a content curation platform with 488K subscribers that runs a performance-based ad network for newsletter growth and publisher monetization.
