@@ -745,6 +745,7 @@ Router recommends a 4-skill sequence:
 | `/sales-adserver-online` | Adserver.Online — cloud-hosted ad server for ad networks, display/video/native/email/programmatic ad serving, OpenRTB/Prebid, multicurrency bidding, retargeting, white-label, REST API v2, from $49/mo |
 | `/sales-advertserve` | AdvertServe — feature-rich hosted ad server since 1998, display/video/mobile/email ad serving, 101-tier zones, header bidding via Prebid.js, weather targeting, white-label, 17-module REST API, from $299/mo |
 | `/sales-lettergrowth` | Lettergrowth — free newsletter cross-promotion directory, 1,300+ newsletters, search by category/size/recency, partner discovery for swaps |
+| `/sales-collabmatch` | Collab Match — niche newsletter cross-promotion matching directory, ~200 newsletters across Business/Tech/Health/Web3, public per-newsletter profile pages, weekly matching, free |
 | `/sales-refind` | Refind — CPA-based newsletter ad network, 488K curated readers, pay only for engaged subscribers, free cross-promotion, publisher earning |
 | `/sales-sponsorthis` | Sponsor This Newsletter — curated Airtable database of 530+ newsletters accepting sponsorships, ad pricing, cross-promotion/affiliate indicators, one-time purchase |
 | `/sales-adslots` | Ad Slots — calendar-based newsletter ad management, Stripe invoicing, sponsor CRM dashboard, AI ad copy generation, free/$49/mo |

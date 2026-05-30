@@ -112,6 +112,7 @@ Ask the user:
 - Subscriber enrichment: Megahit (enrich your list with LinkedIn data to find decision-makers who already subscribe — `/sales-megahit`)
 - Newsletter discovery: Reletter (search 7M+ newsletters by topic, subscriber count, pull creator contacts — `/sales-reletter`)
 - Cross-promotion directory: Lettergrowth (1,300+ newsletters searchable by category/size, free — `/sales-lettergrowth`)
+- Niche cross-promotion directory: Collab Match (~200 newsletters, Web3/tech skew, weekly matching, free — `/sales-collabmatch`)
 - Newsletter sponsorship discovery database: Sponsor This Newsletter (530+ curated newsletters with ad pricing, cross-promo and affiliate openness indicators — `/sales-sponsorthis`)
 - CPA-based newsletter ad network: Refind (488K curated readers, pay only for engaged subscribers, cross-promotion — `/sales-refind`)
 - Budget ad management: Ad Slots (calendar-based scheduling, Stripe invoicing, AI ad copy generation, free-$49/mo — `/sales-adslots`)
@@ -134,7 +135,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, AdvertServe, Lettergrowth, Refind, Sponsor This Newsletter, Ad Slots, and Jeeng.
+**Read `references/platforms.md`** for detailed platform-specific monetization guidance — covers Kit, Substack, Beehiiv, Ghost, Paved, Buttondown, MailerLite, SparkLoop, Mailchimp, Megahit, BuySellAds, Admailr, Social Presence, adly.news, Passendo, Kevel, PostApex, AdButler, Epom, Broadstreet, AdPlugg, Revive Adserver, AdSpeed, Adserver.Online, AdvertServe, Lettergrowth, Collab Match, Refind, Sponsor This Newsletter, Ad Slots, and Jeeng.
 
 Answer the user's question using only the relevant platform section. Don't dump the full reference.
 
@@ -240,6 +241,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-adserver-online` — Adserver.Online cloud-hosted ad server (RTB + email + video, multicurrency, REST API v2, from $199/mo)
 - `/sales-advertserve` — AdvertServe hosted ad server (email IMG tags, video + display, header bidding, white-label, 17-module API, from $299/mo)
 - `/sales-lettergrowth` — Lettergrowth platform help (free cross-promotion directory, 1,300+ newsletters, partner discovery)
+- `/sales-collabmatch` — Collab Match platform help (niche cross-promotion directory, ~200 newsletters, Web3/tech, weekly matching)
 - `/sales-refind` — Refind platform help (CPA-based newsletter ad network, 488K curated readers, cross-promotion, publisher earning)
 - `/sales-sponsorthis` — Sponsor This Newsletter (530+ curated newsletters with ad pricing, cross-promo/affiliate indicators, one-time purchase)
 - `/sales-adslots` — Ad Slots platform help (calendar-based ad management, Stripe invoicing, AI ad copy, sponsor CRM)

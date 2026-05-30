@@ -20,6 +20,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In AdRoll](#in-adroll)
 - [In Buttondown](#in-buttondown)
 - [In Lettergrowth](#in-lettergrowth)
+- [In Collab Match](#in-collab-match)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -232,9 +233,23 @@ Lettergrowth is a free directory of 1,300+ newsletters open to cross-promotion. 
 - **Partner evaluation**: Look for newsletters 0.5x–2x your size in adjacent (not identical) niches. Ask for their open rate before committing.
 - **Tracking**: No built-in analytics — use UTM tags (`?utm_source=lettergrowth&utm_medium=crosspromo&utm_campaign={partner}`) and tag swap-sourced subscribers in your ESP
 - **Scalability limit**: Manual swaps work well under 10K subscribers. Above that, transition to SparkLoop paid recommendations or Beehiiv Boosts for automated growth.
-- **Alternatives**: Collab Match (200+ newsletters), Refind Ads (CPA-based paid acquisition), Beehiiv Boosts (automated, Beehiiv-only), Kit Creator Recommendations (Kit-only), SparkLoop (25+ ESPs)
+- **Alternatives**: Collab Match (200+ newsletters, Web3/tech skew — see below), Refind Ads (CPA-based paid acquisition), Beehiiv Boosts (automated, Beehiiv-only), Kit Creator Recommendations (Kit-only), SparkLoop (25+ ESPs)
 - **Limitations**: No API, no webhooks, no Zapier/Make. All outreach is manual. Acquired by The Wisdom Group — feature set may evolve.
 - **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps. Pair with SparkLoop or Beehiiv Boosts as you scale.
+
+### In Collab Match
+
+Collab Match is a niche newsletter cross-promotion directory of ~200 newsletters concentrated in Business, Tech, Health, and Web3. For full platform help, use `/sales-collabmatch`.
+
+- **Newsletter directory**: ~200 newsletters at last visible count, with public per-newsletter profile pages at `collabmatch.io/newsletter/{slug}` (e.g., `/podup`)
+- **Weekly matching**: Platform proposes partner matches based on size and niche on a weekly cadence — slower than real-time but lower effort than manual browsing
+- **Best niches**: Business, Tech, Health, Web3 — other niches have thin partner pools
+- **Profile setup**: Title, niche, subscriber count, audience description, ideal partner criteria (target size and niche adjacency)
+- **Tracking**: No built-in attribution — append UTMs to swap links (`?utm_source=collabmatch&utm_medium=crosspromo&utm_campaign={partner}`) and tag in your ESP
+- **Limitations**: No API, no webhooks, no Zapier/Make. Small indie project — site has intermittent availability; verify activity before investing in profile setup
+- **Confusable products**: `collab.match.app` (creator/brand matching, separate product) and `collabmatch.app` (YouTube creator collabs) are NOT the same
+- **Scalability limit**: Manual workflow caps useful activity around ~10K subs — switch to SparkLoop, Beehiiv Boosts, or Kit Creator Recs at that scale
+- **Best for**: Web3, crypto, and tech newsletters under 5K subscribers; secondary niche-coverage layer on top of Lettergrowth
 
 ### In Refind
 

@@ -27,6 +27,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Adserver.Online](#in-adserver-online)
 - [AdvertServe](#in-advertserve)
 - [Lettergrowth](#in-lettergrowth)
+- [Collab Match](#in-collab-match)
 - [Refind](#in-refind)
 - [Sponsor This Newsletter](#in-sponsor-this-newsletter)
 - [Ad Slots](#in-ad-slots)
@@ -308,6 +309,16 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **Best for**: Newsletter operators under 10K subscribers who want free audience growth through mutual swaps before investing in paid recommendation networks.
 - **Limitations**: No API, no automation, no built-in tracking. All outreach and arrangement is manual.
 - **Platform skill**: `/sales-lettergrowth` for profile setup, partner evaluation, outreach templates, and cross-promotion strategy.
+
+## In Collab Match
+- **Niche cross-promotion directory**: ~200 newsletters at collabmatch.io, concentrated in Business, Tech, Health, and Web3. Public per-newsletter pages at `collabmatch.io/newsletter/{slug}` (e.g., `/podup`).
+- **How it connects to monetization**: Cross-promotion grows your subscriber base, which raises sponsorship CPM value and paid-subscription revenue potential. Use Collab Match for niche-specific Web3/tech swap partners, then monetize the expanded audience via sponsorships (`/sales-paved`, `/sales-hecto`) or paid subs.
+- **Weekly matching**: Platform proposes partner matches on a weekly cadence based on size and niche — manual coordination by both parties.
+- **No direct monetization**: Like Lettergrowth, Collab Match itself doesn't generate revenue — it's a partner discovery tool. Monetization happens through the larger audience.
+- **No API, no webhooks, no Zapier/Make**: All outreach is manual. UTM-tag swap links for attribution.
+- **Small indie project**: Site has shown intermittent availability; verify the founder is actively maintaining it before investing time in profile setup. Confusable products `collab.match.app` and `collabmatch.app` are NOT the same.
+- **Best for**: Web3, crypto, and tech newsletter operators under 5K subscribers wanting niche-specific swap partners; useful layered on top of Lettergrowth for broader coverage.
+- **Platform skill**: `/sales-collabmatch` for profile setup, niche fit evaluation, public directory outreach, and comparison with Lettergrowth/SparkLoop/Beehiiv Boosts.
 
 ## In Refind
 - **CPA-based newsletter ad network**: Refind is a content curation platform with 488K subscribers that runs a performance-based ad network for newsletter growth and publisher monetization.
