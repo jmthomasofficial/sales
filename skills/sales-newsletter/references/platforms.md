@@ -29,6 +29,7 @@ Platform-specific implementation details for newsletter monetization strategies.
 - [Lettergrowth](#in-lettergrowth)
 - [Collab Match](#in-collab-match)
 - [InboxReads](#in-inboxreads)
+- [MutualGro](#in-mutualgro)
 - [Refind](#in-refind)
 - [Sponsor This Newsletter](#in-sponsor-this-newsletter)
 - [Ad Slots](#in-ad-slots)
@@ -331,6 +332,16 @@ Platform-specific implementation details for newsletter monetization strategies.
 - **No API, no webhooks, no Zapier/Make/MCP**: Confirmed against changelog. CSV exports (Basic+) are the only data-out path.
 - **Best for**: Solo publishers 1K-50K subs wanting discovery + sponsor pitching + Media Kits in one dashboard. Also useful for advertisers researching newsletters to sponsor.
 - **Platform skill**: `/sales-inboxreads` for plan selection, Opportunities Board tuning, Media Kit setup, CSV-export CRM patterns, and comparison with Lettergrowth/Paved/Sponsy/Reletter.
+
+## In MutualGro
+- **Creator collaboration platform**: UK-based, AI-powered partner matching (paid tier), scheduled X/LinkedIn posting (paid tier), accepts non-newsletter projects (indie SaaS, courses, podcasts) alongside newsletters.
+- **How it connects to monetization**: Cross-promotion grows your subscriber base, which raises sponsorship CPM value and paid-subscription revenue potential. The AI matching + scheduled posting bundle reduces the manual overhead of running swaps at scale.
+- **Plans**: Explorer Free (1 project, manual matching, unlimited partnership requests) / Collaborator **£3.99/mo or £47.90/yr** (~$5/mo — unlimited projects, AI matching, scheduled X/LinkedIn posting with AI copy, partnership intelligence dashboard, priority placement) / Custom enterprise.
+- **No direct monetization**: Like Lettergrowth and Collab Match, MutualGro itself doesn't generate revenue — it's a partner discovery + posting tool. Monetization happens through the larger audience.
+- **Differentiator vs newsletter-only directories**: Accepts non-newsletter project types AND bundles scheduled social posting. Useful for indie SaaS founders wanting to collab with other founders, or multi-project creators (newsletter + course + side product).
+- **Limitations**: No API, no webhooks, no Zapier/Make/MCP. Self-reported audience metrics — verify partners' real numbers before major swaps. UK-based indie team; smaller partner pool than InboxReads (5,600+) or Lettergrowth (1,300+).
+- **Best for**: Multi-project creators, indie SaaS founders, and newsletter operators wanting matching + posting bundled in one cheap subscription.
+- **Platform skill**: `/sales-mutualgro` for plan selection, profile setup, AI matching tuning, scheduled posting setup, and comparison with Lettergrowth/Collab Match/InboxReads/SparkLoop.
 
 ## In Refind
 - **CPA-based newsletter ad network**: Refind is a content curation platform with 488K subscribers that runs a performance-based ad network for newsletter growth and publisher monetization.

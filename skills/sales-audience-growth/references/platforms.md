@@ -22,6 +22,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In Lettergrowth](#in-lettergrowth)
 - [In Collab Match](#in-collab-match)
 - [In InboxReads](#in-inboxreads)
+- [In MutualGro](#in-mutualgro)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -267,6 +268,21 @@ InboxReads is a 5,600+ newsletter directory + growth platform with cross-promoti
 - **Tracking**: No auto-UTM on swaps — append `?utm_source=inboxreads&utm_medium=crosspromo&utm_campaign={partner}` yourself
 - **Limitations**: No API, no webhooks, no Zapier/Make/MCP. CSV exports (Basic+) are the only data-out path. Pro analytics are creator-submitted/scraped and can lag reality
 - **Best for**: Solo publishers 1K-50K subs wanting discovery + cross-promo + sponsor pitching + Media Kits in one dashboard
+
+### In MutualGro
+
+MutualGro is a UK-based creator collaboration platform with AI-powered partner matching, scheduled X/LinkedIn posting, and acceptance of non-newsletter project types. For full platform help, use `/sales-mutualgro`.
+
+- **Partner matching**: Manual browse on Free Explorer; AI-powered smart matching on paid Collaborator tier
+- **Project showcases**: 1 project free, unlimited on Collaborator — supports newsletters, indie SaaS, courses, podcasts (broader than newsletter-only directories)
+- **Partnership proposals**: Structured format/date/ask flow; both tiers
+- **Scheduled X + LinkedIn posting** (Collaborator only): Schedule swap posts to publish on partner-coordinated dates, with AI-generated copy drafts
+- **Partnership intelligence dashboard** (Collaborator only): Success tracking, engagement on swap posts, partner growth signals
+- **Plans**: Explorer Free / Collaborator **£3.99/mo or £47.90/yr** (~$5/mo) / Custom enterprise
+- **Tracking**: No auto-UTM — append `?utm_source=mutualgro&utm_medium=crosspromo&utm_campaign={partner}` yourself
+- **Limitations**: No API, no webhooks, no Zapier/Make/MCP. UK-based indie team — feature velocity is faster than support response
+- **Differentiator**: Accepts non-newsletter projects (indie SaaS founder collabs, joint launches) AND bundles social posting automation — neither Lettergrowth, Collab Match, nor InboxReads do both
+- **Best for**: Multi-project creators wanting matching + scheduled posting in one £3.99/mo tool; indie SaaS founders wanting non-newsletter swap partners
 
 ### In Refind
 
