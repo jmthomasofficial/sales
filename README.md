@@ -165,6 +165,7 @@ Router recommends a 4-skill sequence:
 |---|---|
 | `/sales-salesloft` | Salesloft platform help — config, Rhythm, Conversations, Drift, integrations |
 | `/sales-cadence` | Design multi-channel outbound cadences with timing, A/B testing, and content |
+| `/sales-field-sales` | Hyperlocal field sales — door-to-door / territory / route-based outbound to cash-heavy local SMBs (restaurants, gas stations, salons, contractors, HVAC). Corridor target lists from Google Maps / Yelp / Outscraper (NOT Apollo), route planning, 60-second clerk pitch, SMS/handwritten/phone follow-up, platform picks across SalesRabbit / Spotio / Map My Customers / Badger Maps / Outfield / Repsly / Skynamo / Geopointe |
 | `/sales-call-review` | Review sales calls, extract coaching insights, score against MEDDPICC/SPIN |
 | `/sales-note-taker` | AI meeting note-taker / conversation-intelligence selection & API integration (Fathom, Fireflies, Avoma, Gong, Otter, Fellow, Grain, Sembly, Read.ai, MeetGeek, Jamie, Jamy, Wave, tl;dv, Claap, Sybill, Sonnet, Shadow) |
 | `/sales-fathom` | Fathom platform help — REST API, webhooks, OAuth, SDKs, MCP, transcript/summary export, CRM sync, pricing tiers |
