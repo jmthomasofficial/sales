@@ -36,7 +36,7 @@ Skip-ahead rule: if the user's prompt already has these details, skip to Step 2.
 | Database B2B SaaS prospect lists (Apollo, ZoomInfo, Clay) | `/sales-prospect-list [question]` |
 | Digital email / LinkedIn / phone sequences | `/sales-cadence [question]` |
 | Reviewing a recorded in-person call for coaching | `/sales-siro [question]` |
-| Two-sided marketplace GTM (supply recruiting + demand flywheel) | `/sales-two-sided-marketplace [question]` (if it exists) |
+| Two-sided marketplace GTM (cold-start sequencing, supply recruiting, flywheel) | `/sales-two-sided-marketplace [question]` |
 | Local SEO and Google Business Profile for inbound demand | `/sales-seo [question]` |
 | Cold email deliverability (when you also have a digital channel) | `/sales-deliverability [question]` |
 

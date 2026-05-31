@@ -62,6 +62,7 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-directory-submission` | Directory submission service comparison (GetMoreBacklinks vs ListingBott vs LaunchDirectories vs SubmitSaaS vs AutoSaaSLaunch) |
 | `/sales-cadence` | Outbound sequences (Salesloft, Mailshake, Smartlead, Lemlist, Apollo, etc.) |
 | `/sales-field-sales` | Door-to-door / territory / route-based outbound to local SMBs (restaurants, gas stations, salons, contractors, HVAC) — NOT database B2B SaaS |
+| `/sales-two-sided-marketplace` | Two-sided marketplace GTM — cold-start sequencing, supply recruiting for 1099 gig workers, single-corridor pilot framework, integrated GTM plan for on-demand/recurring service marketplaces (cleaning, courier, lawn, home services, pet care) |
 | `/sales-deliverability` | Email deliverability, inbox placement, warmup, SPF/DKIM/DMARC |
 | `/sales-email-marketing` | Opt-in email marketing (Kit, Mailchimp, ActiveCampaign, Klaviyo, Brevo, etc.) |
 | `/sales-funnel` | Sales funnels (ClickFunnels, GoHighLevel, Groove, Kartra, Leadpages, etc.) |
