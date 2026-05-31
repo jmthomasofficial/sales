@@ -35,6 +35,7 @@ Skip-ahead rule: if the user's prompt already has these details, skip to Step 2.
 | If the question is about... | Route to... |
 |---|---|
 | Door-to-door / territory / 60-second pitch design — DEMAND-side execution | `/sales-field-sales [question]` |
+| Marketplace payouts — paying 1099 supply workers / sellers / drivers (Stripe Connect, Hyperwallet, Trolley, etc.) | `/sales-marketplace-payouts [question]` |
 | Local SEO / Google Business Profile for inbound demand | `/sales-seo [question]` |
 | Digital ads for demand acquisition | `/sales-b2b-advertising [question]` or `/sales-retargeting [question]` |
 | Email cadences for demand (B2B side only) | `/sales-cadence [question]` |
@@ -218,6 +219,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related skills
 
 - `/sales-field-sales` — Door-to-door / territory / route-based outbound — the DEMAND-side execution layer this skill coordinates with
+- `/sales-marketplace-payouts` — Supply-side payment infrastructure — Stripe Connect / Hyperwallet / Trolley / etc. — the layer that pays the workers this skill recruits
 - `/sales-seo` — Local SEO and Google Business Profile — drives inbound demand alongside outbound corridor canvassing
 - `/sales-audience-growth` — Buyer-side referral programs and word-of-mouth growth
 - `/sales-customer-success` — Retention on the demand side once anchored
