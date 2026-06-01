@@ -25,6 +25,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In MutualGro](#in-mutualgro)
 - [In ReferralKit](#in-referralkit)
 - [In ReferralHero](#in-referralhero)
+- [In KickoffLabs](#in-kickofflabs)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -312,6 +313,21 @@ ReferralHero is a full-stack referral / affiliate / waitlist / contest platform 
 - **ESP gotcha**: Connecting a native ESP AND posting to `/subscribers` via API causes duplicate adds — pick one ingestion path per campaign
 - **No MCP server** (as of 2026-06-01); no native CRM connector — go via Zapier or build with the API
 - **Best for**: Teams with engineering capacity wanting documented API + webhooks + multi-level + coupons across multiple verticals (FinTech, SaaS, home services, dentists, med spas, mobile apps), sub-50K subscribers; or when ReferralKit's no-code merge-tag approach isn't enough and SparkLoop's newsletter-only focus doesn't fit
+
+### In KickoffLabs
+
+KickoffLabs is a viral marketing platform for pre-launch waitlists, bonus-entry giveaways, milestone-reward referral programs, and leaderboard giveaways, with REST API v1 + v2, server-side webhooks, AnyForm script, and KOL.js. For full platform help, use `/sales-kickofflabs`.
+
+- **Campaign types**: pre-launch waitlist (Dropbox-style), bonus-entry giveaway (Gleam-style), milestone rewards (Morning Brew-style), leaderboard giveaway (top-N), email opt-in bribes
+- **Tiers** (annual): Hobby $13/mo (500 leads), Premium $48/mo (2.5K + reward emails + A/B + tracking pixels), Business $99/mo (10K + custom email templates + custom domains + 3 team), Enterprise $202/mo (25K + SMS included + 5 team); $8 per 1,000 overage auto-upgrade
+- **Critical gate**: reward-level emails and A/B testing are **Premium+** — Hobby cannot run milestone-reward campaigns properly
+- **Fraud detection**: structured webhook flags `duplicate_ip` / `bounced` / `duplidate_email` (verbatim typo in their docs); bulk `POST /v2/{CAMPAIGN_ID}/approve` supports 200 emails per call for human-reviewed overrides
+- **API**: v1 (`/subscribe`, `/info` form-encoded) + v2 (`/v2/{CAMPAIGN_ID}/...` JSON with tags, leads, leaderboard, approve, block, waitlist, verify, SMS, bulk-tags); auth via `api_key` + `CAMPAIGN_ID`; rate limits scale ~10/min Hobby → ~100/min Enterprise
+- **Webhook payload blocks**: `__event`, `__fraudulent`, `__referral`, `__reward_level`, `__score_change`, `__tagged`; no documented HMAC signing scheme
+- **API key MUST be server-side** — KickoffLabs explicitly bans client-side JS use; use AnyForm + KOL.js for browser-side
+- **Native ESPs**: Klaviyo, Mailchimp, ActiveCampaign, Brevo; website builders Webflow/Wix/Squarespace/Weebly; Shopify; Facebook Audiences; Slack; Zapier; Pipedream; Integrately; no MCP server
+- **Limitations**: Capterra reviews flag design customization limits and learning curve; leaderboard endpoint capped at 50 results
+- **Best for**: founders + marketers running pre-launch waitlists or giveaways needing built-in fraud detection + 60+ bonus actions + structured webhook integration; not the right pick if you need multi-level Level 1/2/3 (use ReferralHero) or merge-tag newsletter-only referrals (use ReferralKit)
 
 ### In Refind
 
