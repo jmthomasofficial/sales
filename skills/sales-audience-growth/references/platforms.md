@@ -24,6 +24,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In InboxReads](#in-inboxreads)
 - [In MutualGro](#in-mutualgro)
 - [In ReferralKit](#in-referralkit)
+- [In ReferralHero](#in-referralhero)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -56,7 +57,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 ### In Mailchimp
 - **Landing pages**: Built-in landing page builder (all plans)
 - **Signup forms**: Embedded, popup, and hosted forms
-- **No built-in referral system** — use SparkLoop or ReferralHero
+- **No built-in referral system** — use SparkLoop, ReferralKit, or ReferralHero (see those sections)
 - **Audience dashboard**: Track growth sources (organic, import, API, integrations)
 
 ### In Substack
@@ -298,6 +299,19 @@ ReferralKit (referralkit.co — NOT .io) is a no-code newsletter referral progra
 - **Limitations**: No API, no webhooks, no Zapier/Make/MCP. Merge-tag flow means broadcast templates that strip merge tags will fail — use subscriber-targeted sends
 - **Domain warning**: `referralkit.io` is dead (ECONNREFUSED). Always use `referralkit.co`
 - **Best for**: Newsletter operators under 10K subscribers on a natively supported ESP wanting a free Morning Brew-style referral program without engineering work
+
+### In ReferralHero
+
+ReferralHero is a full-stack referral / affiliate / waitlist / contest platform with a documented REST API, webhooks, Zapier (500+ apps), six native ESP connectors (Mailchimp, Kit, AWeber, Klaviyo, ActiveCampaign, SendLane), multi-level referral tracking (Level 1/2/3), and coupon group management. For full platform help, use `/sales-referralhero`.
+
+- **Tiers**: Free (25 subs, NO API), PRO $199/mo (10K members, API + webhooks), PREMIUM $399/mo (50K members, adds ReCaptcha + SMS Verification), PREMIUM Waitlist/Contest $199/mo (50K subs + broadcasts), Enterprise custom
+- **API**: `https://app.referralhero.com/api/v2`, `Authorization: Bearer` auth, 5,000 req/hour soft rate limit (HTTP 429 + `too_many_calls` on overage); 40+ endpoints across lists, subscribers, transactions, coupons, rewards
+- **Multi-level referrals**: Level 1/2/3 endpoints, with separate "all" (includes unqualified) vs confirmed-only variants — pick the right one or counts look wrong
+- **Anti-fraud controls**: Built-in heuristics (PRO+), ReCaptcha + SMS Verification (PREMIUM-only), manual `qualify`/`unqualify` endpoints, `double_optin` campaign flag
+- **Reward fulfillment**: Two-step API flow (`promote` → `unlock_promoted_reward`) for external-driven logic; UI runs both server-side at milestone
+- **ESP gotcha**: Connecting a native ESP AND posting to `/subscribers` via API causes duplicate adds — pick one ingestion path per campaign
+- **No MCP server** (as of 2026-06-01); no native CRM connector — go via Zapier or build with the API
+- **Best for**: Teams with engineering capacity wanting documented API + webhooks + multi-level + coupons across multiple verticals (FinTech, SaaS, home services, dentists, med spas, mobile apps), sub-50K subscribers; or when ReferralKit's no-code merge-tag approach isn't enough and SparkLoop's newsletter-only focus doesn't fit
 
 ### In Refind
 
