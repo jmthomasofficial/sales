@@ -26,6 +26,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In ReferralKit](#in-referralkit)
 - [In ReferralHero](#in-referralhero)
 - [In KickoffLabs](#in-kickofflabs)
+- [In UpViral](#in-upviral)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -328,6 +329,21 @@ KickoffLabs is a viral marketing platform for pre-launch waitlists, bonus-entry 
 - **Native ESPs**: Klaviyo, Mailchimp, ActiveCampaign, Brevo; website builders Webflow/Wix/Squarespace/Weebly; Shopify; Facebook Audiences; Slack; Zapier; Pipedream; Integrately; no MCP server
 - **Limitations**: Capterra reviews flag design customization limits and learning curve; leaderboard endpoint capped at 50 results
 - **Best for**: founders + marketers running pre-launch waitlists or giveaways needing built-in fraud detection + 60+ bonus actions + structured webhook integration; not the right pick if you need multi-level Level 1/2/3 (use ReferralHero) or merge-tag newsletter-only referrals (use ReferralKit)
+
+### In UpViral
+
+UpViral (by Emarky, since 2015) is a viral referral marketing / list-building platform for sweepstakes, giveaways, pre-launch waiting lists, and milestone referral programs. For full platform help, use `/sales-upviral`.
+
+- **Campaign types**: Viral Sweepstakes (point competition + grand prize), Viral Rewards (giveaway where everyone past a threshold unlocks a reward), Viral Waiting List (Dropbox-style queue jumping), Milestone Campaign (evergreen referral), Custom
+- **Tiers** (annual): Starter $79/mo (10K leads, 1 brand, **no API**), Business $119/mo "BEST DEAL" (25K, 2 brands, **API + webhooks unlocked**), Premium $319/mo (100K, 5 brands, dedicated account manager); $1/14-day trial
+- **Critical gate**: API access and Callback-URL webhooks start at **Business** — Starter is UI + native integrations + basic Zapier only. Any server-side/CRM-sync/warehouse pipeline forces Business minimum
+- **API**: base `https://app.upviral.com/api/v1/`; auth via form-encoded `uvapikey` + `uvmethod` (no Bearer header) + `campaign_id`; methods `add_contact`, `get_lead_details`, `get_lead_details_by_email`, `get_leads`, `get_leads_points` (operator + value for reward fulfillment), `add_points`, `get_custom_fields`, `lists`; offset pagination via `start`/`size`; JSON responses; PHP SDK
+- **Webhooks**: "Callback URL" per campaign, fires on events like reward-unlock; lean payload (enrich via `get_lead_details`); no documented HMAC signing
+- **Fraud detection**: IP-based — same-IP referral flagged "suspicious," then manual activate/delete/blacklist; watch false positives from shared NAT/office/CGNAT IPs
+- **Integrations**: 30+ native ESPs/CRMs (Mailchimp, ActiveCampaign, ConvertKit, AWeber, HubSpot, Klaviyo, Intercom) + Zapier (New Lead / New Reward Unlocked triggers), Make, Pipedream, Integrately, Pabbly; no native WordPress plugin; ClickFunnels/Shopify/funnel-builder integrations reported flaky; no MCP server
+- **Differentiators**: built-in A/B testing of landing/thank-you/email variants; smart leaderboards; automated winner selection
+- **Limitations**: long first-campaign setup / learning curve; fragile drag-and-drop builder (broken widgets); B2C-focused (poor B2B fit); $79/mo floor steep for one-off campaigns
+- **Best for**: B2C founders/marketers running point-for-share viral campaigns who want A/B testing and (on Business+) REST API + webhooks; not the pick for B2B, cheap one-offs (KickoffLabs ~$13/mo or KingSumo fit better), or multi-level Level 1/2/3 tracking (use ReferralHero)
 
 ### In Refind
 
