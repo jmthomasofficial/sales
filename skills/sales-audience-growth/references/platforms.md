@@ -28,6 +28,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In KickoffLabs](#in-kickofflabs)
 - [In UpViral](#in-upviral)
 - [In LaunchList](#in-launchlist)
+- [In Waitlister](#in-waitlister)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -358,6 +359,18 @@ LaunchList is viral pre-launch waitlist software with gamified referrals and **o
 - **No email broadcast system** — bring your own ESP; wire signups over via Zapier or a webhook handler and send launch announcements from there
 - **Limitations**: no native ESP/CRM connectors, no Make/Pabbly, no MCP server; webhook signing/retries undocumented; pricing sources disagree on intermediate volume steps ($19/$39/$149/$299 cited by their own blog) — verify before budgeting
 - **Best for**: indie hackers and pre-revenue founders under ~10K signups who hate subscriptions and only need a waitlist (not giveaways/contests). For an API today use KickoffLabs or ReferralHero; for email broadcasts built in, use an ESP or Waitlister
+
+### In Waitlister
+
+Waitlister is a pre-launch waitlist platform with hosted landing pages, points-based viral referrals, and — unusually for the category — **built-in email broadcasts**, plus the richest developer surface in the indie waitlist family (REST API + five HMAC-signed webhook events). For full platform help, use `/sales-waitlister`.
+
+- **Tiers**: Free $0 (100 subs, 1 waitlist, capture-only), Launch $15/mo (unlimited subs, 3 waitlists, **referrals + broadcasts** 2,500 emails/mo, position inflation, double opt-in), Growth $49/mo (**API + webhooks + Klaviyo/Mailchimp/Kit connectors + fraud detection unlock here**, 10K emails/mo, custom domains), Business $129/mo (50K emails, 5 seats, 120 RPM API)
+- **Referral mechanics**: points-based queue jumping, leaderboard, position inflation, milestone thresholds; programmatic point grants via `PUT /subscribers/{id}` (points is absolute, not increment)
+- **Email built in**: welcome emails + broadcast campaigns with monthly caps — no separate ESP needed for simple all-list updates; hand off to Klaviyo/Mailchimp/Kit for segmentation (no advanced segmentation natively)
+- **Developer surface**: REST API (`waitlister.me/api/v1`, `X-Api-Key`, 60–120 RPM) with add/list/get/update subscriber; 5 webhook events (`signup_created`, `referral_completed`, `milestone_reached`, `subscriber_unsubscribed`, `subscriber_pending_expired`) with HMAC SHA-256 signing, retries, auto-disable after 10 failures
+- **Fraud detection** (Growth+): covers landing-page signups automatically; API signups must forward `metadata.client_ip` + `fingerprint` or they bypass detection
+- **Limitations**: NO Zapier/Make/MCP (webhooks/API only), no delete-subscriber endpoint, broadcast caps with undocumented overage, limited referral reward-tier customization (AppSumo reviewer complaint)
+- **Best for**: multi-project founders wanting pages + referrals + email in one tool with real API/webhooks from $49/mo; unlimited subscribers from $15/mo. For Zapier use KickoffLabs/UpViral; for one-time pricing use LaunchList; for multi-level referrals use ReferralHero
 
 ### In Refind
 
