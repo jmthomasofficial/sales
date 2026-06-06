@@ -27,6 +27,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In ReferralHero](#in-referralhero)
 - [In KickoffLabs](#in-kickofflabs)
 - [In UpViral](#in-upviral)
+- [In LaunchList](#in-launchlist)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -344,6 +345,19 @@ UpViral (by Emarky, since 2015) is a viral referral marketing / list-building pl
 - **Differentiators**: built-in A/B testing of landing/thank-you/email variants; smart leaderboards; automated winner selection
 - **Limitations**: long first-campaign setup / learning curve; fragile drag-and-drop builder (broken widgets); B2C-focused (poor B2B fit); $79/mo floor steep for one-off campaigns
 - **Best for**: B2C founders/marketers running point-for-share viral campaigns who want A/B testing and (on Business+) REST API + webhooks; not the pick for B2B, cheap one-offs (KickoffLabs ~$13/mo or KingSumo fit better), or multi-level Level 1/2/3 tracking (use ReferralHero)
+
+### In LaunchList
+
+LaunchList is viral pre-launch waitlist software with gamified referrals and **one-time lifetime pricing** (pay once per submission tier — the only no-subscription option in the waitlist category). For full platform help, use `/sales-launchlist`.
+
+- **Tiers** (one-time, per project): Free $0 (100 submissions), Launch $29 (500, adds email verification + welcome emails + rewards + position inflation), Grow $79 (10K, **webhooks + Zapier + team unlock here**), Scale custom (100K+)
+- **Referral mechanics**: unique referral links, queue-position jumping, leaderboard, reward/milestone settings, position inflation (display inflated queue numbers for FOMO)
+- **Forms**: iframe embed widget or custom DIY form posting to `getlaunchlist.com/s/FORM_KEY` (email field must be named `email`, form class `launchlist-form`, `widget-diy.js` required for referral attribution); hosted SEO-ready landing pages with built-in leaderboard
+- **Spam protection on the free tier**: disposable-email blocklist (3,000+ domains), `_gotcha` honeypot, domain/pattern blocks; ReCaptcha v2 + email verification at Launch+
+- **No public REST API** — planned on roadmap. Egress = `new_user`/`email_verify` webhooks + Zapier triggers (both Grow+) + CSV export; no read/update/delete
+- **No email broadcast system** — bring your own ESP; wire signups over via Zapier or a webhook handler and send launch announcements from there
+- **Limitations**: no native ESP/CRM connectors, no Make/Pabbly, no MCP server; webhook signing/retries undocumented; pricing sources disagree on intermediate volume steps ($19/$39/$149/$299 cited by their own blog) — verify before budgeting
+- **Best for**: indie hackers and pre-revenue founders under ~10K signups who hate subscriptions and only need a waitlist (not giveaways/contests). For an API today use KickoffLabs or ReferralHero; for email broadcasts built in, use an ESP or Waitlister
 
 ### In Refind
 
