@@ -1,10 +1,11 @@
 <!-- Source: https://developer.callminer.com/docs (JS-rendered — partial info only) -->
 <!-- Additional source: https://apitracker.io/a/callminer -->
-<!-- Additional source: https://www.macrosoftinc.com/callminer-ingestion-apis/ -->
+<!-- Additional source: https://www.macrosoftinc.com/callminer/api/ -->
+<!-- Re-verified 2026-06-13: OAuth 2.0 client-credentials auth + /api/v2/audiosources Data API route confirmed via boost.ai integration docs (https://boost.elevio.help/en/articles/620-callminer) and Macrosoft (certified CallMiner partner) Data/Ingestion API pages. -->
 
 # CallMiner API Reference
 
-> **Note**: CallMiner's developer documentation at developer.callminer.com is JS-rendered and could not be fully fetched. This reference is compiled from available sources. For complete endpoint documentation, access the developer portal directly or request Swagger UI access from CallMiner.
+> **Note**: CallMiner's developer documentation at developer.callminer.com is JS-rendered and could not be fully fetched. This reference is compiled from available sources. For complete endpoint documentation, access the developer portal directly or request Swagger UI / OpenAPI spec access from CallMiner.
 
 ## Overview
 
@@ -13,7 +14,7 @@ CallMiner's platform is entirely API-driven — every use case in the system can
 ## API collections
 
 ### 1. Data APIs (export)
-Export data out of CallMiner for reporting, analytics, or integration with external systems.
+Export data out of CallMiner for reporting, analytics, or integration with external systems. Versioned under `/api/v2/`.
 
 **Capabilities**:
 - Export interaction scores and metadata
@@ -21,6 +22,9 @@ Export data out of CallMiner for reporting, analytics, or integration with exter
 - Export agent performance data
 - Export scorecard results
 - Export trend and aggregate analytics
+
+**Known endpoint**:
+- `GET /api/v2/audiosources` — list the available audio sources configured for the account. (Equivalent to viewing sources under Analyze → Admin → Initial System Configuration in the UI.) This is the documented example of a `/api/v2` Data API route.
 
 ### 2. Ingestion APIs (import)
 Import data into CallMiner for analysis.
@@ -33,9 +37,17 @@ Import data into CallMiner for analysis.
 
 ## Authentication
 
-- **Method**: API key authentication
-- **Key management**: API keys are provisioned through the CallMiner partner/developer portal
-- **Registration**: Visit https://partner.callminer.com to register for developer access
+CallMiner uses **OAuth 2.0** (not a static API key). The documented flow is the **client-credentials grant**:
+
+- **Token endpoint**: `POST {Identity Provider Service URL}/connect/token`
+  - Header: `Content-Type: application/x-www-form-urlencoded`
+  - Body params: `grant_type=client_credentials`, `client_id=...`, `client_secret=...`, `scope=...`
+- **Scope**: `https://callminer.net/auth/platform-ingestion` (ingestion scope)
+- **Credentials**: `client_id` and `client_secret` are provisioned by CallMiner and delivered by email from `support@callminer.com`. The Identity Provider Service URL is provided with them.
+- **Usage**: exchange the credentials for a bearer access token at the token endpoint, then send `Authorization: Bearer {access_token}` on Data/Ingestion API calls.
+- **Registration / developer access**: the CallMiner Partner Portal (`partner.callminer.com`) is still the path to request developer access; credentials then arrive by email.
+
+> Older versions of this reference described "API key authentication." That is superseded — current docs use OAuth 2.0 client-credentials with the token endpoint and ingestion scope above.
 
 ## Developer resources
 
@@ -47,8 +59,8 @@ Import data into CallMiner for analysis.
 ## Integration patterns
 
 ### Audio ingestion workflow
-1. Obtain API key from developer portal
-2. Upload audio file via Ingestion API with metadata (agent ID, customer ID, timestamp, queue)
+1. Obtain `client_id`/`client_secret` (emailed from `support@callminer.com`) and exchange them at the token endpoint (`POST {Identity Provider Service URL}/connect/token`, `grant_type=client_credentials`, scope `https://callminer.net/auth/platform-ingestion`) for a bearer access token
+2. Upload audio file to your account's Media Ingestion API URL with the bearer token and metadata (agent ID, customer ID, timestamp, queue)
 3. CallMiner processes the audio through the configured transcription engine (OVTS)
 4. Analytics (categories, scoring, sentiment) are applied automatically
 5. Results available via Data API or in the Analyze UI

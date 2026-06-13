@@ -6,8 +6,8 @@
 
 **Base URL**: `https://api.attention.tech/v2`
 **OpenAPI Version**: 3.0.1
-**API Version**: 1.6.0
-**Authentication**: APIKeyHeader — Bearer token in `Authorization` header
+**API Version**: 1.8.0 (re-verified 2026-06-13 against the live OpenAPI spec)
+**Authentication**: APIKeyHeader — `Authorization` header, security scheme `APIKeyHeader` (`type: apiKey`, `name: Authorization`, `in: header`). The api-authentication doc and security scheme both use the `Authorization` header; pass the key as a Bearer token.
 
 ```
 Authorization: Bearer YOUR_API_KEY
@@ -41,15 +41,22 @@ Authorization: Bearer YOUR_API_KEY
 
 ### Calendar
 
-- `GET /calendar/events` — List calendar events from a specific user (paginated)
+- `GET /calendar_events/{user_uuid}` — List calendar events for a specific user (paginated). Path now takes the user UUID as a path param (was `/calendar/events` in earlier captures).
 
 ### Conversations
 
 - `GET /conversations` — List conversations with filtering (date ranges, participants, teams, status, pagination)
+- `GET /conversations/list` — List conversations, optimized variant (lighter payload for large pulls)
 - `GET /conversations/{id}` — Get conversation details (transcription, participants, metadata; customizable includes/excludes via query params)
+- `GET /conversations/by-external-id/{externalId}` — Look up a conversation by your external system's ID (useful for CRM/warehouse reconciliation)
 - `PUT /conversations/{id}` — Update conversation metadata (title, participants, associated metadata)
 - `DELETE /conversations/{id}` — Archive conversation
+- `PUT /conversations/{id}/title` — Change conversation title
+- `PUT /conversations/{id}/labels` — Change conversation labels
 - `PUT /conversations/{id}/change_privacy` — Toggle conversation privacy (private ↔ public)
+- `PUT /conversations/{id}/linked-crm-records` — Update the CRM records linked to a conversation
+- `POST /conversations/{id}/crm/confirm` — Confirm AI-extracted CRM intelligence before it is pushed to the CRM
+- `POST /conversations/{id}/trigger-native-integration` — Re-run / trigger a native integration for the conversation
 - `POST /conversations/{id}/media/download` — Generate presigned URL for media file download (organization-level auth only)
 - `GET /conversations/upload-url` — Get signed URL for uploading conversation files
 - `POST /conversations/import` — Import conversation from external source (Gong, Salesforce, etc.) — creates new conversation and runs through transcription/analysis pipeline
@@ -77,7 +84,7 @@ Authorization: Bearer YOUR_API_KEY
 
 ### SCIM Provisioning (Okta, Azure AD)
 
-- `GET /scim/ServiceProviderConfig` — SCIM capabilities
+- `GET /scim/ServiceProviderConfigs` — SCIM capabilities (path is now plural `ServiceProviderConfigs`)
 - `GET /scim/Users` — List users (filter, paginate)
 - `GET /scim/Users/{id}` — Get user
 - `POST /scim/Users` — Create user
@@ -92,8 +99,16 @@ Authorization: Bearer YOUR_API_KEY
 ### Scorecards
 
 - `POST /createScorecardResult` — Create scorecard result for a conversation
-- `GET /scorecards/summary` — Retrieve usage statistics for users/teams within a time period
+- `POST /scorecards/summary` — Retrieve scorecard usage statistics for users/teams within a time period (method is **POST**, not GET — filters go in the request body)
 - `GET /scorecards` — List scorecards
+- `POST /scorecards` — Create a scorecard
+- `GET /scorecards/{id}` — Get a scorecard
+- `PATCH /scorecards/{id}` — Update a scorecard
+- `GET /scorecards/{id}/items` — List scorecard items
+- `POST /scorecards/{id}/items` — Create a scorecard item
+- `GET /scorecards/{id}/items/{itemId}` — Get a scorecard item
+- `PATCH /scorecards/{id}/items/{itemId}` — Update a scorecard item
+- `DELETE /scorecards/{id}/items/{itemId}` — Delete a scorecard item
 
 ### Teams
 
@@ -105,11 +120,60 @@ Authorization: Bearer YOUR_API_KEY
 
 - `POST /ask_attention` — Analyze conversations/prompts for insights (DEPRECATED — use v2)
 - `POST /ask_attention/v2` — Analyze conversations/prompts for insights (current)
-- `POST /createDeck` — Generate presentation deck from conversations/deals
+- `POST /create_deck` — Generate presentation deck from conversations/deals (path is now `create_deck`, not `createDeck`)
 - `POST /snippets` — Create shareable conversation snippet
 - `POST /changeConversationOpportunity` — Link conversation to CRM opportunity
-- `GET /connection-report` — Show which users have connected calendar/email (no params)
-- `GET /usage-report` — Usage statistics for users/teams within time period
+- `GET /connectionReport` — Show which users have connected calendar/email (no params; path is now `connectionReport`)
+- `GET /usageReport` — Usage statistics for users/teams within time period (path is now `usageReport`)
+
+### CRM
+
+- `POST /crm/query` — Execute a CRM query against the connected CRM (Salesforce/HubSpot) and return matching records
+
+### Labels
+
+- `GET /labels` — List call labels
+- `POST /labels` — Create a label
+- `GET /labels/{id}` — Get a label
+- `PATCH /labels/{id}` — Update a label
+- `DELETE /labels/{id}` — Delete a label
+
+### Field Configurations
+
+- `GET /field-configurations` — List field configurations (the schema that drives CRM auto-update field mapping)
+- `POST /field-configurations` — Create a field configuration
+- `GET /field-configurations/{id}` — Get a field configuration
+- `PATCH /field-configurations/{id}` — Update a field configuration
+- `DELETE /field-configurations/{id}` — Delete a field configuration
+- `GET /field-configurations/{id}/items` — List items within a field configuration
+- `POST /field-configurations/{id}/items` — Create a field configuration item
+- `GET /field-configurations/{id}/items/{itemId}` — Get a field configuration item
+- `PATCH /field-configurations/{id}/items/{itemId}` — Update a field configuration item
+- `DELETE /field-configurations/{id}/items/{itemId}` — Delete a field configuration item
+
+### Knowledge Base
+
+- `GET /knowledge-base/sources` — List knowledge base sources
+- `POST /knowledge-base/sources` — Create a knowledge base source
+- `POST /knowledge-base/sources/upload` — Request a presigned upload URL for a KB source
+- `GET /knowledge-base/sources/{sourceId}` — Get a KB source
+- `PATCH /knowledge-base/sources/{sourceId}` — Update a KB source
+- `DELETE /knowledge-base/sources/{sourceId}` — Delete a KB source
+- `POST /knowledge-base/sources/{sourceId}/confirm-upload` — Confirm a completed KB source upload
+
+### Super Agent
+
+- `POST /super-agent/messages` — Send a message to the Super Agent; returns 202 Accepted with a session ID for polling. Optionally accepts a `callback_url` for a webhook-style notification when the assistant response is ready.
+- `GET /super-agent/sessions` — List Super Agent sessions
+- `GET /super-agent/sessions/{sessionId}/messages` — Get a session's message history
+- `DELETE /super-agent/sessions/{sessionId}` — Delete a Super Agent session
+
+### Other
+
+- `GET /chats` — List chats
+- `GET /integration-workflows` — List integration workflows
+- `GET /library/folders` — List the library folder structure
+- `PUT /teams/{id}/opportunity` — Update a team's opportunity association
 
 ### Users
 
@@ -144,11 +208,14 @@ const response = await fetch("https://api.attention.tech/v2/conversations", {
 
 ## MCP Server
 
-Official MCP server for Claude, ChatGPT, and other AI assistants.
+Official **hosted/remote** MCP server for Claude, ChatGPT, Cursor, and other MCP clients.
 
-- GitHub: https://github.com/highgravitas/attention-mcp
-- Docs: https://docs.attention.com/attention-mcp-server.md
-- Capabilities: Search calls, analyze deals, review scorecards, surface coaching insights via natural language
+- **Server URL**: `https://api.attention.tech/mcp` (MCP over HTTP Streamable transport)
+- **Auth (interactive clients)**: OAuth 2.1 with Dynamic Client Registration (DCR) — users authenticate through Attention's login flow (e.g. in Claude.ai)
+- **Auth (programmatic)**: API Key JWTs sent as Bearer tokens on the `Authorization` header
+- Docs: https://docs.attention.com/mcp/authentication (MCP tool sections: AI Analysis, API Keys, Calls, CRM, Forecasting, Identity, Intelligence, Labels, Organization, Reports, Scorecards, Snippets, Super Agent, Teams, Users & Roles)
+- Capabilities: Search calls, get transcripts, analyze deals/forecasting, review scorecards, query CRM, surface coaching insights via natural language
+- Community self-host repo (older, not the hosted server): https://github.com/highgravitas/attention-mcp
 
 ## Workflow Builder API
 

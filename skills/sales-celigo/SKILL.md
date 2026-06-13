@@ -28,11 +28,11 @@ Ask the user:
    - I) NetSuite integration — setup, mapping, common errors
    - J) Something else — describe it
 
-2. **What edition are you on?**
-   - A) Free (2 endpoints, 1 flow)
-   - B) Basic (~5 endpoints)
-   - C) Premium (~25 endpoints, SSO)
-   - D) Enterprise (unlimited)
+2. **What edition are you on?** (Official pricing page now lists three editions; older guides used Free/Basic/Premium names.)
+   - A) Standard (MFA + role-based access, optional SSO add-on)
+   - B) Professional (adds API Builder, Lookup Cache, included SSO, sandbox)
+   - C) Enterprise (unlimited endpoints, best SLAs, compliance governance)
+   - D) Free trial (30-day unlimited)
    - E) Not sure / evaluating
 
 3. **What's your primary ERP/system?**
@@ -92,10 +92,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **Error messages are notoriously vague.** Default error messages often lack specificity — "Action failed" with no details is common. Enable debug logs for HTTP connectors to see full request/response. Copy retry data into AFE input to replay and diagnose. Add error notifications to catch issues before they cascade.
 - **Field mapping has a steep learning curve.** Mapping between apps (especially NetSuite) requires understanding both systems' data models. Use Internal IDs instead of names for NetSuite references. Dynamic lookups and static mappings must align value sets exactly (e.g., Shopify state abbreviation "CA" vs NetSuite Internal ID). Test mappings with the AFE before running flows.
-- **Pricing jumps between tiers are significant.** Going from Basic (~5 endpoints) to Premium (~25 endpoints) can double or triple your annual cost. Count endpoints carefully — each connected app = 1 endpoint, not each flow. Consolidate connections where possible.
+- **Pricing jumps between tiers are significant.** The official pricing page lists three editions — Standard, Professional, Enterprise (older third-party guides use Free/Basic/Premium names). Endpoint/flow counts per tier aren't published (contact sales), and moving up a tier can materially raise annual cost. Count endpoints carefully — each connected app = 1 endpoint, not each flow. Consolidate connections where possible.
 - **Flows auto-cancel after 4 hours.** If a flow runs for 4+ hours without completing, it's automatically canceled. For large data loads, break into smaller batches or use scheduled incremental syncs instead of full syncs.
 - **NetSuite is the strongest integration but also the trickiest.** Celigo was built for NetSuite, so the integration is deep — but NetSuite's SuiteTalk API has quirks. Custom field names must match exactly. Refresh credentials/tokens regularly. Multi-select fields need special mapping treatment.
-- **Free tier is very limited.** 2 endpoints and 1 flow means you can connect exactly 2 apps with 1 data flow. Useful for proof-of-concept only. You'll hit limits immediately for any real use case.
+- **No standing free paid tier — only a trial.** The current pricing page offers a 30-day unlimited free trial, then a paid edition (Standard/Professional/Enterprise). For long-term proof-of-concept, plan for a paid tier; trial access is time-boxed, not a permanent free plan.
 
 ## Related skills
 
@@ -120,7 +120,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 2: Evaluating Celigo vs Workato vs Boomi
 **User says**: "We're a mid-size ecommerce company with NetSuite, Shopify, and 10 other SaaS apps. Celigo, Workato, or Boomi?"
-**Skill does**: Reads platform guide for comparison context. For NetSuite-centric ecommerce: Celigo is the strongest fit — purpose-built for NetSuite, pre-built Shopify-NetSuite Integration App, endpoint+flow pricing means no per-transaction overages. Workato has more connectors (1,200+) but task-based pricing spirals with ecommerce volume. Boomi is enterprise-focused with per-connection pricing that adds up fast with 12+ apps. Recommends Celigo Premium tier for 12 endpoints.
+**Skill does**: Reads platform guide for comparison context. For NetSuite-centric ecommerce: Celigo is the strongest fit — purpose-built for NetSuite, pre-built Shopify-NetSuite Integration App, endpoint+flow pricing means no per-transaction overages. Workato has more connectors (1,200+) but task-based pricing spirals with ecommerce volume. Boomi is enterprise-focused with per-connection pricing that adds up fast with 12+ apps. Recommends a Celigo Professional-tier quote for ~12 endpoints (endpoint counts per tier aren't published — confirm with sales).
 **Result**: User understands the trade-offs and has a recommendation for their stack.
 
 ### Example 3: Flow stopped processing data

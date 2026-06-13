@@ -79,7 +79,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **CRM sync can delay 60+ minutes.** Some users report meeting notes taking an hour to appear in HubSpot/Salesforce. Don't rely on real-time CRM data from Avoma for time-sensitive workflows.
 - **AI scoring requires configuration investment.** Default scorecards are generic — you need to customize topic trackers and weights to get value. Budget 2-4 weeks of tuning.
 - **Annual contracts are inflexible.** Users report being unable to downgrade seat counts mid-contract. Right-size seats before committing annually.
-- **Max 5 API keys per org.** Plan one key per integration, not per user. Regenerating a key immediately revokes all integrations using it.
+- **Max 10 API keys per org.** Plan one key per integration, not per user. Keys are scoped at creation (User-limited, User-full, or Org-limited) and the scope is permanent. Deleting a key immediately revokes all integrations using it; legacy pre-scoped keys go read-only and migrate to Org-limited by May 31, 2026.
 - **Google Meet March 2026 bot-queue change affects all vendors.** Third-party bots now land in a "potential risk" queue. Hosts must manually approve. This is not Avoma-specific but hits Avoma users hard.
 
 ## Related skills

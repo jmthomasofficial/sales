@@ -63,8 +63,8 @@ Built-in email sequences for outreach within the CRM:
 - **Zapier**: Triggers (record created/updated) and actions (create/update records)
 - **Make**: Native Attio module
 - **API**: REST API with 100+ endpoints (see API reference)
-- **MCP Server**: mcp.attio.com/mcp — AI agents can read/write CRM data
-- **App SDK**: Embed custom React apps within Attio
+- **MCP Server**: mcp.attio.com/mcp — hosted server; connect `https://mcp.attio.com/mcp` as a remote MCP server with OAuth; reads auto-approved, writes require confirmation
+- **App SDK**: Official SDK to embed custom React/TypeScript apps within Attio (not a REST client)
 
 ## API quick reference
 
@@ -74,9 +74,9 @@ Built-in email sequences for outreach within the CRM:
 | Auth | OAuth 2.0 / Bearer token (API key) |
 | Rate limits | 100 reads/s, 25 writes/s |
 | Format | JSON over HTTPS |
-| Webhooks | Record, list, attribute, comment, note, task, meeting events |
-| SDKs | Node.js, TypeScript, Python, PHP, .NET, Java |
-| OpenAPI spec | Available at api.attio.com/openapi |
+| Webhooks | Record, list, list-entry, list/object-attribute, note, note-content, comment, task, workspace-member, call-recording events; signed with `Attio-Signature` (SHA256 HMAC) |
+| SDKs | Official App SDK (TypeScript/React, for embedded apps); no official REST client SDKs — call REST directly or use community `attio-js` |
+| OpenAPI spec | Available (see docs.attio.com/rest-api/endpoint-reference/openapi) |
 
 For full API reference, see `references/attio-api-reference.md`.
 

@@ -27,18 +27,22 @@ All requests authenticate via the `api_key` query parameter.
 GET /v2/validate?api_key=YOUR_API_KEY&email=user@example.com
 ```
 
-Invalid API keys return:
+Invalid API keys / out-of-credits on the **validate** endpoint return:
 
 ```json
-{"Credits": -1}
+{"error": "Invalid API Key or your account ran out of credits"}
 ```
+
+The **getcredits** endpoint instead returns `{"Credits": "-1"}` (a `-1` Credits value) when the key is invalid.
 
 ## Rate Limits
 
+Per the official validate-endpoint docs (re-verified 2026-06-13), the validation endpoints are throttled by a short burst window, not a per-hour cap:
+
 | Limit | Threshold | Consequence |
 |---|---|---|
-| `getcredits` endpoint | 80,000 requests/hour | 24-hour block |
-| Bad API key requests | 200 requests/hour | 1-hour block |
+| Validation requests | 80,000 requests in 10 seconds (100,000 for ZeroBounce ONE™ customers) | 1-minute temporary block |
+| Bad API key requests | 200 requests in 1 hour | 1-hour block |
 
 ---
 
@@ -60,13 +64,12 @@ Validates a single email address and returns detailed results.
 |---|---|---|---|
 | `api_key` | string | Yes | Your API key |
 | `email` | string | Yes | Email address to validate |
-| `ip_address` | string | No | IP address of the email owner (improves accuracy) |
-| `timeout` | integer | No | Timeout in seconds (3-60) |
-| `activity_data` | boolean | No | Include email activity/engagement data |
-| `verify_plus` | boolean | No | Enable enhanced verification |
-| `greylist_processing` | boolean | No | Enable greylist retry processing (uses `callback_url` webhook) |
-| `callback_url` | string | No | Webhook URL for greylist results |
-| `domain_info` | boolean | No | Include domain-level information |
+| `ip_address` | string | No | IP address of the email owner (improves accuracy; can be blank or omitted) |
+| `timeout` | integer | No | Timeout in seconds (3-60); returns unknown/greylisted if exceeded |
+| `activity_data` | boolean | No | Appends Activity Data (`active_in_days`) to results |
+| `verify_plus` | boolean | No | Enables the Verify+ enhanced validation method |
+
+> **Re-verified 2026-06-13**: the official v2 validate doc lists exactly these six parameters (`email`, `api_key`, `ip_address`, `timeout`, `activity_data`, `verify_plus`). Greylist retry processing (`greylist_processing` / `callback_url`) is handled by the **separate Greylist API**, not as parameters on `/v2/validate` — see the Greylist section below. `domain_info` was not confirmed on the current validate doc; treat it as unverified.
 
 **Example request**:
 
@@ -86,6 +89,8 @@ GET /v2/validate?api_key=YOUR_KEY&email=user@example.com&ip_address=127.0.0.1
   "account": "user",
   "domain": "example.com",
   "domain_age_days": "3650",
+  "active_in_days": "60",
+  "catchall_domain": "false",
   "smtp_provider": "example",
   "mx_found": "true",
   "mx_record": "mx.example.com",
@@ -286,7 +291,7 @@ Returns the number of validation credits remaining on the account.
 }
 ```
 
-**Note**: Subject to rate limiting (80,000 requests/hour; exceeding triggers a 24-hour block).
+**Note**: An invalid API key returns `{"Credits": "-1"}`. Validation/credit endpoints are throttled at 80,000 requests per 10 seconds (100,000 for ZeroBounce ONE™), with a 1-minute temporary block on exceeding the burst window.
 
 #### Get API Usage Statistics
 
@@ -342,40 +347,85 @@ Returns engagement/activity data for an email address.
 
 ### Additional APIs
 
-> **Documentation gaps**: The following APIs have limited public documentation. Endpoint paths, full parameter lists, and response schemas are not fully documented in official references.
+#### Email Finder API (Guess Format)
 
-#### Email Finder API
+```
+GET /v2/guessformat
+```
 
-Find an email address by providing a person's name and domain. Useful for prospecting when you know a contact's name and company domain but not their email.
+Finds the most likely email address for a person at a company, or returns the email format for a domain. Default/US/EU hosts apply (`api.zerobounce.net`, `api-us.zerobounce.net`, `api-eu.zerobounce.net`).
 
-**Gap**: Exact endpoint path, required/optional parameters, and response schema need verification against official docs or SDK source.
+**Parameters**:
 
-#### Email Scoring API
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `api_key` | string | Yes | Your API key |
+| `domain` | string | Yes* | Email domain to search (e.g. `example.com`) |
+| `company_name` | string | Yes* | Company name to search (alternative to `domain`) |
+| `first_name` | string | No | Person's first name |
+| `middle_name` | string | No | Person's middle name |
+| `last_name` | string | No | Person's last name |
 
-AI-powered scoring for catch-all email addresses on a 1-10 scale. Helps determine deliverability likelihood for emails that return a `catch-all` status during validation.
+\* Either `domain` or `company_name` is required.
 
-**Gap**: Exact endpoint path, scoring methodology details, and full response schema need verification.
+**Response fields**: `email`, `email_confidence` (HIGH / MEDIUM / LOW), `domain`, `company_name`, `did_you_mean`, `failure_reason`.
+
+**Credit cost**: a successful find consumes 1 subscription query or 20 credits. Undetermined responses cost 0.
+
+#### Domain Search API (bulk)
+
+Finds email addresses / formats across a list of domains in bulk. Uses the **Bulk host** with a dedicated path prefix:
+
+| Endpoint | Method | Path |
+|---|---|---|
+| Submit file | POST | `https://bulkapi.zerobounce.net/domain-search/sendfile` |
+| Check status | GET | `https://bulkapi.zerobounce.net/domain-search/filestatus` |
+| Download results | GET | `https://bulkapi.zerobounce.net/domain-search/getfile` |
+
+**Credit cost**: 20 credits per successful result on Pay-As-You-Go/credits, or 1 query with an active Email Deliverability Toolkit subscription. No restriction on file size, email count, or number of files.
+
+#### A.I. Scoring API
+
+Scores email-address quality on a **0–10** scale (0/1 = lowest quality, 10 = high probability of interaction). Primary workflow is **bulk CSV file processing**; a single-email real-time scoring endpoint also exists.
+
+Bulk endpoints use the **Bulk host**:
+
+| Endpoint | Method | Path |
+|---|---|---|
+| Submit file | POST | `https://bulkapi.zerobounce.net/v2/scoring/sendFile` |
+| File status | GET | `https://bulkapi.zerobounce.net/v2/scoring/filestatus` |
+| Get file | GET | `https://bulkapi.zerobounce.net/v2/scoring/getFile` |
+| Delete file | GET | `https://bulkapi.zerobounce.net/v2/scoring/deletefile` |
+
+Get File supports download-type options **PHASE_1**, **PHASE_2**, and **COMBINED**. The returned CSV adds a Quality Score column (0–10).
+
+> Path casing/segments for the scoring endpoints follow the SDK conventions; confirm against the live A.I. Scoring API docs and the official wrappers before hard-coding.
 
 #### List Evaluator API
 
-Free email list health assessment. Evaluates an uploaded list and provides aggregate quality metrics without consuming validation credits.
+Free email-list health assessment. Evaluates an uploaded list and provides aggregate quality metrics without consuming validation credits.
 
-**Gap**: Exact endpoint path, upload format requirements, and response schema need verification.
+**Gap**: Exact endpoint path, upload format requirements, and response schema not confirmed on current docs — treat as unverified.
+
+#### MCP Server (official)
+
+ZeroBounce publishes an official Model Context Protocol server (`@zerobounce/mcp`, GitHub `zerobounce/zerobounce-mcp`) that exposes validation (single + batch), credit/usage checks, bulk file ops (validation + AI scoring), Email Finder, Domain Search, Activity Data, and AI Scoring as MCP tools for Claude/Cursor/VS Code. Install: `npm install -g @zerobounce/mcp`; configure the MCP client with `command: zerobounce-mcp` and `--api-key=YOUR_API_KEY`.
 
 ---
 
-## Webhooks
+## Webhooks (Greylist API)
 
-ZeroBounce supports webhooks for greylist processing results.
+ZeroBounce supports callback webhooks for **greylist retry processing**, exposed via the separate **Greylist API** (not as parameters on `/v2/validate`).
 
 **How it works**:
 
-1. Pass `greylist_processing=true` and `callback_url=https://your-server.com/webhook` in a `/v2/validate` request.
-2. If the email requires greylist retry processing, ZeroBounce retries validation and sends results to the callback URL when complete.
-3. Your server must respond with HTTP `200` or `201` to confirm delivery.
-4. ZeroBounce retries failed webhook deliveries automatically.
+1. Submit an email to the Greylist API with a `callback_url=https://your-server.com/webhook`.
+2. Greylisting causes mail servers to temporarily defer; ZeroBounce retries validation over time and posts the final result to the callback URL when complete.
+3. Your server should respond with HTTP `200`/`201` to confirm delivery.
 
-**Webhook payload**: Same structure as the standard `/v2/validate` response.
+**Webhook payload**: validation-result structure, equivalent to the `/v2/validate` response.
+
+> **Re-verified 2026-06-13**: greylist processing is documented as its own API/endpoint family, distinct from the standard validate call. No HMAC/signing scheme is documented for the callback — treat the callback as unauthenticated and validate by other means (e.g. a secret path or allowlist).
 
 ---
 
@@ -383,13 +433,12 @@ ZeroBounce supports webhooks for greylist processing results.
 
 **Authentication errors**:
 
-```json
-{"Credits": -1}
-```
+- Validate endpoint: `{"error": "Invalid API Key or your account ran out of credits"}`
+- `getcredits` endpoint: `{"Credits": "-1"}`
 
-Returned when the API key is invalid. Exceeding 200 bad API key requests per hour triggers a 1-hour block.
+Returned when the API key is invalid (or credits are exhausted on validate). Exceeding 200 bad API key requests in 1 hour triggers a 1-hour block.
 
-**Rate limit errors**: Exceeding 80,000 requests/hour on `getcredits` triggers a 24-hour block. Monitor usage to avoid interruptions.
+**Rate limit errors**: Exceeding 80,000 validation requests in 10 seconds (100,000 for ZeroBounce ONE™) triggers a 1-minute temporary block. Monitor usage to avoid interruptions.
 
 **General error pattern**: Responses include a `success` field (boolean) and `message` field with details on failure for bulk endpoints.
 

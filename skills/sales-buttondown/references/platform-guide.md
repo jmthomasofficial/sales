@@ -81,6 +81,8 @@ Key differentiators vs competitors:
 | Advanced | $139/mo | 20,000 | |
 | Enterprise | Custom | Unlimited | Custom pricing and support |
 
+> **Pricing note (verified 2026-06-13):** The official pricing page (buttondown.com/pricing) now presents pricing as **pay-as-you-grow by active subscriber count** — "Absolutely nothing for your first 100 subscribers," then a quote based on your subscriber count — rather than fixed named tiers. The specific per-tier prices above (Basic $9 / Standard $29 / Professional $79 / Advanced $139) are NOT individually confirmed on the current public page (it requires entering a subscriber count) and may be stale; the **free-for-first-100, à-la-carte add-ons, active-subscribers-only, and 50% non-profit discount** policies ARE confirmed current.
+
 **Add-ons** (each costs extra per month):
 
 | Add-on | Cost | What it unlocks |
@@ -90,6 +92,7 @@ Key differentiators vs competitors:
 | Comments and surveys | $9/mo | First-party comment system, inline surveys |
 | Analytics | $9/mo | Open/click tracking, subscriber growth charts |
 | RSS-to-email | $9/mo | Auto-send from RSS feeds |
+| Sponsorships | $9/mo | Sell/manage sponsor placements in emails |
 | Email attachments | $9/mo | Attach files to emails |
 | Custom domain archives | $29/mo | Host archive on your domain |
 | Multiple newsletters | $29/mo | Run multiple newsletters from one account |
@@ -119,20 +122,20 @@ Buttondown has a native Zapier integration with:
 **Actions**: Add tag, create email, remove tag
 
 ### Webhooks
-Custom webhook endpoints for programmatic integrations. Events mirror Zapier triggers.
+Custom webhook endpoints for programmatic integrations, managed via `POST /v1/webhooks` or the UI (Settings → Create webhook). A single webhook can subscribe to **multiple event types** (since 2024-10-29). Event types include `subscriber.created`, `subscriber.confirmed`, `subscriber.unsubscribed`, `subscriber.opened`, `subscriber.clicked`, `subscriber.deleted`, `email.created`, `email.sent`, `comment.created`. Payloads are JSON with top-level `event_type` and a nested `data` object. With a signing key set, requests carry an `X-Buttondown-Signature: sha256=<hmac>` header (HMAC-SHA256 over the raw body) — verify before trusting; do not IP-allowlist (no stable IPs). See `references/buttondown-api-reference.md`.
 
 ### API
-Full REST API at `https://api.buttondown.com/v1/` — see `references/buttondown-api-reference.md` for details.
+Full REST API at `https://api.buttondown.com/v1/` — date-versioned via `X-API-Version` (current `2026-04-01`); rate limits 600 req/min (429 + `Retry-After`) and 100 subscriber-creates/day (400 → use bulk import). See `references/buttondown-api-reference.md` for details.
 
 ### CLI
-Buttondown CLI tool for managing newsletters from the command line. Install from GitHub: `buttondown/cli`.
+Buttondown CLI for managing newsletters from the command line (offline edit in Markdown, Git version control, bidirectional sync). Install via npm: `npm install -g @buttondown/cli` (or `npx @buttondown/cli`). Commands: `buttondown login` / `pull` / `create` / `push`.
 
 ## Data model
 
 | Object | Key fields | Notes |
 |---|---|---|
 | Email | id, subject, body, status, publish_date, email_type | Statuses: draft, scheduled, sent |
-| Subscriber | id, email, tags[], metadata{}, subscriber_type, creation_date | Types: regular, premium, gifted, unactivated |
+| Subscriber | id, email_address, tags[], metadata{}, type, creation_date | API field is `email_address` (not `email`) and `type` (not `subscriber_type`) on current API version. Types: regular, premium, gifted, unactivated |
 | Tag | id, name, subscriber_count | Used for segmentation |
 | Automation | id, name, trigger, actions[] | Requires Automations add-on |
 | Newsletter | id, name, description, api_key | For multi-newsletter accounts |
@@ -173,10 +176,11 @@ Buttondown CLI tool for managing newsletters from the command line. Install from
 
 ### API quick reference
 - **Base URL**: `https://api.buttondown.com/v1/`
-- **Auth**: `Authorization: Token {your_api_key}`
+- **Auth**: `Authorization: Token {your_api_key}` — manage keys at https://buttondown.com/keys (API → Keys); multiple granular keys supported since 2026-01-24
 - **Context header** (multi-newsletter): `Buttondown-Context: {newsletter_name}`
+- **Versioning**: `X-API-Version` header (current `2026-04-01`)
 - **API key permissions**: 8 categories (subscriber, email, sending, administrivia, automations, forms, styling, surveys), each configurable to write/read/none
-- **Rate limits**: Generous, sufficient for most use cases
+- **Rate limits**: 600 req/min (429 + `Retry-After`); subscriber creation 100/day (400 → use bulk import)
 - **Available on all plans** including free
 
 Key endpoints:

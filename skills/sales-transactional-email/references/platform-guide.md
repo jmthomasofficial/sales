@@ -7,7 +7,7 @@
 | **Best for** | Scale + marketing combo | Deliverability-first | Developer flexibility | All-in-one + marketing | Behavior-triggered | Raw volume + cost |
 | **Deliverability** | Good | Excellent (98.7%) | Good | Good | Good | Good (self-managed) |
 | **Pricing model** | Per email | Per email | Per email | Volume tiers | Per profile | Per email (cheapest) |
-| **Free tier** | 100/day | 100/month | 1K/month (trial) | 300/day | None | 62K/month (from EC2) |
+| **Free tier** | 60-day trial (100/day) | 100/month | 1K/month (trial) | 300/day | None | 3K/month for first 12 months |
 | **SMTP relay** | Yes | Yes | Yes | Yes | No | Yes |
 | **REST API** | Yes | Yes | Yes | Yes | Yes | Yes |
 | **Templates** | Dynamic (Handlebars) | Handlebars | Handlebars | UI builder + API | Liquid | Basic |
@@ -39,12 +39,12 @@
 - **Platform skill**: `/sales-iterable`
 
 ### In Braze
-- **API endpoint**: `POST https://rest.iad-XX.braze.com/transactional/v1/campaigns/{campaign_id}/send` (instance-specific URL)
+- **API endpoint**: `POST https://rest.iad-XX.braze.com/transactional/v1/campaigns/{campaign_id}/send` (instance-specific URL, e.g. `iad-01`). Requests must target a single user via `external_user_id` or `user_alias`. The API key needs the `transactional.send` permission.
 - **Auth**: Bearer token (`Authorization: Bearer YOUR_REST_API_KEY`)
-- **How it works**: Create a Transactional Email Campaign in the Braze dashboard, then trigger via API with recipient and personalization data. Transactional campaigns are separate from marketing Campaigns/Canvas.
+- **How it works**: Create a Transactional Email Campaign in the Braze dashboard, then trigger via API with recipient and personalization data. Transactional campaigns are separate from marketing Campaigns/Canvas. The response returns a `dispatch_id` for tracing the send.
 - **Templates**: Liquid templating (not Handlebars) with Connected Content for real-time external data at send time
 - **SLA guarantees**: 99.9% uptime SLA. Transactional sends are prioritized over marketing messages in Braze's infrastructure.
-- **Webhooks**: Currents streaming for delivery events (send, delivery, open, click, bounce, spam) — streams to data warehouse (Snowflake, S3, etc.), not individual webhook URLs
+- **Webhooks**: Per-message delivery status is available via the **Transactional HTTP event postback** (statuses include `delivered` with `delivered_at`, keyed by `dispatch_id` or your `external_send_id`). Aggregate delivery events (send, delivery, open, click, bounce, spam) can also stream via Currents to a data warehouse (Snowflake, S3, etc.).
 - **No SMTP relay**: Braze is API-only for transactional — no SMTP gateway option
 - **Strength**: Best when you're already using Braze for marketing engagement and want transactional email in the same platform with unified user profiles and analytics.
 - **Limitation**: Enterprise pricing (MAU-based). Overkill if you only need transactional email. No SMTP relay for legacy apps.
@@ -54,7 +54,7 @@
 - **API endpoint**: `POST https://api.getresponse.com/v3/transactional-emails` (retail) or `POST https://api3.getresponse360.com/v3/transactional-emails` (MAX)
 - **Auth**: `X-Auth-Token: api-key {your-api-key}` header. MAX users must also include `X-Domain` header.
 - **How it works**: Send transactional emails via API with recipient, subject, and HTML content. Transactional emails are separate from marketing newsletters and autoresponders.
-- **Important**: Transactional email is **only available on MAX/Enterprise plans**. Users on Free, Starter, Marketer, or Creator plans cannot send transactional email through GetResponse — they must use a separate provider (SendGrid, Postmark, Mailgun, etc.).
+- **Important**: Transactional email is **only available on MAX/MAX² (Enterprise) plans**. Users on Free, Starter, Marketer, or Creator plans cannot send transactional email through GetResponse — they must use a separate provider (SendGrid, Postmark, Mailgun, etc.).
 - **Rate limits**: Same as marketing API — 30,000 calls/10 min, 80 calls/sec, max 10 simultaneous.
 - **No SMTP relay**: GetResponse transactional is API-only.
 - **Strength**: Convenient if you're already on GetResponse MAX for marketing and want transactional in the same platform with unified contact data.
@@ -62,12 +62,12 @@
 - **Platform skill**: `/sales-getresponse`
 
 ### In SendGrid
-- **API endpoint**: `POST https://api.sendgrid.com/v3/mail/send`
-- **Auth**: Bearer token
+- **API endpoint**: `POST https://api.sendgrid.com/v3/mail/send` (global) or `POST https://api.eu.sendgrid.com/v3/mail/send` (EU regional subuser)
+- **Auth**: Bearer token (`Authorization: Bearer YOUR_API_KEY`)
 - **Templates**: Dynamic templates with Handlebars (`{{variable}}`)
 - **SMTP relay**: `smtp.sendgrid.net:587`
 - **Webhooks**: Event Webhook — delivered, open, click, bounce, dropped, deferred, spam report
-- **Free tier**: 100 emails/day forever
+- **Free tier**: No permanent free plan — Twilio retired SendGrid's free plan on 2025-05-27. New accounts get a 60-day free trial (100 emails/day); after that, paid Email API plans start ~$19.95/mo.
 - **Strength**: Scale + ecosystem. Good for teams also using Twilio for SMS.
 - **Platform skill**: `/sales-sendgrid`
 
@@ -92,14 +92,16 @@
 - **Platform skill**: `/sales-mailgun`
 
 ### In Customer.io
-- **API endpoint**: Transactional Messages API
+- **API endpoint**: `POST https://api.customer.io/v1/send/email` (US) or `https://api-eu.customer.io/v1/send/email` (EU). The transactional email endpoint is limited to 100 requests/second.
+- **Auth**: Bearer token using an **App API Key** (not the Track API key). Match the key's region to your account's data region (US or EU).
+- **How it works**: Create a Transactional Message in the dashboard, then call the API with `transactional_message_id`, an `identifiers` object (email and/or id), and a `message_data` object whose properties are referenced in the message via Liquid. You can also pass `body`/`from`/`subject` inline instead of a template ID.
 - **Templates**: Liquid templating
 - **Strength**: Behavior-triggered transactional messages tied to customer journey data. Best when you need transactional email + marketing automation with unified customer profiles.
 - **Platform skill**: `/sales-customerio`
 
 ### In Mailchimp / Mandrill
-- **Mandrill** is Mailchimp's transactional email add-on ($20/mo + per-email)
-- **API endpoint**: `POST https://mandrillapp.com/api/1.0/messages/send`
+- **Mandrill** is Mailchimp's transactional email add-on, now branded **Mailchimp Transactional Email**. Pricing is block-based: each block = 25,000 emails, starting at $20/block for the first 20 blocks and dropping toward $10/block at high volume. Available only as an add-on to **Standard or Premium** Mailchimp plans (or the legacy Monthly plan). A dedicated IP is an extra ~$29.95/mo.
+- **API endpoint**: `POST https://mandrillapp.com/api/1.0/messages/send` (all API URLs are relative to `https://mandrillapp.com/api/1.0/`)
 - **Templates**: Mandrill templates with merge tags
 - **Strength**: Good if you're already on Mailchimp for marketing and want one vendor.
 - **Platform skill**: `/sales-mailchimp`
@@ -119,7 +121,8 @@
 ### In Amazon SES
 - **API**: AWS SDK or SMTP interface
 - **Auth**: AWS IAM credentials
-- **Cheapest at scale**: ~$0.10 per 1,000 emails
+- **Cheapest at scale**: ~$0.10 per 1,000 emails ($0.0001/message)
+- **Free tier**: The old 62,000 emails/month-from-EC2 free tier has been discontinued. The current free tier is up to 3,000 message charges/month for the first 12 months (new AWS accounts created after 2025-07-15 instead receive AWS Free Tier credits). Note: with Virtual Deliverability Manager enabled, each send counts as two message charges.
 - **Strength**: Raw cost efficiency at high volume. Requires more self-management (reputation monitoring, bounce handling, suppression lists).
 - **Weakness**: No built-in template UI, no analytics dashboard — you build everything yourself or use a wrapper service.
 

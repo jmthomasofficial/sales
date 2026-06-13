@@ -62,7 +62,7 @@ You no longer need the platform guide — focus on the user's specific situation
 2. Connect calendar (Google/Outlook) for automatic meeting detection
 3. Configure CRM integration — map AI summary fields to CRM objects (Task/Event/Call for Salesforce, Activity Timeline for HubSpot)
 4. Set up coaching playbooks if using the coaching module
-5. For API consumers: upgrade to Unlimited (€89/mo) for API + webhook access
+5. For API consumers: the "For Revenue Teams" plan bundles API + webhook access together with CRM integration (verified 2026-06-13). Bliro pricing is sales-led — there are no public euro figures on the official pricing page.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -70,7 +70,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **API + webhooks require Unlimited plan (€89/mo).** Professional (€49/mo) includes CRM integration but no programmatic access. Budget accordingly.
+- **API + webhooks are bundled with CRM in the "For Revenue Teams" plan** (verified 2026-06-13). Bliro moved to a sales-led 3-tier structure — Standard / For Revenue Teams / Enterprise — and no longer publishes euro prices or a public free tier. The "Standard" plan has no CRM, API, or webhooks; if you have CRM on the revenue-teams plan you already have API + Webhook Access. (Older Free/Professional €49/Unlimited €89 figures are no longer on any official page — confirm pricing with Bliro sales.)
 - **Speaker recognition can be inaccurate.** G2 reviewers report occasional speaker misattribution — review and correct before syncing to CRM on important deals.
 - **No MCP server.** Unlike Jamie, Circleback, or MeetGeek, Bliro has no MCP integration for AI coding agents. Use the REST API or webhooks instead.
 - **API is currently read-only.** Only `GET /v3/calls` is documented — you can pull call data out but can't push data in or trigger actions via API.
@@ -93,7 +93,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 1. Reads platform guide for Salesforce integration details
 2. Explains Bliro saves AI notes as Task, Event, or Call objects on Opportunities, Accounts, or Contacts
 3. Walks through field mapping configuration at `app.bliro.io/settings/integrations`
-4. Notes that CRM integration requires Professional plan (€49/mo) minimum
+4. Notes that CRM integration requires the "For Revenue Teams" plan (sales-led pricing, no public euro figure) — which also bundles API + webhook access
 **Result**: Working Salesforce auto-sync with field-level mapping.
 
 ### Example 2: Building a webhook pipeline from Bliro to a data warehouse
@@ -102,14 +102,14 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 1. Reads API reference for webhook payload schema
 2. Designs pipeline: Bliro webhook → Cloud Run → validate HMAC-SHA256 signature → extract `callData.transcriptChunks` and `callData.summaries` → write to BigQuery
 3. Provides working Python webhook receiver with signature verification
-4. Notes that webhooks require Unlimited plan (€89/mo) and deliver full transcript + summary in one payload
+4. Notes that webhooks require the "For Revenue Teams" plan (bundled with CRM + API; sales-led pricing) and deliver full transcript + summary in one payload. Critically: Bliro signs only the inner `callData` object (`timestamp.JSON.stringify(callData)`), NOT the raw request body — re-serialize `callData` to match
 **Result**: Production webhook pipeline architecture with code.
 
 ### Example 3: Evaluating Bliro vs Jamie for an EU sales team
 **User says**: "We need a GDPR-compliant bot-free note-taker. Bliro or Jamie?"
 **Skill does**:
 1. Routes to `/sales-note-taker` for cross-vendor comparison, but provides key differentiators first
-2. Compares: both bot-free and EU-hosted. Bliro has deeper CRM integration (Salesforce, HubSpot, SAP, Dynamics 365) and coaching module. Jamie has MCP server, broader language support marketing, and lower entry price (€21/mo vs €49/mo for CRM features)
+2. Compares: both bot-free and EU-hosted. Bliro has deeper CRM integration (Salesforce, HubSpot, SAP, Dynamics 365) and a coaching module, with CRM + API + webhooks bundled into its "For Revenue Teams" plan (sales-led pricing, 10-user minimum). Jamie has an MCP server, broader language-support marketing, and a lower self-serve entry price with no seat minimum
 3. Recommends Bliro for teams prioritizing CRM automation and coaching; Jamie for teams wanting AI workflow extensibility via MCP
 **Result**: Clear differentiation on the axes that matter for the decision.
 
@@ -122,10 +122,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### CRM fields not syncing after meetings
 **Symptom**: Bliro records the meeting but CRM objects don't get updated
-**Cause**: CRM integration requires Professional plan (€49/mo) minimum. Also check that calendar integration is connected (Bliro matches meetings to CRM records via calendar events)
+**Cause**: CRM integration requires the "For Revenue Teams" plan (sales-led pricing). Also check that calendar integration is connected (Bliro matches meetings to CRM records via calendar events)
 **Solution**: Verify plan tier at `app.bliro.io/settings`. Ensure calendar (Google/Outlook) is connected. Check CRM field mappings at integration settings. If using Salesforce, verify the connected user has write access to Task/Event/Call objects.
 
 ### Webhook not firing after calls
 **Symptom**: Webhook endpoint receives no POST requests after calls complete
-**Cause**: Webhooks are deactivated by default when created. Also requires Unlimited plan (€89/mo)
+**Cause**: Webhooks are deactivated by default when created. Also requires the "For Revenue Teams" plan (API + webhooks are bundled with CRM there)
 **Solution**: Navigate to `app.bliro.io/orgs/settings/webhook`. Verify the webhook is activated (not just created). Use the "Test Webhook" button to verify endpoint connectivity. Ensure HTTPS with valid TLS 1.2+ certificate. Check that your endpoint returns 2xx status codes promptly.

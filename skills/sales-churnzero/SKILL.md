@@ -31,7 +31,7 @@ Ask the user:
 
 2. **What CRM are you using?** (Salesforce, HubSpot, NetSuite, Pipedrive, other, none)
 
-3. **Which ChurnZero edition?** (Professional, Enterprise, unsure)
+3. **Which ChurnZero edition?** (Essentials, Growth, Enterprise, unsure)
 
 **Skip-ahead rule:** if the user's prompt already contains enough context, skip to Step 2.
 
@@ -69,8 +69,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Implementation takes 6-12 weeks.** G2 reviewers (87 mentions) flag the steep learning curve. Plan dedicated CS-ops time. Don't try to configure everything at once — start with health scores OR plays, not both.
-- **REST API is Enterprise-only.** Professional edition has no API access. If you need programmatic access, budget for Enterprise pricing.
-- **Custom dashboards require Enterprise.** Professional users get inflexible default dashboards (41 G2 mentions). Workaround: export data to Excel/Google Sheets via the live spreadsheet integration.
+- **REST API requires Growth or Enterprise.** ChurnZero's current editions are Essentials / Growth / Enterprise; the OData REST API (and custom reporting) unlock at Growth+ — the entry-level Essentials tier has no API access. Earlier docs that called the API "Enterprise-only" are out of date. The Push/Analytics write API is available on all editions.
+- **Custom dashboards/reporting need Growth+.** Essentials users get limited default dashboards (41 G2 mentions). Workaround: export data to Excel/Google Sheets via the live spreadsheet integration, or use the data warehouse connectors with Tableau/Power BI.
 - **Reporting requires segments first.** You must build a segment before creating a report — this is unintuitive but by design. Pre-build common segments (at-risk, onboarding, renewal window) to speed up reporting.
 - **Plays are often created but underutilized.** Start with 3-5 high-impact plays (churn risk, renewal reminder, champion change) rather than building dozens that nobody monitors.
 - **Data quality determines success.** "Garbage in, garbage out" is the consensus. If CRM data is messy, fix it before implementing ChurnZero — bad data produces misleading health scores and broken automations.
@@ -106,7 +106,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 **User**: "I need a dashboard showing accounts by health score and renewal date but the default dashboards don't support it."
 
-**Approach**: Read platform-guide.md reporting section. On Professional, custom dashboards aren't available — workaround: build a segment filtering by health score range + renewal date window, then export to Google Sheets via the live spreadsheet integration. On Enterprise, use the custom dashboard builder. For BI-level analysis, connect Snowflake/BigQuery via the data warehouse integration.
+**Approach**: Read platform-guide.md reporting section. On the entry-level Essentials edition, custom dashboards aren't available — workaround: build a segment filtering by health score range + renewal date window, then export to Google Sheets via the live spreadsheet integration. On Growth or Enterprise, use the custom dashboard/reporting builder. For BI-level analysis, connect Snowflake/BigQuery via the data warehouse integration.
 
 ## Troubleshooting
 

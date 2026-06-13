@@ -132,14 +132,20 @@ Cal.com is open-source scheduling infrastructure (AGPL-3.0, 40K+ GitHub stars). 
 **Trigger:** New lead in CRM → auto-book a discovery call
 **Steps:** Authenticate → create booking → verify
 
+# NOTE: every v2 request needs a date-based `cal-api-version` header. Creating a
+# booking currently requires `cal-api-version: 2026-02-25`; most other endpoints
+# use `2024-08-13`. Omitting it defaults to an older endpoint version.
+
 ```bash
 # List available event types
 curl -s -H "Authorization: Bearer cal_your_api_key" \
+  -H "cal-api-version: 2024-08-13" \
   "https://api.cal.com/v2/event-types" | jq '.data[]'
 
-# Create a booking
+# Create a booking (note the required version header)
 curl -X POST "https://api.cal.com/v2/bookings" \
   -H "Authorization: Bearer cal_your_api_key" \
+  -H "cal-api-version: 2026-02-25" \
   -H "Content-Type: application/json" \
   -d '{
     "eventTypeId": 123456,
@@ -157,7 +163,11 @@ import requests
 
 API_KEY = "cal_your_api_key"
 BASE = "https://api.cal.com/v2"
-headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json",
+    "cal-api-version": "2026-02-25",  # required for POST /v2/bookings
+}
 
 # Create booking
 resp = requests.post(f"{BASE}/bookings", headers=headers, json={
@@ -218,9 +228,13 @@ def handle_webhook():
 **Trigger:** Display availability in your own UI
 **Steps:** Query slots → show to user → book selected slot
 
+# Endpoint is GET /v2/slots (not /v2/slots/available). Identify the event by
+# eventTypeId OR username+eventSlug. Requires cal-api-version: 2024-08-13.
+
 ```bash
 curl -s -H "Authorization: Bearer cal_your_api_key" \
-  "https://api.cal.com/v2/slots/available?eventTypeId=123456&startTime=2026-04-28T00:00:00Z&endTime=2026-05-02T00:00:00Z&timeZone=America/New_York" \
+  -H "cal-api-version: 2024-08-13" \
+  "https://api.cal.com/v2/slots?eventTypeId=123456&startTime=2026-04-28T00:00:00Z&endTime=2026-05-02T00:00:00Z&timeZone=America/New_York" \
   | jq '.data'
 ```
 
@@ -228,8 +242,11 @@ curl -s -H "Authorization: Bearer cal_your_api_key" \
 import requests
 
 resp = requests.get(
-    "https://api.cal.com/v2/slots/available",
-    headers={"Authorization": "Bearer cal_your_api_key"},
+    "https://api.cal.com/v2/slots",
+    headers={
+        "Authorization": "Bearer cal_your_api_key",
+        "cal-api-version": "2024-08-13",
+    },
     params={
         "eventTypeId": 123456,
         "startTime": "2026-04-28T00:00:00Z",

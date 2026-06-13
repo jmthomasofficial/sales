@@ -11,6 +11,9 @@ Bluedot is a bot-free AI meeting note-taker that captures, transcribes, and summ
 - **Mobile app** (iOS/Android) — records in-person meetings, phone calls, and virtual meetings. Some reports of only capturing first 30 seconds of conversations.
 - **File import** (Pro+) — upload MP4, MP3, M4A for transcription and summarization.
 - **Screen recording** — records screen with webcam overlay (unique feature).
+- **Auto-recording** (Bluedot 2.1+) — desktop app can auto-record audio + video; Chrome extension can auto-record audio — no manual "record" press before meetings.
+- **Expanded desktop capture** (Bluedot 2.1+) — desktop app captures WhatsApp calls, phone calls, and in-person chats beyond online meetings.
+- **Apple Watch app** (Bluedot 2.1+) — record and transcribe in-person conversations one-tap from the watch, no laptop/phone required; can create Notion pages from conversations.
 
 ## AI features
 
@@ -29,8 +32,8 @@ Bluedot is a bot-free AI meeting note-taker that captures, transcribes, and summ
 | Free | $0 | - | 5 meetings lifetime, max 1hr per recording |
 | Basic | $14/mo | $18/mo | Unlimited meetings (audio only), max 1hr, unlimited storage |
 | Pro | $20/mo | $25/mo | Unlimited meetings (with video), unlimited duration, custom templates |
-| Business | $32/mo | $39/mo | + HubSpot/Salesforce, unlimited imports, unlimited free members |
-| Unlimited | Custom | - | + SSO, SCIM, all paid features across unlimited seats |
+| Business | $32/mo | $39/mo | + CRM integration, ATS integration, SSO & SCIM, unlimited imports, unlimited free members |
+| Unlimited | Custom | - | Fixed pricing with unlimited paid seats + all features (custom data retention, etc.) |
 
 **Plan-gated features:**
 - Video recording → Pro+
@@ -38,23 +41,23 @@ Bluedot is a bot-free AI meeting note-taker that captures, transcribes, and summ
 - Custom meeting templates → Pro+
 - File imports (MP4/MP3/M4A) → Pro+
 - Zoom & Google Drive import → Pro+
-- HubSpot integration → Business+
-- Salesforce integration → Business+
+- CRM integration (HubSpot / Salesforce) → Business+
+- ATS integration → Business+
 - Unlimited free members → Business+
-- SSO / SCIM → Unlimited only
+- SSO / SCIM → Business+ (per the live pricing page, "SSO and SCIM" is listed as a Business plan feature, not Unlimited-only; Unlimited differs by offering fixed pricing with unlimited paid seats)
+- Custom data retention → Business+ / Unlimited
 - Topic trackers → Business+ (coming soon)
 - Public webhooks → Basic+
+- MCP server access → may be controlled at the workspace level on Enterprise/Unlimited plans (see Webhook/MCP section)
 
 **Free plan details:** 5 meetings total for the lifetime of the account (not per month). Max 1 hour per recording. Includes Chrome extension, desktop app, mobile app, Zapier/Make support, Slack & Notion integration. No meeting imports. Effectively a trial, not a sustainable free tier.
 
 ## Integrations
 
-### CRM integrations (Business+ only for HubSpot/Salesforce)
-- **Salesforce** — auto-enriches contact deal records with meeting links and AI notes, syncs to right contacts/companies/deals
-- **HubSpot** — syncs meeting notes and action items to contacts and deals
-- **Pipedrive** — available (plan gate unclear)
-- **Copper** — available (plan gate unclear)
-- **Zoho** — available (plan gate unclear)
+### CRM integrations (Business+ — listed on the pricing page as generic "CRM integration" / "ATS integration"; HubSpot & Salesforce named in help center + marketing)
+- **Salesforce** — auto-enriches contact deal records with meeting links and AI notes, syncs to right contacts/companies/deals. Bluedot 2.1 adds **Voice to CRM** (turn conversations into CRM-ready notes, fields, and follow-ups) and **custom field support** for Salesforce.
+- **HubSpot** — syncs meeting notes and action items to contacts and deals. Bluedot 2.1 adds Voice to CRM and **custom field support** for HubSpot.
+- **Pipedrive / Copper / Zoho** — referenced in earlier research but NOT listed on the current help-center Integrations collection (which shows only Salesforce, HubSpot, Notion, Slack, Zapier, Make, Webhook, Google Drive, MCP). Treat availability as unverified; confirm with Bluedot before relying on it.
 
 ### Productivity integrations (all plans)
 - **Slack** — share meeting summaries to channels
@@ -98,9 +101,22 @@ Bluedot is a bot-free AI meeting note-taker that captures, transcribes, and summ
 **Attendee data:**
 - Calendar integration must be connected for attendee email addresses to appear in webhook payloads
 
+## MCP server (programmatic read access — Bluedot 2.1+)
+
+Bluedot ships an **MCP (Model Context Protocol) server** that gives AI assistants read access to your recordings. This is the closest thing to a queryable API and supersedes the old "webhook-only, no way to programmatically read meetings" assumption.
+
+- **Server URL**: `https://app.bluedothq.com/api/v1/mcp`
+- **Auth**: OAuth — in the client you "Connect and complete authentication" against your Bluedot account (no API key shown in docs). Org admins authenticate via Personal Settings → Connectors → Bluedot.
+- **Capabilities**: browse/list meetings from your workspace; read full transcripts including speaker labels and timestamps; search across titles, descriptions, and transcripts; retrieve structured meeting summaries by section; look up participants; filter recordings by date, uploader, collection, or participant.
+- **Clients**: docs detail Claude (Customize → Connectors → Add custom connector → name "Bluedot" → enter Server URL → authenticate). Also works with other MCP clients; ChatGPT is referenced generally.
+- **Plan gate**: "MCP access may be controlled at the workspace level for Enterprise plans" — Enterprise/Unlimited admins may need to enable it. You also need a paid Claude/ChatGPT subscription on the client side.
+- **Access scope**: the assistant can only access data the Bluedot account already has permission to view; MCP grants no additional permissions.
+
+Note: there is still **no documented public REST API for writes or arbitrary queries** — the MCP server is read-oriented and ingress is still via webhook/CRM sync/Zapier/Make.
+
 ## Data model
 
-No public API — data is accessible via webhook payloads and CRM sync. Key objects:
+There is no documented public REST API for writes; data is read via the MCP server (transcripts/summaries/search) and pushed out via webhook payloads and CRM sync. Key objects:
 - **Meetings** — recording, transcript, AI summary, action items, attendees
 - **Templates** — custom prompts/questions for AI extraction (Pro+)
 - **Libraries** — shared team organization for meeting content
@@ -112,6 +128,7 @@ No public API — data is accessible via webhook payloads and CRM sync. Key obje
 - **CCPA compliant**
 - **Encryption** — 256-bit AES at rest and in transit
 - **SOC 2** — certification still pending (not yet achieved)
+- **Custom data retention** — configurable retention policies for compliance control (Business+/Unlimited; added in Bluedot 2.1)
 - **Cloud processing** — no offline/local processing option. All transcription and note generation requires cloud.
 
 ## Deep dives

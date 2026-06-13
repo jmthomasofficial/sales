@@ -10,15 +10,17 @@
 - **Best practices**: Always validate before sending campaigns. Re-validate lists older than 3 months — email addresses decay at ~2-3% per month. Remove invalid, spam trap, abuse, and disposable addresses. Handle catch-all addresses with AI Scoring for better precision.
 
 ## Email Finder
-- **What it is**: B2B email discovery — provide a first name, last name, and company domain, and ZeroBounce returns the corporate email address
-- **Credit cost**: 20 credits per successful find
+- **What it is**: B2B email discovery — provide a first/last name plus a company domain or company name, and ZeroBounce returns the most likely corporate email
+- **Endpoint**: `GET /v2/guessformat` (params: `api_key`, `domain` OR `company_name`, optional `first_name`/`middle_name`/`last_name`); returns `email`, `email_confidence` (HIGH/MEDIUM/LOW), `did_you_mean`, `failure_reason`
+- **Bulk variant**: Domain Search API on the bulk host (`domain-search/sendfile|filestatus|getfile`) for many domains at once
+- **Credit cost**: 20 credits per successful find (or 1 query on a Deliverability Toolkit subscription); undetermined results cost 0 credits
 - **Auto-verified**: Found emails are automatically validated — no separate verification step needed
 - **Best practices**: Budget 20 credits per lookup when planning purchases. Combine with email validation for lists that mix known and unknown addresses. Use for targeted prospecting when you know the person and company.
 
 ## Email Scoring (AI)
-- **What it is**: AI-powered catch-all validation and engagement scoring — goes beyond traditional validation to score catch-all addresses on a 1-10 scale
-- **Why it matters**: Catch-all domains accept all emails at the SMTP level, so traditional validation cannot confirm individual mailbox existence. AI Scoring uses behavioral analysis to predict whether a specific address on a catch-all domain is real and engaged.
-- **Score range**: 1-10 engagement score, where higher scores indicate more likely engagement
+- **What it is**: AI-powered catch-all validation and quality scoring — goes beyond traditional validation to score addresses on a 0–10 scale
+- **Why it matters**: Catch-all domains accept all emails at the SMTP level, so traditional validation cannot confirm individual mailbox existence. AI Scoring uses behavioral/statistical analysis to predict whether a specific address is real and likely to engage.
+- **Score range**: 0–10 quality score (0/1 = lowest quality, 10 = high probability of interaction). Primarily a bulk CSV workflow (upload file → download CSV with an added Quality Score column); a single-email real-time scoring endpoint also exists.
 - **Use case**: After bulk validation flags addresses as "catch-all", run AI Scoring on those addresses to decide which are safe to email
 - **Best practices**: Score all catch-all results from bulk validation. Set a threshold (e.g., 7+) for inclusion in campaigns. Monitor bounce rates for scored addresses and adjust your threshold over time.
 
@@ -75,8 +77,9 @@
 | **Regional URLs** | `https://api-us.zerobounce.net/v2/` (US), `https://api-eu.zerobounce.net/v2/` (EU) |
 | **Bulk URL** | `https://bulkapi.zerobounce.net/v2/` |
 | **Auth** | `api_key` query parameter on all requests |
-| **Rate limit** | 80,000 requests/hour on credit-consuming endpoints |
-| **SDKs** | 13 official SDKs (Python, Node.js, PHP, Java, C#, Ruby, Go, and more) |
+| **Rate limit** | 80,000 validation requests per 10 seconds (100,000 for ZeroBounce ONE™); 1-minute temp block on burst; 200 bad-key requests/hour → 1-hour block |
+| **SDKs** | 13 official SDKs/wrappers (Python, JavaScript, PHP, Java, C#/.NET, Ruby, Go, Rust, C, C++, Delphi, iOS, Android) |
+| **MCP** | Official MCP server `@zerobounce/mcp` (GitHub `zerobounce/zerobounce-mcp`) |
 | **API version** | REST v2 |
 
 ## Key API Endpoints
@@ -92,6 +95,9 @@
 | `/v2/getcredits` | GET | Check remaining credit balance |
 | `/v2/getusage` | GET | Get credit usage statistics |
 | `/v2/activity` | GET | Check email activity data for an address |
+| `/v2/guessformat` | GET | Email Finder — find email by name + domain/company (20 credits/find) |
+| `domain-search/sendfile` (bulk host) | POST | Bulk Domain Search — find emails/formats across a list of domains |
+| `/v2/scoring/sendFile` (bulk host) | POST | A.I. Scoring — upload CSV for 0–10 quality scoring |
 
 ## Integrations
 
@@ -114,18 +120,18 @@ ZeroBounce integrates with 60+ platforms:
 | **Pipedrive** | CRM | Verify Pipedrive contact emails |
 | **Zoho** | CRM | Verify Zoho CRM contacts |
 
-## Pricing (as of March 2026 — verify current pricing)
+## Pricing (re-verified 2026-06-13 — confirm exact volume tiers on the live pricing page)
 
 | Plan | Price | Credits | Notes |
 |---|---|---|---|
-| **Free** | $0/mo | 100 validations/month | No credit card required |
-| **Pay-As-You-Go** | From $39 | 2,000 credits | One-time purchase, credits do not expire |
-| **ZeroBounce ONE** | $99/mo | 25,000 credits/month | Subscription — includes all platform features |
+| **Free** | $0/mo | 100 validations/month | Requires a business/premium domain to sign up; no credit card |
+| **Pay-As-You-Go** | From $20 (2,000 emails) | 2,000+ credits | One-time purchase, credits never expire; per-credit cost drops with volume (~$0.008/credit at 2K, lower at 100K+) |
+| **ZeroBounce ONE™** | $99/mo (≈$79/mo billed annually, ~20% off) | 25,000 credits/month | Subscription including the full platform toolkit; scales 25K → 1M emails/mo; 15% discount on extra PAYG credits |
 | **Enterprise** | Custom | 1M+ credits | Custom pricing for high-volume users |
 
 **Credit economics**:
-- Email validation: 1 credit = 1 email validated (bulk or real-time)
-- Email Finder: 20 credits per successful find
+- Email validation: 1 credit = 1 email validated (bulk or real-time); Unknown results are free (never charged)
+- Email Finder / Domain Search: 20 credits per successful result (1 query on a Deliverability Toolkit subscription)
 - Activity Data: Credits consumed per activity check
 - AI Scoring: Credits consumed per scored email
 

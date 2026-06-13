@@ -73,7 +73,7 @@ Ask the user:
 | **Best for** | Scale + marketing combo | Deliverability-first | Developer flexibility | All-in-one + marketing | Behavior-triggered | Raw volume + cost |
 | **Deliverability** | Good | Excellent (98.7%) | Good | Good | Good | Good (self-managed) |
 | **Pricing model** | Per email | Per email | Per email | Volume tiers | Per profile | Per email (cheapest) |
-| **Free tier** | 100/day | 100/month | 1K/month (trial) | 300/day | None | 62K/month (from EC2) |
+| **Free tier** | 60-day trial (100/day) | 100/month | 1K/month (trial) | 300/day | None | 3K/month for first 12 months |
 | **SMTP relay** | Yes | Yes | Yes | Yes | No | Yes |
 | **REST API** | Yes | Yes | Yes | Yes | Yes | Yes |
 | **Templates** | Dynamic (Handlebars) | Handlebars | Handlebars | UI builder + API | Liquid | Basic |

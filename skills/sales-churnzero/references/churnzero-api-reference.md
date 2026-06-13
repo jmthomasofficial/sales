@@ -5,7 +5,7 @@
 ChurnZero exposes **two separate APIs**:
 
 1. **Push/Analytics API** — for writing data into ChurnZero (events, attributes, contacts, accounts)
-2. **REST API v1** — OData v4 compliant, for reading data out of ChurnZero (Enterprise edition only)
+2. **REST API v1** — OData v4 compliant, for reading data out of ChurnZero (Growth and Enterprise editions — see Pricing note in platform-guide.md)
 
 ---
 
@@ -108,7 +108,7 @@ No official SDKs exist — all other integrations are raw HTTP.
 
 ---
 
-## API 2: REST API v1 (OData — Enterprise Only)
+## API 2: REST API v1 (OData — Growth & Enterprise)
 
 ### Base URL
 
@@ -144,21 +144,33 @@ API Keys are generated from Admin > API Keys page. Requires `Developer Tools` us
 | `GET /Contact` | All contacts |
 | `GET /Contact({Id})` | Specific contact by internal ID |
 | `GET /Contact(AccountExternalId='{aid}',ContactExternalId='{cid}')` | Contact by external IDs |
+| `GET /UserAccount` | ChurnZero internal user (CSM) accounts |
 | `GET /Event` | All events |
 | `GET /EventType` | Event type definitions |
 | `GET /Journey` | Journey definitions |
 | `GET /JourneyInstance` | Customer journey progress instances |
 | `GET /JourneyProgress` | Milestone completion records |
 | `GET /JourneyMilestone` | Journey milestone definitions |
+| `GET /JourneyMilestoneAchievement` | Milestone achievement records |
+| `GET /JourneyMilestoneTask` | Tasks tied to journey milestones |
+| `GET /JourneyMilestoneProgress` | Per-milestone progress detail |
+| `GET /JourneyMilestoneStepProgress` | Per-step-within-milestone progress |
 | `GET /ChurnScore` | Health score values |
 | `GET /ChurnScoreFactor` | Health score factor configurations |
 | `GET /ChurnScoreCalculation` | Score calculation details |
+| `GET /ChurnScoreFactorCalculation` | Per-factor calculation breakdown |
 | `GET /Task` | CSM tasks |
 | `GET /TaskStatus` | Task status definitions |
 | `GET /TaskPriority` | Task priority definitions |
 | `GET /Survey` | Survey definitions |
 | `GET /SurveyResponse` | Survey response data |
 | `GET /Segment` | Segment definitions |
+| `GET /SegmentColumnSet` | Segment column-set (custom field set) definitions |
+| `GET /Note` | Account/contact notes |
+| `GET /NoteType` | Note type definitions |
+| `GET /Message` | Messages (emails/in-app) sent or logged |
+| `GET /Meeting` | Meetings logged in ChurnZero |
+| `GET /MeetingType` | Meeting type definitions |
 | `GET /CustomField` | Custom field definitions |
 
 **Dynamic endpoints:** The API adjusts as customizations are made. For example, if Zendesk Tickets are synced, a new API endpoint for those tickets is exposed.
@@ -176,7 +188,7 @@ API Keys are generated from Admin > API Keys page. Requires `Developer Tools` us
 | `$count` | Include total count | `$count=true` |
 | `$apply` | Aggregation | `$apply=aggregate(Revenue with sum as TotalRevenue)` |
 
-**Filter operators:** `eq`, `ne`, `gt`, `lt`, `ge`, `le`, `startswith()`, `contains()`
+**Filter operators:** `eq`, `ne`, `gt`, `lt`, `ge`, `le`, `in` (set membership), combined with logical `and`/`or`; string functions `startswith()`, `endswith()`, `contains()`; lambda expressions `any()`/`all()` over collection properties.
 
 **Segments:** Filter by predefined segments: `Use/SegmentId eq {id}`
 
@@ -184,9 +196,9 @@ API Keys are generated from Admin > API Keys page. Requires `Developer Tools` us
 
 ### Pagination
 
-- Default page size: **100 results**
-- Use `@odata.nextLink` URL from response body for server-side paging
-- Or manually increment `$skip` by page size
+- Default page size: **100 results** (fixed for all collection requests)
+- Use the `@odata.nextLink` URL from the response body for server-side paging — it contains either a `$skip` or a `$skiptoken` parameter that fetches the next page
+- Or manually increment `$skip` by the page size for client-side paging
 
 ### Rate Limits
 
@@ -225,6 +237,7 @@ Implement exponential backoff when receiving 429 responses.
 | 401 | Unauthorized — missing or invalid credentials |
 | 403 | Forbidden — insufficient permissions |
 | 404 | Not Found — entity or endpoint doesn't exist |
+| 409 | Conflict — the underlying model/schema changed (e.g. a synced entity was reconfigured); refetch metadata and retry |
 | 429 | Rate limit exceeded |
 | 500 | Internal Server Error |
 
@@ -246,7 +259,7 @@ The OData v4 API is compatible with:
 | Auth | appKey query parameter | HTTP Basic (base64) |
 | HTTP method | GET only | Standard REST |
 | OData support | No | Full v4 |
-| Edition | All editions | Enterprise only |
+| Edition | All editions | Growth & Enterprise |
 | Rate limit | Undocumented | 200 req/min |
 | Pagination | None | 100 per page, @odata.nextLink |
 | Use case | Event tracking, attribute updates | Reporting, BI, data export |

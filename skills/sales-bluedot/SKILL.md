@@ -1,6 +1,6 @@
 ---
 name: sales-bluedot
-description: "Bluedot platform help — bot-free AI note-taker with video recording, Chrome extension + desktop/mobile apps, Svix webhooks, screen recording with webcam overlay. Use when setting up Bluedot for a sales team, configuring Bluedot webhook integrations, syncing Bluedot meeting notes to HubSpot or Salesforce, troubleshooting Bluedot desktop app crashes or recording drops, choosing between Bluedot plans (Free/Basic/Pro/Business), comparing Bluedot vs Fathom or Fireflies for bot-free recording, or debugging Bluedot Chrome extension issues in managed IT environments. Do NOT use for comparing all note-takers (use /sales-note-taker) or reviewing a specific call for coaching (use /sales-call-review)."
+description: "Bluedot platform help — bot-free AI note-taker with video recording, Chrome extension + desktop/mobile/Apple Watch apps, Svix webhooks, MCP server (app.bluedothq.com/api/v1/mcp) for reading transcripts/summaries, screen recording with webcam overlay. Use when setting up Bluedot for a sales team, configuring Bluedot webhook or MCP integrations, syncing Bluedot meeting notes to HubSpot or Salesforce, troubleshooting Bluedot desktop app crashes or recording drops, choosing between Bluedot plans (Free/Basic/Pro/Business/Unlimited), comparing Bluedot vs Fathom or Fireflies for bot-free recording, or debugging Bluedot Chrome extension issues in managed IT environments. Do NOT use for comparing all note-takers (use /sales-note-taker) or reviewing a specific call for coaching (use /sales-call-review)."
 argument-hint: "[describe what you need help with in Bluedot]"
 license: MIT
 version: 1.0.0
@@ -68,8 +68,8 @@ You no longer need the platform guide — focus on the user's specific situation
 **Plan selection framework:**
 - Solo user trying it out → Free (5 meetings) to test, then Basic ($14/mo) for unlimited audio
 - Team wanting video recordings + custom templates → Pro ($20/mo)
-- Sales team needing CRM auto-sync → Business ($32/mo) — this is the only plan with HubSpot/Salesforce
-- Enterprise with SSO/SCIM requirements → Unlimited (custom pricing)
+- Sales team needing CRM auto-sync → Business ($32/mo) — this is the lowest plan with CRM (HubSpot/Salesforce) and ATS integration, and it also includes SSO & SCIM
+- Enterprise wanting fixed pricing across unlimited paid seats (vs per-member) → Unlimited (custom pricing); SSO/SCIM itself is already on Business
 
 **Key decision points:**
 - Video recording is Pro+ only — Basic is audio-only
@@ -85,7 +85,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **Free plan is a trial, not a tier.** 5 meetings lifetime — once used, they're gone. Not comparable to Fathom's unlimited free recordings.
 - **CRM sync requires Business plan ($32/mo).** HubSpot and Salesforce are only on Business+. Pipedrive/Copper/Zoho availability may vary by plan.
-- **No public REST API.** Webhook-only integration via Svix. You can't programmatically query meetings, transcripts, or summaries — only receive pushes.
+- **No public REST API for writes/queries, but there is an MCP server.** Bluedot 2.1 added an MCP server (`https://app.bluedothq.com/api/v1/mcp`, OAuth auth) that lets AI assistants browse meetings, read transcripts (with speaker labels + timestamps), search, and pull structured summaries. MCP access may be gated at the workspace level on Enterprise plans. Ingress/push is still webhook (Svix) + CRM sync + Zapier/Make.
 - **Chrome extension dependency.** Firefox and Safari are not supported. Desktop apps exist but the core experience is Chrome-first.
 - **SOC 2 still pending.** GDPR + CCPA compliant with 256-bit AES encryption, but no SOC 2 cert yet.
 - **No custom vocabulary.** Technical terms, acronyms, and industry jargon may be transcribed incorrectly.

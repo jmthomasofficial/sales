@@ -90,7 +90,7 @@ Calabrio uses custom pricing (not publicly listed). Based on review site aggrega
 
 ### WFM API
 - **Base URL**: `https://[customerURL].com/api/docs/index.html` (Swagger/OpenAPI)
-- **Auth**: Personal access tokens (generated in User Settings)
+- **Auth**: Personal access tokens (generated in User Settings). For machine-to-machine integrations, use HTTP Basic with username `__token__` and the personal access token as the password.
 - **Rate limits**: 500 calls/min, 10,000 calls/hr per user token
 - **Required permissions**: Read/Write for forecast, organization, request, schedule (role-based)
 - **Key resources**: Forecast, Organization, Request (time-off), Schedule

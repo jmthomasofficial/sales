@@ -131,8 +131,8 @@ Best-effort pricing from third-party reviews — Attention does not publish pric
 
 ## Data model (API)
 
-Base URL: `https://api.attention.tech/v2`
-Auth: Bearer token (`Authorization: Bearer YOUR_API_KEY`)
+Base URL: `https://api.attention.tech/v2` (OpenAPI 3.0.1, spec version 1.8.0 as of 2026-06-13)
+Auth: API key in the `Authorization` header as a Bearer token (`Authorization: Bearer YOUR_API_KEY`); OpenAPI security scheme `APIKeyHeader`
 Content types: `application/json`, `application/vnd.api+json`
 
 ### Key objects
@@ -176,8 +176,15 @@ Content types: `application/json`, `application/vnd.api+json`
 | POST | `/conversations/import` | Import from external source |
 | POST | `/conversations/{id}/media/download` | Generate media download URL |
 | POST | `/ask_attention/v2` | Query insights across conversations |
+| GET | `/conversations/by-external-id/{externalId}` | Look up a conversation by external system ID |
+| POST | `/conversations/{id}/crm/confirm` | Confirm AI-extracted CRM intelligence before push |
+| PUT | `/conversations/{id}/linked-crm-records` | Update CRM records linked to a conversation |
+| POST | `/crm/query` | Query the connected CRM (Salesforce/HubSpot) |
 | POST | `/snippets` | Create shareable snippet |
 | POST | `/createScorecardResult` | Score a conversation |
+| POST | `/scorecards/summary` | Scorecard usage stats (POST, body filters) |
+| GET/POST/PATCH | `/field-configurations` (+ `/items`) | CRM auto-update field-mapping schema |
+| POST | `/super-agent/messages` | Send Super Agent message (async, optional `callback_url`) |
 | GET | `/teams` | List teams |
 | GET | `/teams/{id}/members` | List team members |
 | GET | `/organizations/users` | List org users |
@@ -198,10 +205,11 @@ Content types: `application/json`, `application/vnd.api+json`
 - Supports create, get, list, update, patch, filter
 
 ### MCP Server
-- Official MCP server for Claude, ChatGPT, and other AI assistants
-- Search calls, analyze deals, review scorecards, surface coaching insights via natural language
-- GitHub: https://github.com/highgravitas/attention-mcp
-- Docs: https://docs.attention.com/attention-mcp-server.md
+- Official **hosted/remote** MCP server at `https://api.attention.tech/mcp` (MCP over HTTP Streamable transport)
+- Auth: OAuth 2.1 + Dynamic Client Registration for interactive clients (Claude.ai, Cursor); API Key JWTs as Bearer tokens for programmatic use
+- Search calls, get transcripts, analyze deals/forecasting, review scorecards, query CRM, surface coaching insights via natural language
+- Docs: https://docs.attention.com/mcp/authentication
+- Community self-host repo (older, not the hosted server): https://github.com/highgravitas/attention-mcp
 
 ## Workflow setup
 

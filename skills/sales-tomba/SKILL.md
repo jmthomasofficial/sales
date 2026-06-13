@@ -112,7 +112,7 @@ Based on the user's specific question, provide:
 - **Don't ignore the Email Format endpoint.** Before searching for individual emails, check the domain's email format first (`/v1/email-format`). If you know the company uses `first.last@domain.com` (85% match), you can validate results faster and skip low-confidence guesses.
 - **Don't waste credits on unfiltered domain searches.** A domain search on a large company can return thousands of results. Use department, seniority, and country filters to narrow to decision-makers you'll actually contact. Each search costs credits regardless of how many results you use.
 - **Don't forget about webhook callbacks for bulk jobs.** Bulk operations are asynchronous — the API returns immediately but processing continues in background. Use the `webhook_url` parameter to get notified when done instead of polling. Polling wastes API calls and may hit rate limits.
-- **Don't assume all plans include the same features.** Webhooks require Pro plan or above. Full domain search result downloads are plan-gated. Check your plan's limits before building workflows that depend on these features.
+- **Don't assume all plans include the same features.** Plans differ by monthly credit allowance; pricing is now credit-based (~$8.90 per 1,000 credits, verification bundled free). Full domain-search result downloads may be plan-gated. Note: webhook/`webhook_url` support is NOT documented in current official docs (docs.tomba.io) — confirm directly with Tomba before building webhook-dependent workflows rather than assuming a Pro-plan gate. Mind per-endpoint rate limits (e.g. Domain Search 15/sec, LinkedIn 1.67/sec) and honor `X-RateLimit-Reset` on 429s.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -170,5 +170,5 @@ Based on the user's specific question, provide:
 
 ### API rate limit errors (429)
 **Symptom**: Getting 429 Too Many Requests responses from the API
-**Cause**: Exceeding your plan's rate limit — making too many requests too quickly
-**Solution**: Implement exponential backoff (wait 1s, 2s, 4s between retries). Batch requests where possible. Use bulk endpoints instead of making individual calls in a loop. If consistently hitting limits, consider upgrading your plan.
+**Cause**: Exceeding the per-endpoint rate limit (e.g. Domain Search/Email Finder 15/sec · 900/min; Enrichment 5/sec; Email Verifier/Author Finder 2.5/sec; LinkedIn 1.67/sec · 100/min) — making too many requests too quickly
+**Solution**: On a 429, read the `X-RateLimit-Reset` header (seconds until reset) and wait that long before retrying; `X-RateLimit-Limit` / `X-RateLimit-Remaining` show your budget. Use exponential backoff as a fallback. Batch requests and use bulk endpoints instead of looping individual calls. If consistently hitting limits, slow down or upgrade.

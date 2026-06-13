@@ -2,8 +2,12 @@
 
 **Base URL**: `https://api.woodpecker.co/rest`
 **Docs**: https://developers.woodpecker.co/docs/
-**API versions**: v1 (legacy, still active) and v2 (current, under active development). Both can be used simultaneously.
+**API versions**: v1 (legacy, still active) and v2 (current, under active development). Both can be used simultaneously. As of the 2026-06-13 re-verification the API roadmap announces no v1 deprecation — recently shipped items include LinkedIn step support in v2 campaign endpoints, interest-level info in prospect webhooks, mailbox footer management, and an editable `delivery_time` field.
 **Developer contact**: developers@woodpecker.co
+
+**Companion surfaces** (all gated behind the same "API, webhooks, MCP Server, CLI & integrations" add-on, $20/mo — verified 2026-06-13):
+- **MCP Server**: official Model Context Protocol server (`Woodpeckerco/woodpecker-mcp-server` on GitHub, distributed as a Docker image). Authenticates with a Woodpecker API key via the `WOODPECKER_API_KEY` environment variable. Works with Claude Desktop, Continue.dev, Cursor, and other MCP-compatible clients. Tool categories: Campaign Management, Prospect Operations, Email Composition, Analytics & Reporting, Mailbox Integration, Advanced Configuration. Requires the API & Integration add-on. Docs: https://developers.woodpecker.co/docs/mcp/
+- **CLI**: official command-line tool — install with npm package `@woodpecker.co/cli` (command `woodpecker`), Node.js 22 LTS recommended. Inspect/manage campaigns, prospects, inbox messages, mailboxes, reports, webhooks, blacklists, and agency resources; outputs human-readable text or JSON for scripts/CI/AI agents; can issue raw API requests. Requires API access. Docs: https://developers.woodpecker.co/docs/cli/
 
 ---
 
@@ -529,6 +533,32 @@ All fields except `body.html` are optional. Defaults: `mailbox_id` uses the orig
 
 ---
 
+### Reports — v2 (2 endpoints)
+
+Verified 2026-06-13 against https://developers.woodpecker.co/docs/reports/. Reports are generated asynchronously: you POST to start generation and receive a hash, then GET the hash to retrieve results.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v2/reports/{report-name}` | Start generating a report for a given type and time period. Returns a hash identifier used to fetch the result. |
+| GET | `/v2/reports/{hash}` | Retrieve the generated report using the hash returned by the POST request. |
+
+**Report types** (the `{report-name}` path segment): complete statistics across campaign levels, general campaign statistics, message volume per campaign level, and campaign open rates.
+
+---
+
+### Lead Finder — (requires API add-on)
+
+Verified 2026-06-13 against https://developers.woodpecker.co/docs/lead-finder/. The Lead Finder API supports two workflows; specific endpoint paths and request schemas are documented under the Lead Finder section sub-pages and were not captured verbatim here.
+
+| Workflow | Description |
+|---|---|
+| Lead search and enrichment | Search the B2B database for leads matching criteria, then queue them for enrichment. Consumes Lead Finder credits. |
+| Prospect enrichment | Enrich prospects that already exist in your Woodpecker database. |
+
+> Gap: exact Lead Finder endpoint paths, methods, and request/response bodies are not yet captured in this reference. See https://developers.woodpecker.co/docs/lead-finder/ for the live schemas before building against it.
+
+---
+
 ### Webhooks — v2 (3 endpoints)
 
 | Method | Endpoint | Description |
@@ -575,7 +605,7 @@ If no subscriptions exist, returns: `{"message": "You haven't subscribed to any 
 
 **Scope**: All webhook subscriptions are account-level and capture events across all campaigns.
 
-#### Supported Webhook Events (21 events)
+#### Supported Webhook Events (25 events — verified 2026-06-13 against developers.woodpecker.co/docs/webhooks/)
 
 **Prospect Events**:
 
@@ -599,6 +629,7 @@ If no subscriptions exist, returns: `{"message": "You haven't subscribed to any 
 |---|---|
 | `campaign_completed` | Campaign status changed to COMPLETED |
 | `campaign_sent` | Email sent to a prospect |
+| `campaign_paused_by_bounce_shield` | Campaign auto-paused by Bounce Shield when the bounce rate crosses the protection threshold (added since 2026-03) |
 | `email_opened` | Prospect opened an email |
 | `link_clicked` | Prospect clicked a tracked link |
 | `followup_after_autoreply` | Follow-up scheduled after an auto-reply |
@@ -607,7 +638,10 @@ If no subscriptions exist, returns: `{"message": "You haven't subscribed to any 
 
 | Event | Description |
 |---|---|
+| `linkedin_automation_account_connected` | A LinkedIn account was successfully connected for automation (added since 2026-03) |
+| `linkedin_automation_account_disconnected` | A connected LinkedIn automation account was disconnected (added since 2026-03) |
 | `linkedin_automation_connection_request_accepted` | LinkedIn connection request was accepted |
+| `linkedin_automation_direct_message_sent` | A LinkedIn direct message was sent via automation (added since 2026-03) |
 
 **Secondary Events**:
 
@@ -822,7 +856,7 @@ Additional endpoints exist for connecting LinkedIn accounts and managing deliver
 | Prospect fields | **snake_case** field names (`first_name`, `last_name`); `email` is the only required field |
 | Custom fields | **15 snippet fields** (`snippet1`-`snippet15`) for personalization |
 | LinkedIn support | Native **LinkedIn steps** (visit, connect, DM) alongside email steps |
-| Webhooks | **21 event types** including AI-detected interest levels; payloads batched up to 100 |
+| Webhooks | **25 event types** (verified 2026-06-13) including AI-detected interest levels and LinkedIn-automation lifecycle events; payloads batched up to 100; no HMAC/signature verification documented |
 | Bulk operations | Up to **20,000 prospects** per add request; 500 emails per blacklist request |
 | Tags | **Hash-prefixed** space-separated strings (e.g., `#ICP #ENTERPRISE`) |
 | Interest tracking | AI-powered interest detection with `ai_detected` boolean in webhook payloads |
@@ -839,4 +873,10 @@ Additional endpoints exist for connecting LinkedIn accounts and managing deliver
 - Webhooks: https://developers.woodpecker.co/docs/webhooks/
 - Agency API: https://developers.woodpecker.co/docs/agency-api/
 - Mailboxes API: https://developers.woodpecker.co/docs/mailboxes/
+- Reports API: https://developers.woodpecker.co/docs/reports/
+- Lead Finder API: https://developers.woodpecker.co/docs/lead-finder/
+- Users API: https://developers.woodpecker.co/docs/users/
+- MCP Server: https://developers.woodpecker.co/docs/mcp/
+- CLI: https://developers.woodpecker.co/docs/cli/
+- Pricing: https://woodpecker.co/pricing/
 - Help Center: https://woodpecker.co/help-center/

@@ -16,7 +16,7 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
 | Mind maps | Generate visual mind maps from notes | UI (Pro) |
 | Image notes | Extract text and context from uploaded images | UI (Pro) |
 | YouTube video notes | Paste YouTube URL → transcript + AI notes | UI (Pro) |
-| File uploads | Upload audio/video files for transcription (3-hour limit, 500 MB) | UI (Pro) |
+| File uploads | Upload audio/video files for transcription (up to 6 hours/audio recording, 500 MB/file) | UI (Pro) |
 | WhatsApp Bot | Send voice/files via WhatsApp for transcription and summaries | UI (Pro) |
 | Chat with notes | Query note content via AI chat | UI |
 | Organization | Folders, tags, bookmarks, filters, sorting | UI |
@@ -32,7 +32,7 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
 | Feature | Free | Pro ($129.99/yr, ~$10.83/mo) |
 |---|---|---|
 | Voice recording | 1 min/note | Unlimited |
-| File uploads | N/A | Unlimited (3-hr limit, 500 MB) |
+| File uploads | N/A | Unlimited (up to 6 hours/audio recording, 500 MB/file) |
 | YouTube video notes | N/A | Unlimited |
 | Image notes | N/A | Yes |
 | Mind maps | N/A | Yes |
@@ -55,20 +55,29 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
 **Fields synced per note**:
 - Title
 - Transcript
-- AI Notes (content from template output)
-- Created At
+- AI Notes / AI summary (content from template output)
+- Created At (recording timestamp)
 - Note Type (voice/text/image/video/youtube)
 - Speaker Transcript
+- Action items
+- Tags
 
-**Behavior**: All existing notes sync on first connection. New notes sync automatically. One-way (Audionotes → Notion), edits in Notion don't flow back.
+**Behavior**: Per-workspace auto-sync can be toggled so every new note pushes to Notion, or notes can be sent individually with a one-tap "Send to Notion" button on each entry. One-way (Audionotes → Notion), edits in Notion don't flow back. On disconnect, already-synced notes stay in Notion as normal pages (owned by your Notion workspace).
 
 ### Zapier
 
 **Setup**: Integrations sidebar → Connect Zapier → authenticate with API key + email.
 
-**Available trigger**: `New Note V2` — fires when a new note is created.
+**Available trigger**: `New Note V2` — fires when a note finishes processing.
 
-**Trigger fields available** (based on webhook payload — Zapier maps from same data):
+**Trigger fields available** (Zapier maps from the same note data as the webhook):
+- Full transcript
+- AI-generated summary
+- Action items (where present)
+- Tags
+- Note duration
+- Source metadata / source type (voice, upload, YouTube, or WhatsApp)
+- Title, note ID, created-at timestamp
 
 ```json
 {
@@ -77,10 +86,13 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
   "noteType": "voice",
   "title": "Client meeting notes",
   "transcript": "Raw transcription text...",
-  "content": "AI-generated summary/notes..."
+  "content": "AI-generated summary/notes...",
+  "actionItems": ["Follow up with client", "Send proposal"],
+  "tags": ["client", "meeting"],
+  "duration": 312
 }
 ```
-<!-- Constructed from docs — verify against live API -->
+<!-- Core fields confirmed against live Zapier/webhook docs 2026-06-13; exact JSON key casing for actionItems/tags/duration not published — verify against a live delivery -->
 
 **Common Zap recipes**:
 - Audionotes → Google Sheets (log all notes)
@@ -90,14 +102,14 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
 
 ### Webhook
 
-**Setup**: Integrations sidebar → Webhook card → paste URL → Connect.
+**Setup**: Integrations sidebar → Webhook card → Connect → paste your public webhook URL → optionally add custom headers → send a test ping to verify.
 
-**Payload** (JSON, fixed structure):
+**Payload** (JSON). Core fields:
 
 ```json
 {
   "noteId": "string",
-  "createdAt": "string",
+  "createdAt": "string (ISO 8601)",
   "noteType": "string",
   "title": "string",
   "transcript": "string",
@@ -105,11 +117,13 @@ Audionotes is a multi-format AI note-taker that converts voice recordings, text,
 }
 ```
 
+Per the official webhook docs, the actual payload is more comprehensive — it also carries an **action items array**, **tags**, **source type** (voice / upload / YouTube / WhatsApp), and **recording duration in seconds**, plus the ISO 8601 `created_at` timestamp.
+<!-- Core fields confirmed against live webhook docs 2026-06-13; exact JSON key names for the extra fields (action items / tags / source type / duration) are not published verbatim — verify against a live delivery -->
+
 **Behavior**:
 - Fires on every new note created after connection
-- Historical notes are NOT retransmitted
-- Fixed payload — no field selection, no filtering
-- No signature verification documented — no HMAC header
+- Historical notes are NOT retransmitted ("only notes created after connecting to webhooks will be sent")
+- No HMAC / signature header. **Instead, each webhook can carry custom headers you specify** (e.g. an API key or bearer token) so your receiving server can verify the request came from Audionotes — set these in the Webhook card during setup.
 - No retry/delivery guarantee documented
 
 ### WhatsApp Bot (Pro only)
@@ -123,14 +137,18 @@ Audionotes has a simple, flat data model. Notes are the primary object:
 ```json
 {
   "noteId": "unique-note-identifier",
-  "createdAt": "2026-04-24T10:30:00Z",
+  "createdAt": "2026-04-24T10:30:00Z (ISO 8601)",
   "noteType": "voice | text | image | video | youtube",
+  "sourceType": "voice | upload | youtube | whatsapp",
   "title": "Auto-generated or user-set title",
   "transcript": "Raw transcription from audio/video, or extracted text from image",
-  "content": "AI-generated output based on selected template"
+  "content": "AI-generated output based on selected template",
+  "actionItems": ["array of extracted action items"],
+  "tags": ["array of tags"],
+  "duration": "recording duration in seconds"
 }
 ```
-<!-- Constructed from webhook docs — verify field names against live webhook payload -->
+<!-- Core fields confirmed against live webhook docs 2026-06-13; extra-field key names (sourceType / actionItems / tags / duration) are documented as present but not published verbatim — verify against a live delivery -->
 
 **Organization objects** (UI-only, not available via webhook/Zapier):
 - **Folders**: Group notes by project or topic
@@ -179,7 +197,7 @@ def handle_note():
     return jsonify({"ok": True}), 200
 ```
 
-**Gotcha**: No HMAC signature verification available — consider IP allowlisting or a shared secret in a query parameter as a basic auth workaround.
+**Gotcha**: No HMAC signature verification available, but you CAN attach a custom auth header (e.g. `Authorization: Bearer xxx`) in the Webhook config and validate it server-side — that's the recommended way to confirm the request came from Audionotes. IP allowlisting or a shared secret in a query parameter work as fallbacks.
 
 ### Recipe 3: Voice notes → HubSpot contact activity via webhook
 
@@ -225,9 +243,10 @@ def create_hubspot_note(contact_id: str, note_title: str, note_body: str):
 Audionotes (new note) → POST JSON → Your endpoint → Parse → Route to destination
 ```
 
-**No signature verification**: Unlike Fathom (Svix HMAC), Fireflies (`x-hub-signature`), or Circleback (HMAC-SHA256), Audionotes webhooks have no documented signature. Protect your endpoint with:
+**No HMAC signature** — but custom headers ARE supported: Unlike Fathom (Svix HMAC), Fireflies (`x-hub-signature`), or Circleback (HMAC-SHA256), Audionotes webhooks have no cryptographic signature. However, the Webhook card lets you attach **custom headers** (e.g. `Authorization: Bearer xxx` or an `X-Api-Key`), so the recommended way to verify the request came from Audionotes is to check for a known header value. Additionally protect your endpoint with:
 - Require HTTPS
-- Add a shared secret as a query parameter (`?token=xxx`)
+- Set a custom auth header in the Webhook config and validate it server-side (preferred)
+- Add a shared secret as a query parameter (`?token=xxx`) as a fallback
 - IP allowlisting if Audionotes publishes origin IPs
 - Rate limiting to prevent abuse
 

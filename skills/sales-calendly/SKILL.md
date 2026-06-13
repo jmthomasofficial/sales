@@ -60,7 +60,7 @@ For API or webhook questions, also **read `references/calendly-api-reference.md`
 Focus on the user's specific situation.
 
 - **Free plan users**: Note the 1-event-type limit — suggest Standard if they need multiple event types or workflows
-- **API builders**: Emphasize the read-only booking limitation — Calendly API cannot create bookings, only read them. Use embeds or scheduling links for booking creation.
+- **API builders**: Calendly now has a Scheduling API (`POST /invitees`) that creates bookings programmatically — paid plan required. The API can also create/update 1:1 event types and update availability schedules. Embeds and scheduling links are still useful (and the only path on Free).
 - **Team admins**: Round-robin and routing forms require Teams plan ($16/seat/mo)
 - **Migration**: Cal.com offers a 1-click Calendly import tool if they're evaluating switching
 
@@ -71,9 +71,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Free plan = 1 event type only.** No group events, no workflows, no custom branding. Standard ($10/mo) unlocks unlimited event types.
-- **API cannot create bookings.** The API is read-heavy — you can list events, manage webhooks, check availability, but cannot programmatically book a meeting. Use scheduling links or embeds for booking creation.
+- **API CAN create bookings (since the 2025 Scheduling API).** `POST /invitees` (Create Event Invitee) books a meeting programmatically — paid plan required, PAT or OAuth. The API can also create/update 1:1 event types and update availability. Scheduling links/embeds remain the Free-plan path.
 - **Webhooks require a paid plan.** Free plan has no webhook access. Standard unlocks `invitee.created` and `invitee.canceled`.
-- **Rate limits vary by plan.** 60 req/min on Free/Standard/Teams, 120 req/min on Enterprise. HTTP 429 includes `Retry-After` header.
+- **Rate limits vary by plan.** Roughly 60 req/min on Free/Standard/Teams, 120 req/min on Enterprise (exact numbers not cleanly re-verifiable on the live docs — treat as approximate). HTTP 429 includes a `Retry-After` header; honor it.
 - **Routing forms require Teams plan.** Lead qualification routing is not available on Standard.
 - **Round-robin requires Teams plan.** Equal distribution and availability-optimized routing both need Teams ($16/seat/mo).
 - **Salesforce integration requires Teams plan.** HubSpot is available on Standard.

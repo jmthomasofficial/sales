@@ -19,9 +19,11 @@ Example: `https://mtusce03.teleopticloud.com/api/docs/index.html`
 
 Personal access tokens:
 1. Navigate to User Settings > Personal access tokens
-2. Generate a new token
+2. Provide an application name and generate a new token (this is the only time the token is shown — it cannot be viewed or copied again later)
 3. In the API docs, click "Authorize" and paste the token
 4. Click Authorize to establish session
+
+**Machine-to-machine (M2M) auth**: For server-side integrations, set the username to `__token__` and use the generated personal access token as the password (HTTP Basic). Access for any personal access token can be revoked at any time from User Settings.
 
 **Important**: The token does not work if the user creating the token has a leaving date that has passed or if the user is deleted. Use a service account for production integrations.
 
@@ -108,8 +110,9 @@ Example: `https://mtdemousce01.teleopticloud.com/api/docs/index.html#/`
 - Remove Full Day Absence
 - Remove Part Day Absence
 - Add Part Day Absence
+- Remove Intraday Absence
 
-Three different integration approaches are available, each providing varying functionality for specific HR system needs.
+Three different integration approaches are available, each providing varying functionality for specific HR system needs: **Standard SFTP Balance Import / Absence Export**, plus **API Option 1**, **API Option 2**, and **API Option 3** (Swagger-based).
 
 ## Postman Collection
 

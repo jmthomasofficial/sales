@@ -89,6 +89,7 @@ Aspire (formerly AspireIQ, founded 2014) is a word-of-mouth commerce platform bu
 | **Gmail** | Creator outreach email sync |
 | **Microsoft Outlook** | Branded creator communication and shared inbox management |
 | **Klaviyo** | Sync influencer contacts to CRM for email nurture sequences |
+| **Gorgias** | Connect customer support to influencer/creator workflows (named on Aspire's own integrations/comparison pages) |
 | **CJ** | Centralize conversion data for affiliate performance measurement |
 | **Impact** | Affiliate link integration for sales tracking and creator payments |
 | **ShareASale / Awin** | Track affiliate clicks, conversions, and payouts across systems |

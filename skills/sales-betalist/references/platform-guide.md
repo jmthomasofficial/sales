@@ -14,10 +14,16 @@ BetaList is an editorially curated directory for pre-launch and recently launche
 
 | Path | Cost | Review time | Newsletter | Queue |
 |---|---|---|---|---|
-| Free | $0 | ~1 week notification, ~2 months until featured | Not guaranteed | Yes (~2 months) |
-| Priority | $129 | Reviewed within days | Guaranteed if accepted | Skip the queue |
+| Free | $0 | "Up to a few weeks" to get reviewed; "about two months to get featured" | Not guaranteed — only most popular included | Yes (~2 months) |
+| Priority | $129 | Reviewed "within a few days," featured shortly after | Guaranteed — expedited reviews always included | Skip the queue |
 
-**Refunds:** Full refund auto-processed for rejected Priority submissions (5-10 business days). No refunds once featured.
+**Review timing (official, betalist.com/support + /faq, verified 2026-06-13):** Regular submissions — "It can take up to a few weeks to get reviewed" and "it typically takes about two months to get featured, though this can vary depending on our queue." Priority/expedited — "your submission will be reviewed within a few days and, if accepted, featured shortly after."
+
+**Newsletter inclusion (official, verified 2026-06-13):** "Expedited reviews will always be included in the newsletter. For regular submissions, the newsletter does not include all featured startups, but only the most popular ones." So a free listing being featured does NOT guarantee a newsletter slot — only Priority does.
+
+**Refunds (official, verified 2026-06-13):** "If your startup is not selected, you will receive a full refund automatically." Allow "5–10 business days for the refund to appear on your statement." Once featured, "refunds are not available."
+
+> Pricing note: The $129 Priority figure is from third-party reports and the skill's research baseline; it is NOT displayed on BetaList's public pages (the price appears only inside the authenticated submit flow). Third-party sources in 2026 cite $99, $129, and a higher $299 "funded" tier. Treat the exact dollar amount as approximate and reconfirm at submit time.
 
 ## Acceptance criteria
 
@@ -74,10 +80,11 @@ BetaList has a 21% acceptance rate (15,000 featured from 70,000+ submissions). T
 
 ## API access
 
-BetaList offers API access on a case-by-case basis:
+BetaList offers API access on a case-by-case basis (verified 2026-06-13 via betalist.com/support):
 - Email api@betalist.com with: intended use, use case description, estimated request volume
-- If approved, you receive an API key and access to documentation (hosted on GitHub Gist)
-- No public API documentation available
+- Each request is reviewed individually; if approved, you receive an API key and access to documentation
+- No public API documentation, base URL, auth scheme, endpoints, rate limits, or webhooks are published
+- A `betalist-ruby` "client library for BetaList API" exists at github.com/betalist/betalist-ruby, but its README still reads "Ruby bindings for the upcoming BetaList API" and it was last updated in 2014 — treat it as a stub, not a usable/documented surface
 
 ## Related ecosystem
 

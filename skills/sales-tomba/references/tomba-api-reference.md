@@ -64,7 +64,7 @@ All successful responses return HTTP 200 with JSON.
 |---|---|
 | 200 | Success |
 | 400 | Bad request — missing or invalid parameters |
-| 429 | Rate limit exceeded — back off and retry |
+| 429 | Rate limit exceeded — back off and retry (see Rate Limits below) |
 
 ---
 
@@ -87,11 +87,12 @@ GET /v1/domain-search
 | `page` | integer | No | Page number (default: 1) |
 | `limit` | enum | No | Results per page: `10`, `20`, `50` (default: `10`) |
 | `department` | enum | No | Filter by department: engineering, sales, finance, hr, it, marketing, operations, management, executive, legal, support, communication, software, security, pr, warehouse, diversity, administrative, facilities, accounting |
-| `country` | string | No | Two-letter country code |
-| `enrich_mobile` | boolean | No | Include phone numbers in results |
-| `webhook_url` | string | No | URL to receive async results |
+| `type` | enum | No | Filter by `personal` or `generic` email addresses (per official docs) |
+| `country` | string | No | Two-letter country code *(not listed in current official param table — verify)* |
+| `enrich_mobile` | boolean | No | Include phone numbers in results *(not listed in current official param table — verify)* |
+| `webhook_url` | string | No | URL to receive async results *(not listed in current official param table — verify)* |
 
-*Provide either `domain` or `company`.
+*Provide either `domain` or `company`. Current official docs (docs.tomba.io/api/domain-search) list params as: `domain`, `page`, `limit`, `department`, `type`. Path verified as `GET /v1/domain-search/?domain=:domain`.
 
 **Response** (200):
 ```json
@@ -179,14 +180,16 @@ GET /v1/email-finder
 Validate an email address for deliverability.
 
 ```
-GET /v1/verifier
+GET /v1/email-verifier/:email
 ```
+
+The email is passed as a **path segment**, not a query parameter (e.g. `GET /v1/email-verifier/b.mohamed@tomba.io`). Verified against docs.tomba.io.
 
 **Parameters**:
 
 | Param | Type | Required | Description |
 |---|---|---|---|
-| `email` | string | Yes | Email address to verify |
+| `email` | string (path) | Yes | Email address to verify (URL path segment) |
 
 **Response** (200): Verification result with status (valid, invalid, accept_all, unknown), disposable check, webmail check, and detailed validation results.
 
@@ -326,19 +329,21 @@ GET /v1/email-format
 
 ### Phone Finder
 
-Find phone numbers for a domain or contact.
+Find phone data for a contact. Per current official docs the lookup is **based on an email address** (passed as a path segment), not a domain.
 
 ```
-GET /v1/phone-finder
+GET /v1/phone/:email
 ```
+
+Example: `GET /v1/phone/someone@zapier.com`. Verified against docs.tomba.io.
 
 **Parameters**:
 
 | Param | Type | Required | Description |
 |---|---|---|---|
-| `domain` | string | Yes | Domain to search |
+| `email` | string (path) | Yes | Email address to look up phone data for (URL path segment) |
 
-**Response** (200): Phone numbers with type (direct, mobile, HQ) and validation status.
+**Response** (200): Phone object with `email`, `valid` (bool), and formatted numbers: `local_format`, `intl_format`, `e164_format`, `rfc3966_format`.
 
 ---
 
@@ -349,14 +354,16 @@ GET /v1/phone-finder
 Find where an email address appears on the web.
 
 ```
-GET /v1/email-sources
+GET /v1/email-sources/:email
 ```
+
+The email is passed as a **path segment** (e.g. `GET /v1/email-sources/b.mohamed@tomba.io`). Verified against docs.tomba.io.
 
 **Parameters**:
 
 | Param | Type | Required | Description |
 |---|---|---|---|
-| `email` | string | Yes | Email to find sources for |
+| `email` | string (path) | Yes | Email to find sources for (URL path segment) |
 
 **Response** (200):
 ```json
@@ -421,7 +428,7 @@ GET /v1/similar
 
 ### Technology Detection
 
-Detect the tech stack of a domain.
+Detect the tech stack of a domain. Verified against docs.tomba.io (`GET /v1/technology`).
 
 ```
 GET /v1/technology
@@ -448,6 +455,83 @@ GET /v1/technology
   ]
 }
 ```
+
+---
+
+## Account, Usage & Logs Endpoints
+
+These are documented in current official docs (docs.tomba.io) and were previously flagged as gaps.
+
+### Account
+
+```
+GET /v1/me
+```
+
+Retrieve account info: name, email, subscription/plan, `expired_subscription`, available credit counts (e.g. `available_email_count`), and a `requests` usage object.
+
+### Usage
+
+```
+GET /v1/usage
+```
+
+Returns usage data points (`usage`, `created_at`, `name`) plus a `total` block. Tracks API consumption over time.
+
+### Logs
+
+```
+GET /v1/logs
+```
+
+Returns recent requests: `uri`, `user_agent`, `cost` (bool — `false` = free, `true` = 1 request charged), `ip_address`, `created_at`, `country`. The dashboard shows up to 1,000 recent requests from the past 90 days and offers CSV download.
+
+### API Keys
+
+```
+GET    /v1/keys           # list API keys
+POST   /v1/keys           # create a key
+GET    /v1/keys/:id       # get a key
+PUT    /v1/keys/:id       # update a key
+DELETE /v1/keys/:id       # delete a key
+```
+
+---
+
+## Leads & Lead Lists Endpoints
+
+Full CRUD for leads, lead lists, and lead attributes is documented in current official docs (docs.tomba.io/api/leads). Previously flagged as a gap — now confirmed.
+
+### Leads
+
+```
+GET    /v1/leads            # paginated list of leads (optional ?domain= filter)
+POST   /v1/leads            # create a lead
+GET    /v1/leads/:id        # get a lead
+PUT    /v1/leads/:id        # update a lead
+DELETE /v1/leads/:id        # delete a lead
+```
+
+### Lead Lists
+
+```
+GET    /v1/leads_lists      # list lead lists
+POST   /v1/leads_lists      # create a lead list
+GET    /v1/leads_lists/:id  # get a lead list
+PUT    /v1/leads_lists/:id  # update a lead list
+DELETE /v1/leads_lists/:id  # delete a lead list
+```
+
+Note the path uses an **underscore**: `leads_lists`, not `lead-lists`.
+
+### Lead Attributes
+
+```
+GET /v1/attributes          # list lead attributes
+GET /v1/attributes/:id      # get a specific lead attribute
+```
+
+Access enriched metadata for leads (e.g. `attributes/38`, `attributes/41`).
 
 ---
 
@@ -479,19 +563,36 @@ Several endpoints support a `webhook_url` parameter for asynchronous result deli
 
 When provided, the API returns immediately and POSTs results to your webhook URL when processing completes.
 
-*Note: Webhook event types and payload format are not fully documented in the public API docs. Webhooks as a feature require Pro plan or above. Flag for manual review if building webhook-dependent workflows.*
+*Note (re-verified 2026-06-13): A webhooks feature and the `webhook_url` parameter are NOT documented anywhere in current official docs (docs.tomba.io) — no webhooks page, and `webhook_url` is absent from the published param tables (e.g. domain-search lists only domain/page/limit/department/type). The webhook claims here (including any Pro-plan gating) are UNVERIFIED against current docs and may be outdated. Do not build webhook-dependent workflows without confirming directly with Tomba support.*
 
 ---
 
 ## Rate Limits
 
-The API returns `429 Too Many Requests` when rate limits are exceeded. Specific thresholds are not publicly documented and vary by plan.
+The API returns `429 Too Many Requests` when rate limits are exceeded. Current official docs (docs.tomba.io/rate-limits) publish **per-endpoint** limits:
+
+| Endpoint(s) | Per second | Per minute |
+|---|---|---|
+| Domain Search, Email Finder, Similar, Technology | 15 | 900 |
+| Enrichment, Reveal Search | 5 | 300 |
+| Author Finder, Email Verifier | 2.5 | 150 |
+| LinkedIn Email Finder | 1.67 | 100 |
+
+Every response carries these headers:
+
+| Header | Meaning |
+|---|---|
+| `X-RateLimit-Limit` | Total requests allowed in the current window |
+| `X-RateLimit-Remaining` | Requests left in the current window |
+| `X-RateLimit-Reset` | Seconds until the limit resets |
+
+On a `429`, wait the number of seconds in `X-RateLimit-Reset` before retrying. Paid plans come with higher monthly limits.
 
 **Best practices**:
-- Implement exponential backoff on 429 responses
+- Honor `X-RateLimit-Reset` (and use exponential backoff as a fallback) on 429 responses
 - Use bulk endpoints instead of looping individual calls
 - Cache results to avoid redundant lookups
-- Monitor your usage at `app.tomba.io/usage`
+- Monitor your usage at `app.tomba.io/usage` or via `GET /v1/usage`
 
 ---
 
@@ -525,8 +626,11 @@ Make, n8n, Apify, Steampipe, Pipedream, Maltego — see https://docs.tomba.io/in
 
 ## Gaps (flagged for manual review)
 
-- Exact rate limit thresholds per plan not publicly documented
-- Bulk operation endpoint paths and request formats not fully detailed in public docs
-- Webhook payload format and retry behavior not documented
-- Account/usage API endpoints not fully documented
-- Lead management API endpoints (create/update/delete leads and lists) not detailed
+- **Webhooks**: No webhook feature or `webhook_url` parameter appears in current official docs (docs.tomba.io has no webhooks/`webhook_url` page). The webhook claims in this skill are UNVERIFIED against current docs — treat with caution and confirm before building webhook-dependent workflows.
+- **Bulk operations**: bulk endpoint paths and request formats not detailed in current public docs.
+- The `country` and `enrich_mobile` parameters on domain-search are not listed in the current official domain-search param table (verify before relying on them).
+
+**Resolved since last capture** (now documented in current official docs):
+- Per-endpoint rate limits + `X-RateLimit-*` headers (see Rate Limits above)
+- Account (`GET /v1/me`), Usage (`GET /v1/usage`), Logs (`GET /v1/logs`), API Keys (`/v1/keys` CRUD)
+- Lead management CRUD: `/v1/leads`, `/v1/leads_lists`, `/v1/attributes`

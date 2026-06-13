@@ -1,6 +1,6 @@
 ---
 name: sales-woodpecker
-description: "Woodpecker.co platform help — cold email campaigns, condition-based sequences, email warmup, Bounce Shield, Adaptive Sending, email verification, inbox rotation, centralized inbox, LinkedIn automation, Lead Finder, agency panel, API & webhooks. Use when Woodpecker emails are landing in spam, campaign open rates are dropping, you're not sure how to set up condition-based sequences, warmup isn't improving deliverability, the agency panel isn't isolating client data properly, or Woodpecker sending has stopped unexpectedly. Do NOT use for general outbound cadence strategy (use /sales-cadence), cross-platform email deliverability (use /sales-deliverability), email tracking strategy (use /sales-email-tracking), building prospect lists (use /sales-prospect-list), or connecting Woodpecker to other tools via Zapier (use /sales-integration)."
+description: "Woodpecker.co platform help — cold email campaigns, condition-based sequences, email warmup, Bounce Shield, Adaptive Sending, email verification, inbox rotation, centralized inbox, LinkedIn automation, Lead Finder, agency panel, API, webhooks, MCP Server, and CLI. Use when Woodpecker emails are landing in spam, campaign open rates are dropping, you're not sure how to set up condition-based sequences, warmup isn't improving deliverability, the agency panel isn't isolating client data properly, or Woodpecker sending has stopped unexpectedly. Do NOT use for general outbound cadence strategy (use /sales-cadence), cross-platform email deliverability (use /sales-deliverability), email tracking strategy (use /sales-email-tracking), building prospect lists (use /sales-prospect-list), or connecting Woodpecker to other tools via Zapier (use /sales-integration)."
 argument-hint: "[describe what you need help with in Woodpecker]"
 license: MIT
 version: 1.0.0
@@ -85,10 +85,10 @@ Based on the user's specific question:
 
 > Best-effort from research — verify details against current Woodpecker documentation.
 
-1. **API access is a paid add-on (EUR 20/mo)** — not included in base plans. Many users expect API access by default, but you need the API & integrations add-on or an active trial to use the API at all.
-2. **LinkedIn automation is a separate add-on (EUR 29/LinkedIn account)** — not included in any plan tier. Each LinkedIn account you want to automate costs extra on top of your base plan.
-3. **Woodpecker prices by "contacted prospects" not by user/seat** — every new person added to a campaign counts against your monthly limit, even if they don't receive all steps. Recontacting the same prospect in a different campaign counts again.
-4. **The agency panel is per active client (EUR 27/client/mo)** — costs scale linearly with client count. Compare with Smartlead's flat agency pricing if managing many clients.
+1. **API access is a paid add-on ($20/mo, verified 2026-06-13)** — not included in base plans. Many users expect API access by default, but you need the "API, webhooks, MCP Server, CLI & integrations" add-on or an active trial. The same single add-on now also unlocks the official MCP Server (`Woodpeckerco/woodpecker-mcp-server`, `WOODPECKER_API_KEY` env var, works with Claude/Cursor) and the CLI (`@woodpecker.co/cli`, command `woodpecker`).
+2. **LinkedIn automation is a separate add-on ($29/LinkedIn account/mo)** — not included in any plan tier. Each LinkedIn account you want to automate costs extra on top of your base plan.
+3. **Woodpecker prices by "contacted prospects" not by user/seat** — pricing is now a calculator at ~$4.8 per 100 contacted prospects/mo (verified 2026-06-13). Every new person added to a campaign counts against your monthly limit, even if they don't receive all steps. Recontacting the same prospect in a different campaign counts again.
+4. **The agency panel is per active client ($27/client/mo, plus optional White Label at $5/client/mo)** — costs scale linearly with client count. Compare with Smartlead's flat agency pricing if managing many clients.
 5. **Woodpecker's API has a strict 1-concurrent-request limit with a queue of only 6** — high-volume API integrations need careful throttling and retry logic. Requests beyond 6 queued return HTTP 429 immediately (15-second timeout per queued request).
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

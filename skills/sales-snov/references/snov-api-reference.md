@@ -2,7 +2,7 @@
 
 ## Overview
 
-Snov.io provides a REST API for email finding, verification, prospect management, and drip campaign automation. The API uses a mix of v1 and v2 endpoints, with v2 endpoints following an asynchronous task pattern.
+Snov.io provides a REST API for email finding, verification, prospect management, sender-account and warmup management, drip campaign automation, and CRM pipelines. The API uses a mix of v1 and v2 endpoints; **v2 is the current surface** for finder/verifier/campaigns/prospects/sender-accounts/warmup/CRM (most v2 finder/verifier endpoints follow an asynchronous task pattern), while v1 retains auth, the balance check, and webhook management. (Verified against live docs 2026-06-13.)
 
 - **Base URL**: `https://api.snov.io`
 - **Protocol**: HTTPS only
@@ -210,190 +210,143 @@ Verify up to 10 email addresses per request.
 | `is_disposable` | Whether the email is from a disposable provider |
 | `is_webmail` | Whether the email is a webmail address (Gmail, Yahoo, etc.) |
 | `is_gibberish` | Whether the local part appears to be random characters |
-| `unknown_status_reason` | Explanation when status is `unknown` |
+| `unknown_status_reason` | Explanation when status is `unknown` (see values below) |
+
+**`unknown_status_reason` values** (when `smtp_status` is `unknown`):
+
+| Value | Meaning |
+|---|---|
+| `banned` | High deliverability risk; could not be verified with certainty |
+| `catchall` | Catch-all domain — accepts all addresses; sender-reputation risk |
+| `connection_error` | Technical issue reaching the mail server; potential bounce risk |
+| `greylist` | Receiving server uses greylisting filters; deliverability risk |
+| `hidden_by_owner` | Email owner/domain requested removal |
 
 ---
 
-### Campaign Management
+### Email Accounts (Sender Accounts)
 
-#### Campaign Analytics
+Manage the mailboxes you send campaigns from. (v2)
+
+```
+POST  /v2/sender-accounts/emails           # Add a sender email account
+PATCH /v2/sender-accounts/emails/{id}      # Update a sender email account
+GET   /v2/sender-accounts/emails           # List sender email accounts
+GET   /v2/sender-accounts/check-sender-status
+```
+
+- **Cost**: Free
+
+---
+
+### Email Warmup
+
+Programmatically manage mailbox warm-up. (v2)
+
+```
+POST   /v2/warm-up                # Start warm-up for a mailbox
+GET    /v2/warm-up                # List warm-ups
+GET    /v2/warm-up/{id}           # Get a warm-up
+PATCH  /v2/warm-up/{id}           # Update a warm-up
+DELETE /v2/warm-up/{id}           # Stop/delete a warm-up
+GET    /v2/warm-up/{id}/statistics
+```
+
+- **Cost**: Free (consumes warm-up slots per plan)
+
+---
+
+### Campaign Management (v2)
+
+> Campaign endpoints migrated to **v2**. The earlier v1 campaign endpoints
+> (`/v1/get-user-campaigns`, `/v1/get-emails-replies`, `/v1/change-recipient-status`,
+> `/v1/prospect-finished`, `/v1/emails-sent`, etc.) are superseded by the v2
+> resource-style routes below.
+
+#### Campaign CRUD
+
+```
+GET    /v2/campaigns                    # View all campaigns
+POST   /v2/campaigns                    # Create campaign
+GET    /v2/campaigns/{id}               # Get campaign info
+PATCH  /v2/campaigns/{id}               # Update campaign
+POST   /v2/campaigns/{id}/change-state  # Change campaign state (start/pause/etc.)
+DELETE /v2/campaigns/{id}               # Delete campaign
+GET    /v2/schedules                    # View all sending schedules
+```
+
+#### Campaign Email Step Content
+
+```
+POST   /v2/email-step-content        # Create email step content
+GET    /v2/email-step-content/{id}   # Get email step content
+PATCH  /v2/email-step-content/{id}   # Update email step content
+DELETE /v2/email-step-content/{id}   # Delete email step content
+```
+
+#### Recipients & Do-Not-Email
+
+```
+GET    /v2/recipient-status/{id}     # Check recipient status
+POST   /v2/recipient-status/{id}     # Change recipient status
+GET    /v2/finished-prospects        # Prospects that completed a sequence
+POST   /v2/do-not-email-list         # Add to do-not-email list
+GET    /v2/do-not-email-lists        # View all do-not-email lists
+```
+
+- **Cost**: Free
+
+#### Campaign Analytics & Activity (v2)
+
+```
+GET /v2/campaigns/{id}/analytics
+GET /v2/campaigns/{id}/progress
+GET /v2/campaigns/{id}/recipients-activity-report
+GET /v2/campaigns/{id}/emails-sent
+GET /v2/campaigns/{id}/emails-opened
+GET /v2/campaigns/{id}/emails-clicked
+GET /v2/campaigns/{id}/replies
+GET /v2/campaigns/{id}/email-replies
+```
+
+A cross-campaign analytics endpoint is also available:
 
 ```
 GET /v2/statistics/campaign-analytics
 ```
 
-Retrieve analytics for campaigns.
-
 - **Cost**: Free
-- **Params**: `campaign_id`, `sender_email`, `sender_linkedin`, `campaign_owner`, `date_from`, `date_to` (all optional filters)
+- **Params** (cross-campaign): `campaign_id`, `sender_email`, `sender_linkedin`, `campaign_owner`, `date_from`, `date_to` (all optional filters)
 
-#### Campaign Progress
+---
 
-```
-GET /v2/campaigns/{campaign_id}/progress
-```
-
-Get progress details for a specific campaign.
-
-- **Cost**: Free
-
-#### Change Recipient Status
+### CRM
 
 ```
-POST /v1/change-recipient-status
+GET /v2/pipelines              # List CRM pipelines
+GET /v2/pipelines/{id}/stages  # List stages within a pipeline
 ```
-
-Change a recipient's status within a campaign.
-
-- **Cost**: Free
-- **Status values**: `Active`, `Paused`, `Unsubscribed`
-
-#### Completed Prospects
-
-```
-GET /v1/prospect-finished
-```
-
-List prospects that have completed a campaign sequence.
-
-- **Cost**: Free
-- **Params**: `campaignId` (required)
-
-#### Campaign Replies
-
-```
-GET /v1/get-emails-replies
-```
-
-Get replies received for a campaign.
-
-- **Cost**: Free
-- **Params**: `campaignId` (required), `offset` (optional, up to 10K)
-
-#### Email Opens
-
-```
-GET /v1/get-emails-opened
-```
-
-Get email open tracking data.
-
-- **Cost**: Free
-- **Params**: `campaignId` (required), `offset` (optional, up to 10K)
-
-#### Link Clicks
-
-```
-GET /v1/get-emails-clicked
-```
-
-Get link click tracking data.
-
-- **Cost**: Free
-- **Params**: `campaignId` (required), `offset` (optional, up to 10K)
-
-#### Sent Emails
-
-```
-GET /v1/emails-sent
-```
-
-List emails sent for a campaign.
-
-- **Cost**: Free
-- **Params**: `campaignId` (required), `offset` (optional, up to 10K)
-
-#### List All Campaigns
-
-```
-GET /v1/get-user-campaigns
-```
-
-Retrieve all campaigns for the authenticated user.
-
-- **Cost**: Free
-
-#### Do-Not-Email List
-
-```
-POST /v1/add-to-do-not-email-list
-```
-
-Add an email address to the global do-not-email list.
 
 - **Cost**: Free
 
 ---
 
-### Prospect Management
+### Prospect Management (v2)
 
-#### Create Prospect
-
-```
-POST /v1/add-prospect
-```
-
-Add a new prospect to your Snov.io account.
-
-- **Cost**: Free
-
-#### Find Prospect by ID
+> Prospect endpoints are documented on the current API reference under **v2**
+> resource-style routes. (Some older docs reference v1 names such as
+> `/v1/add-prospect-to-list`, `/v1/get-prospect-by-id`, `/v1/get-user-lists`;
+> the v2 routes below reflect the current API page.)
 
 ```
-POST /v1/find-prospect-by-id
+POST /v2/prospects                  # Add prospect to a list
+POST /v2/prospects/{id}             # Find prospect by ID
+POST /v2/prospects/find-by-email    # Find prospect by email
+GET  /v2/prospects/{id}/custom-fields
+GET  /v2/lists                      # List all prospect lists
+POST /v2/lists/{id}/prospects       # View prospects in a list
+POST /v2/lists                      # Create a new prospect list
 ```
-
-Look up a prospect by their Snov.io ID.
-
-- **Cost**: Free
-
-#### Find Prospect by Email
-
-```
-POST /v1/find-prospect-by-email
-```
-
-Look up a prospect by email address.
-
-- **Cost**: Free
-
-#### Custom Fields
-
-```
-GET /v1/get-prospect-custom-fields
-```
-
-Get the list of custom fields defined in your account.
-
-- **Cost**: Free
-
-#### List All Prospect Lists
-
-```
-GET /v1/get-user-lists
-```
-
-Retrieve all prospect lists.
-
-- **Cost**: Free
-
-#### View Prospects in List
-
-```
-POST /v1/view-prospects-in-list
-```
-
-Get prospects belonging to a specific list.
-
-- **Cost**: Free
-
-#### Create Prospect List
-
-```
-POST /v1/create-prospect-list
-```
-
-Create a new prospect list.
 
 - **Cost**: Free
 
@@ -404,7 +357,7 @@ Create a new prospect list.
 #### Check Credit Balance
 
 ```
-GET /v1/check-user-balance
+POST /v1/user/balance
 ```
 
 Check remaining credit balance for the authenticated account.
@@ -439,11 +392,14 @@ POST /v1/webhooks
 
 **Params**: `webhook_url` (required)
 
-#### Update Webhook
+#### Update Webhook (change status)
 
 ```
-PUT /v1/webhooks/{id}
+PUT /v1/webhooks
 ```
+
+The current API page documents `PUT /v1/webhooks` as "Change webhook status."
+Older docs showed a per-id form (`PUT /v1/webhooks/{id}`).
 
 **Params**: `webhook_url` (required)
 

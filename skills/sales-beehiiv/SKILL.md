@@ -29,8 +29,8 @@ Ask the user:
 
 2. **What plan are you on?**
    - A) Launch (free — up to 2,500 subscribers)
-   - B) Scale ($43/mo — up to 100K subscribers)
-   - C) Max ($96/mo — up to 100K subscribers)
+   - B) Scale (from $43/mo billed annually, $49/mo monthly — up to 100K subscribers)
+   - C) Max (from $96/mo billed annually, $109/mo monthly — up to 100K subscribers)
    - D) Enterprise (custom — 100K+ subscribers)
    - E) Not sure
 
@@ -75,12 +75,14 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 1. **Shared IP deliverability** — all beehiiv users share sending infrastructure. If deliverability drops, it may not be your fault. Custom domains help, but dedicated IPs require Enterprise plan.
 2. **Automations are limited** — email automations can only look back 30 days. You can't import complex flows from other platforms that use longer time windows.
-3. **Scale plan required for monetization** — Ad Network, Boosts, paid subscriptions, and digital products all require Scale ($43/mo) or higher. The free Launch plan has no monetization features.
+3. **Scale plan required for monetization** — Ad Network, Boosts, paid subscriptions, and digital products all require Scale (from $43/mo annual, $49/mo monthly) or higher. The free Launch plan has no monetization features.
 4. **Webhooks require Scale plan** — can't receive real-time events on the free plan.
-5. **Send API is Enterprise-only** — programmatic email sending requires the Enterprise plan. The regular API (subscriptions, posts, publications) is available on all plans.
-6. **Post creation API is beta and Enterprise-only** — POST /posts endpoint requires Enterprise plan access.
-7. **Subscriber pricing scales steeply** — Scale and Max both cap at 100K subscribers. Beyond that, you must upgrade to Enterprise (custom pricing). The jump can be significant.
-8. **Open rate concerns** — some users report beehiiv open rates appear higher than expected compared to other platforms. Use click rates as a more reliable engagement metric.
+5. **Send API is Enterprise-only and in beta** — programmatic email sending is beta, available on request to Enterprise plans. The regular API (subscriptions, posts list/get, publications, segments, tiers, custom fields, webhooks, etc.) is available on all plans.
+6. **Create-post API is Enterprise-only** — the POST /posts endpoint requires Enterprise plan access.
+7. **API rate limit is 180 req/min per organization** — not per API key. All org keys share the budget. Exceeding returns 429; back off using the `RateLimit-Remaining` / `RateLimit-Reset` response headers.
+8. **Webhook tier events use dot notation** — the four tier events are `subscription.tier.created`, `subscription.tier.deleted`, `subscription.tier.paused`, `subscription.tier.resumed` (NOT `tier_added`/`tier_paused`). "Tier added" is named `tier.created`. Webhook payloads have no documented HMAC signature — re-fetch by ID to validate rather than trusting the payload.
+9. **Subscriber pricing scales steeply** — Scale and Max both cap at 100K subscribers. Beyond that, you must upgrade to Enterprise (custom pricing). The jump can be significant.
+10. **Open rate concerns** — some users report beehiiv open rates appear higher than expected compared to other platforms. Use click rates as a more reliable engagement metric.
 
 ## Related skills
 

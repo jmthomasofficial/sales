@@ -38,8 +38,8 @@ Ask the user:
 3. **What's your current Afluencer plan?**
    - A) Free
    - B) VIP ($49/mo)
-   - C) Pro Plus (~$99/mo)
-   - D) Concierge ($199/mo)
+   - C) Concierge ($99/mo)
+   - D) Boss ($199/mo)
    - E) Not sure / haven't signed up yet
 
 **If the user's request already provides most of this context, skip directly to the relevant step.** Lead with your best-effort answer using reasonable assumptions (stated explicitly), then ask only the most critical 1-2 clarifying questions at the end.
@@ -99,9 +99,9 @@ Browse and filter Afluencer's creator network:
 ### Invitation credits
 
 - **Free plan**: 1 invitation credit per day
-- **VIP ($49/mo)**: 60 monthly invitation credits
-- **Pro Plus (~$99/mo)**: More credits (exact count varies)
-- **Concierge ($199/mo)**: Highest credit allocation + managed service
+- **VIP ($49/mo)**: 60 monthly invitation credits (2/day)
+- **Concierge ($99/mo)**: 90 monthly invitation credits (3/day)
+- **Boss ($199/mo)**: 150 monthly invitation credits (5/day)
 
 Each invitation credit lets you proactively reach out to one creator from the directory. Creators who apply to your public Collabs don't cost credits.
 
@@ -124,22 +124,25 @@ Each invitation credit lets you proactively reach out to one creator from the di
 
 ### Pricing tiers
 
-| Feature | Free | VIP ($49/mo) | Pro Plus (~$99/mo) | Concierge ($199/mo) |
+| Feature | Free | VIP ($49/mo) | Concierge ($99/mo) | Boss ($199/mo) |
 |---|---|---|---|---|
 | Post Collabs | Yes | Yes | Yes | Yes |
 | Receive applications | Yes | Yes | Yes | Yes |
-| Invitation credits | 1/day | 60/month | More | Most |
+| Invitation credits | 1/day | 60/month (2/day) | 90/month (3/day) | 150/month (5/day) |
 | Premium filters | No | Yes | Yes | Yes |
-| Live support | No | Yes | Yes | Yes |
-| Strategy call | No | 1x 30-min | Yes | Yes |
-| Podcast appearance | No | No | No | Yes |
-| Managed service | No | No | No | Yes |
+| Support (business day + weekend) | No | Yes | Yes | Yes |
+| 30-min strategy call | No | 1x intro | Quarterly | Monthly |
+| Newsletter feature | No | Quarterly | Quarterly | Monthly |
 
-*Pricing is best-effort from research — verify current plans at afluencer.com.*
+*Pricing verified against afluencer.com/pricing on 2026-06-13. Plan names are now VIP / Concierge / Boss (the former "Pro Plus" tier was removed and "Concierge" moved to the $99 tier). Verify current plans at afluencer.com/pricing.*
 
 ### Afluencer Podcast
 
-Concierge plan ($199/mo) includes an appearance on the Afluencer Podcast, which gives brands exposure to Afluencer's creator audience. This is a unique marketing channel not offered by other influencer platforms.
+Afluencer offers brands a guest appearance on the Afluencer Podcast (published to Spotify, Apple Podcasts, and the Afluencer YouTube channel) as a premium-plan benefit, giving brands exposure to Afluencer's creator audience. This is a unique marketing channel not offered by other influencer platforms. The host interviews you about your affiliate/ambassador/influencer program; verify current per-tier podcast availability at afluencer.com/pricing.
+
+### CreatorGPT (AI assistant)
+
+Afluencer offers **CreatorGPT**, an AI influencer-matching and strategy assistant. You describe what you need in natural language (e.g., "hair influencers with under 50K followers" or "wellness influencers in New York") and it filters Afluencer's vetted creator database for best-fit matches, returning profiles with bios, content previews, platform details, and fit notes. It supports the full influencer-marketing workflow — discovery, planning, and outreach — not just search. Use it to speed up creator discovery before spending invitation credits.
 
 ## Step 4 — Actionable guidance
 
@@ -205,7 +208,7 @@ Based on the user's specific question:
 1. Explains free plan limitations: 1 credit/day, no premium filters, no live support
 2. Recommends starting free to test the platform — post a public Collab and see what applications come in
 3. If applications are promising, upgrade to VIP ($49/mo) for 60 credits and premium filters
-4. Notes Concierge ($199/mo) is only worth it for the managed service and podcast — skip unless you want hands-off management
+4. Notes Boss ($199/mo) is only worth it for the highest credit allocation (150/mo), monthly strategy calls, and monthly newsletter feature — skip unless you want maximum exposure and hands-on guidance
 5. Compares to alternatives: Heepsy ($49/mo) for more discovery, Modash ($199/mo) for Shopify-first workflow
 **Result**: Clear plan recommendation based on budget and experience level
 

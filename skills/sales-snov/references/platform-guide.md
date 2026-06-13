@@ -26,7 +26,7 @@
 - **Scheduling**: Configure send windows by day and time to optimize delivery timing
 
 ## LinkedIn Automation
-- **Paid add-on**: $69/month per LinkedIn account slot — not included in any base plan
+- **Paid add-on**: $69/month per LinkedIn account slot on a free plan, or $59/month per slot when purchased with a paid plan (~$62 billed annually) — not included in any base plan
 - **Automated actions**: Profile views, connection requests, follow-up messages
 - **Multichannel integration**: LinkedIn steps woven into email campaign sequences
 - **Condition-based**: Trigger LinkedIn actions based on email engagement (e.g., no open -> send connection request)
@@ -88,20 +88,22 @@
 
 ## API quick reference
 - **Base URL**: `https://api.snov.io`
-- **Versions**: V1 (stable) and V2 (newer endpoints)
+- **Versions**: V1 (legacy/auth, balance, webhooks) and V2 (the current surface — domain search, finder, verifier, sender accounts, warmup, campaigns, prospects, CRM)
 - **Auth**: OAuth 2.0 Bearer token — exchange `client_id` + `client_secret` for an `access_token` (1-hour lifespan, must refresh)
 - **Rate limit**: 60 requests per minute
-- **33+ endpoints** across: Domain Search, Email Finder, Email Verifier, Campaigns, Prospects, Webhooks, Account
-- **Key endpoint categories**:
-  - **Domain Search**: Company info, prospect profiles, domain emails, generic contacts
-  - **Email Finder**: Name+domain lookup, company domain lookup, LinkedIn profile enrichment
-  - **Email Verifier**: Single and batch (up to 10) verification, SMTP checks
-  - **Campaign Management**: Analytics, progress, recipient status, replies, opens, clicks, sent
-  - **Prospect Management**: Add, find by ID/email, custom fields, lists
-  - **Webhooks**: CRUD operations + per-request callback URLs on async endpoints
-  - **Account**: Check credit balance
-- **Async endpoints**: Some finder/verifier endpoints are async — use webhook callback URLs to receive results when ready
-- **Full reference**: See Snov.io API docs at `https://snov.io/knowledgebase/category/api/`
+- **Endpoint categories** (current API page):
+  - **Domain Search** (v2): Company info, prospect profiles, prospect email lookup, domain emails, generic contacts
+  - **Email Finder** (v2): Name+domain lookup, company domain lookup, LinkedIn profile enrichment; plus v1 `get-domain-emails-count`, `get-profile-by-email`
+  - **Email Verifier** (v2): Batch (up to 10) verification, SMTP checks
+  - **Email Accounts / Sender Accounts** (v2): `/v2/sender-accounts/emails` CRUD + `check-sender-status`
+  - **Email Warmup** (v2): `/v2/warm-up` CRUD + `/v2/warm-up/{id}/statistics`
+  - **Campaign Management** (v2): `/v2/campaigns` CRUD, `change-state`, schedules, email-step-content, recipient-status, finished-prospects, do-not-email-list; analytics/progress/replies/opens/clicks/sent under `/v2/campaigns/{id}/...`
+  - **Prospect Management** (v2): `/v2/prospects`, find-by-email, custom-fields, `/v2/lists`
+  - **CRM** (v2): `/v2/pipelines`, `/v2/pipelines/{id}/stages`
+  - **Webhooks** (v1): list/add/update-status/delete + per-request callback URLs on async endpoints
+  - **Account** (v1): `POST /v1/user/balance` — check credit balance
+- **Async endpoints**: Most v2 finder/verifier endpoints are async (POST `/start` -> `task_hash` -> GET `/result`) — supply a `webhook_url` to receive results without polling
+- **Full reference**: See Snov.io API docs at `https://snov.io/api` and `https://snov.io/knowledgebase/how-to-use-snov-io-api/`
 
 ## Integrations
 - **Native CRM**: HubSpot, Pipedrive, Salesforce, Zoho CRM, Close CRM, Freshsales, Nutshell
@@ -111,18 +113,19 @@
 - **Other**: Trello, Intercom
 - **Best practices**: Use native integrations where available for real-time sync; fall back to Zapier/Make for non-native connections
 
-## Pricing (as of 2026 — verify current pricing at snov.io)
+## Pricing (verified 2026-06-13 against snov.io/pricing — re-verify before quoting)
 
-| Plan | Price | Credits | Recipients | Warmups |
+| Plan | Price (monthly) | Credits | Recipients | Warmups |
 |------|-------|---------|------------|---------|
-| Trial | $0 | 50 | — | — |
+| Trial | $0 | 50 | 100 | 1 slot (450 free warm-up emails, non-renewable) |
 | Starter | $39/mo | 1,000 | 5,000 | 3 slots |
 | Pro S | $99/mo | 5,000 | 25,000 | Unlimited |
-| Pro M | $149/mo | 20,000 | 50,000 | Unlimited |
-| Pro L | $249/mo | 50,000 | 100,000 | Unlimited |
-| Custom Ultra | Custom | 200,000+ | Custom | Unlimited |
+| Pro M | $189/mo | 20,000 | 50,000 | Unlimited |
+| Pro L | $369/mo | 50,000 | 100,000 | Unlimited |
+| Ultra | $738/mo | 100,000 | 200,000 | Unlimited |
+| Custom | Custom | from 200,000 | from 400,000 | Unlimited |
 
-**Add-ons**: LinkedIn Automation $69/mo per slot. Annual billing saves 25%.
+**Add-ons**: LinkedIn Automation $69/mo per slot on a free plan, or $59/mo per slot when bought with a paid plan (~$62 billed annually). Annual billing saves 25% (e.g. Starter ~$29.25/mo, Pro S ~$74.25/mo, Pro M ~$141.75/mo annual-equivalent).
 
 **Key stats**: 400K+ users, 300K+ companies, 180+ countries, 4.5/5 G2, 4.8/5 Trustpilot.
 

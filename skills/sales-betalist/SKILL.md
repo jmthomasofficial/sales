@@ -92,7 +92,7 @@ Otherwise, answer directly from the platform knowledge below.
 1. **Be ready on launch day** — your listing is live for 24 hours on the homepage. Have your landing page, onboarding, and support ready
 2. **Respond to feedback** — early adopters who find you via BetaList are genuinely interested in trying new things. Engage with them
 3. **Track with UTMs** — add `?utm_source=betalist&utm_medium=directory&utm_campaign=launch` to your submitted URL
-4. **Don't waste the newsletter slot** — the daily newsletter reaches 30K+ subscribers. Your tagline and thumbnail are what drive clicks
+4. **Newsletter slot isn't automatic on the free path** — per BetaList's FAQ, "the newsletter does not include all featured startups, but only the most popular ones." Priority/expedited reviews are always included; free listings are not guaranteed. When you do get in, your tagline and thumbnail drive the clicks
 
 ### Improving a rejected submission
 
@@ -164,7 +164,7 @@ Since BetaList doesn't provide rejection reasons, work through this checklist:
 
 ### Submitted weeks ago, no response
 **Symptom**: Submitted to the free queue but haven't heard back after 2+ weeks
-**Cause**: The free queue takes ~2 months on average. BetaList notifies within ~1 week of acceptance/rejection, but queue position means your submission may not be reviewed for weeks.
+**Cause**: Per BetaList's official FAQ, regular submissions can take "up to a few weeks to get reviewed," and once accepted it "typically takes about two months to get featured." Silence for a couple of weeks is normal on the free path.
 **Solution**: Wait it out — the queue is real. If you need faster turnaround, upgrade to Priority ($129). If you've waited 3+ months with no notification, try resubmitting or contact support via betalist.com/contact.
 
 ### Got featured but traffic was low

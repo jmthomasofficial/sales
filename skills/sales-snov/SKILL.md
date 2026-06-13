@@ -69,7 +69,7 @@ Otherwise, answer directly from platform knowledge using the reference below.
 
 > Best-effort from research — verify details against current Snov.io documentation.
 
-1. **LinkedIn automation is a separate paid add-on ($69/mo per slot)** — not included in any base plan. If you build campaigns with LinkedIn steps but haven't purchased the add-on, those steps won't execute. Budget accordingly.
+1. **LinkedIn automation is a separate paid add-on (per slot)** — $69/mo per slot on a free plan, or $59/mo per slot when bought with a paid plan (~$62 billed annually). Not included in any base plan. If you build campaigns with LinkedIn steps but haven't purchased the add-on, those steps won't execute. Budget accordingly.
 2. **OAuth access token expires in 1 hour** — your integration must handle token refresh. Exchange `client_id` + `client_secret` for a new `access_token` before the old one expires. Failing to refresh causes silent API failures.
 3. **V1 vs V2 API endpoints** — Snov.io has both V1 and V2 API endpoints. Some features are only available on V2. Check which version supports the endpoint you need before building integrations.
 4. **Credit costs vary by action** — email finds, verifications, and LinkedIn enrichments each consume different credit amounts. A domain search with many results can burn through credits quickly. Always check your balance via the Account endpoint and use email count checks before bulk domain searches.

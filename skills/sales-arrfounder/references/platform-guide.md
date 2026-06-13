@@ -21,11 +21,11 @@
 ## Key modules
 
 ### Directory / leaderboard
-- 1000+ verified founders, 1500+ products extracted from bios
+- 1000+ verified founders, 1500+ products extracted from bios, $50M+ total ARR tracked (homepage stats, re-verified 2026-06-13)
 - Default sort: **Highest ARR first**
 - Alternative sorts: Followers, Products count, Recently added, Name
 - Filters by ARR tier and follower count
-- Revenue tiers (as of April 2026): Under $1K ARR / $1K-$10K / $10K-$100K / $100K-$1M / $1M-$10M / $10M+ / $100M+ (smaller special-tier featured)
+- Founder revenue tiers (live `/founders` page, re-verified 2026-06-13): `<$1K` (Early stage) / `$1K-10K` (Validation) / `$10K-100K` (Growth) / `$100K-1M` (Scale) / `$1M-10M` (Established) / `$10M-100M` (Enterprise) / `>$100M` (Unicorn) — seven tiers. Product views expose five tiers (`<$1K` through `$1M-10M`).
 
 ### Founder profiles
 Each profile shows:
@@ -153,7 +153,7 @@ This is the source of the verification claim: "publicly disclosed by founders th
 ## Monetization / sponsors
 
 - **Sponsor cards** appear on the site with UTM-tagged outbound links (visible in HTML).
-- **Friends section** on the site currently references: Geddle, Aiberm, Meiguo — likely reciprocal links rather than paid sponsorships.
+- **Friends / sponsor section** on the site currently references (re-verified 2026-06-13): Geddle, Aiberm, Bytebase, PPT.ai, Clipsend, Meiguo.app — likely a mix of reciprocal links and paid placements. The list changes; check the live homepage.
 - **Pricing not published**. To sponsor, DM `@Folyd` on Twitter/X.
 - No founder-side paid tier — founder listings stay free.
 

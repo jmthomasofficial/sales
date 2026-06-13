@@ -15,17 +15,17 @@ Circleback provides three integration surfaces:
 ## Authentication
 
 ### Webhook signing
-- Signing secret provided during webhook configuration
+- Signing secret found in Settings → Webhook (also provided during webhook configuration)
 - Secret prefix: `whsec_`
-- Signature header: `x-signature`
-- Algorithm: HMAC-SHA256
+- Signature header: `X-Signature` (sent lowercase `x-signature`; HTTP headers are case-insensitive)
+- Algorithm: HMAC-SHA256 over the raw request body, hex digest
 - Verify before trusting any payload
 
 ### MCP Server
-- URL: `https://app.circleback.ai/api/mcp`
+- URL: `https://circleback.ai/api/mcp`
 - Transport: Streamable HTTP
-- Auth: OAuth (browser-based authorization flow)
-- Compatible clients: Claude, ChatGPT, Cursor, Raycast
+- Auth: OAuth with dynamic client registration (browser-based authorization flow; refreshes automatically)
+- Compatible clients: Claude, Claude Code, ChatGPT, Codex, Cursor, Raycast
 
 ### REST API
 - Base URL: `https://api.circleback.com`
@@ -81,7 +81,13 @@ POST request with JSON body containing:
     }
   ],
   "insights": {
-    "Competitor Mentions": "Acme mentioned evaluating Gong as well."
+    "Customer details": [
+      {
+        "insight": { "Company name": "Initech", "Number of employees": 120 },
+        "speaker": "John Appleseed",
+        "timestamp": 800.0
+      }
+    ]
   }
 }
 ```
@@ -102,7 +108,7 @@ POST request with JSON body containing:
 | `notes` | string | Markdown-formatted AI notes |
 | `actionItems` | object[] | `{ id: number, title: string, description: string, assignee: string, status: string }` |
 | `transcript` | object[] | `{ speaker: string, text: string, timestamp: number }` |
-| `insights` | object | Key-value pairs of user-defined insight names to extracted content |
+| `insights` | object | Keyed by user-defined insight name; each value is an **array of objects** `{ insight: string\|object, speaker: string\|null, timestamp: number\|null }` (timestamp in seconds) |
 
 ### Signature verification
 
@@ -139,13 +145,15 @@ app.post('/webhook/circleback', (req, res) => {
 ## MCP Server
 
 ### Connection details
-- **URL**: `https://app.circleback.ai/api/mcp`
+- **URL**: `https://circleback.ai/api/mcp`
 - **Transport**: Streamable HTTP
-- **Auth**: OAuth (browser-based)
+- **Auth**: OAuth with dynamic client registration (browser-based; refreshes automatically)
 
 ### Compatible clients
 - Claude (Anthropic)
+- Claude Code
 - ChatGPT (OpenAI)
+- Codex
 - Cursor
 - Raycast
 

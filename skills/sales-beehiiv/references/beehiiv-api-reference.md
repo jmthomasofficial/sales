@@ -1,15 +1,17 @@
-<!-- Source: https://developers.beehiiv.com/api-reference/ -->
+<!-- Source: https://developers.beehiiv.com/api-reference/ — re-verified 2026-06-13 -->
 # Beehiiv API Reference
 
 Base URL: `https://api.beehiiv.com/v2`
 
-Authentication: Bearer token via API key. Header: `Authorization: Bearer <token>`
+Authentication: Bearer token. Two supported methods:
+- **API key** (simplest): `Authorization: Bearer <api_key>`. Create at Settings > API under Workspace Settings; the key is shown only once.
+- **OAuth2** (recommended for integrations): authorization code flow with PKCE for public clients. Endpoints live under `/oauth`: `GET /oauth/authorize`, `POST /oauth/token`, `POST /oauth/revoke`, `POST /oauth/introspect`, `GET /oauth/token/info`. Use the returned `access_token` as `Authorization: Bearer <access_token>`. Scopes are `<resource>:read` / `<resource>:write`.
 
-API access is available on all plans. Send API (programmatic email sending) is Enterprise-only. Post creation endpoint is beta and Enterprise-only.
+API access is available on all plans. Send API (programmatic email sending) is in beta and available on request to Enterprise plans. The Create post endpoint is Enterprise-only.
 
-TypeScript SDK: https://github.com/beehiiv/typescript-sdk
-
-OpenAPI spec available at: https://developers.beehiiv.com (downloadable JSON/YAML)
+OpenAPI spec: https://developers.beehiiv.com/openapi.json and https://developers.beehiiv.com/openapi.yaml
+Full machine-readable docs index: https://developers.beehiiv.com/llms.txt
+MCP server (Claude Code, Cursor, etc.): `https://developers.beehiiv.com/_mcp/server`
 
 ---
 
@@ -188,9 +190,14 @@ Response: 201 Created with `{ "data": { "id": "post_<prefixed-id>" } }`
 
 ## Webhooks
 
-Available on Scale plan and above. Configure via Settings > Integrations > Webhooks or via API.
+Available on Scale plan and above. Configure via Settings > Integrations > Webhooks, or via the Webhooks API (full CRUD):
+- **POST** `/publications/{publicationId}/webhooks` — Create. Required body: `url` (string, URI), `event_types` (array). Optional: `description`. OAuth scope: `webhooks:write`.
+- **GET** `/publications/{publicationId}/webhooks` — List. **GET** `/publications/{publicationId}/webhooks/{id}` — Get.
+- **PUT** `/publications/{publicationId}/webhooks/{id}` — Update. **DELETE** `/publications/{publicationId}/webhooks/{id}` — Delete.
 
 ### Event types
+
+The exact `event_types` enum (verbatim from the Create webhook reference). Tier events use **dot** notation, and the "added" event is named **`subscription.tier.created`**.
 
 **Subscription events:**
 - `subscription.created` — New subscriber
@@ -200,10 +207,10 @@ Available on Scale plan and above. Configure via Settings > Integrations > Webho
 - `subscription.downgraded` — Premium → free
 - `subscription.paused` — Subscription paused
 - `subscription.resumed` — Subscription resumed
-- `subscription.tier_paused` — Specific tier paused
-- `subscription.tier_resumed` — Specific tier resumed
-- `subscription.tier_added` — Tier added to subscription
-- `subscription.tier_deleted` — Tier removed from subscription
+- `subscription.tier.paused` — Specific tier paused
+- `subscription.tier.resumed` — Specific tier resumed
+- `subscription.tier.created` — Tier added to subscription
+- `subscription.tier.deleted` — Tier removed from subscription
 
 **Post events:**
 - `post.sent` — Post published/sent
@@ -213,13 +220,21 @@ Available on Scale plan and above. Configure via Settings > Integrations > Webho
 **Survey events:**
 - `survey.response_submitted` — Survey response received
 
-**Newsletter list events (Beta):**
+**Newsletter list events:**
 - `newsletter_list_subscription.subscribed`
 - `newsletter_list_subscription.unsubscribed`
 - `newsletter_list_subscription.paused`
 - `newsletter_list_subscription.resumed`
 
+Note: beehiiv's published webhook docs do not document an HMAC/signature header or retry policy. Treat payloads as unsigned — validate against the API by re-fetching the subscription/post by ID rather than trusting the payload blindly.
+
 ---
+
+## Rate limits
+
+- **180 requests per minute**, enforced **per organization** (not per API key). Exceeding it returns **429 Too Many Requests**.
+- Every response includes rate-limit headers: `RateLimit-Limit` (max requests in the current window), `RateLimit-Remaining` (requests left), and `RateLimit-Reset` (Unix epoch seconds when the window resets).
+- beehiiv recommends client-side rate limiting plus exponential backoff on 429.
 
 ## Error responses
 
@@ -229,7 +244,7 @@ Available on Scale plan and above. Configure via Settings > Integrations > Webho
 | 401 | Unauthorized |
 | 403 | Forbidden |
 | 404 | Resource Not Found |
-| 429 | Rate Limit Exceeded |
+| 429 | Too Many Requests (rate limit exceeded — see Rate limits above) |
 | 500 | Internal Server Error |
 
 ---
@@ -239,3 +254,25 @@ Available on Scale plan and above. Configure via Settings > Integrations > Webho
 **Cursor-based (recommended)**: Use `cursor` parameter. Response includes `has_more` and `next_cursor`.
 
 **Offset-based (deprecated)**: Use `page` parameter. Limited to 100 pages maximum.
+
+---
+
+## Other endpoints (v2)
+
+The API surface is much broader than the resources detailed above. Current resources (all under `/publications/{publicationId}/...` unless noted), with `:read`/`:write` OAuth scopes:
+
+- **Subscriptions**: get by email, get by id, update by id (PUT), update by email, delete; add subscription tag.
+- **Bulk subscriptions**: bulk create; bulk update; bulk update status; list/get bulk update jobs.
+- **Tiers** (premium tiers): create, list, get, update.
+- **Segments**: create, list, get, update, recalculate, delete; list segment subscribers; list segment subscriber IDs.
+- **Automations**: list, get, list automation emails; **Automation journeys**: add subscription to automation (create), list, get.
+- **Custom fields**: create, list, get, update, delete.
+- **Posts**: create (Enterprise), update, list, get, delete, get aggregate stats, send test email; **Post templates**: list.
+- **Polls**: list, get, list poll responses.
+- **Newsletter lists** + **Newsletter list subscriptions**: list/get lists; create/list/get/update list subscriptions.
+- **Authors**: list, get. **Referral program**: get. **Engagements**: get publication engagements.
+- **Complimentary access**: list, get. **Condition sets**: list, get. **Advertisement opportunities**: list. **Post templates**: list.
+- **Data deletion** (GDPR): create deletion request, get, list.
+- **OAuth/workspace**: identify user, identify workspace, get publications by subscription email.
+
+For exact request/response shapes use the OpenAPI spec or the per-endpoint docs at `https://developers.beehiiv.com/api-reference/`.

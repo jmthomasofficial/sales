@@ -81,22 +81,29 @@
 |---|---|---|---|
 | Domain Search | GET | `/v1/domain-search` | Find all emails at a domain |
 | Email Finder | GET | `/v1/email-finder` | Find a specific person's email |
-| Email Verifier | GET | `/v1/verifier` | Validate an email address |
+| Email Verifier | GET | `/v1/email-verifier/{email}` | Validate an email address (email is a path segment) |
 | Email Enrichment | GET | `/v1/enrich` | Enrich an email with person/company data |
 | Author Finder | GET | `/v1/author-finder` | Find article author's email |
 | LinkedIn Finder | GET | `/v1/linkedin` | Find email from LinkedIn URL |
-| Phone Finder | GET | `/v1/phone-finder` | Find phone numbers |
+| Phone Finder | GET | `/v1/phone/{email}` | Find phone data for an email (email is a path segment) |
 | Email Count | GET | `/v1/email-count` | Count emails at a domain by department/seniority |
-| Email Format | GET | `/v1/email-format` | Get email patterns used at a domain |
-| Email Sources | GET | `/v1/email-sources` | Find where an email appears on the web |
+| Email Format | GET | `/v1/email-format` | Email patterns used at a domain (also surfaced as `organization.pattern` in domain-search) |
+| Email Sources | GET | `/v1/email-sources/{email}` | Find where an email appears on the web (email is a path segment) |
 | Domain Status | GET | `/v1/domain-status` | Check if domain is webmail/disposable |
 | Similar Domains | GET | `/v1/similar` | Find similar/competitor domains |
 | Technology | GET | `/v1/technology` | Detect tech stack of a domain |
+| Account | GET | `/v1/me` | Account info, plan, available credits |
+| Usage | GET | `/v1/usage` | API consumption stats |
+| Logs | GET | `/v1/logs` | Recent request logs |
+| API Keys | GET/POST/PUT/DELETE | `/v1/keys[/{id}]` | Manage API keys |
+| Leads | GET/POST/PUT/DELETE | `/v1/leads[/{id}]` | Manage saved leads |
+| Lead Lists | GET/POST/PUT/DELETE | `/v1/leads_lists[/{id}]` | Manage lead lists |
+| Lead Attributes | GET | `/v1/attributes[/{id}]` | Lead metadata |
 
 **Base URL**: `https://api.tomba.io/v1/`
 **Auth**: `X-Tomba-Key` + `X-Tomba-Secret` headers
-**Rate limits**: 429 returned when exceeded (specific thresholds vary by plan)
-**SDKs**: JavaScript, Python, PHP, Ruby, Go, Rust, C#, Dart, Elixir, Lua, Perl, R (13+ official libraries)
+**Rate limits**: per-endpoint (e.g. Domain Search/Email Finder 15/sec · 900/min; Enrichment 5/sec · 300/min; Email Verifier/Author Finder 2.5/sec · 150/min; LinkedIn 1.67/sec · 100/min). 429 on exceed; honor `X-RateLimit-Reset`. See `tomba-api-reference.md`.
+**SDKs**: JavaScript, Python, PHP, Ruby, Go, Rust, C#, Dart, Elixir, Lua, Perl, R (Java in progress) — official libraries
 **Full reference**: See `references/tomba-api-reference.md`
 
 ## Integrations
@@ -117,14 +124,17 @@
 | **Airtable** | Productivity | Organize contact data in Airtable |
 | **MCP** | AI | Model Context Protocol server (local + remote) for AI agent integration |
 
-## Pricing (as of March 2026 — verify current pricing)
+## Pricing (re-verified 2026-06-13 against tomba.io/pricing)
 
-| Plan | Price/mo | Searches | Verifications | Notes |
-|---|---|---|---|---|
-| Free | $0 | 25 | 50 | Basic access, no credit card required |
-| Starter | $39 | 1,000 | 2,000 | API access, bulk operations, browser extension |
-| Growth | $89 | 5,000 | 10,000 | Expanded quotas, team sharing |
-| Pro | $189 | 20,000 | 40,000 | Webhooks, full domain search results, downloads |
-| Enterprise | $389 | 50,000 | 100,000 | Maximum tier, custom plans available above this |
+Tomba now sells on a **credit-based slider model**, not fixed named tiers:
 
-All paid plans include API access, bulk operations, browser extensions, and team member invitations.
+- **Rate**: **$8.90 per 1,000 credits**. Slider ranges roughly 10,000 → 2,000,000 credits/month. Example shown on page: **10,000 credits = $89/mo**.
+- **1 credit = 1** email finder result / email verification / enrichment / author or LinkedIn finder result. **Phone lookup = 10 credits.** Company reveal: 1 credit reveals up to 50 companies.
+- **Email verification is included free** (bundled, not billed separately).
+- **Credits valid 12 months.** Annual billing = **3 months free** (~25% off).
+- **Free**: 25 credits/month (per docs.tomba.io/faqs), no card required. (Marketing CTA also offers a "10,000 free credits" onboarding promo.)
+- Searches that return no valid result are not charged; duplicate searches within the period are free.
+
+All plans include browser extensions, API access, spreadsheet add-ons, bulk processing, and official SDKs (per pricing page).
+
+*Legacy named tiers (Free $0 / Starter $39 / Growth $89 / Pro $189 / Enterprise $389 with search+verification quotas) — UNVERIFIED against the current pricing page, which now shows the credit slider above. Third-party sources also cite Startup $49 / Growth $199 ladders. Confirm live before quoting any fixed tier.*

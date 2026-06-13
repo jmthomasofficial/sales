@@ -52,26 +52,33 @@ Brandwatch offers 6 API products:
 ## Key Endpoints (Consumer Research API)
 
 ### User and client management
-- `GET /me` — current user info
-- `GET /clients` — list accessible clients/projects
+- `GET /me` — combined User + Client info in one call
+- `GET /user` — current user (id, username, name, role, permissions)
+- `GET /client` — current client (singular; the entity that is billed, includes rate-limit config)
 
 ### Projects and queries
+- `GET /projects/summary` — list your Projects (recommended first call; returns id + name)
+- `GET /projects` — list Projects with full detail
+- `GET /projects/{id}` — get a specific Project
 - `GET /projects/{projectId}/queries` — list queries in a project
 - `POST /projects/{projectId}/queries` — create a new query
-- `PUT /projects/{projectId}/queries/{queryId}` — update a query
+- `PUT /projects/{projectId}/queries/{queryId}` — update a query (PATCH also accepted)
 - `DELETE /projects/{projectId}/queries/{queryId}` — delete a query
 
 ### Data retrieval
-- `GET /projects/{projectId}/data/mentions` — retrieve mentions
-- `GET /projects/{projectId}/data/mentions/count` — mention volume
+- `GET /projects/{projectId}/data/mentions` — retrieve mentions (snippets)
+- `GET /projects/{projectId}/data/mentions/fulltext` — retrieve mentions with full text instead of snippets
+- `GET /projects/{projectId}/data/mentions/count` — total number of mentions in a time period
 - `GET /projects/{projectId}/data/volume` — volume over time
 - `GET /projects/{projectId}/data/topics` — trending topics
 - `GET /projects/{projectId}/data/sentiment` — sentiment breakdown
 
-### Filtering
-Mention retrieval supports filters:
-- `queryId` — filter by query
-- `startDate` / `endDate` — date range
+### Filtering and paging
+Mention retrieval requires `queryId` (or `queryGroupId`, repeatable) plus `startDate` / `endDate`
+in ISO format `YYYY-MM-DDThh:mm:ss.SSS+ZZZZ` (UTC offset). Optional filters/paging:
+- `pageSize` — 1–5000 mentions per page
+- `page` — page number, zero-indexed
+- `orderBy` / `orderDirection` — sort field and `asc`/`desc`
 - `language` — language codes
 - `sentiment` — positive, neutral, negative
 - `locationId` — geographic filter
@@ -111,10 +118,17 @@ mentions = project.get_mentions(
 
 ## Rate Limits
 
-Brandwatch implements rate limiting on API requests. Specific limits are documented at:
-https://developers.brandwatch.com/docs/rate-limiting
+**Default limit (Consumer Research API):** 30 API requests per rolling 10-minute window.
+- Applied **per-Client** (not per-User) — all users on the same billed Client share the budget.
+- Exceeding the limit returns **HTTP 429 Too Many Requests**.
+- Two response headers report your usage:
+  - `x-rate-limit` — the limit in `<limit>/<period>m` form, e.g. `30/10m`
+  - `x-rate-limit-used` — calls made in the current window, e.g. `5`
+- If your use case needs more, Brandwatch can grant alternative arrangements on request.
 
-*Check the rate limiting docs for current thresholds — these change over time.*
+Docs: https://developers.brandwatch.com/docs/rate-limiting
+
+*Re-verified 2026-06-13. Other API products (Measure, Publish, Engage, Data Upload) may differ — check their docs.*
 
 ## Developer Resources
 

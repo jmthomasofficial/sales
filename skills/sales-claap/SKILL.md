@@ -59,7 +59,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **Deal scoring**: Configure methodology (SPICED, MEDDIC, BANT) in AI Analyst settings. Scores update after each recorded call.
 
-**API integration**: API keys require Pro+ plan (free plan gets 401). Create keys in Settings → API & Webhooks (admin only). Use webhooks for real-time — `recording_added` fires when transcription + analysis completes.
+**API integration**: API keys require Pro+ plan (free plan gets 401, even though the pricing page lists "Basic API access"). Create keys in Settings → API & Webhooks (admin only). Use webhooks for real-time — `recording_added` fires when transcription + analysis completes; `recording_updated` fires when a recording's folder, labels, deal/company, or insight template changes. Payload is nested under `event` with a shared `eventId` for dedupe (verify via the `x-claap-webhook-secret` header; no HMAC). For MCP, point clients at `https://api.claap.io/mcp` (OAuth, or `Authorization: Bearer cla_xxxxx`).
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -90,7 +90,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 2: API webhook for transcript pipeline
 **User says**: "I need to pipe Claap transcripts into our data warehouse whenever a recording finishes"
-**Skill does**: Shows webhook setup for `recording_added` event, explains payload structure (recording metadata, outline, insights, transcript URL), notes URL expiration (24h), recommends fetching and storing transcript immediately on webhook receipt, points to OpenAPI spec for full schema.
+**Skill does**: Shows webhook setup for `recording_added` (and `recording_updated`) events, explains the nested payload (`event.recording` holds the full Recording entity; `eventId` is shared across retries for dedupe), notes URL expiration (24h), recommends fetching and storing transcript immediately on webhook receipt, points to OpenAPI spec for full schema.
 
 ### Example 3: Extension not saving recordings
 **User says**: "My Claap Chrome extension keeps crashing and recordings aren't showing up"

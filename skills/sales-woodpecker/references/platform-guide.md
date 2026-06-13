@@ -21,7 +21,7 @@
 - **AI-driven interactions**: Opens, replies, marks as important, removes from spam — mimics real engagement
 - **Ramp schedule**: Starts with a few emails/day, gradually ramps to a max of 50/day
 - **Free plan**: 4 warmup slots included at no cost
-- **Additional slots**: Available as an add-on at EUR 5 per account
+- **Additional slots**: Available as an add-on at $5/mo per email account
 - **Best practice**: Run warmup for 2+ weeks before launching campaigns from a new mailbox
 
 ## Email verification
@@ -43,7 +43,7 @@
 - **Reply directly** from the centralized inbox without switching accounts
 
 ## LinkedIn automation
-- **Add-on**: EUR 29/month per LinkedIn account
+- **Add-on**: $29/month per LinkedIn account (verified 2026-06-13)
 - **Automated actions**: Connection requests, messages, and profile visits
 - **Multichannel sequences**: LinkedIn steps woven into email campaign steps
 - **Condition-based**: e.g., if email not opened -> send LinkedIn connection request
@@ -52,11 +52,12 @@
 ## Lead Finder
 - **B2B database** with 1B+ leads
 - **Search filters**: Company, title, industry, location
-- **Data credits system**: 400 free credits included, additional credits from EUR 28 per 2,000 credits
+- **Data credits system**: 100 free credits included in the base plan; additional credits start at 500 credits for $10 (verified 2026-06-13 on woodpecker.co/pricing)
 - **Direct export**: Export leads directly into Woodpecker campaigns — no CSV intermediary needed
+- **Lead Finder API** (requires API add-on): lead search + enrichment workflow, plus enrichment of prospects already in the database — see `references/woodpecker-api-reference.md`
 
 ## Agency panel
-- **Add-on**: EUR 27/month per active client
+- **Add-on**: $27/month per active client (plus optional White Label at $5/mo per active client; verified 2026-06-13)
 - **Multi-client management** from a single dashboard
 - **Per-client isolation**: Separate campaigns, prospects, mailboxes per client — no data bleed
 - **Agency API**: HQ key + `x-company-id` header for programmatic client management
@@ -78,25 +79,41 @@
 ## API quick reference
 - **Base URL**: `https://api.woodpecker.co/rest`
 - **Auth**: `x-api-key` header
-- **Versions**: V1 (stable), V2 (under development)
-- **Key endpoints**: Campaigns, Prospects, Mailboxes, LinkedIn accounts, Inbox, Reports, Users, Manual tasks, Blacklist, Webhooks
+- **Versions**: v1 (legacy, still active) and v2 (current); both coexist — no v1 deprecation announced (API roadmap, verified 2026-06-13)
+- **Key endpoints**: Campaigns, Prospects, Mailboxes, LinkedIn accounts, Inbox, Reports, Lead Finder, Users, Manual tasks, Blacklist, Webhooks
+- **Reports API (v2)**: `POST /v2/reports/{report-name}` returns a hash, then `GET /v2/reports/{hash}` retrieves results
 - **Agency API**: HQ key + `x-company-id` header for multi-client access
 - **Rate limits**: 1 concurrent request, queue of 6 (15-second timeout), unlimited monthly calls, HTTP 429 on overflow
-- **Add-on required**: API & integrations add-on (EUR 20/mo) or active trial
+- **Add-on required**: the "API, webhooks, MCP Server, CLI & integrations" add-on ($20/mo) or active trial — this single add-on now also unlocks the MCP Server and CLI
+- **MCP Server**: official Model Context Protocol server (`Woodpeckerco/woodpecker-mcp-server` on GitHub, Docker image, `WOODPECKER_API_KEY` env var) — connect Claude Desktop / Continue.dev / Cursor for conversational campaign management; requires the API & Integration add-on
+- **CLI**: official command-line tool — npm `@woodpecker.co/cli`, command `woodpecker`, Node.js 22 LTS; inspect/manage campaigns, prospects, inbox, mailboxes, reports, webhooks, blacklists, agency resources, plus raw API requests; requires API access
 - **Full reference**: See `references/woodpecker-api-reference.md`
 - **Developer contact**: developers@woodpecker.co
 
-## Pricing (as of 2026, EUR — verify current pricing at woodpecker.co)
+## Pricing (verified 2026-06-13 at woodpecker.co/pricing — verify current pricing before quoting)
 
-| Tier | Contacted prospects/mo | Price |
-|------|------------------------|-------|
-| Free | 500 | EUR 0 |
-| Tier 1 | 500 | EUR 35/mo |
-| Tier 2 | 2,000 | EUR 67/mo |
-| Tier 3 | 4,000 | EUR 99/mo |
-| Enterprise | Unlimited | Custom |
+Woodpecker now prices with an interactive **calculator** keyed to "Contacted prospects," not fixed named tiers:
 
-**Add-ons**: LinkedIn (EUR 29/acct), Agency (EUR 27/client), API & integrations (EUR 20), warmup slots (EUR 5/acct), servers (EUR 59/server), Lead Finder (from EUR 28/2K credits). Annual billing saves 33%.
+- **Base rate**: **$4.8 per 100 contacted prospects / month** (USD). Annual billing saves up to 33% (a "Save 25%" toggle is also shown).
+- **Included in the base plan**: 16,000 emails/mo, 4,000 stored prospects, 4 warm-ups, 100 Lead Finder credits, unlimited catch-all email verification, unlimited team members, unlimited email accounts.
+- **Trial**: 14-day free trial, no credit card required.
+
+> Older fixed EUR tiers (Free, Tier 1 €35, Tier 2 €67, Tier 3 €99) are no longer published on the pricing page. Third-party sites quote per-plan USD figures (e.g. ~$29 / ~$84 / ~$188) but these are not on Woodpecker's own pricing page and should be treated as estimates.
+
+**Add-ons** (USD, per woodpecker.co/pricing 2026-06-13):
+
+| Add-on | Price |
+|--------|-------|
+| LinkedIn outreach automation | $29/mo per LinkedIn account |
+| Lead Finder credits | starts at 500 credits for $10 |
+| Additional warm-ups | $5/mo per email account |
+| Email addresses (Google/Microsoft) | $6/mo per email address |
+| Email addresses (Maildoso/Mailforge) | $4/mo per email address |
+| New domains / connect your domain | ~$1/mo per domain |
+| Dedicated servers (Infraforge) | $59/mo per server |
+| API, webhooks, MCP Server, CLI & integrations | $20/mo |
+| Agency panel | $27/mo per active client |
+| White Label | $5/mo per active client |
 
 ## Integrations
 - **HubSpot**: Native integration (requires API & integrations add-on)

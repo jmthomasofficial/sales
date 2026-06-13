@@ -79,7 +79,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 3. **Automations add-on is $29/mo** — unlike Kit or Mailchimp where automations are included, Buttondown charges separately. Welcome sequences require this add-on.
 
-4. **API is available on all plans including free** — unlike many competitors, even free-tier users can use the full REST API. Auth is `Authorization: Token {key}` with base URL `https://api.buttondown.com/v1/`.
+4. **API is available on all plans including free** — unlike many competitors, even free-tier users can use the full REST API. Auth is `Authorization: Token {key}` with base URL `https://api.buttondown.com/v1/`. Manage keys at buttondown.com/keys (API → Keys; granular multiple keys supported). Rate limits: 600 req/min globally; subscriber creation is capped at 100/day (returns 400 — bulk-import larger lists). The create-subscriber body uses `email_address` (not `email`).
 
 5. **Concierge migration is free** — Buttondown migrates your subscriber list from any platform at no cost, usually within one business day. Don't try to do complex migrations manually.
 

@@ -1,4 +1,7 @@
-<!-- Source: https://developer.calendly.com/api-docs, https://apidog.com/blog/use-calendly-apis/, https://zeeg.me/en/blog/post/calendly-api -->
+<!-- Source: https://developer.calendly.com/api-docs, https://developer.calendly.com/schedule-events-with-ai-agents, https://developer.calendly.com/frequently-asked-questions, https://calendly.com/blog/api-dev-portal, https://community.calendly.com/api-webhook-help-61/scheduling-api-now-available-4825, https://community.calendly.com/api-webhook-help-61/new-event-type-management-apis-4109 -->
+<!-- Re-verified 2026-06-13 against live official docs. -->
+<!-- MAJOR UPDATE: Calendly now has a Scheduling API (POST /invitees) that CREATES bookings, plus write endpoints for event types and availability schedules. The old "API is read-only / cannot create bookings" framing is OBSOLETE. -->
+
 
 # Calendly API Reference
 
@@ -50,6 +53,8 @@ Rate limit headers:
 
 On 429 Too Many Requests: honor `Retry-After` header (seconds to wait).
 
+> Re-verification note (2026-06-13): the official rate-limits page is JS-rendered and did not yield a clean quote, and third-party guides disagree (some cite 60/min, others ~100/min or per-token figures). Treat the exact per-plan numbers above as approximate and confirm against the live `/api-docs` rate-limits page before building hard throttling logic. The header names and 429/`Retry-After` behavior are corroborated.
+
 ## Endpoints
 
 ### Users
@@ -87,6 +92,83 @@ On 429 Too Many Requests: honor `Retry-After` header (seconds to wait).
 |---|---|---|
 | GET | `/scheduled_events/{event_uuid}/invitees` | List invitees for an event |
 | GET | `/scheduled_events/{event_uuid}/invitees/{invitee_uuid}` | Get specific invitee |
+
+### Scheduling API — Create a booking (NEW)
+
+Calendly's **Scheduling API** lets you book meetings programmatically — no redirects, iframes, or Calendly-hosted UI. This is the **Create Event Invitee** endpoint, introduced after the original API was read-only.
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/invitees` | Create a scheduled event by booking an invitee onto an event type at a chosen time |
+
+- **Plan gate:** the target Calendly account must be on a **paid plan** to use the Scheduling API.
+- **Auth:** works with a Personal Access Token (book within your own org) or an OAuth app (book on behalf of end-users — recommended for multi-tenant/public apps).
+- Calendly handles the standard post-booking actions automatically (calendar invites, confirmations, reminders, notifications).
+
+**Minimum request body:**
+```json
+{
+  "event_type": "https://api.calendly.com/event_types/ETC123",
+  "start_time": "2026-07-02T18:30:00Z",
+  "invitee": {
+    "name": "Alex Prospect",
+    "email": "prospect@example.com",
+    "timezone": "America/New_York"
+  },
+  "location": { "kind": "zoom" }
+}
+```
+
+```bash
+curl -X POST "https://api.calendly.com/invitees" \
+  -H "Authorization: Bearer $CALENDLY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event_type": "https://api.calendly.com/event_types/ETC123",
+    "start_time": "2026-07-02T18:30:00Z",
+    "invitee": {"name": "Alex Prospect", "email": "prospect@example.com", "timezone": "America/New_York"},
+    "location": {"kind": "zoom"}
+  }'
+```
+
+- `event_type` (required) — URI of the event type to book onto.
+- `start_time` (required) — ISO 8601 UTC timestamp for the slot.
+- `invitee.name`, `invitee.email`, `invitee.timezone` (required) — invitee details.
+- `location.kind` — required unless the event type itself omits a location.
+
+> Field shapes for some optional parameters (e.g. custom questions/answers, guests) are not fully captured here — confirm against the live Create Event Invitee doc.
+
+### Event Types — write endpoints (NEW)
+
+The original API was read-only for event types; Calendly added management endpoints. **Create/Update support one-on-one event types only**, limited to basic fields (owner, title, description, duration, duration options, locations, visibility, color, locale).
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/event_types` | Create a one-on-one event type |
+| PATCH | `/event_types/{uuid}` | Update a one-on-one event type |
+| POST | `/one_off_event_types` | Create a one-off (single-use) event type |
+| GET | `/location` | List available meeting locations |
+
+### Availability schedules — write endpoints (NEW)
+
+Availability is no longer read-only. In addition to the read endpoints under [Availability](#availability) below:
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/event_type_availability_schedules` | List availability schedules for an event type |
+| PATCH | `/event_type_availability_schedules` | Update an event type's availability schedule |
+
+### Enterprise-only data endpoints (NEW)
+
+These require the **Enterprise** plan:
+
+| Method | Path | Description |
+|---|---|---|
+| GET | (activity log) | List activity log entries |
+| DELETE | (invitee data) | Delete invitee data |
+| DELETE | (scheduled event data) | Delete scheduled event data |
+
+> Exact paths for the Enterprise activity-log and data-deletion endpoints are not captured verbatim — confirm against the live developer docs before relying on them.
 
 ### Availability
 
@@ -135,9 +217,11 @@ On 429 Too Many Requests: honor `Retry-After` header (seconds to wait).
 |---|---|
 | `invitee.created` | New booking made |
 | `invitee.canceled` | Booking canceled |
-| `routing_form_submission.created` | Routing form submitted |
+| `routing_form_submission.created` | Routing form submitted (fires whether or not the visitor goes on to book) |
 
 **Note:** Rescheduling fires `invitee.canceled` + `invitee.created` (two separate events).
+
+**Scope note:** `invitee.created` and `invitee.canceled` subscriptions accept either `user` or `organization` scope. `routing_form_submission.created` only accepts `organization` scope.
 
 ### Webhook Signature Verification
 
@@ -221,13 +305,16 @@ Error response shape:
 }
 ```
 
-## Key Limitations
+## Capabilities & limitations (updated 2026-06-13)
 
-- **Cannot create bookings via API** — API is read-only for scheduling. Use embeds or scheduling_url for booking creation.
-- **Cannot create/edit event types via API** — event type configuration is UI-only
-- **Cannot set availability via API** — availability schedules are read-only
-- **Webhooks require paid plan** — Free plan has no webhook access
-- **No Apple Calendar support** — Google Calendar, Outlook, Exchange only
+The API is **no longer read-only**. As of the 2025 Scheduling API / Event Type Management API releases:
+
+- **CAN create bookings via API** — use the Scheduling API (`POST /invitees`). Embeds/`scheduling_url` are still an option but no longer the only path. Requires a paid plan.
+- **CAN create/update event types via API** — `POST /event_types`, `PATCH /event_types/{uuid}`, `POST /one_off_event_types`. **One-on-one event types only**, basic fields only; group/collective/round-robin creation is still UI-only.
+- **CAN update availability via API** — `PATCH /event_type_availability_schedules`.
+- **GET + POST requests work on any plan including Free** — except the Enterprise-only endpoints (activity log, delete invitee data, delete scheduled event data).
+- **Webhooks require a paid plan** (Standard, Teams, or Enterprise) — Free plan has no webhook access.
+- **No Apple Calendar support** — Google Calendar, Outlook, Exchange only.
 
 ## Gaps
 

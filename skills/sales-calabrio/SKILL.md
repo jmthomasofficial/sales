@@ -9,7 +9,7 @@ tags: [sales, contact-center, wem, platform]
 
 # Calabrio ONE Platform Help
 
-> **Note**: Verint acquired Calabrio in February 2026. Calabrio ONE continues as Verint's midmarket offering. Da Vinci AI bots are being expanded to Calabrio customers. For Verint Open Platform (enterprise) questions, use `/sales-verint`.
+> **Note**: Thoma Bravo acquired Verint (~$2B) to combine it with Calabrio; the transaction closed Jan 31, 2026, and in February 2026 the combined organization adopted the single corporate name **Verint**. The **Calabrio** product name continues as Verint's midmarket WEM offering. Da Vinci AI bots are being expanded to Calabrio customers. For Verint Open Platform (enterprise) questions, use `/sales-verint`.
 
 ## Step 1 — Gather context
 

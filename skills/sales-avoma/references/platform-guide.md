@@ -41,14 +41,14 @@ Avoma is an all-in-one AI platform for revenue teams, covering the full meeting 
 
 ## Pricing and limits
 
-*Best-effort as of 2026-04 — verify on avoma.com/pricing.*
+*Re-verified 2026-06-13 against avoma.com/pricing.*
 
 ### Core plans (per recorder seat/month)
 
 | Plan | Annual | Monthly | Max seats | Key additions |
 |------|--------|---------|-----------|---------------|
 | Startup | $19 | $29 | 25 | AI Meeting Assistant, 1:1 scheduling, 10+ note templates, basic smart topics |
-| Organization | $24 | $39 | 100 | Custom topics/templates, group/round-robin scheduling, API + webhooks, automation rules |
+| Organization | $29 | $39 | 100 | Custom topics/templates, group/round-robin scheduling, API + webhooks, automation rules |
 | Enterprise | $39 | $39 | Unlimited (10 min) | SSO (SAML/OIDC), HIPAA compliance, DPA, custom data retention, concierge onboarding, QBRs |
 
 Free viewer seats available on all plans (view-only, no recording).
@@ -68,14 +68,14 @@ Bundle discounts: 10% with any 2 add-ons, 15% off all 3.
 | Scenario | Annual per seat |
 |----------|----------------|
 | Startup (base only) | $19/mo |
-| Organization + Conversation Intelligence | $24 + $29 = $53/mo |
+| Organization + Conversation Intelligence | $29 + $29 = $58/mo |
 | Enterprise + all add-ons (15% bundle) | $39 + ($29+$29+$19)×0.85 = $39 + $65.45 ≈ $104/mo |
 
 ### Key limits
 
-- Pre-recorded uploads: 5-20/user/month (tier-dependent)
+- Pre-recorded uploads: 5/user/mo (Startup), 10/user/mo (Organization), 20/user/mo (Enterprise)
 - Recording storage: Unlimited
-- API keys: max 5 per organization
+- API keys: max 10 per organization (scoped keys — see Authentication below)
 - API rate limit: 60 requests/minute
 - API access: Organization plan and above only
 - 14-day free trial includes Organization plan features
@@ -117,10 +117,21 @@ Based on the dev portal and help center:
 - **Webhooks** — event subscriptions for meeting lifecycle events
 
 ### Authentication
-- Format: `CLIENT_KEY:CLIENT_SECRET` in the HTTP Authorization header
+- Format: `CLIENT_KEY:CLIENT_SECRET` passed in the HTTP Authorization header as a bearer token
 - Keys created in Settings → Organization → Developer (admin-only)
-- Max 5 keys per organization
+- **Max 10 keys per organization** (raised from a lower legacy cap)
+- **Scoped API keys** — pick the minimum scope at creation (scope is permanent, cannot be changed later):
+  - **User – limited**: single user, non-private meetings only
+  - **User – full**: single user, all meetings including private
+  - **Organization – limited**: org-wide, non-private meetings only (good for reporting/analytics tools)
+- **Legacy (pre-scoped) keys** are read-only in the Developer UI and all migrate to "Organization – limited" access by **May 31, 2026** — re-issue scoped keys before then
 - Zapier uses separate Client Key and Client Secret fields
+
+### MCP server
+Avoma ships an official MCP server at `https://mcp.avoma.com/mcp` (surfaces meeting data — list meetings, fetch transcripts, pull notes, scorecards, usage analytics — as MCP tools):
+- **Claude Desktop**: API-key auth via the `CLIENT_KEY:CLIENT_SECRET` string as a bearer token (run via npx)
+- **Claude Web/Mobile and ChatGPT Web/Mobile**: admin-managed OAuth connection
+- Useful when you want an LLM to query meeting data directly instead of building a REST pipeline
 
 ### Webhook events
 - New note generated

@@ -33,6 +33,9 @@ Notable customers: Dell, Walmart, Santander, Porsche, Mint Mobile, PennyMac, Bri
 - **Outreach**: Customer engagement automation based on interaction insights
 - **LiveTranslate**: Real-time multilingual translation during interactions
 
+### Advanced AI (generative + agentic)
+CallMiner positions an **Advanced AI** layer across the Eureka platform, included with all pricing packages at no extra cost. It adds generative-AI and agentic-AI capabilities such as automatic category creation, contact (interaction) summarization, and natural-language discovery/search over interactions. Also surfaced: a **Solution Catalogue** of pre-built, customizable analytics. (Confirmed on callminer.com/products/eureka, 2026-06-13.)
+
 ## Pricing and limits
 
 CallMiner does not publish pricing. Enterprise-only with custom quotes.
@@ -93,7 +96,8 @@ Two collections:
 1. **Data APIs**: Export data out of CallMiner — scores, categories, interaction metadata, agent performance
 2. **Ingestion APIs**: Import data into CallMiner — audio files, text transcripts, metadata for analysis
 
-Authentication: API key
+Authentication: OAuth 2.0 (client-credentials grant). Exchange `client_id`/`client_secret` (emailed by CallMiner) at the Identity Provider Service token endpoint (`POST /connect/token`, `grant_type=client_credentials`, scope `https://callminer.net/auth/platform-ingestion`) for a bearer token. (Not a static API key.)
+Data API is versioned under `/api/v2/` — e.g. `GET /api/v2/audiosources` lists configured audio sources.
 Developer portal: developer.callminer.com
 Sandbox environment available for testing
 

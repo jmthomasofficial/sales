@@ -97,7 +97,7 @@ Circleback is an AI meeting notes platform that automatically captures notes, ac
 - Webhook API for custom endpoints
 
 ### Developer
-- **MCP Server**: `app.circleback.ai/api/mcp` — Streamable HTTP transport, OAuth authentication. Compatible with Claude, ChatGPT, Cursor, Raycast.
+- **MCP Server**: `https://circleback.ai/api/mcp` — Streamable HTTP transport, OAuth with dynamic client registration. Compatible with Claude, Claude Code, ChatGPT, Codex, Cursor, Raycast.
 - **CLI**: Agent-friendly command-line access
 - **Webhooks**: HMAC-SHA256 signed POST requests (see API reference)
 
@@ -119,7 +119,7 @@ Circleback is an AI meeting notes platform that automatically captures notes, ac
 | `notes` | string | Markdown-formatted meeting notes |
 | `actionItems` | array | Objects with `id`, `title`, `description`, `assignee`, `status` |
 | `transcript` | array | Segments with `speaker`, `text`, `timestamp` |
-| `insights` | object | User-created insights organized by name |
+| `insights` | object | User-created insights keyed by name; each value is an **array of objects** with `insight` (string or object of custom fields), `speaker` (string\|null), and `timestamp` (number seconds\|null) |
 
 ### Webhook signature verification
 
@@ -165,10 +165,10 @@ The signing secret is provided during webhook configuration and prefixed with `w
 
 ### Using the MCP server
 
-1. Configure your MCP client (Claude, Cursor, Raycast, ChatGPT) with:
+1. Configure your MCP client (Claude, Claude Code, Cursor, Raycast, ChatGPT, Codex) with:
    - Transport: Streamable HTTP
-   - URL: `https://app.circleback.ai/api/mcp`
-   - Auth: OAuth (browser-based authorization flow)
+   - URL: `https://circleback.ai/api/mcp`
+   - Auth: OAuth with dynamic client registration (browser-based authorization flow; refreshes automatically)
 2. Once connected, you can query meeting data, search across conversations, and access action items programmatically
 
 ## Deep dives

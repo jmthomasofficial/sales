@@ -8,14 +8,15 @@ Calendly is the market-leading scheduling link platform, letting users share a b
 
 | Capability | Description | Access |
 |---|---|---|
-| **Event types** | 1:1, group, collective, round-robin scheduling | API-readable (GET /event_types) |
+| **Event types** | 1:1, group, collective, round-robin scheduling | API read + create/update for **1:1 only** (GET/POST/PATCH `/event_types`, POST `/one_off_event_types`); group/collective/round-robin create still UI-only |
+| **Bookings** | Create a scheduled event programmatically | **API-creatable** via Scheduling API (POST `/invitees`, paid plan) — was UI/embed-only until the 2025 Scheduling API |
 | **Booking pages** | Customizable scheduling pages with branding | UI-only (create/edit) |
-| **Routing forms** | Lead qualification → route to correct rep/event type | UI-only (Teams+ plan) |
+| **Routing forms** | Lead qualification → route to correct rep/event type | UI-only (Teams+ plan); submissions readable via API |
 | **Workflows** | Automated email/SMS reminders, follow-ups, notifications | UI-only |
 | **Embeds** | Inline, popup widget, popup text — JavaScript snippet | UI-only (configuration) |
 | **Scheduled events** | View/cancel booked meetings | API-accessible (read + cancel) |
 | **Invitees** | Attendee data for scheduled events | API-accessible (read-only) |
-| **Availability** | Available time slots and busy times | API-accessible (read-only) |
+| **Availability** | Available time slots and busy times | API read + **update** schedules (GET/PATCH `/event_type_availability_schedules`) |
 | **Webhooks** | Real-time event notifications | API-accessible (paid plans) |
 | **Payments** | Stripe/PayPal collection on booking | UI-only |
 | **Analytics** | Event type performance, popular times | UI-only |
@@ -307,7 +308,7 @@ for slot in resp["collection"]:
     print(f"Available: {slot['start_time']} ({slot['status']})")
 ```
 
-**Gotcha:** You can read availability but cannot create bookings via the API. To let users book, redirect them to the `scheduling_url` or use Calendly embeds.
+**Gotcha:** Reading availability and booking are now two separate API capabilities. You can both read available slots (above) **and** create the booking via the Scheduling API (`POST /invitees`, paid plan) — see the API reference. Redirecting to the `scheduling_url` or using embeds is still a valid option, especially on the Free plan where the Scheduling API is not available.
 
 ## Integration patterns
 

@@ -40,31 +40,32 @@ Celigo is a mid-market iPaaS (Integration Platform-as-a-Service) that unifies da
 - Enterprise security and compliance requirements
 - Isolated environment for sensitive data
 
-### Celigo Ora
-- AI agent for intelligent automation
-- AI-assisted design for building integrations
-- Part of the "Agentic Automation" capability set
+### Celigo Ora, Agent Builder & MCP Server (Agentic Automation)
+Launched 31 Mar 2026. Available across all platform editions, free until June 2026.
+- **Celigo Ora**: conversational natural-language AI copilot with direct access to the whole platform — design integrations, troubleshoot errors, and manage operations in plain language. Powered by a network of specialized agents with full business context; built-in governance with human-in-the-loop approvals and full auditability. **Beta** at launch. Also provides AI-powered error analysis directly from the Errors page (plain-language explanations + recommended next steps).
+- **Agent Builder**: low-code environment for building AI-driven automations that reason through tasks and act across systems, with configurable guardrails. **Generally available.**
+- **MCP Server**: Celigo's Enterprise Model Context Protocol server — a standard for secure, real-time, auditable AI connectivity to enterprise systems, letting teams run the full spectrum of automation (rules-based logic → adaptive AI agents) on one platform. Supports MCP prompt templates (discover/use prompts, map required inputs/arguments in Celigo). **Generally available.**
 
 ## Pricing and limits
 
 Celigo uses **endpoint + flow pricing** — you pay based on the number of connected apps (endpoints) and data flows, NOT per transaction or per record. This means volume spikes don't cause overages (unlike Workato's task-based billing).
 
-| Edition | Endpoints | Flows | Key features | Est. annual cost |
-|---|---|---|---|---|
-| Free | 2 | 1 | 30-day trial (unlimited), then limited. No SSO, no API tokens | $0 |
-| Basic | ~5 | 1-3 | Standard pre-built connectors, email support | $12,800-$25,500 |
-| Premium | ~25 | 5-10 | SSO, advanced data mapping, enhanced support | $16,500-$50,000 |
-| Enterprise | Unlimited | Unlimited | Custom API integrations, 24/7 support, SLA, dedicated account manager | $50,000-$73,300+ |
-| Custom | Varies | Varies | Tailored mix of features | Custom quote |
+Celigo's official pricing page (celigo.com/platform/pricing, re-verified 2026-06-13) lists **three editions** — Standard, Professional, and Enterprise — plus a 30-day unlimited free trial. (Older third-party guides reference Free/Basic/Premium tier names; the current official naming is below.)
 
-*Pricing is best-effort from third-party sources (ERPPeers, Vendr). Contact Celigo for current pricing.*
+| Edition | Endpoints | Key features (per official pricing page) | Support |
+|---|---|---|---|
+| Standard | Tiered (contact sales) | Performance matched to app API limits; MFA + role-based access controls, optional SSO add-on | Standard SLAs at no extra cost |
+| Professional | Tiered (contact sales) | Adds **API Builder** + **Lookup Cache**; SSO included; role-based access with auditability; includes a **sandbox** dev environment | Enhanced support package with SLAs |
+| Enterprise | **Unlimited** | Maximum performance; governance, security, and auditability for compliance | Best support package, fastest SLAs |
+
+*Endpoint/flow counts per tier are not published on the official page (contact sales). Dollar amounts below are best-effort from third-party sources (ERPPeers, Vendr, G2) and may be stale — confirm with Celigo. Older third-party estimates: Standard ~$12,800-$25,500/yr, Professional ~$16,500-$50,000/yr, Enterprise $50,000+/yr; average ~$17,000/yr.*
 
 **Key pricing notes**:
 - Each connected app = 1 endpoint (not each flow)
 - Flows can run on schedules or in real-time
-- AI capabilities currently free across all editions (through June 2026)
+- AI capabilities (Celigo Ora, Agent Builder, MCP Server) available across all editions, free until June 2026
+- The 30-day free trial gives unlimited platform access; there is no standing "Free" paid tier on the current pricing page
 - Additional implementation and training costs may apply
-- Average annual cost: ~$17,000
 
 ## Integrations
 
@@ -124,7 +125,7 @@ The Celigo integrator.io API is RESTful, uses JSON, and requires Bearer token au
 | Best for | Mid-market, NetSuite-heavy | Business process automation | Hybrid cloud/on-prem | Enterprise API-led |
 | Learning curve | Weeks | Weeks | Months | Months-years |
 | Connector count | 1,000+ | 1,200+ | 1,000+ | 450+ |
-| AI capabilities | Error management, Ora | LLM flow generation | AgentStudio | Einstein AI Gateway |
+| AI capabilities | Ora copilot, Agent Builder, MCP Server, AI error management | LLM flow generation | AgentStudio | Einstein AI Gateway |
 | Surprise costs | Low (no per-transaction) | High (task overages) | Medium (connection creep) | High (vCore sizing) |
 | NetSuite depth | Deepest | Good | Good | Limited |
 | Target team size | Small IT (2-5 people) | Small-medium IT | Medium-large IT | Large IT (certified devs) |

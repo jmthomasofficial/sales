@@ -102,25 +102,30 @@ Key differentiators: real-time health scoring (G2 score 9.2/10 for Customer Moni
 
 ChurnZero uses a hybrid pricing model: platform fee + per-user seats + managed account overages. No public pricing — all contracts are negotiated.
 
-**Editions:**
+**Editions (current official line-up — Essentials, Growth, Enterprise):**
 
-| Feature | Professional | Enterprise |
-|---|---|---|
-| Health Scores | ✓ | ✓ |
-| Plays & Automation | ✓ | ✓ (+ conditional logic) |
-| Journeys | ✓ | ✓ |
-| In-App Communications | ✓ | ✓ |
-| Surveys | ✓ | ✓ |
-| Renewal Hub | ✗ | ✓ |
-| Custom Dashboards | ✗ | ✓ |
-| REST API | ✗ | ✓ |
-| Account Insights | ✗ | ✓ |
-| SSO/SAML | Add-on ($2K-$5K/yr) | ✓ |
-| Light User Seats | ✗ | ✓ |
+As of 2026 ChurnZero markets three editions — **Essentials**, **Growth**, and **Enterprise** (the older two-tier "Professional/Enterprise" naming has been retired). Growth is positioned for smaller teams/startups as "easier to buy while still being full-featured"; Enterprise targets large teams managing complex, high-volume bases (typically 2,000+ accounts). ChurnZero does not publish a public feature-by-edition matrix, so the gating below combines the official editions positioning with corroborated buyer data (Vendr). Confirm specifics with a quote before relying on edge cases.
+
+| Feature | Essentials | Growth | Enterprise |
+|---|---|---|---|
+| Health Scores (ChurnScores) | ✓ | ✓ | ✓ |
+| Plays & Automation | ✓ | ✓ | ✓ (+ conditional logic) |
+| Journeys / journey orchestration | basic | ✓ | ✓ |
+| In-App Communications | ✓ | ✓ | ✓ |
+| Surveys (NPS/CSAT/CES) | ✓ | ✓ | ✓ |
+| Custom reporting / dashboards | limited | ✓ | ✓ (advanced) |
+| REST API (OData) | ✗ | ✓ | ✓ |
+| Renewal & Forecast Hub | ✗ | ✓/✗ (confirm) | ✓ |
+| Advanced integrations | limited | ✓ | ✓ |
+| SSO/SAML | varies | ✓ | ✓ |
+
+> **Drift note (2026-06-13):** the REST API and custom reporting are no longer Enterprise-exclusive — Vendr's current ChurnZero data states "Higher tiers unlock advanced automation, custom reporting, and API access," with API access included at **Growth and Enterprise**. The Renewal & Forecast Hub's exact Growth-vs-Enterprise gating is not officially published; verify before quoting.
 
 **Indicative pricing (based on Vendr contract analysis, 2025-2026):**
 
-| Team size | Professional (median) | Enterprise (median) |
+> These figures predate the Essentials/Growth/Enterprise renaming; the "lower tier" column maps to today's Essentials/Growth band, the right column to Enterprise. Vendr's 2026 median across all buyers is ~$44,625/yr, with small teams (100–500 accounts) $15K–$50K, mid-market (500–2K accounts) $40K–$100K, and 2,000+ accounts $100K+.
+
+| Team size | Lower tier — Essentials/Growth (median) | Enterprise (median) |
 |---|---|---|
 | 3 users | ~$10,700/yr | ~$18,100/yr |
 | 8 users | ~$12,800/yr | — |
@@ -204,7 +209,7 @@ ChurnZero uses a hybrid pricing model: platform fee + per-user seats + managed a
 - **GoTo Webinar** — webinar registrants, attendees (daily sync).
 - **Synthesia** — generated videos in emails and in-app messages.
 
-## Data model (API — Enterprise only)
+## Data model (API — Growth & Enterprise)
 
 ChurnZero's REST API is OData v4 compliant. Key objects:
 
