@@ -138,6 +138,6 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Solution**: Contact Temi support for refunds on double charges. For reliability, use the web interface or API exclusively — avoid the mobile app for purchasing credits.
 
 ### Job stuck in processing or webhook never fires
-**Symptom**: Submitted a job via API but status stays "queued" or the callback URL never receives a POST
+**Symptom**: Submitted a job via API but status stays "in_progress" or the callback URL never receives a POST
 **Cause**: Insufficient balance (returns 403 but may not surface clearly), unsupported media format, or callback URL not publicly accessible
 **Solution**: Check `GET /account` for balance. Verify the media file format is supported (WAV, MP3, MP4, WebM, OGG, AVI, MOV, WMV, FLV). Ensure `callback_url` is HTTPS and publicly reachable. Poll `GET /jobs/{id}` as a fallback if webhooks aren't firing.

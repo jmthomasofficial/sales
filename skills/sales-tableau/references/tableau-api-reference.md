@@ -2,12 +2,15 @@
 <!-- Source: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_concepts_auth.htm -->
 <!-- Source: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm -->
 <!-- Source: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_concepts_versions.htm -->
+<!-- Source: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_whats_new.htm -->
+<!-- Re-verified 2026-06-13: current REST API version is 3.29 (Cloud June 2026 / Server 2026.2). -->
+<!-- See references/learnings.md for the dated verification entry. -->
 
 # Tableau REST API Reference
 
 ## Overview
 
-The Tableau Server REST API enables programmatic management of Tableau Server and Tableau Cloud resources via HTTP. Current version: **REST API 3.28** (Tableau Cloud/Server 2026.1).
+The Tableau Server REST API enables programmatic management of Tableau Server and Tableau Cloud resources via HTTP. Current version: **REST API 3.29** (Tableau Cloud June 2026 / Tableau Server 2026.2). REST API 3.28 corresponds to Tableau Cloud February 2026 / Server 2026.1.
 
 ## Base URL patterns
 
@@ -15,7 +18,7 @@ The Tableau Server REST API enables programmatic management of Tableau Server an
 ```
 https://{server}/api/{version}/sites/{site-luid}/{resource}
 ```
-Example: `https://10ay.online.tableau.com/api/3.28/sites/{site-id}/workbooks`
+Example: `https://10ay.online.tableau.com/api/3.29/sites/{site-id}/workbooks`
 
 **Per-resource endpoints (version-independent):**
 ```
@@ -31,7 +34,7 @@ Four methods supported:
 ### 1. Personal Access Tokens (PATs) — recommended
 
 ```json
-POST /api/3.28/auth/signin
+POST /api/3.29/auth/signin
 
 {
   "credentials": {
@@ -50,12 +53,12 @@ PAT expiration: 15 days of inactivity on Cloud (configurable), 1 year default on
 JWT-based authentication for embedding and API access. Configure via Tableau Cloud/Server settings.
 
 ### 3. Unified Access Tokens (UATs)
-JWT-based tokens for Tableau Cloud only, configured through Tableau Cloud Manager REST API.
+JWT-based tokens for Tableau Cloud only, configured through Tableau Cloud Manager REST API. Introduced in Tableau 2025.3; support granular access scopes and concurrent user sessions. Also usable as an Embedding API v3 authentication method.
 
 ### 4. Username/Password
 
 ```json
-POST /api/3.28/auth/signin
+POST /api/3.29/auth/signin
 
 {
   "credentials": {
@@ -205,6 +208,19 @@ Token valid for 240 minutes by default. Site-specific — cannot be used across 
 ### Server Methods
 - Server Info, Current Session, Active Directory Domains
 
+### Recycle Bin Methods (added API 3.29)
+- Get/List recycled content
+- Restore content from recycle bin
+- Permanently delete some or all recycled content
+
+### Bridge Methods (added API 3.29)
+- Bridge client management: list clients, get client details, delete client, move client between pools
+- Bridge pool operations: list, create, update, delete pools
+- Bridge domain mapping and management
+
+### Tableau MCP Configuration Methods (added API 3.29)
+- Per-site configuration of Tableau MCP server settings via the REST API (site-level admin control)
+
 ### Publishing Methods
 - Initiate/Append File Upload
 - Publish Workbook/Data Source/Flow
@@ -237,8 +253,11 @@ Token valid for 240 minutes by default. Site-specific — cannot be used across 
 
 | Tableau Release | REST API Version |
 |---|---|
-| Cloud/Server 2026.1 | 3.28 |
-| Cloud Feb 2026 / Server 2026.2 | 3.28 |
+| Cloud June 2026 / Server 2026.2 | 3.29 |
+| Cloud Feb 2026 / Server 2026.1 | 3.28 |
+| 2025.3 | 3.27 |
+| 2025.2 (Cloud only) | 3.26 |
+| 2025.1 | 3.25 |
 | 2024.2 | 3.23 |
 | 2023.1 | 3.19 |
 | 2020.1 | 3.7 |
@@ -284,7 +303,7 @@ Official Postman collection for all REST API methods:
 - REST API does NOT support single sign-on (SSO) — use PATs or Connected Apps
 - Tokens are site-specific and expire after 240 minutes by default
 - Tableau Cloud with MFA requires PAT or UAT (username/password won't work)
-- No published rate limits, but expect throttling on very high request volumes
+- Tableau Cloud documents concurrency limits on REST API calls: exceeding them returns HTTP 429 (Too Many Requests) and the request should be retried later. Specific per-endpoint concurrency thresholds are not published as fixed numbers — design clients to back off on 429 rather than fire large parallel batches.
 - File uploads >64MB require chunked upload (Initiate + Append + Publish)
 - Some methods are Cloud-only or Server-only — check availability per endpoint
 - Data Management license required for some metadata and flow scheduling endpoints

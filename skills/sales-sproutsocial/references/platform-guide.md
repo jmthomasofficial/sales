@@ -14,23 +14,35 @@
 | **Listening Topic** | A social listening query (Boolean or keyword-based) that monitors conversations — requires Listening add-on |
 | **AI Assist** | AI-powered features for generating post copy, reply suggestions, tone adjustment, and alt text |
 
+## Pricing (per seat/month, annual billing — verified 2026-06-13)
+
+| Plan | Price | Notes |
+|---|---|---|
+| **Essentials** | $79/seat/mo ($99 month-to-month) | Entry tier added Dec 2025. Up to 5 social profiles, publishing-focused. |
+| **Standard** | $199/seat/mo | 5 social profiles, Smart Inbox, basic reporting. |
+| **Professional** | $299/seat/mo | Unlimited profiles, competitive reports, paid insights, AI Assist. |
+| **Advanced** | $399/seat/mo | Everything above + chatbots, asset library, API access. |
+| **Enterprise** | Custom | Contact sales. |
+
+30-day free trial (no credit card) on Essentials, Standard, Professional, and Advanced. All plans start with one included seat; added seats cost the same per-seat rate.
+
 ## Module breakdown by plan
 
-| Module | Standard | Professional | Advanced | Enterprise |
-|---|---|---|---|---|
-| **Publishing** | 5 profiles | Unlimited profiles | Unlimited | Unlimited |
-| **Smart Inbox** | Yes | Yes | Yes | Yes |
-| **Analytics** | Standard reports | Custom reports, competitor reports | Premium Analytics available | Premium Analytics |
-| **Social Listening** | Not included | Add-on | Add-on | Add-on (included in some contracts) |
-| **Influencer Marketing** | Not included | Not included | Add-on | Add-on |
-| **Employee Advocacy** | Not included | Not included | Add-on | Add-on |
-| **AI Assist** | Basic | Enhanced | Full | Full |
-| **Approval Workflows** | No | No | Yes | Yes |
-| **Chatbot Builder** | No | No | Yes | Yes |
-| **API Access** | No | No | Yes | Yes |
-| **Salesforce Integration** | No | Contact (Sprout) | Full (Service Cloud) | Full |
-| **HubSpot Integration** | No | No | Yes (Advanced only) | Yes |
-| **Zendesk Integration** | No | No | Yes | Yes |
+| Module | Essentials | Standard | Professional | Advanced | Enterprise |
+|---|---|---|---|---|---|
+| **Publishing** | 5 profiles | 5 profiles | Unlimited profiles | Unlimited | Unlimited |
+| **Smart Inbox** | Yes | Yes | Yes | Yes | Yes |
+| **Analytics** | Basic reports | Standard reports | Custom reports, competitor reports | Premium Analytics available | Premium Analytics |
+| **Social Listening** | Not included | Not included | Add-on | Add-on | Add-on (included in some contracts) |
+| **Influencer Marketing** | Not included | Not included | Not included | Add-on | Add-on |
+| **Employee Advocacy** | Not included | Not included | Not included | Add-on | Add-on |
+| **AI Assist** | Basic | Basic | Enhanced | Full | Full |
+| **Approval Workflows** | No | No | No | Yes | Yes |
+| **Chatbot Builder** | No | No | No | Yes | Yes |
+| **API Access** | No | No | No | Yes | Yes |
+| **Salesforce Integration** | No | No | Contact (Sprout) | Full (Service Cloud) | Full |
+| **HubSpot Integration** | No | No | No | Yes (Advanced only) | Yes |
+| **Zendesk Integration** | No | No | No | Yes | Yes |
 
 ## Publishing
 
@@ -98,16 +110,24 @@
 
 ## API
 
-- **Plan requirement**: Advanced or Enterprise plan only.
-- **Authentication**: Bearer token (API key generated in Settings → Global Features → API).
-- **Key endpoints**:
-  - `GET /v1/{customerId}/metadata/customer` — customer/profile metadata
-  - `POST /v1/{customerId}/analytics/posts` — post-level analytics
-  - `GET /v1/{customerId}/messages` — retrieve messages with filters
-  - `POST /v1/{customerId}/messages` — create/publish posts
-- **Rate limits**: Not publicly documented — Sprout recommends contacting support for guidance.
+- **Plan requirement**: Advanced plan only (with API Permissions granted by an Account Owner). Not available on Essentials/Standard/Professional.
+- **Authentication**: `Authorization: Bearer <token>`. Supports **both OAuth 2.0** (recommended — machine-to-machine client_credentials via `https://identity.sproutsocial.com/oauth2/{app_id}/v1/token`, or user-based login) **and account-scoped API tokens** (generated in Settings → Global Features → API). Both token types work in the same Bearer header.
+- **Base URL**: `https://api.sproutsocial.com`
+- **Key endpoints** (verified against official docs 2026-06-13):
+  - `GET /v1/metadata/client` — your customer IDs
+  - `GET /v1/{customerId}/metadata/customer` — connected profiles
+  - `POST /v1/{customerId}/analytics/posts` / `.../analytics/profiles` — analytics
+  - `POST /v1/{customerId}/messages` — query messages with a filter body (POST, not GET)
+  - `POST /v1/{customerId}/publishing/posts` — create draft publishing posts
+  - `POST /v1/{customerId}/media/` — upload media (<50MB; multipart via `/media/submission` for larger)
+  - `POST /v1/{customerId}/cases/filter` — retrieve cases
+  - `POST /v1/{customerId}/listening/topics/{topicId}/messages` and `.../metrics` — Listening (add-on)
+- **Rate limits**: **60 requests/minute, 250,000 requests/month** (verified 2026-06-13).
+- **Pagination**: index-based (`page`/`limit`) for analytics & listening messages; cursor-based (`page_cursor`) for messages & cases.
 - **Webhooks**: Not available — use polling for message/analytics updates.
 - **No implementation support**: Sprout does not assist with API implementation. Their support team can troubleshoot API behavior only.
+
+See `sproutsocial-api-reference.md` for the full endpoint, field, and pagination detail.
 
 ## Integrations
 

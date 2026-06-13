@@ -57,24 +57,26 @@ Typeform is a conversational form and survey builder known for its one-question-
 
 ## Pricing and limits
 
-*Best-effort from research — verify current pricing at typeform.com/pricing*
+*Verified 2026-06-13 against typeform.com/pricing — re-verify before relying on exact dollar figures, which change.*
 
 | Plan | Price (monthly) | Responses/mo | Key features |
 |---|---|---|---|
 | Free | $0 | 10 | Basic forms, Typeform branding, limited question types |
-| Basic | $28/mo | 100 | Remove branding (on paid plans), custom thank-you screens, integrations |
-| Plus | $56/mo | 1,000 | Custom branding, custom subdomains, priority support |
-| Business | $91/mo | 10,000 | AI analytics, advanced integrations, team collaboration |
-| Talent | $119/mo | - | HR-focused (video, automation for employee experience) |
-| Growth Pro | $266/mo | - | Marketing teams, advanced automation workflows |
-| Enterprise | Custom | Custom (50K+) | SSO, advanced security, dedicated support, custom limits |
+| Basic | $29/mo (~$25 annual) | 100 | Remove branding (on paid plans), custom thank-you screens, integrations |
+| Plus | $59/mo (~$50 annual) | 1,000 | Custom branding, custom subdomains, priority support |
+| Business | $99/mo (~$83 annual) | 10,000 | AI analytics, advanced integrations, team collaboration |
+| Talent | $169/mo (~$119 annual) | 3,000 | HR-focused (video, automation for employee experience) |
+| Growth Flow | $349/mo (~$291 annual) | 10,000 | Marketing teams; AI enrichment (1,500 responses/mo), Smart Insights, Contacts & Automations included |
+| Enterprise | Custom | Custom (unlimited) | SSO, advanced security, dedicated support, custom limits |
+
+*Verified 2026-06-13 against typeform.com/pricing. Monthly figures are billed-monthly; annual-equivalent shown in parens. Talent/Growth Flow exact figures vary between the page's monthly/annual toggle states — confirm the current toggle before quoting.*
 
 - Annual billing saves ~30%
 - **Response limits are shared across ALL forms** on the account — not per form
 - When limit is reached, forms go Private automatically; they reopen at next billing cycle
 - Auto-upgrade feature available: automatically bumps your plan when limits are reached
 - Partial responses do NOT count toward limits (only completed submissions)
-- Enterprise plans for 50K+ responses require contacting sales
+- Enterprise plans (unlimited responses/seats) require contacting sales
 
 ## Integrations
 
@@ -192,7 +194,7 @@ Key native connectors:
 - **Use logic jumps to disqualify early**: if a respondent doesn't match your criteria, end the form early before they consume a response
 - **Embed strategically**: don't put forms on high-traffic pages unless you're prepared for the response volume
 - **Monitor usage**: check Settings → Billing → Usage regularly
-- **Consider alternatives for high-volume collection**: for 10K+ responses/mo, compare Typeform Business ($91/mo) vs SurveyMonkey or Google Forms (unlimited free responses with less UX polish)
+- **Consider alternatives for high-volume collection**: for 10K+ responses/mo, compare Typeform Business ($99/mo) vs SurveyMonkey or Google Forms (unlimited free responses with less UX polish)
 
 ### Stripe payment integration
 - Collect one-time or recurring payments directly in forms

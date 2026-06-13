@@ -23,11 +23,12 @@ Sonix is an AI-powered transcription, translation, and subtitling platform. It p
 - Frame-perfect timing synchronized with audio
 - API: `POST /media/{id}/video_burn_ins`
 
-### AI Analysis (Premium add-on, $5/mo)
+### AI Analysis / AI workspace
 - Summaries — auto-generated from transcript content
 - Chapter markers — AI-detected topic boundaries
 - Sentiment analysis — positive/negative/neutral per segment
-- Batch folder-level summarization via API
+- Batch folder-level summarization via API (`POST /folders/{id}/batch_summarizations`)
+- Metered as "AI workspace hours" included on every subscription tier (Core 5/mo, Advanced 25/mo, Pro 100/mo)
 
 ### Sonix Editor
 - In-browser editor where you edit text and audio stays in sync
@@ -47,27 +48,34 @@ Sonix is an AI-powered transcription, translation, and subtitling platform. It p
 
 ## Pricing and limits
 
-| | Standard | Premium | Enterprise |
-|---|---|---|---|
-| Price | $10/hr (pay-as-you-go) | $22/seat/mo ($16.50 annual) + $5/hr | Custom |
-| Users | Single user | 1+ seats | 5+ seats |
-| Storage | 10 GB compressed | 100 GB original quality | 1 TB+ |
-| API access | No | Yes | Yes |
-| Custom dictionary | No | Yes | Yes |
-| AI Analysis | No | $5/mo add-on | Included |
-| SSO/SAML | No | No | Yes |
-| Audit logs | No | No | Yes |
-| Support | Email | Priority email | Dedicated account manager |
-| Free trial | 30 min free, no credit card | — | — |
+Pricing was restructured in 2026 from the old Standard/Premium model into included-hours subscription tiers. Current plans (from sonix.ai/pricing):
 
-**Cost math**: Premium breaks even vs Standard at ~4.4 hrs/mo ($22/mo base + $5/hr × 4.4 = $44 vs $44 on Standard at $10/hr). For 10+ hrs/mo, Premium saves significantly ($72 vs $100).
+| | Pay As You Go | Core | Advanced (Most Popular) | Pro | Enterprise |
+|---|---|---|---|---|---|
+| Price | $10/hr, no subscription | $25/mo ($275/yr) | $50/mo ($550/yr) | $80/mo ($880/yr) | Custom |
+| Included transcription | pay per hr | 5 hrs/mo (60/yr) | 20 hrs/mo (240/yr) | 40 hrs/mo (480/yr) | Custom |
+| Included AI workspace | — | 5 hrs/mo (60/yr) | 25 hrs/mo (300/yr) | 100 hrs/mo (1,200/yr) | Custom |
+| Overage rate | n/a | $10/hr | $10/hr | $10/hr | Custom |
+| Storage | 5 GB | 25 GB | 50 GB | 100 GB | 1 TB+ |
+| Seats | single user | 1 (+$25/mo per seat) | 1 (+$25/mo per seat) | 1 (+$25/mo per seat) | unlimited |
+| API access | No | Yes | Yes | Yes | Yes |
+| Custom dictionary | No | Yes | Yes | Yes | Yes |
+| Dashboard Webhooks | No | No | No | No (per-request `callback_url` works on all API plans) | Yes |
+| SSO/SAML | No | No | No | No | Yes |
+| Audit logs | No | No | No | No | Full |
+| Support | self-serve | Email (48h) | Email + chat (12h) | Priority email + chat (4h) | Dedicated |
+| Free trial | 30 min free, no credit card | — | — | — | — |
+
+**Effective hourly rate on included hours**: Core ~$5/hr, Advanced ~$2.50/hr, Pro ~$2.00/hr. Overage on any subscription is billed at $10/hr (same as Pay As You Go).
+
+**Cost math**: At a given monthly volume, pick the cheapest tier whose included hours cover it; overage is $10/hr so it never beats just buying the next tier up. Example: 20 hrs/mo fits Advanced ($50, all 20 hrs included) — cheaper than Pay As You Go ($200) and far cheaper than Core ($25 + 15 overage hrs × $10 = $175).
 
 **Plan-gated features to watch:**
-- API access: Premium+ only (no workaround on Standard)
-- Custom dictionary: Premium+ only
-- AI Analysis (summaries/chapters/sentiment): $5/mo add-on even on Premium
-- SSO/SAML and audit logs: Enterprise only
-- Webhooks: Enterprise only (per API docs)
+- API access: any paid subscription (Core/Advanced/Pro/Enterprise). NOT available on Pay-As-You-Go. Error 403 message: "upgrade to Core or higher."
+- Custom dictionary: included on all subscription tiers (Core and up).
+- AI workspace (summaries/chapters/sentiment): metered hours included on each subscription tier; consumes the AI-workspace allowance.
+- Per-request completion callback (`callback_url` on POST /media): works on ALL API plans — you do NOT need Enterprise to be notified on transcript completion.
+- Dashboard Webhooks (workspace event subscriptions), SSO/SAML, full audit logs: Enterprise only.
 
 ## Integrations
 
@@ -143,12 +151,15 @@ Key objects in the Sonix API:
 5. Download the subtitled video
 
 ### API pipeline workflow
-1. Obtain API key from `https://my.sonix.ai/api` (Premium+ required; trial users must email support)
-2. Submit media: `POST /media` with file upload (100 MB max) or URL
-3. Poll `GET /media/{id}` for processing status
-4. Retrieve transcript: `GET /media/{id}/transcript?format=json`
+1. Obtain API key from `https://my.sonix.ai/api` (any paid subscription works — Core and up; Pay-As-You-Go and trials cannot use the API, trial users must email support)
+2. Submit media: `POST /media` with file upload (100 MB max) or `file_url`. Pass `callback_url` so Sonix POSTs you on completion instead of polling
+3. If not using `callback_url`, poll `GET /media/{id}` for processing status (`preparing` → `transcribing` → `completed`)
+4. Retrieve transcript: `GET /media/{id}/transcript.json` (or `.srt`/`.vtt`/`?format=avid_ds`)
 5. Optionally request translation: `POST /media/{id}/translations`
 6. Optionally request summarization: `POST /media/{id}/summarizations`
+
+### MCP (LLM client) access
+Sonix runs an MCP server at `https://api.sonix.ai/mcp` (OAuth 2.1, separate auth from REST keys) exposing read-only tools `list_media`, `read_transcript`, `export_transcript`, `get_account_info` — let Claude/Cursor/Codex read your media library and transcripts without building a pipeline.
 
 ## Deep dives
 

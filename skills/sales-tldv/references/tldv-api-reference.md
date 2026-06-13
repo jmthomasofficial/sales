@@ -77,11 +77,27 @@
 
 ## Webhooks
 
+Webhook access requires the Pro or Business plan (same gate as the API). Configure in the dashboard: **Settings → Webhooks → Configure New Webhook** → choose the event, provide an HTTPS endpoint URL (HTTP is rejected), optionally add custom request headers (e.g. `Authorization: Bearer ...` or `x-api-key: ...` sent on every delivery), then **Save and Activate Webhook**.
+
 **Available Triggers**:
-1. `MeetingReady` — when meeting finishes processing
-2. `TranscriptReady` — when transcript is generated
+1. `MeetingReady` — when a meeting finishes processing and is ready to use
+2. `TranscriptReady` — when a transcript has been generated and is available
 
 **Scope Levels**: User, Team, Organization
+
+**Payload shape** (POST to your endpoint):
+```json
+{
+  "id": "webhook job id",
+  "event": "MeetingReady",
+  "executedAt": "ISO-8601 timestamp",
+  "data": { }
+}
+```
+- `MeetingReady` `data` includes meeting id, title, organizer details, invitees, and meeting URL.
+- `TranscriptReady` `data` includes transcript id, meeting id, and speaker/timestamp transcript segments.
+
+No HMAC/signature signing is documented — authenticate inbound deliveries using a custom header you configure on the webhook (above). Retry/failure behavior is not documented.
 
 ## Error Responses
 

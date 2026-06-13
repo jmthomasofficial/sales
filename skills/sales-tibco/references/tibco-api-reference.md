@@ -1,5 +1,12 @@
 <!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/home.html -->
 <!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/getstarted/basics/api-basics.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/getstarted/basics/authentication.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/users/user-orgs.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/apps/push-new-app.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/apps/stop-app.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/apps/check-app-status.html -->
+<!-- Source: https://integration.cloud.tibco.com/docs/Subsystems/tci-api/monitor/view-app-inst-metrics.html -->
+<!-- Re-verified against live official docs: 2026-06-13 -->
 
 # TIBCO Cloud Integration API Reference
 
@@ -38,7 +45,7 @@ Each region maintains a dedicated Swagger page. Replace `api` with `api/tci/docs
 - Requests to the TIBCO Cloud Integration API **time out after 120 seconds**.
 
 ### Subscription Locator
-All HTTP calls to the API, **except the `GET /v1/userinfo` call**, require a Subscription Locator to identify the organization. The Subscription Locator is a header value identifying your TCI org.
+All HTTP calls to the API, **except the `GET /v1/userinfo` call**, require a Subscription Locator to identify the organization. The Subscription Locator is a **path parameter** in the resource URL — `{subscriptionLocator}` in paths like `/v1/subscriptions/{subscriptionLocator}/apps` — not a header. Obtain it from `GET /v1/userinfo` (the `subscriptionLocator` field for each org). **If you pass `0` or omit it, the API defaults to the Subscription Locator of the organization associated with your OAuth Token.** (Verified 2026-06-13.)
 
 ### Naming convention
 TIBCO Cloud Integration uses the **lower camel case** naming convention for JSON data across the TIBCO Cloud Integration API and endpoints (e.g., `lastName`).
@@ -50,7 +57,9 @@ Datetime field values are returned in **Epoch time** (seconds since 1970-01-01 U
 Any role requirements imposed in the TIBCO Cloud Integration User Interface are also imposed by the TIBCO Cloud Integration API — i.e., a user without Admin role cannot call admin-only endpoints even with a valid token.
 
 ### Authentication (OAuth 2.0 + Bearer Token)
-TCI authenticates API callers with OAuth 2.0 Bearer tokens. Details on the OAuth flow (authorization endpoint, token endpoint, scopes) are documented in the region-specific Swagger pages — the flow is the standard OAuth 2.0 client-credentials / authorization-code pattern. Pass the token in the `Authorization: Bearer <token>` header on every call.
+TCI authenticates API callers with OAuth 2.0 Bearer tokens. Pass the token in the `Authorization: Bearer <token>` header on every call. Generate the OAuth token from **user settings** in the TCI UI (configure an OAuth client + Client Secret, generate the access token, enable it for the Integration domain). The token is bound to the organization you were in when you generated it (plus its parent/child orgs where you have membership).
+
+**Token lifetimes (verified 2026-06-13):** OAuth **access tokens are valid for a maximum of 8 hours**; **refresh tokens are valid for 7 days**. Refresh the access token periodically with the refresh token before it expires, and re-issue/rotate the refresh token within 7 days. (Source: TCI API Authentication page.)
 
 ### HTTP response codes
 - `2xx` — success (200 OK, 201 Created, 204 No Content).
@@ -58,20 +67,30 @@ TCI authenticates API callers with OAuth 2.0 Bearer tokens. Details on the OAuth
 - `5xx` — server errors (500 Internal Server Error, 503 Service Unavailable).
 - A detailed HTTP Response Codes section is available in the TCI API docs at `/Subsystems/tci-api/http-response.html`.
 
-## Resources (high-level, verify exact paths on regional Swagger)
+## Endpoints (verified against current public docs 2026-06-13)
 
-The TCI API exposes the platform's core entities as REST resources. Typical resource groups (verify on your regional Swagger page — paths and fields may evolve):
+Paths are identical across regions — only the host (base URL) differs. Every path except `GET /v1/userinfo` carries the org's `{subscriptionLocator}` as a path segment (pass `0` to default to your token's org).
 
-- **`/userinfo`** — `GET` current authenticated user info. The only endpoint that does not require the Subscription Locator.
-- **Organizations** — manage orgs and child orgs (Premium plan feature).
-- **Subscriptions** — inspect subscription tier, app instance capacity, and consumption.
-- **Apps** — list, deploy, start, stop, delete iPaaS apps (Flogo, Scribe, BusinessWorks).
-- **Connections** — manage connector credentials and endpoints.
-- **Users** — list, invite, remove org users; assign roles.
-- **Agents / Runtime Environments** — inspect hybrid agent status, register new agents.
-- **Audit / Events** — query action logs (AuditSafe if enabled).
+### Discovery / user
+- **`GET /v1/userinfo`** — list all organizations the calling user can access, each with its `subscriptionLocator`. The ONLY endpoint that does not require a Subscription Locator. Use it first to discover the locator for subsequent calls.
 
-Because the endpoint paths, request bodies, and response schemas differ by region (the Swagger spec is region-specific), **always fetch the authoritative spec from the Swagger page that matches your subscription region** before coding against the API. Hardcoding paths from another region or from generic docs will fail silently (wrong-region calls return no data).
+### Managing apps
+- **`POST /v1/subscriptions/{subscriptionLocator}/apps`** — push a **new** app (and, with the same path, push an **updated** existing app). `multipart/form-data` body. Query params: `appName`, `instanceCount` (default 0), `retainAppProps`, optional `tunnelKey` (hybrid agent access key id), optional `forceOverwrite=true`. Form fields: `artifact` (EAR for BusinessWorks, ZIP for Node.js, JSON for Flogo), `manifest.json` (required for Node.js/Flogo, optional if in the EAR), optional `overrides` (variable value overrides). **Asynchronous** — poll the status endpoint afterward.
+- **`POST /v1/subscriptions/{subscriptionLocator}/apps/{appId}/stop`** — stop an app by scaling its running instances to zero. Asynchronous — poll status. (Scaling up/starting is driven by `instanceCount` on the push/scaling operations.)
+- **`GET /v1/subscriptions/{subscriptionLocator}/apps/{appId}/status`** — check deploy/scale status of an app. Poll until status is complete.
+- **`PUT /v1/subscriptions/{subscriptionLocator}/apps/{appId}/pin`** — restore a pinned Flogo app; **`DELETE .../apps/{appId}/pin`** — remove a pin from a Flogo app.
+
+### App endpoints
+- **`GET /v1/subscriptions/{subscriptionLocator}/apps/{appId}/endpoints`** — list all public and private endpoints for an app.
+- **`PUT /v1/subscriptions/{subscriptionLocator}/apps/{appId}/endpoints/{endpointId}`** — update an app endpoint's service name and description.
+
+### Monitoring
+- **`GET /v1/subscriptions/{subscriptionLocator}/apps/{appId}/instances/{instanceId}/monitoring/metrics/resource`** — resource metrics for one app instance (execution count, CPU, memory, last-execution time). Optional `since` query param (hours; defaults to 24).
+
+### Organization
+- **Enable/disable API access for an org** — there is a dedicated org-API-access method (see `/Subsystems/tci-api/organization/org-api-access.html`).
+
+Role enforcement: Admins and (standard) Users can manage/scale apps in their org; read-only users cannot scale apps. Other resource groups (organizations/child orgs, users/roles, connections, agents) are exposed in the UI-equivalent API surface; consult your region's Swagger page for their exact paths. Because paths are the same across regions but the host differs, the common failure is calling the wrong-region host — wrong-region calls return no data even with a valid token.
 
 ## Related tooling
 
@@ -81,6 +100,7 @@ Because the endpoint paths, request bodies, and response schemas differ by regio
 
 ## Gaps in this reference
 
-- **Endpoint details not aggregated in public docs**: the central documentation site defers to per-region Swagger pages for endpoint specifications. This reference captures the platform-level API model but NOT a full endpoint catalog. Always consult the Swagger page for your subscription region (listed above) for definitive endpoint paths, request/response schemas, and examples.
-- **OAuth flow specifics**: the public docs reference OAuth 2.0 and Bearer Token but do not document the full token endpoint / scope catalog on the public-facing page — Swagger page and authentication setup in the TCI console provide the concrete values.
-- **Rate limits**: not publicly specified beyond the 120-second request timeout.
+- **Partial endpoint catalog**: the public docs DO document concrete endpoint paths for the common app-management/monitoring operations (captured above as of 2026-06-13). They do NOT publish a single exhaustive catalog of every resource (connections, users/roles, child-org admin, agent registration); for those, consult the Swagger page for your subscription region for definitive paths, request/response schemas, and examples.
+- **OAuth flow specifics**: token lifetimes are now confirmed (access ≤8h, refresh 7 days) but the public docs do not publish the raw token endpoint URL / scope catalog — the OAuth client + token are generated in the TCI UI (user settings), with deeper OAuth setup at `account.cloud.tibco.com`.
+- **Rate limits**: not publicly specified beyond the 120-second request timeout. (Hybrid plan bundles API Management included up to 100k QPM, but that is a gateway throughput allowance, not a TCI control-plane API rate limit.)
+- **Webhooks**: TCI's control-plane API has no documented webhook/event-push mechanism; eventing is done in-app via Flogo triggers (Kafka/Pulsar/etc.), not via platform webhooks. No HMAC webhook signing applies at the platform-API layer.

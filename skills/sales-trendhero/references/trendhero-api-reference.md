@@ -2,6 +2,8 @@
 
 REST API for generating and retrieving influencer analytics reports programmatically.
 
+> Verified 2026-06-13 against the official public help articles "How does the TrendHero API work?" (help.trendhero.io/en/article/how-does-the-trendhero-api-work-uzlm1/) and "API: How to Use It — Step-by-Step Guide" (help.trendhero.io/en/article/api-how-to-use-it-step-by-step-guide-1vhrn96/). Base URL, Bearer auth, the two endpoints, all status values, the response keys, and the webhook callback shape are confirmed current.
+
 ## Authentication
 
 - **Method**: Bearer token
@@ -72,7 +74,7 @@ GET /reports/{username}
 | `ready` | Report complete — all data available |
 | `impossibleButReady` | Report ready but with limited data |
 | `impossible` | Report failed — account is private or data unavailable |
-| `preview` | Incomplete data — report not formally requested via POST |
+| `preview` | Incomplete data — basic/preview report only (official docs: data under ~1000 rows, e.g. not yet purchased/fully requested) |
 
 ## Processing Times
 
@@ -87,18 +89,20 @@ GET /reports/{username}
 
 Configure a webhook URL in the Access Tokens page to receive notifications when reports finish processing.
 
-**Callback payload:**
+**Callback payload** (field names and shapes per the official API help article):
 
 ```json
 {
   "report_type": "overall_report",
   "notification_type": "report_ready",
-  "account_pk": 12345678,
-  "version": "2026-04-12T10:30:00Z"
+  "account_pk": 209749858,
+  "version": "1601367830"
 }
 ```
 
-Match `account_pk` from the callback to the `pk` value returned when you created the report.
+- `version` is a **Unix timestamp string** (seconds since epoch), not an ISO-8601 datetime.
+- Match `account_pk` from the callback to the `pk` value returned when you created the report.
+- Per the official docs: if a report's status is `collecting` when you POST it, the system sends this callback once the report reaches `ready` — provided you have configured a webhook URL in the API → Access Tokens page.
 
 ## Common Errors
 

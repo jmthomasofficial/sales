@@ -78,7 +78,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **API is Enterprise-only.** You cannot access the REST API on Lite, Pro, or Team plans. If you need API integration on a budget, use Sonix Premium or Temi.
+- **API requires a paid subscription, and the exact gating tier is unverified.** Older notes said "Enterprise-only," but the official developer docs and pricing page do not state which tier unlocks the API. Confirm API availability for your plan in-app before committing. If you need a clearly API-included budget tool, Sonix Premium or Temi are safe bets.
 - **Accuracy drops sharply with non-English languages.** Users report significantly worse results for Portuguese, Bulgarian, and other non-English languages compared to English. Test with your actual audio before committing.
 - **Auto-renewal billing surprises.** The most common complaint on Trustpilot — subscriptions auto-renew with no warning email, and cancellation is difficult through the app. Cancel well before renewal date and confirm via email.
 - **Speaker diarization is weak.** Multiple speakers in the same audio often get misattributed, especially with overlapping speech. This is worse than competitors like Fireflies or Otter for multi-speaker calls.
@@ -105,7 +105,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 1. Calculates Transkriptor Pro: $19.99/mo for 2,400 min (40 hrs) — covers it with room to spare
 2. Calculates Sonix Standard: 20 hrs × $10/hr = $200/mo; Sonix Premium: $22 + 20 × $5 = $122/mo
 3. Notes Transkriptor is significantly cheaper for this volume
-4. Flags: Transkriptor API is Enterprise-only if they need automation; Sonix Premium includes API
+4. Flags: Transkriptor API requires a paid plan and the exact gating tier is unverified — confirm API access for their plan before relying on automation; Sonix Premium clearly includes API
 5. Recommends Transkriptor Pro if they only need web UI and Zapier, Sonix if they need API access
 **Result**: Clear cost comparison with API access as the decision tiebreaker.
 
@@ -121,11 +121,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 3: Building a Transkriptor API pipeline
 **User says**: "I want to auto-transcribe recordings via the Transkriptor API when they hit our S3 bucket."
 **Skill does**:
-1. Confirms API requires Enterprise plan — asks user to verify their plan
+1. Confirms API requires a paid subscription — asks user to verify their plan includes API access (exact gating tier is not stated in official docs)
 2. Reads the API reference for endpoint details
-3. Sketches pipeline: S3 event → Lambda → `POST /transcription/local_file/get_upload_url` → upload binary → `POST /transcription/local_file/initiate_transcription` → webhook on completion → `GET /files/{order_id}/content` → normalize → warehouse
-4. Notes: Bearer token auth, 1K req/min rate limit, webhook support for event-driven architecture
-5. If Enterprise pricing is prohibitive, suggests Sonix Premium API as alternative
+3. Sketches pipeline: S3 event → Lambda → `POST /transcription/local_file/get_upload_url` (with `file_name`) → `PUT` binary to the returned upload URL → `POST /transcription/local_file/initiate_transcription` (with `public_url`, ISO `language`, `service`) → webhook on completion (`POST /integrations/webhooks`) → `GET /files/{order_id}/content` → normalize → warehouse
+4. Notes: Bearer token auth, 1K req/min rate limit, webhooks fire on transcription completion (no documented HMAC signature)
+5. If the plan/pricing is prohibitive, suggests Sonix Premium API as alternative
 **Result**: Working pipeline architecture with Transkriptor-specific constraints and fallback option.
 
 ## Troubleshooting

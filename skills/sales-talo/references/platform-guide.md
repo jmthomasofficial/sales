@@ -12,6 +12,8 @@ Talo (by Palabra.AI LTD) is a real-time AI meeting translation tool that joins Z
 | Voice cloning | Clone a voice from audio samples for translated output | API-accessible (Palabra API) |
 | Custom glossaries | Upload domain-specific term pairs to improve translation accuracy | API-accessible (Palabra API) |
 | Session management | Create/manage streaming translation sessions | API-accessible (Palabra API) |
+| Managed events | Create/manage multilingual events with listener join-requests, stats, CSV export | API-accessible (`/saas/v2/event*`) |
+| Channels | Create/manage broadcast channels | API-accessible (`/saas/channel*`) |
 | File translation | Upload audio/video files for translation | API-accessible (Palabra API blob endpoint) |
 | Streaming translation | Real-time speech-to-speech via WebSocket/WebRTC | API-accessible (Palabra API) |
 | Billing/credits | Check credit balance | API-accessible (Palabra API) |
@@ -34,22 +36,25 @@ Talo (by Palabra.AI LTD) is a real-time AI meeting translation tool that joins Z
 - Team plan is "coming soon" as of 2026-04
 - Annual billing saves 20% on Pro and Team
 
-### Palabra API (separate pricing)
+### Palabra API / platform (separate pricing)
 
-| Plan | Monthly | Credits/mo | Key use |
-|---|---|---|---|
-| Pro | $150 | 150 | Individual creators, small teams |
-| Scale | $900 | 900 | Growing businesses |
-| Business | $3,500 | 3,500 | Large enterprises |
-| Enterprise | Custom | Custom | On-prem, private cloud |
+Palabra moved to a unified credit-subscription model. There is **no standalone "API" plan** — you buy a monthly plan (which grants a credit allowance) and spend credits across products (voice calls, events, streaming, and API). Plan tiers are now **Starter / Pro / Team / Business** (the old "Scale" tier is gone). Prices below are for the **Meetings & Presentations** product (verified 2026-06-13 at palabra.ai/pricing); the In-Person Events and Streaming products are sold as separate, higher-priced plans on the same page.
 
-**Credit consumption rates:**
-- Voice calls: 30 credits/hr
-- Events: 150 credits/hr
-- Broadcasting: 80 credits/hr
-- API: 30 credits/hr
+| Plan | Monthly | Annual (per mo) | Credits/mo | Key use |
+|---|---|---|---|---|
+| Starter | $60 | $45 | 150 | Individual creators, small teams |
+| Pro (recommended) | $200 | $113 | 900 | Multi-seat workspace, SSO, audit logs |
+| Team | $1,000 | $375 | 3,500 | Dedicated account manager, setup help |
+| Business | Custom | Custom | Custom | SLA, priority support, regional deployment |
 
-No documented rate limits. No webhook support — streaming only.
+**Credit consumption rates (per hour, vary by tier — Starter/Pro/Team):**
+- Voice calls (meetings): 30 / 25 / 20 credits/hr
+- Offline (in-person) events: 150 / 130 / 100 credits/hr
+- Broadcasting: 80 / 70 / 60 credits/hr
+- API speech-to-speech: 30 / 25 / 20 credits/hr
+- API translated captions: 10 / 7 / 5 credits/hr
+
+Credits roll over monthly. Overage is billed per hour at tier-specific rates. No documented REST rate limits. No webhook support — streaming/event APIs only.
 
 ## Integrations
 
@@ -176,8 +181,8 @@ print(f"Success: {result.ok}")
 ```bash
 # Step 1: Create glossary
 curl -X POST https://api.palabra.ai/saas/glossary \
-  -H "X-Client-Id: $PALABRA_CLIENT_ID" \
-  -H "X-Client-Secret: $PALABRA_CLIENT_SECRET" \
+  -H "ClientID: $PALABRA_CLIENT_ID" \
+  -H "ClientSecret: $PALABRA_CLIENT_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "SaaS Sales Terms",
@@ -191,8 +196,8 @@ curl -X POST https://api.palabra.ai/saas/glossary \
 # ARR,Ingresos Recurrentes Anuales
 # MRR,Ingresos Mensuales Recurrentes
 curl -X POST "https://api.palabra.ai/saas/glossary/{glossary_id}/upload" \
-  -H "X-Client-Id: $PALABRA_CLIENT_ID" \
-  -H "X-Client-Secret: $PALABRA_CLIENT_SECRET" \
+  -H "ClientID: $PALABRA_CLIENT_ID" \
+  -H "ClientSecret: $PALABRA_CLIENT_SECRET" \
   -F "file=@saas_terms.csv"
 ```
 

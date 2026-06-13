@@ -78,14 +78,15 @@ Key objects:
 
 - **Job** — the core object. Represents a transcription request.
   - `id` (string) — unique identifier
-  - `status` (string) — `queued`, `transcribing`, `transcribed`, `failed`
+  - `status` (string) — `in_progress`, `transcribed`, `failed`
   - `created_on` (ISO-8601 UTC) — submission timestamp
   - `callback_url` (string) — webhook URL for completion notification
   - `web_url` (string) — link to Temi editor
-  - `duration_seconds` (integer) — audio duration
-  - `name` (string) — file name
+  - `duration_seconds` (integer) — audio duration; `null` when not available
+  - `name` (string) — file name; `null` when not available
   - `metadata` (string, 256 char limit) — user-provided metadata
-  - `failure` / `failure_detail` (string) — error info on failed jobs
+  - `failure` (string) — failure reason on failed jobs: `unspecified`, `download_failure`, `insufficient_balance`, `invalid_media`
+  - `failure_detail` (string) — human-readable failure reason
   - `last_modified_on` (ISO-8601 UTC)
 
 - **Transcript** — retrieved via `GET /jobs/{id}/transcript`

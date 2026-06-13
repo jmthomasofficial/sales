@@ -1,6 +1,6 @@
 ---
 name: sales-solidroad
-description: "Solidroad platform help — AI-powered QA and training for CX teams. Use when reps ramping too slowly and need AI practice simulations, QA only covers 2% of conversations and you want 100% automated scoring, training and QA are disconnected and insights don't turn into coaching, setting up Solidroad scorecards or custom quality rubrics, connecting Solidroad to Salesforce Service Cloud or Zendesk or Intercom, or evaluating Solidroad vs Observe.AI vs Balto vs Cresta for contact center QA. Do NOT use for general coaching strategy without a specific platform (use /sales-coaching)."
+description: "Solidroad platform help — AI-powered QA and training for CX teams. Use when reps ramping too slowly and need AI practice simulations, QA only covers 2% of conversations and you want 100% automated scoring, training and QA are disconnected and insights don't turn into coaching, setting up Solidroad scorecards or custom quality rubrics, connecting Solidroad to Zendesk or Intercom or Gladly or Gorgias or ServiceNow or Help Scout, or evaluating Solidroad vs Observe.AI vs Balto vs Cresta for contact center QA. Do NOT use for general coaching strategy without a specific platform (use /sales-coaching)."
 argument-hint: "[describe what you need help with in Solidroad]"
 license: MIT
 version: 1.0.0
@@ -29,10 +29,10 @@ If `references/learnings.md` exists, read it first for accumulated platform know
    - D) Sales team (not support)
 
 3. **Current tools?**
-   - A) Salesforce Service Cloud
-   - B) Zendesk
-   - C) Intercom
-   - D) Genesys / Five9 / NICE CXone / other CCaaS
+   - A) Zendesk / Intercom
+   - B) Gladly / Gorgias / Help Scout
+   - C) ServiceNow
+   - D) Genesys / Five9 / NICE CXone / other CCaaS (no native connector — custom integration)
    - E) None yet / spreadsheets
 
 **Skip-ahead rule**: if the user's prompt already contains enough context, skip to Step 2.
@@ -71,8 +71,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **AI responds before you finish talking in simulations.** Multiple G2 reviewers report the AI doesn't wait for complete responses before replying during voice practice. Workaround: use shorter, more structured responses and pause clearly between sentences.
 - **AI sometimes mimics agents instead of customers.** The simulation AI occasionally takes the wrong role (acting as the agent instead of the customer). Report to Solidroad support — they've been responsive to bug fixes.
-- **No public API.** SaaSworthy lists API support as "NA." All integrations go through Solidroad's native connectors (Salesforce, Zendesk, Intercom) or contact their team for custom integration.
-- **Pricing not fully transparent.** $10-50/user/mo range confirmed, but specific tier features aren't publicly documented. Request a detailed feature matrix during evaluation.
+- **No public API.** No public REST API, webhooks, or developer docs appear on solidroad.com (re-verified 2026-06-13). All integrations go through Solidroad's native connectors (Zendesk, Intercom, Gladly, Gorgias, ServiceNow, Help Scout) or a custom integration via their team.
+- **Native connector set changed.** The current native connectors are **Zendesk, Intercom, Gladly, Gorgias, ServiceNow, Help Scout** (plus broader integrations with Gong, Guru, Front). **Salesforce Service Cloud is no longer listed** on the official site — treat a Salesforce connector as unconfirmed and verify with Solidroad before relying on it.
+- **Custom pricing only — no published tiers.** Solidroad does not publish per-user pricing or named tiers; pricing is quote-based via sales (re-verified 2026-06-13). Older "$10-50/user/mo" figures came from third-party aggregators, not Solidroad, and are no longer reflected anywhere official — don't quote them.
 - **SOC 2 + ISO 27001 certified.** Enterprise security is solid — this is a genuine differentiator vs smaller QA tools.
 
 ## Related skills
@@ -125,4 +126,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Integration not syncing conversations
 **Cause**: Connector configuration or permissions
-**Solution**: Verify API permissions in your CRM/CCaaS. Solidroad integrates natively with Salesforce Service Cloud, Zendesk, and Intercom. For other platforms (Genesys, Five9, Avaya, Cisco), check if the telephony connector is properly configured. Contact Solidroad support for custom integration help.
+**Solution**: Verify API permissions in your helpdesk/CCaaS. Solidroad has native connectors for Zendesk, Intercom, Gladly, Gorgias, ServiceNow, and Help Scout (re-verified 2026-06-13). Salesforce Service Cloud is not currently listed as a native connector — confirm availability with Solidroad before relying on it. For other platforms, contact Solidroad support for custom integration help.

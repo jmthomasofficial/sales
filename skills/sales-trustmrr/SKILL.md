@@ -1,6 +1,6 @@
 ---
 name: sales-trustmrr
-description: "TrustMRR platform help — Marc Lou's verified-revenue startup database and acquisition marketplace with live Stripe/LemonSqueezy/Polar/Paddle/DodoPayment/RevenueCat/Superwall/Creem API revenue verification (hourly-updated), APA-only lump-sum escrow via Escrow.com (no earnouts or installments), free directory listing + marketplace tiers Starter $29 / Growth $199 / Scale $499, 3% marketplace fee plus Escrow.com fees split 50/50 buyer/seller (combined 5.60% ≤$5K down to 3.70% $10M+), $199/yr buyer alerts, stealth mode, public REST API with tmrr_* Bearer 20 req/min. Use when listing a bootstrapped or indie SaaS for sale with verified revenue, picking between Starter/Growth/Scale boost tiers, auditing a TrustMRR listing before an offer, connecting a payment provider for verification, querying the TrustMRR API, comparing TrustMRR against Acquire.com or Microns, or setting up a verified-revenue badge. Do NOT use for cross-marketplace valuation strategy (use /sales-side-project-valuation)."
+description: "TrustMRR platform help — Marc Lou's verified-revenue startup database and acquisition marketplace with live Stripe/LemonSqueezy/Polar/Paddle/DodoPayment/RevenueCat/Superwall/Creem/Whop API revenue verification (hourly-updated), APA-only lump-sum escrow via Escrow.com (no earnouts or installments), free directory listing + marketplace tiers Starter $29 / Growth $199 / Scale $499, 3% marketplace fee plus Escrow.com fees split 50/50 buyer/seller (combined 5.60% ≤$5K down to 3.70% $10M+), $199/yr buyer alerts, stealth mode, public REST API with tmrr_* Bearer 20 req/min. Use when listing a bootstrapped or indie SaaS for sale with verified revenue, picking between Starter/Growth/Scale boost tiers, auditing a TrustMRR listing before an offer, connecting a payment provider for verification, querying the TrustMRR API, comparing TrustMRR against Acquire.com or Microns, or setting up a verified-revenue badge. Do NOT use for cross-marketplace valuation strategy (use /sales-side-project-valuation)."
 argument-hint: "[describe what you need help with on TrustMRR]"
 license: MIT
 version: 1.0.0
@@ -33,7 +33,7 @@ Ask the user:
    - E) $1M+
 
 3. **What's your payment provider?**
-   - Stripe / LemonSqueezy / Polar / Paddle / DodoPayment / RevenueCat / Superwall / Creem / Other
+   - Stripe / LemonSqueezy / Polar / Paddle / DodoPayment / RevenueCat / Superwall / Creem / Whop / Other
 
 **If the user's prompt already provides enough context, skip directly to the relevant step.** Lead with your best-effort answer and ask only the most critical 1-2 clarifying questions.
 
@@ -62,7 +62,7 @@ Answer the user's question using only the relevant section — don't dump the wh
 
 You no longer need the platform guide — focus on the user's specific situation.
 
-- **Pre-listing**: Connect your payment provider (Stripe/LemonSqueezy/Polar/Paddle/DodoPayment/RevenueCat/Superwall/Creem) first. Verified revenue is the platform's only currency — unverified listings don't exist here. Listing the startup in the directory is free. Only pay for marketplace boost tier ($29/$199/$499) if you're actually ready to sell.
+- **Pre-listing**: Connect your payment provider (Stripe/LemonSqueezy/Polar/Paddle/DodoPayment/RevenueCat/Superwall/Creem/Whop) first. Verified revenue is the platform's only currency — unverified listings don't exist here. Listing the startup in the directory is free. Only pay for marketplace boost tier ($29/$199/$499) if you're actually ready to sell.
 - **Listing**: Set asking price based on verified last-30-day revenue × 12 (annualized) × a reasonable multiple (1.5-4x for side projects). TrustMRR shows the multiple publicly, so pricing irrationally high hurts listing performance. Write a concrete seller message — AI filters low-quality offers.
 - **Buyer side**: The revenue is pre-verified — that's 80% of typical due diligence already done. Focus DD on customer concentration, churn trend, tech stack transferability, and platform risk. APA-only deals mean no earnouts or installments — price accordingly.
 - **During escrow**: Include verifiable asset details (domain URLs, repo links, social handles) in the APA. Escrow.com rejects vague asset descriptions. KYC (Stripe Identity) is optional but speeds up escrow steps.
@@ -74,7 +74,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about listing tiers and fee structure that may be outdated.*
 
-- **Revenue verification is mandatory — no exceptions.** Every listing requires a read-only API key from one of the 8 supported payment providers. If you're on a payment provider not supported (Square, Braintree, custom Stripe Connect), you can't list until that changes.
+- **Revenue verification is mandatory — no exceptions.** Every listing requires a read-only API key from one of the 9 supported payment providers (Stripe, LemonSqueezy, Polar, Paddle, DodoPayment, RevenueCat, Superwall, Creem, Whop). If you're on a payment provider not supported (Square, Braintree, custom Stripe Connect), you can't list until that changes.
 - **APA only, no earnouts or installments.** TrustMRR only supports single lump-sum escrow deals. If you need 50% upfront + 50% after 60 days, structured earnouts, or seller financing, go to Acquire.com or a broker instead. This is a significant constraint for deals over $200K.
 - **3% marketplace fee is separate from Escrow.com fees.** The /fees page shows tiered combined fees (5.60% ≤$5K down to 3.70% above $10M) — that's TrustMRR's 3% plus Escrow.com's percentage. Split 50/50 between buyer and seller at closing.
 - **Listing tiers are one-time payments for permanent visibility boosts.** Starter $29 is basic listing, Growth $199 gives 5x permanent visibility + newsletter feature, Scale $499 gives 20x + 30-day pinned placement + buyer matching. The boost is permanent unless you unlist.

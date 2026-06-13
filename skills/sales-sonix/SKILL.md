@@ -1,6 +1,6 @@
 ---
 name: sales-sonix
-description: "Sonix platform help — AI transcription, translation, and subtitling in 53+ languages with SOC 2 / HIPAA compliance. Use when uploading audio or video files for batch transcription, translating transcripts into multiple languages, generating SRT/VTT subtitles or burning captions into video, integrating Sonix REST API into a transcript pipeline, troubleshooting speaker diarization errors, comparing Sonix vs Otter vs Trint vs Rev for media transcription, choosing between Standard pay-as-you-go or Premium subscription, or debugging upload failures and slow processing. Do NOT use for live meeting recording or real-time transcription (Sonix is upload-only — use /sales-note-taker for live meeting tools)."
+description: "Sonix platform help — AI transcription, translation, and subtitling in 53+ languages with SOC 2 / HIPAA compliance. Use when uploading audio or video files for batch transcription, translating transcripts into multiple languages, generating SRT/VTT subtitles or burning captions into video, integrating Sonix REST API into a transcript pipeline, troubleshooting speaker diarization errors, comparing Sonix vs Otter vs Trint vs Rev for media transcription, choosing between Pay-As-You-Go and the Core/Advanced/Pro subscription tiers, or debugging upload failures and slow processing. Do NOT use for live meeting recording or real-time transcription (Sonix is upload-only — use /sales-note-taker for live meeting tools)."
 argument-hint: "[describe what you need help with in Sonix]"
 license: MIT
 version: 1.0.0
@@ -31,9 +31,9 @@ If `references/learnings.md` exists, read it first for accumulated platform know
 
 3. **What plan are you on (or considering)?**
    - A) Free trial (30 min)
-   - B) Standard ($10/hr pay-as-you-go)
-   - C) Premium ($22/seat/mo + $5/hr)
-   - D) Enterprise (custom)
+   - B) Pay As You Go ($10/hr, no subscription — no API)
+   - C) Core ($25/mo, 5 hrs) / Advanced ($50/mo, 20 hrs) / Pro ($80/mo, 40 hrs) — subscription tiers, API included
+   - D) Enterprise (custom — SSO, audit logs, dashboard webhooks, HIPAA BAA)
    - E) Not sure yet
 
 Skip-ahead rule: if the user's prompt already contains enough context, skip to Step 2.
@@ -63,15 +63,17 @@ Answer the user's question using only the relevant section. Don't dump the full 
 
 You no longer need the platform guide — focus on the user's specific situation.
 
-**Plan selection framework:**
-- **One-off or infrequent transcription** → Standard ($10/hr, no monthly fee)
-- **Regular transcription with API/custom dictionary needs** → Premium ($22/seat/mo + $5/hr)
-- **Team with compliance needs (SSO, audit logs, HIPAA BAA)** → Enterprise
-- **Cost comparison**: A team transcribing 20 hrs/mo pays $200/mo on Standard vs $122/mo on Premium ($22 + $100). Premium breaks even at ~4.4 hrs/mo.
+**Plan selection framework (2026 pricing):**
+- **One-off or infrequent transcription, no API** → Pay As You Go ($10/hr, no subscription)
+- **Need the API or custom dictionary, low volume** → Core ($25/mo, 5 hrs included)
+- **Regular volume (~20 hrs/mo)** → Advanced ($50/mo, 20 hrs included) — Most Popular
+- **Heavy volume (~40 hrs/mo) or lots of AI summaries** → Pro ($80/mo, 40 hrs transcription + 100 AI-workspace hrs)
+- **Team with compliance needs (SSO, audit logs, dashboard webhooks, HIPAA BAA)** → Enterprise
+- **Key gates**: API access starts at Core (any paid subscription); Pay-As-You-Go has NO API. Overage on any subscription is $10/hr, so pick the tier whose included hours cover your volume.
 
 **Accuracy optimization:**
 1. Upload the highest quality audio possible (minimize background noise)
-2. Use custom dictionary (Premium+) for domain-specific terms
+2. Use custom dictionary (any subscription tier) for domain-specific terms
 3. Review and correct speaker labels immediately after transcription
 4. Use the in-browser editor for corrections — edits sync with audio timestamps
 
@@ -82,10 +84,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **No live/real-time transcription.** Sonix is upload-only — you must upload a recorded file. It does not join meetings or capture audio live. For live transcription, use Fathom, Fireflies, or Otter.
-- **API requires Premium or Enterprise.** Standard plan users cannot access the API. If you need programmatic access, factor in the $22/mo base seat cost.
+- **API requires a paid subscription (Core and up).** Pay-As-You-Go users cannot access the API — the 403 error says "upgrade to Core or higher." Any subscription tier (Core $25/mo, Advanced, Pro, Enterprise) unlocks it; you do NOT need a top tier.
+- **Two different "webhook" mechanisms.** Per-request `callback_url` on `POST /media` (Sonix POSTs you on completion) works on ALL API plans — no polling needed. The separate dashboard Webhooks (workspace event subscriptions: Transcription/Translation finished, Label/Folder change, HMAC-SHA256 signed via `X-Webhook-Signature`) are Enterprise-only. Don't conflate them.
 - **Speaker diarization is imperfect.** Multiple speakers may be split into extra labels or merged. Review speaker labels after every transcription and merge/rename in the editor.
-- **Custom dictionary is Premium-only.** If you transcribe domain-specific content (legal, medical, technical), you need Premium for custom vocabulary.
-- **AI Analysis is a $5/mo add-on on Premium.** Summaries, chapters, and sentiment analysis are not included in the base Premium price.
+- **Custom dictionary is on every subscription tier.** Included on Core and up; only Pay-As-You-Go lacks it.
+- **AI workspace hours are metered per tier.** Summaries, chapters, and sentiment consume the included AI-workspace allowance (Core 5/mo, Advanced 25/mo, Pro 100/mo); overage is billed.
 - **Upload size limit is 100 MB direct.** For larger files, use a URL upload (no size limit). Slow uploads are usually caused by file size — compress or convert to a smaller format first.
 - **Hybrid pricing can be confusing.** Premium charges both a per-seat monthly fee AND a per-hour transcription fee. Calculate total cost for your volume before committing.
 - **No mobile app for recording.** Sonix Recorder exists but is separate from the main transcription workflow. Sonix is primarily a post-recording processing tool.
@@ -103,16 +106,16 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Skill does**:
 1. Notes Sonix handles file uploads with translation to 53+ languages — upload the recording, get English transcript, then translate to Spanish
 2. Compares: Otter is better for live recording but weaker on translation; Sonix is better for post-production with multi-language needs
-3. Recommends Sonix Standard ($10/hr) for occasional use or Premium if the user needs API automation
+3. Recommends Pay-As-You-Go ($10/hr) for occasional use, or a subscription tier (Core/Advanced/Pro) if the user needs API automation or regular volume
 **Result**: Clear recommendation based on the podcast workflow with translation needs.
 
 ### Example 2: Building a Sonix API pipeline
 **User says**: "I want to auto-transcribe every sales call recording from our S3 bucket using the Sonix API."
 **Skill does**:
 1. Reads the API reference for endpoint details
-2. Sketches the pipeline: S3 event → Lambda → `POST /media` with S3 presigned URL → poll status or use webhook → `GET /media/{id}/transcript` → write to warehouse
-3. Notes API is Premium+ only, Bearer token auth, 100 MB direct upload limit (use URL upload for larger files)
-4. Flags: no webhook for transcription completion documented in REST API — poll `GET /media/{id}` for status
+2. Sketches the pipeline: S3 event → Lambda → `POST /media` with S3 presigned URL + `callback_url` → Sonix POSTs the Lambda on completion → `GET /media/{id}/transcript.json` → write to warehouse
+3. Notes API needs any paid subscription (Core+; Pay-As-You-Go has none), Bearer token auth, 100 MB direct upload limit (use `file_url` for larger files)
+4. Recommends the per-request `callback_url` parameter for completion notification (works on all API plans) instead of polling `GET /media/{id}`
 **Result**: Working pipeline architecture with Sonix-specific constraints.
 
 ### Example 3: Speaker labels wrong after transcription

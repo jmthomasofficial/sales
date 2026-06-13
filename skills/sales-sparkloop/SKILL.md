@@ -66,7 +66,7 @@ Focus on the user's specific situation.
 
 - **Referral programs**: Start simple — 1 reward tier at 3 referrals, digital reward (exclusive content or discount). Add tiers once you see engagement data. Monitor for fraud (same-IP referrals, disposable emails).
 - **Paid recommendations**: Optimize by testing recommendation placement (post-opt-in vs in-email vs both). Higher-quality lists with US/UK/CA subscribers earn significantly more.
-- **Partner programs**: Budget at least $2K/mo. Set strict engagement criteria (30-day open required) to avoid paying for disengaged subscribers.
+- **Partner programs**: Two tiers — Optimized starts at $100/mo, Custom at $2K/mo minimum. Set strict engagement criteria (30-day open required) to avoid paying for disengaged subscribers.
 - **Upscribe**: Enable auto-pilot for hands-off recommendation matching. Pass `country_code` in API calls — earnings depend on subscriber geography.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
@@ -75,8 +75,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Referral program costs $2K/year** — paid upfront. Free only for Kit Creator Pro subscribers.
-2. **Partner program minimum is $2K/month** — this is the minimum budget allocation, not a fee. Most publishers spend exactly this.
+1. **Referral Programs are closed to new SparkLoop users (as of 2026)** — existing programs still run, but new referral programs now go through Kit (ConvertKit)'s Creator Network. Historically a $2K/year add-on (free for Kit Creator Pro).
+2. **Partner Program has two tiers** — Optimized at **$100/month minimum** and Custom at **$2,000/month minimum** (these are budget allocations, not flat fees). The old "$2K/month minimum" is now just the Custom tier.
 3. **Geo-restrictions on paid recommendations** — most advertisers only pay for US, UK, and Canada subscribers. Non-English audiences earn significantly less.
 4. **Lead quality varies in Partner Network** — monitor new subscriber engagement closely. Set engagement criteria (e.g., must open within 30 days) to filter low-quality referrals.
 5. **SparkLoop doesn't work with Ghost, Substack, or Flodesk** — these platforms lack the API access SparkLoop needs.

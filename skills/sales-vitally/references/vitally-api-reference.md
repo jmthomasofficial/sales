@@ -1,5 +1,5 @@
-<!-- Source: https://docs.vitally.io/en/collections/10410457-rest-api -->
-<!-- Fetched: 2026-04-14 -->
+<!-- Source: https://docs.vitally.io/en/articles/9880649-rest-api-overview -->
+<!-- Fetched: 2026-04-14; re-verified 2026-06-13 -->
 
 # Vitally REST API Reference
 
@@ -9,12 +9,12 @@
 - **API Key location**: Settings (⚙️) → Integrations → REST API
 - **US Base URL**: `https://{subdomain}.rest.vitally.io/resources/`
 - **EU Base URL**: `https://rest.vitally-eu.io/resources/`
-- **Rate limit**: 1000 req/min sliding window
-- **Rate limit headers**: `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`
-- **Pagination**: Cursor-based — `limit` (max 100), `from` (cursor), `sortBy` (createdAt|updatedAt)
+- **Rate limit**: 1000 req/min using a **token bucket**. Write requests (POST, PUT, PATCH, DELETE) may count as **more than one request** against that budget, so a write-heavy workload exhausts the limit faster than the raw call count suggests.
+- **Rate limit headers**: `RateLimit-Limit` (e.g. `1000, 1000;window=60`), `RateLimit-Remaining`, `RateLimit-Reset` (seconds until budget refills)
+- **Pagination**: Cursor-based — `limit` (max/default 100), `from` (cursor), `sortBy` (createdAt|updatedAt, default `updatedAt`)
 - **Response**: `{ "results": [...], "next": "cursor_or_null" }`
-- **Error codes**: 400 (bad request), 401 (unauthorized), 429 (rate limited)
-- **HTML support**: `<a>`, `<img>`, `<p>`, `<div>`, `<br>`, `<ul>`, `<ol>`, `<li>`, `<b>`, `<u>`, `<i>`, `<strong>`, `<em>`, `<code>`
+- **Error codes**: 400 (bad request), 401 (unauthorized), 429 (too many requests)
+- **HTML support**: `<a>`, `<img>`, `<p>`, `<div>`, `<br>`, `<ul>`, `<ol>`, `<nl>`, `<li>`, `<b>`, `<u>`, `<i>`, `<strong>`, `<em>`, `<code>` (`<a>` allows href/name/target; `<img>` allows src/alt/width/height)
 
 Replace `{subdomain}` with your Vitally subdomain from your login URL (`https://yoursubdomain.vitally.io`).
 
@@ -237,6 +237,8 @@ Insert trait values in note body:
 | POST | `/resources/projects` | Required: templateId + (accountId OR orgId) |
 | PUT | `/resources/projects/:id` | Body: name, dates, status, owner, traits |
 | DELETE | `/resources/projects/:id` | Delete project |
+| POST | `/resources/projects/:projectId/tasks/:taskId` | Link an existing task to a project |
+| DELETE | `/resources/projects/:projectId/tasks/:taskId` | Unlink a task from a project |
 
 ### Project Templates & Categories
 

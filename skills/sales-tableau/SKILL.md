@@ -1,6 +1,6 @@
 ---
 name: sales-tableau
-description: "Tableau platform help — Tableau Desktop, Tableau Cloud, Tableau Server, Tableau Prep, Tableau Pulse, Embedding API, REST API (v3.28, PAT/JWT auth, 300+ endpoints), MCP server, and Tableau+. Use when dashboards are slow with large datasets, LOD expressions or calculated fields aren't working, licensing costs are confusing or spiraling, Tableau won't connect to Salesforce or your data warehouse, embedded analytics aren't rendering, Tableau Prep flows keep failing, or you need help choosing Creator vs Explorer vs Viewer licenses. Do NOT use for general CRM config (use /sales-salesforce) or sales forecasting methodology (use /sales-forecast)."
+description: "Tableau platform help — Tableau Desktop, Tableau Cloud, Tableau Server, Tableau Prep, Tableau Pulse, Embedding API, REST API (v3.29, PAT/JWT auth, 300+ endpoints), MCP server, and Tableau+. Use when dashboards are slow with large datasets, LOD expressions or calculated fields aren't working, licensing costs are confusing or spiraling, Tableau won't connect to Salesforce or your data warehouse, embedded analytics aren't rendering, Tableau Prep flows keep failing, or you need help choosing Creator vs Explorer vs Viewer licenses. Do NOT use for general CRM config (use /sales-salesforce) or sales forecasting methodology (use /sales-forecast)."
 argument-hint: "[describe what you need help with in Tableau]"
 license: MIT
 version: 1.0.0
@@ -87,7 +87,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Live connections to Salesforce have row limits.** The Salesforce connector returns predefined objects and has incremental refresh support — but live connections can be slow with large orgs. Switch to extracts for dashboards that don't need real-time data.
 - **Tableau Prep flows don't have scheduling on Desktop.** You need Tableau Server or Cloud with Data Management to schedule Prep flows. Desktop users must run flows manually.
 - **Embedding API v3 requires Connected Apps for SSO.** The old Trusted Authentication method from v2 is deprecated. v3 uses JWT-based Connected Apps for seamless SSO embedding.
-- **Tableau Cloud has a 10GB extract size limit.** Bridge (for on-prem data) and large extracts may hit Cloud limits. Consider Tableau Server for very large datasets.
+- **Tableau Cloud has content-size and storage limits (not a 10GB extract cap).** Current docs: site storage is 1 TB (Standard) or 5 TB (Enterprise/Tableau+/Advanced Management); an individual workbook, published data source, or flow has a suggested 25 GB limit; a view querying an extract can use up to 20 GB of memory. For very large datasets or to avoid these limits, consider Tableau Server (bounded only by your hardware).
 - **Customer support quality has declined post-Salesforce acquisition.** Multiple user reviews flag generic support responses and billing confusion. Check Tableau Community (Trailblazer) and Stack Overflow before opening a support case.
 
 ## Related skills
@@ -126,5 +126,5 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Extract refresh keeps failing on Cloud
 **Symptom**: Scheduled extract refresh fails with timeout or credential errors
-**Common causes**: Credentials expired (especially OAuth tokens), extract exceeds 10GB Cloud limit, Bridge connection dropped for on-prem sources
-**Solution**: Re-authenticate the data source, check extract size (consider incremental refresh or filtering to reduce size), verify Bridge client is running and connected if using on-prem data.
+**Common causes**: Credentials expired (especially OAuth tokens), content exceeds Cloud size limits (a workbook/data source/flow over the suggested 25 GB, or a view query needing more than 20 GB of memory), Bridge connection dropped for on-prem sources
+**Solution**: Re-authenticate the data source, check extract/content size (consider incremental refresh or filtering to reduce size), verify Bridge client is running and connected if using on-prem data.

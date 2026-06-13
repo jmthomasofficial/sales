@@ -72,7 +72,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **macOS only.** Windows is in public beta but not fully supported. No Linux, no web-only mode. If your team is mixed OS, Sonnet won't work for everyone.
-- **No live transcription.** Audio is processed post-call — you won't see real-time captions during the meeting. If you need live transcription, look at Otter, Colibri, or Tactiq.
+- **Real-time transcription.** The official homepage now states "Sonnet records and transcribes in real-time" — earlier docs described post-call-only processing, so this changed. Notes/insights are still finalized after the call ends.
 - **No public API or webhooks.** You cannot build custom integrations, export transcripts programmatically, or connect to data pipelines. CRM sync is native-only (HubSpot/Salesforce). No Zapier or Make integration documented.
 - **~10 languages only.** English, Spanish, French, German, and a few others. If your team does calls in 20+ languages, look at Jamy (100+), Notta (58), or Fireflies (60+).
 - **Free tier is very limited.** 5 recordings/month, 30-minute max per recording, 2-month storage, 3 AI insights per call. Most competitors offer more generous free tiers (Fathom: unlimited, tl;dv: unlimited, Fireflies: limited but more).

@@ -71,10 +71,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **Free plan is severely limited.** 10 questions per survey, 40 responses max, no data export, no skip logic, no custom branding. Most users hit the paywall fast. If you need logic or exports, you need at least Advantage ($32/mo annual).
+- **Free plan is severely limited.** 10 questions per survey, 25 responses per survey, no data export, no skip logic, no custom branding. Most users hit the paywall fast. If you need logic or exports, you need at least Advantage (annual billing).
 - **Response limits are plan-specific and easy to exceed.** Standard: 1,000/mo. Advantage: 15,000/yr. Premier: 40,000/yr. Overage responses cost $0.15 each. Monitor usage in Account Settings.
 - **Skip logic only works forward.** You can skip respondents to a later page or question, never backward. Advanced branching supports multi-condition logic but requires a paid plan.
-- **API rate limits are tight for private apps.** 120 requests/min, 500/day. Resets at midnight GMT. Public (deployed) apps get unlimited. Plan for batching if pulling large datasets.
+- **API rate limits are tight for private apps.** 120 requests/min, 500/day (starting). Resets at midnight GMT. Public apps published in the App Directory get up to 500,000 requests/day. Plan for batching if pulling large datasets.
 - **Matrix questions have API limitations.** The API doesn't fully support matrix question results in some integrations — answers may not display correctly. Use the bulk response endpoint with `?simple=true` for readable output.
 - **Price increases have been steep.** SurveyMonkey raised prices significantly in 2024-2025 (Standard Monthly went from $39 to $99/mo in some markets). Check current pricing before committing.
 - **SurveyMonkey Audience is billed separately.** Panel responses are not included in your plan's response limits, even on Premier or Enterprise.
@@ -114,7 +114,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### "Can't see all my responses / responses are locked"
 
-- **Check your plan's response limits.** Free plan shows only 40 responses. Even paid plans have caps (Standard: 1,000/mo, Advantage: 15,000/yr). Go to My Account → Billing to see usage.
+- **Check your plan's response limits.** Free plan shows only 25 responses per survey. Even paid plans have caps (Standard: 1,000/mo, Advantage: 15,000/yr). Go to My Account → Billing to see usage.
 - **Check response viewer vs export.** On some plans you can view responses in the analyze tab but can't export them. Export requires Advantage or higher.
 - **Check the collector's close date.** If the collector has a close date set, it stops recording responses after that date even if the survey link still works.
 

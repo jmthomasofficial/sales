@@ -78,7 +78,8 @@ Customer Growth Platform (separate product):
 ### Email campaigns
 Built-in email campaigns sent directly from Totango. Limited to plan allocation:
 - Starter: 2,000 emails/month
-- Higher tiers: custom limits
+- Enterprise / Premier: 10,000 emails/month
+- Higher/custom tiers: custom limits
 
 ## Pricing and limits
 
@@ -144,13 +145,15 @@ Built-in email campaigns sent directly from Totango. Limited to plan allocation:
 |---|---|---|
 | Accounts | `/api/v1/search/accounts` | POST (search) |
 | Users | `/api/v1/search/users` | POST (search) |
-| Events | `/api/v2/events/search` | POST (search) |
+| Events | `/api/v2/events/search` | POST (search; `event_type` note/campaign_touch/alert/task) |
 | Touchpoints | `/api/v3/touchpoints/` | POST (create), GET, PUT, DELETE |
+| Activity Types | `/api/v3/activity-types` | GET (list Flow IDs for `activity_type_id`) |
 | Team Members | `/api/v2/team_members` | GET (list/detail), POST (create/update), DELETE (deactivate) |
-| Accounts Plan | `/api/v3/accounts-plan` | — |
-| Tasks | `/api/v3/tasks/export/csv` | GET (export) |
-| SuccessPlays | `/api/v3/tasks/export/csv` | GET (export stats) |
-| Audit Log | Audit log API | GET (by date range) |
+| Tasks | `/api/v3/tasks` | POST (create), PUT (update by id), DELETE; `/api/v3/tasks/export/csv` GET (CSV) |
+| SuccessPlays | `/api/v2/automations/run-manual-successplay` | POST (run manual play); stats via `/api/v3/tasks/export/csv` GET |
+| Objectives | `/api/v3/objectives-collection` | POST (create); `/create-by-template` POST |
+| Accounts Plan | `/api/v3/accounts/{account_id}/plan_summary` | GET (plan summary) |
+| Audit Log | `/api/v2/audit?startDate=&endDate=` | GET (by date range, ≤1 yr, same year) |
 | Account Data | `/api/v1/accounts` | POST (ingest, form-encoded) |
 
 ### Search API specifics
@@ -161,7 +164,9 @@ Built-in email campaigns sent directly from Totango. Limited to plan allocation:
 
 ### Rate limits
 - Global: **100 calls/minute per token**
-- Search: max 1,000 results per call
+- Search / events: max 1,000 results per call (use `offset` for pagination)
+- The HTTP API (activity ingest / collection gateway) and the JavaScript collector are **not** rate-limited
+- Over-limit returns `429 Too Many Requests` with `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, and `Retry-After` (seconds) headers — honor `Retry-After`
 
 ## Workflow setup
 

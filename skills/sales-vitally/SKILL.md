@@ -67,7 +67,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Initial setup is the hardest part.** G2 reviewers consistently flag the learning curve — plan 2-4 weeks for full data integration and health score tuning. Don't try to configure everything at once.
 - **Health scores need 6-10 months before adjusting.** Changing weights too early means you can't track trends. Start simple (4 indicators max), validate against actual churn, then refine.
 - **Bidirectional CRM sync can create loops.** If you push health scores to Salesforce AND pull Salesforce fields into health score inputs, test carefully to avoid circular updates.
-- **Rate limit is 1000 req/min sliding window.** The API returns `429` when exceeded with `RateLimit-Remaining` and `RateLimit-Reset` headers. Batch operations via Postman bulk endpoints are available.
+- **Rate limit is 1000 req/min via a token bucket.** Write requests (POST/PUT/PATCH/DELETE) may count as more than one request against the budget, so write-heavy jobs exhaust it faster than the call count implies. The API returns `429` when exceeded with `RateLimit-Remaining` and `RateLimit-Reset` headers. Batch operations via Postman bulk endpoints are available.
 - **DELETE is permanent.** Deleting an Account or Organization via API "permanently destroys the record and all data that exclusively belongs to it." No undo.
 - **Custom trait updates are additive.** Omitting a trait in a PUT request keeps its current value. To remove a trait, explicitly set it to `null`.
 - **Conversations API doesn't send messages.** It creates/updates conversation records as reference points. It does NOT start conversations or send outbound messages to customers.

@@ -18,7 +18,7 @@ Tableau (Salesforce) is the leading visual analytics platform, enabling users to
 - Fully hosted by Salesforce — no infrastructure to manage
 - Publishing, sharing, scheduling extracts, permissions
 - Tableau Bridge for connecting to on-premises data sources
-- 10GB extract size limit per data source
+- Site storage: 1 TB per site (Standard); 5 TB per site (Enterprise / Tableau+ / Advanced Management add-on). Individual workbook, published data source, or flow suggested limit is 25 GB. A view querying an extract can use up to 20 GB of memory. (No fixed 10 GB extract cap in current docs.)
 - Built-in collaboration: comments, subscriptions, data-driven alerts
 - Accelerated views for faster dashboard loading
 
@@ -90,10 +90,10 @@ All prices per user per month, billed annually. No monthly billing option.
 
 ### Key limits and requirements
 - Every deployment needs at least 1 Creator license
-- Tableau Cloud: 10GB max extract size per data source
-- Tableau Cloud: 25GB storage per Creator, 5GB per Explorer
-- REST API: no published rate limits, but very high request volumes may be throttled
-- Extract refresh: minimum 15-minute intervals on Cloud (hourly recommended)
+- Tableau Cloud site storage: 1 TB (Standard) / 5 TB (Enterprise, Tableau+, or Advanced Management add-on)
+- Tableau Cloud: 25 GB suggested max size for an individual workbook, published data source, or flow; a view querying an extract can use up to 20 GB of memory
+- REST API: Tableau Cloud documents concurrency limits — exceeding them returns HTTP 429 and the request should be retried later (no fixed published per-endpoint numbers)
+- Extract refresh on Cloud: schedule as hourly, daily (every 2/4/6/8/12 hours or once a day), weekly, or monthly
 - Row-level security: implemented via user filters or data source filters (not enforced at API level)
 
 ### Tableau Public (free)
@@ -122,7 +122,7 @@ All prices per user per month, billed annually. No monthly billing option.
 - Salesforce Data Cloud, HubSpot (via CData or custom connector)
 
 ### API and developer tools
-- REST API v3.28 (300+ endpoints — see tableau-api-reference.md)
+- REST API v3.29 (current — Cloud June 2026 / Server 2026.2; 300+ endpoints — see tableau-api-reference.md)
 - Tableau Server Client (TSC) Python library
 - Postman collection (github.com/tableau/tableau-postman)
 - Tableau MCP Server for AI agent integration

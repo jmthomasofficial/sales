@@ -43,11 +43,11 @@ Major connector categories:
 
 ### AgentCreator
 
-No-code platform for building, deploying, and managing AI agents.
+No-code platform for building, deploying, and managing AI agents. Now branded **AgentCreator 3.0** ("infinite AI workforce for the agentic enterprise").
 
 - **Prompt Composer**: Visual interface for building agent prompts without coding. Defines the agent's instructions, context, and tool assignments. SnapGPT assists with prompt generation.
 - **Tool Pipelines**: Standard SnapLogic pipelines exposed as "tools" that AI agents can invoke. Each pipeline = one tool (e.g., "query customer database," "create Salesforce record"). Agents call tools autonomously based on their instructions and the user's request.
-- **LLM Snap Packs**: Connectors for OpenAI, Amazon Bedrock, Azure OpenAI, Google Gemini. Support chat completions, embeddings, and prompt generation.
+- **LLM Snap Packs**: Connectors for OpenAI, Amazon Bedrock, Azure OpenAI, and Google GenAI (Gemini). Support chat completions, embeddings, and prompt generation.
 - **Vector Database Snap Packs**: Connectors for Pinecone, MongoDB Atlas, Snowflake (Cortex), Weaviate. Enable RAG (Retrieval-Augmented Generation) patterns.
 - **Agent Visualizer**: Visual tool showing the agent's reasoning chain — which tools it called, in what order, with what inputs/outputs. Provides diagram and log layout for debugging agent behavior.
 - **Human-in-the-Loop (HITL)**: Pattern for requiring human approval before agents execute sensitive operations. Configurable per-tool or per-agent.
@@ -71,7 +71,8 @@ Full-lifecycle API management built into the SnapLogic platform.
 - **Developer Hub**: Self-service developer portal for API consumers. Auto-generates documentation from OAS 3.x specs. Developers can browse published APIs, view specs, manage credentials, and test endpoints.
 - **Service creation**: Create API services from SnapLogic pipelines (pipeline-as-API) or from Swagger 2.0/OAS 3.x specifications.
 - **Version management**: Create, publish, unpublish, deprecate, and retire API versions. Duplicate service versions and endpoints.
-- **AI agent governance**: Integrated governance for AI agents accessing APIs — control which agents can call which APIs, audit agent API usage.
+- **AI agent governance**: Integrated governance for AI agents accessing APIs — control which agents can call which APIs, audit agent API usage. Integrates directly with AgentCreator.
+- **MCP services**: Expose SnapLogic workflows/pipelines as APIs and make them available to GenAI applications and agents as **Model Context Protocol (MCP) services**. The MCP Server supports built-in OAuth2 (Client Credentials and JWT Validator), Trusted Agent Identity with token propagation, and a dedicated MCP Metrics page in Monitor (May 2026 release).
 - **OAS 3.x generation**: After publication, APIM 3.0 auto-generates an OAS 3.x specification that consumers can view or download from Developer Hub.
 - **APIM 3.0 is in active development** — some features (auto-key-management, advanced admin UI) are still maturing. Check current release notes before planning a full governance rollout.
 
@@ -131,7 +132,7 @@ Available for purchase directly from AWS Marketplace, Azure Marketplace, and Goo
 - **Cloud Platforms**: AWS, Azure, Google Cloud (native Snaps for services)
 - **Zapier**: No native Zapier connector. Use REST Snap to receive Zapier webhooks or call Zapier webhook URLs.
 - **Make**: Same pattern as Zapier — REST Snap for bidirectional communication.
-- **MCP**: AgentCreator supports Model Context Protocol for AI agent integration.
+- **MCP**: AgentCreator supports Model Context Protocol for AI agent integration. API Management 3.0 can also expose SnapLogic workflows/pipelines as MCP services consumable by any AI agent, with built-in OAuth2 (Client Credentials, JWT Validator) on the MCP Server.
 
 ## Data model (API)
 
@@ -145,12 +146,13 @@ Available for purchase directly from AWS Marketplace, Azure Marketplace, and Goo
 - **Account**: Reusable credential/connection configuration for a specific endpoint (e.g., Salesforce account, Snowflake account).
 
 ### API authentication
-- **Basic Auth**: Username + password or API token over HTTPS
-- **JWT**: JSON Web Token authentication (recommended). Supports Okta and Microsoft Entra ID as identity providers.
+- **Basic Auth**: Email (user or service account) + password, base64-encoded — `Authorization: Basic {base64 <email>:<password>}`.
+- **JWT**: JSON Web Token authentication (recommended). `Authorization: Bearer Token {token}`. Supports Okta and Microsoft Entra ID as identity providers. Required claims: `iat`, `exp`, `sub`, `aud`, `iss`, `org`; `aud` must equal the POD base URL (custom `snaplogic_aud` claim also accepted).
 
 ### API base URL
-- Org-specific: `https://{pod}.snaplogic.com/api/1/rest/...`
-- Pod varies by region/instance (e.g., `elastic.snaplogic.com`, `uat.elastic.snaplogic.com`)
+- Public APIs use the `/api/1/rest/public` prefix: `https://{pod}.snaplogic.com/api/1/rest/public/...`
+- POD varies by region/instance (e.g., `elastic.snaplogic.com`, `uat.elastic.snaplogic.com`)
+- Example: `https://elastic.snaplogic.com/api/1/rest/public`
 
 ## Workflow setup — common patterns
 
@@ -179,7 +181,7 @@ Available for purchase directly from AWS Marketplace, Azure Marketplace, and Goo
 
 ### Snaplex sizing and management
 - **Cloudplex**: Auto-managed by SnapLogic. Scales automatically based on pipeline execution load.
-- **Groundplex requirements**: JDK 11+, 8GB RAM minimum (16GB recommended), 4 CPU cores minimum. Linux (RHEL 7+, Ubuntu 18+) or Windows Server 2019+. Requires outbound HTTPS (443) to SnapLogic control plane.
+- **Groundplex requirements**: JDK 11+ (JRE 17 supported as of the May 2026 release), 8GB RAM minimum (16GB recommended), 4 CPU cores minimum. Linux (RHEL 7+, Ubuntu 18+) or Windows Server 2019+. Requires outbound HTTPS (443) to SnapLogic control plane.
 - **Multi-node Groundplex**: Deploy multiple Groundplex nodes for high availability and load balancing. Pipelines are distributed across available nodes.
 
 ### Expression Language quick reference

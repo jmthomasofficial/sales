@@ -1,6 +1,8 @@
-<!-- Source: https://docs.sparkloop.app/ -->
+<!-- Source: https://docs.sparkloop.app/ (re-verified 2026-06-13) -->
 
 # SparkLoop API v2 Reference
+
+> An API v1 is also still documented at `https://api.sparkloop.app/v1` (same `X-Api-Key` auth). v1 is "in active development" and not deprecated, but v2 is the recommended surface for new integrations and covers far more resources.
 
 ## Base URL
 
@@ -149,6 +151,98 @@ Path parameter: `identifier` — campaign UUID.
 
 ---
 
+## Partner Programs
+
+Your own partner programs (where other newsletters recommend yours). Distinct from the read-only Partner Network directory below.
+
+### List Partner Programs
+**GET** `/v2/partner_programs`
+
+Query: `page`, `per_page`. Ordered by `created_at` descending.
+
+**Response** (200): `{ "partner_programs": [...], "meta": { "per_page", "page", "total_pages", "total_partner_programs" } }`
+
+### Get Partner Program
+**GET** `/v2/partner_programs/:identifier`
+
+Path parameter: `identifier` — partner program UUID. Response fields include `uuid`, `publication` (nested), `status`, `cpa`, `referral_pending_duration`, `geo_restrictions`, `created_at`.
+
+### Update Partner Program
+**PUT** `/v2/partner_programs/:identifier`
+
+| Parameter | Type | Description |
+|---|---|---|
+| total_budget | number | Total program budget |
+| cpa | number | Cost per acquisition you pay per confirmed referral |
+| redirect_url | string | Post-signup redirect |
+| slug | string | Program slug |
+| thankyou_page_url | string | Thank-you page |
+| resources_url | string | Resources link for recommenders |
+| terms | string | Program terms |
+| show_in_directory | boolean | List in Partner Network directory |
+| referral_pending_duration_enabled | boolean | Enable a screening/pending window |
+| referral_pending_duration | integer | Pending window length |
+
+### List Partner Program Referrals
+**GET** `/v2/partner_programs/:identifier/referrals`
+
+Query: `page`, `per_page`. Ordered by `referred_at` descending. Each referral includes email, status, CPA, confirmation data, and recommending publication details.
+
+---
+
+## Partner Network (directory)
+
+Read-only directory of partner programs and publications you can recommend or join.
+
+### List Partner Network Programs
+**GET** `/v2/partner_network/partner_programs`
+
+| Parameter | Type | Description |
+|---|---|---|
+| cpa | number | Filter by minimum CPA |
+| max_payout | number | Filter by minimum max payout |
+| accepted_countries | string | Comma-separated ISO 3166 country codes |
+| can_be_recommended_via | string | Comma-separated channels: `upscribe`, `partner_link`, `magic_link` |
+| sort | string | `max_payout` or `cpa` |
+
+### Get Partner Network Program
+**GET** `/v2/partner_network/partner_programs/:identifier`
+
+### Join a Partner Network Program
+**POST** `/v2/partner_network/partner_programs/:identifier/join`
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| reason_for_recommending | string | Yes | Why you want to recommend this program |
+
+---
+
+## Publications
+
+Your newsletter publications registered with SparkLoop.
+
+### Create Publication
+**POST** `/v2/publications`
+
+Required: `name`, `categories`, `logo`, `audience_gender`, `income_levels`, `age_ranges`. Optional: `description`, `list_id`, `status`.
+
+### List / Get / Delete Publications
+- **GET** `/v2/publications`
+- **GET** `/v2/publications/:identifier`
+- **DELETE** `/v2/publications/:identifier`
+
+### Update Publication
+**PUT** `/v2/publications/:identifier`
+
+Optional body fields: `name`, `description`, `categories`, `logo`, `status`, `auto_pilot`, `audience_gender`, `income_levels`, `age_ranges`.
+
+### Partner Network Publications (directory)
+- **GET** `/v2/partner_network/publications`
+- **GET** `/v2/partner_network/publications/:identifier`
+- **POST** `/v2/partner_network/publications/:identifier/recommend` — recommend a publication (no body parameters required).
+
+---
+
 ## Partner Profile
 
 ### Get Partner Profile
@@ -199,6 +293,29 @@ Path parameter: `identifier` — Upscribe UUID.
 
 **Critical**: Always pass `country_code` — earnings depend on subscriber geography.
 
+### List Recommendations for an Upscribe
+**GET** `/v2/upscribes/:identifier/recommendations`
+
+Query: `page`, `per_page`.
+
+### Generate Recommendations
+**POST** `/v2/upscribes/:identifier/recommendations`
+
+| Parameter | Type | Description |
+|---|---|---|
+| country_code | string | ISO 3166-1 Alpha2 — critical for paid recommendations |
+| region_code | string | ISO 3166-2 state/region (helpful for US-targeted advertisers) |
+| limit | integer | Number of recommendations to return (default: 1) |
+
+### Manage a Recommendation
+- **PUT** `/v2/upscribes/:identifier/recommendations/:recommendation_identifier` — update a recommendation
+- **PUT** `/v2/upscribes/:identifier/recommendations/:recommendation_identifier/pin`
+- **PUT** `/v2/upscribes/:identifier/recommendations/:recommendation_identifier/unpin`
+- **PUT** `/v2/upscribes/:identifier/recommendations/:recommendation_identifier/pause`
+- **PUT** `/v2/upscribes/:identifier/recommendations/:recommendation_identifier/unpause`
+
+Use pin to force a recommendation to the top and pause to temporarily stop showing one without removing it.
+
 ---
 
 ## Offers
@@ -217,6 +334,16 @@ Path parameter: `identifier` — offer UUID.
 
 **Response** (200): `{ "offer": <Offer Object> }`
 **Error** (404): Offer not found.
+
+### Confirm an Offer Conversion
+**POST** `/v2/offers/:offer_uuid/submissions/:submission_uuid/conversion`
+
+Path parameters: `offer_uuid` (offer UUID), `submission_uuid` (submission UUID). Marks an action-type offer submission as converted.
+
+**Response** (200): `{ "message": "Conversion tracked successfully" }`
+**Errors**: 422 if the submission isn't an action type or the conversion is already confirmed; 404 if the offer or submission isn't found.
+
+> Brand Offers pay $2–$200+ per confirmed conversion depending on the brand and conversion type (click, lead, or action).
 
 ---
 

@@ -74,10 +74,10 @@ TIBCO's positioning is "one platform for integration, API management, and applic
 - **Support**: Community channel.
 
 ### Hybrid Plan
-- **App instance limit**: 25 instances per pack. Subscriptions typically include 2 Packs of Applications.
-- **Deployment flexibility**: On-premise, Private Cloud, or TIBCO Cloud — same control plane.
+- **App instance limit**: 25 instances per pack (per the official subscriptions page). Subscriptions typically include 2 Packs of Applications.
+- **Deployment flexibility**: On-premise, Private Cloud, or TIBCO Cloud — same control plane. On-premise tools and the Hybrid Agent are included.
 - **Capacity per pack**: Either 1 Processor OR 25-100 Application Instances (varies by product).
-- **Included**: All Standard Connectors for BusinessWorks and Flogo.
+- **Included**: All Standard Connectors for BusinessWorks and Flogo, all app types (BusinessWorks, Flogo, Node.js, Connect), Child Organizations capability, and TIBCO Cloud API Management (included up to 100k QPM — verified 2026-06-13).
 
 ### What "app instance" means (the subtle part)
 - 1 app instance = 1 deployed app, regardless of how many flows it contains.

@@ -6,7 +6,9 @@ SparkLoop is a newsletter growth and monetization platform specializing in refer
 
 ## Key modules
 
-### Referral Programs ($2K/year add-on)
+### Referral Programs (legacy — closed to new users)
+**As of 2026, Referral Programs are no longer available to new SparkLoop users.** Existing programs continue to run, and Kit (ConvertKit) users can access an equivalent referral program through **Kit's Creator Network** instead. Historically this was a $2K/year add-on (free for Kit Creator Pro). If a user asks to set up a brand-new referral program directly in SparkLoop, route them to Kit's Creator Network or a dedicated referral tool.
+
 Subscriber reward system — readers share a unique referral link and earn rewards at milestones.
 - **2-click ESP integration** — connects to 25+ email platforms
 - **Automated reward fulfillment** — digital rewards (exclusive content, discount codes) and physical rewards (merch, stickers)
@@ -14,10 +16,12 @@ Subscriber reward system — readers share a unique referral link and earn rewar
 - **Referral hub** — hosted landing page where subscribers track their progress and share
 - **Anti-fraud protection** — detects same-IP referrals, disposable email addresses, and suspicious patterns
 - **Milestone tiers** — set multiple reward tiers (e.g., 1 referral = sticker, 5 = t-shirt, 25 = premium access)
-- **Free for Kit Creator Pro** — Kit Creator Pro subscribers get SparkLoop referral programs at no extra cost
+- **Kit Creator Network** — Kit (ConvertKit) users get an equivalent referral program through Kit's Creator Network (the path for new referral programs now that SparkLoop's standalone Referral Program is closed to new signups)
 
 ### Paid Recommendations (free)
-Earn $2–$7+ per confirmed subscriber by recommending other newsletters to your audience.
+Earn $2–$7+ per confirmed subscriber by recommending other newsletters to your audience. Separately, **brand Offers pay $2–$200+ per confirmed conversion** (click, lead, or action) — these are advertiser/brand deals surfaced through the same recommendation channels and tracked via the Offers API.
+
+The free Partner Network earning surfaces are the **Signup Flow / Upscribe widget** (post-opt-in), the **Recommendations Hub** (a hosted page bundling your recommendations), and **Partner Links** (affiliate-style links for recommending a specific newsletter).
 - **Post-opt-in placement** — recommendations appear after someone subscribes to your newsletter
 - **In-email placement** — embed recommendation widgets inside your regular newsletters
 - **Personalized matching** — SparkLoop's algorithm selects relevant newsletters based on your audience
@@ -25,9 +29,10 @@ Earn $2–$7+ per confirmed subscriber by recommending other newsletters to your
 - **Payouts** — monthly payouts via Stripe. SparkLoop takes 20% commission + 3.5% payment processing fees.
 - **Geo-dependent earnings** — most advertisers target US, UK, and Canada subscribers. Non-English/non-Western audiences earn significantly less per recommendation.
 
-### Partner Programs ($2K/month minimum)
+### Partner Programs (two tiers)
 Get other newsletters to recommend yours — the reverse of paid recommendations.
-- **Minimum budget** — $2,000/month allocation required
+- **Optimized Partner Program** — **$100/month minimum**. The lower-barrier entry tier; access via the Upscribe widget and Partner Network.
+- **Custom Partner Program** — **$2,000/month minimum**. The full managed tier (the historical "minimum"; now the higher of two tiers).
 - **Engagement criteria** — you set custom criteria (e.g., subscriber must open within 30 days) before you're charged
 - **Network access** — thousands of vetted publishers in the SparkLoop Partner Network
 - **Claims** — up to 100K engaged, US-based subscribers per month
@@ -52,13 +57,15 @@ Post-opt-in recommendation widget — shows newsletter recommendations immediate
 
 | Feature | Price | Notes |
 |---|---|---|
-| Paid Recommendations | Free | Earn $2-$7+ per subscriber. SparkLoop takes 20% + 3.5% fees |
+| Paid Recommendations | Free | Earn $2-$7+ per confirmed subscriber. SparkLoop takes 20% + 3.5% fees |
+| Brand Offers | Free | Earn $2–$200+ per confirmed conversion (click/lead/action) |
 | Free Recommendations | Free | Unpaid cross-promotion |
-| Partner Programs | $2K/month minimum | Budget for acquiring subscribers from partner newsletters |
-| Referral Programs | $2K/year | Paid upfront. Free for Kit Creator Pro users |
+| Partner Program — Optimized | $100/month minimum | Lower-barrier tier; Upscribe + Partner Network access |
+| Partner Program — Custom | $2,000/month minimum | Full managed tier |
+| Referral Programs | Closed to new users | Legacy; Kit users use Kit's Creator Network instead. Historically $2K/year (free for Kit Creator Pro) |
 | API access | Included | 120 requests per 60 seconds rate limit |
 
-**Historical note**: Earlier pricing showed plans starting at $99/month. Current pricing structure appears to be freemium (recommendations free) with referral programs as the paid add-on.
+**Historical note**: Earlier pricing showed plans starting at $99/month, then a flat $2K/year Referral Program add-on. As of 2026 the Referral Program is closed to new signups and the Partner Program splits into a $100/mo Optimized tier and a $2K/mo Custom tier; recommendations and brand Offers remain free to earn from.
 
 ## Integrations
 
@@ -75,7 +82,7 @@ For unsupported ESPs, SparkLoop offers custom integration via API:
 
 ### Other integrations
 - **Zapier** — available for automation workflows
-- **Direct API** — full REST API v2 for custom implementations
+- **Direct API** — full REST API v2 (`https://api.sparkloop.app/v2`) for custom implementations; covers Subscribers, Campaigns, Partner Programs, Partner Network, Publications, Upscribe (incl. recommendation pin/pause management), Offers (incl. conversion confirmation), and webhooks. An older API v1 (`/v1`) is still documented and not deprecated, but v2 is the recommended surface.
 
 ## Data model
 

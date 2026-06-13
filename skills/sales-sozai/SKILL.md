@@ -1,6 +1,6 @@
 ---
 name: sales-sozai
-description: "Soz AI platform help — mobile-first AI transcription and note-taking with 100+ languages, speaker diarization, YouTube URL transcription, and subtitles at $9.99/mo unlimited. Use when setting up Soz AI for meeting recording on mobile, transcription accuracy issues with accents or noisy environments, comparing Soz AI to Otter or Notta or Transkriptor for multilingual transcription, YouTube video transcription not working or transcript quality poor, subtitle generation in SRT or VTT format, or understanding Soz AI free tier limits vs unlimited plan. Do NOT use for picking between note-takers generally (use /sales-note-taker) or building a transcript API pipeline (Soz AI has no public API — use /sales-note-taker for API-first platforms)."
+description: "Soz AI platform help — mobile-first AI transcription and note-taking with 100+ languages, speaker diarization, YouTube URL transcription, and subtitles. Premium is $3.99/week (300 min/month). Use when setting up Soz AI for meeting recording on mobile, transcription accuracy issues with accents or noisy environments, comparing Soz AI to Otter or Notta or Transkriptor for multilingual transcription, YouTube video transcription not working or transcript quality poor, subtitle generation in SRT or VTT format, or understanding Soz AI free tier (30 min/month) vs Premium limits. Do NOT use for picking between note-takers generally (use /sales-note-taker) or building a transcript API pipeline (Soz AI advertises a REST API but publishes no developer docs — use /sales-note-taker for API-first platforms)."
 argument-hint: "[describe your Soz AI question — recording, transcription, subtitles, pricing, etc.]"
 license: MIT
 version: 1.0.0
@@ -36,7 +36,7 @@ Skip-ahead rule: if the user's prompt already contains enough context, skip to S
 | Problem domain | Route to |
 |---|---|
 | Comparing Soz AI to other note-takers broadly | `/sales-note-taker {user's question}` |
-| Building a transcript pipeline or API integration | `/sales-note-taker {user's question}` — Soz AI has no public API |
+| Building a transcript pipeline or API integration | `/sales-note-taker {user's question}` — Soz AI advertises a REST API but publishes no developer docs (no endpoints/auth/webhooks) |
 | CRM integration needs | `/sales-note-taker {user's question}` — Soz AI has no CRM connectors |
 | Reviewing a specific call for coaching | `/sales-call-review {user's question}` |
 | Building a coaching program | `/sales-coaching {user's question}` |
@@ -56,9 +56,9 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **Best use cases for Soz AI**: Mobile recording of in-person meetings, multilingual transcription (100+ languages), YouTube content transcription, batch subtitle generation. Strongest when you need affordable high-volume transcription on mobile.
 
-**Setup priority**: Download app (iOS/Android/macOS/Chrome) → test with a short recording → verify language detection → try YouTube URL paste if relevant → evaluate subtitle export formats.
+**Setup priority**: Download app (iOS/Android; Chrome extension is "Coming Soon" as of 2026-06-13) → test with a short recording → verify language detection → try YouTube URL paste if relevant → evaluate subtitle export formats.
 
-**Key decision point**: Soz AI excels at mobile transcription and YouTube URL paste but has no API, no CRM integration, no webhooks, and no team features. If you need any of those, look at Fathom, Fireflies, or Otter instead.
+**Key decision point**: Soz AI excels at mobile transcription and YouTube URL paste. It advertises a REST API but publishes no developer docs (no documented endpoints, auth, or webhooks), and it has no CRM integration and no team features. If you need a documented programmatic surface, CRM sync, or team controls, look at Fathom, Fireflies, or Otter instead.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -66,12 +66,13 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **No public API** — no REST, no GraphQL, no webhooks. You cannot programmatically access transcripts or build data pipelines. Export is manual only.
-- **No CRM integration** — no Salesforce, HubSpot, Pipedrive, Zapier, or Make connectors. Transcript data stays in the app.
-- **No team features** — no shared workspaces, no admin controls, no team analytics. Designed for individual users.
-- **Free tier is only 30 minutes** — after that you must upgrade to the $9.99/mo unlimited plan. No generous free tier like Fathom or tl;dv.
+- **REST API is advertised but undocumented** (re-verified 2026-06-13) — sozai.app/transcribe-youtube-videos states "Connect SozAI to your workflow with our REST API," but there is NO published base URL, auth scheme, endpoint list, rate limit, or webhook docs anywhere on the site. You cannot wire against documented endpoints today; for a real pipeline use an API-first platform via `/sales-note-taker`, or contact Soz AI (Telegram) for access.
+- **No CRM integration** — no Salesforce, HubSpot, Pipedrive, Zapier, or Make connectors. The site advertises "auto-export to Google Drive, Dropbox, or CMS" but with no setup docs. Transcript data stays in the app.
+- **No team features yet** — no shared workspaces, no admin controls, no team analytics. FAQ: team plans are "not yet" available (contact via Telegram for volume pricing). Designed for individual users.
+- **Free tier is 30 min/month; Premium is $3.99/week** (re-verified 2026-06-13 on /pricing) — the Premium card says "unlimited" but the pricing-page FAQ caps it at **300 minutes/month**. Treat it as 300 min/mo, not truly unlimited. (Older comparison/marketing pages still cite the legacy $9.99/mo "unlimited" figure — the /pricing page is authoritative.) Billing is weekly only, via App Store / Google Play.
 - **95-99% accuracy depends on conditions** — noisy environments, heavy accents, overlapping speakers, or poor microphone placement will degrade accuracy significantly.
-- **Speaker diarization caps at 10 speakers** — larger meetings may not get accurate speaker attribution.
+- **Speaker diarization** — auto speaker labels; current pages no longer state a speaker count (an earlier capture cited "up to 10" — treat the cap as unconfirmed). Larger/overlapping meetings may not get accurate attribution.
+- **Chrome extension is "Coming Soon"** (as of 2026-06-13) — available on iOS and Android; older macOS/Chrome availability is not confirmed on the current download pages.
 - **Offline recording requires later sync** — transcription happens after reconnecting to the internet; no on-device transcription.
 
 ## Related skills
@@ -106,7 +107,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **User says**: "I'm choosing between Soz AI and Transkriptor for transcribing interview recordings in multiple languages."
 **Skill does**:
 1. Compares language coverage (Soz AI 100+ vs Transkriptor 100+)
-2. Compares pricing (Soz AI $9.99/mo unlimited vs Transkriptor $9.99/mo tiered minutes)
+2. Compares pricing (Soz AI Premium $3.99/week / 300 min per month vs Transkriptor $9.99/mo tiered minutes)
 3. Notes Soz AI is mobile-first while Transkriptor is web-first with a meeting bot
 4. Flags that neither has a robust API for automation — if that matters, routes to `/sales-note-taker`
 **Result**: Clear comparison with decision criteria based on workflow preference.
@@ -126,4 +127,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Speaker labels mixed up in multi-person recordings
 **Symptom**: AI attributes quotes to wrong speakers in transcripts.
 **Cause**: Speaker diarization struggles with similar-sounding voices, overlapping speech, or speakers at varying distances from the microphone.
-**Solution**: Place the recording device centrally among speakers. Avoid crosstalk. For critical recordings where attribution matters, manually note speaker transitions. Soz AI supports up to 10 speakers but accuracy degrades above 5.
+**Solution**: Place the recording device centrally among speakers. Avoid crosstalk. For critical recordings where attribution matters, manually note speaker transitions. Soz AI auto-labels speakers (current pages no longer state a count; an earlier capture cited up to 10) and accuracy degrades above ~5 speakers.

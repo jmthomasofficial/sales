@@ -7,8 +7,9 @@
 
 REST API. JSON responses. OAuth 2.0 authentication.
 
-- **Base URL**: `https://api.surveymonkey.com/v3/`
+- **Base URL (US)**: `https://api.surveymonkey.com/v3/`
 - **EU Base URL**: `https://api.eu.surveymonkey.com/v3/`
+- **Canada Base URL**: `https://api.surveymonkey.ca/v3/`
 - **Developer Portal (US)**: https://developer.surveymonkey.com/
 - **Developer Portal (EU)**: https://developer.eu.surveymonkey.com/
 - **Postman Collection**: https://documenter.getpostman.com/view/3967924/RW1Yq1Vq
@@ -52,16 +53,18 @@ Access tokens don't currently expire but may in the future. Users can revoke acc
 
 | App Type | Per Minute | Per Day | Reset |
 |---|---|---|---|
-| Draft / Private | 120 | 500 | 12:00 AM GMT |
-| Public (deployed) | Unlimited | Unlimited | — |
+| Draft / Private | 120 | 500 (starting at) | 12:00 AM GMT |
+| Public (published in App Directory) | — | up to 500,000 | 12:00 AM GMT |
 
-Enforcement begins after 3 violations exceeding 150% within 30 days.
+Public apps still in draft are subject to the same limits as private apps. Enforcement begins after 3 violations exceeding 150% within 30 days.
 
 **Response Headers:**
 - `X-Ratelimit-App-Global-Minute-Limit`
 - `X-Ratelimit-App-Global-Minute-Remaining`
+- `X-Ratelimit-App-Global-Minute-Reset` (seconds until minute limit resets)
 - `X-Ratelimit-App-Global-Day-Limit`
 - `X-Ratelimit-App-Global-Day-Remaining`
+- `X-Ratelimit-App-Global-Day-Reset` (seconds until daily limit resets)
 
 **Resource Limits:**
 - Max page size: 1,000 resources
@@ -72,7 +75,8 @@ Enforcement begins after 3 violations exceeding 150% within 30 days.
 | Scope | Required Plan |
 |---|---|
 | `surveys_read`, `surveys_write` | Any |
-| `collectors_read`, `collectors_write` | Any |
+| `collectors_read` | Any |
+| `collectors_write` | Paid (except weblink collectors) |
 | `contacts_read`, `contacts_write` | Any |
 | `responses_read` | Any |
 | `responses_read_detail` | Paid |
@@ -271,7 +275,37 @@ Response includes: `succeeded`, `invalids`, `existing`, `bounced`, `opted_out`, 
 
 **Event types**: `response_completed`, `response_disqualified`, `response_updated`, `response_created`, `response_deleted`, `response_overquota`, `collector_created`, `collector_updated`, `collector_deleted`, `survey_created`, `survey_updated`, `survey_deleted`
 
-**Setup**: `subscription_url` must be publicly accessible and return 2xx on HEAD request. SurveyMonkey verifies before registering.
+**Object types** (`object_type` / `filter_type`): `survey`, `collector`
+
+**Setup**: `subscription_url` must accept a HEAD request and return a 200. SurveyMonkey verifies before registering. The subscription URL must be unique to each webhook — it cannot be reused across multiple webhooks in the same account.
+
+**Callback payload** (POST body when an event fires):
+```json
+{
+  "name": "...",
+  "filter_type": "survey",
+  "filter_id": "...",
+  "event_type": "response_completed",
+  "event_id": "...",
+  "object_type": "response",
+  "object_id": "...",
+  "event_datetime": "2026-01-01T00:00:00+00:00",
+  "resources": {
+    "respondent_id": "...",
+    "recipient_id": "...",
+    "collector_id": "...",
+    "survey_id": "...",
+    "user_id": "..."
+  }
+}
+```
+The callback carries only IDs — fetch the full response via `/surveys/{id}/responses/{id}/details` after receiving it.
+
+**Webhook signature verification (HMAC)**: SurveyMonkey signs each callback. Two headers are sent:
+- `Sm-Apikey` — your app's Client ID / API key
+- `Sm-Signature` — base64-encoded **HMAC-SHA1** digest of the raw request body, keyed with the string `api_key&api_secret` (client ID and client secret joined by `&`)
+
+Verify by recomputing the HMAC-SHA1 of the raw payload with that key, base64-encoding it, and constant-time comparing against `Sm-Signature`. Reject on mismatch.
 
 ### Supporting Resources
 

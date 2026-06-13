@@ -1,6 +1,6 @@
 # Tray.ai Platform Reference
 
-<!-- Sources: https://tray.ai, https://tray.ai/documentation, G2/Capterra review snippets (Nov 2025), IsDown status page, Slashdot alternatives listing. Public pricing data is conflicting — verify with Tray sales. -->
+<!-- Sources: https://tray.ai, https://tray.ai/pricing, https://tray.ai/platform/agent-gateway/, https://tray.ai/documentation, G2/Capterra review snippets. Re-verified against live official pages 2026-06-13: tier structure (workspaces/insights/log retention/add-ons) confirmed from tray.ai/pricing; Agent Gateway for MCP confirmed; Merlin multi-LLM list confirmed. Public price points remain quote-based — verify with Tray sales. -->
 
 ## Platform overview
 
@@ -32,8 +32,8 @@ Tray.ai (rebranded from Tray.io in 2024) is an enterprise Integration Platform a
 - **Call connector endpoint**: Programmatic connector invocation via the Embedded API.
 
 ### Merlin Agent Builder (AI agents)
-- **Launched December 2024**, updated June 2025. Tray's AI agent development module.
-- **Model support**: OpenAI, Anthropic Claude, Google Gemini, Meta Llama.
+- **Launched December 2024**, with ongoing releases through 2026 (named a Pioneer in Gartner's inaugural Emerging Market Quadrant for No-Code Agent Builders, 2026). Tray's AI agent development module.
+- **Model support**: multi-LLM — OpenAI, Anthropic Claude, Google Gemini, Meta Llama, plus Bedrock and Azure-hosted models; configure/authenticate the right model per use case.
 - **Memory**: Short-term and long-term memory built into the agent runtime.
 - **Agent Accelerators**: Pre-built agent templates for common use cases — knowledge retrieval, IT ticketing, customer support.
 - **Agent Hub**: Centralized management for agents, data sources, tools, and interaction channels (including Slack).
@@ -51,11 +51,17 @@ Tray.ai (rebranded from Tray.io in 2024) is an enterprise Integration Platform a
 - **Sample app**: `github.com/trayio/embedded-edition-sample-app` (Apollo GraphQL based, actively maintained).
 
 ### Enterprise Core (governance)
-- **Security & compliance**: SOC 2 Type II, GDPR, HIPAA-ready.
+- **Security & compliance**: SOC 2 Type II, GDPR, HIPAA (HIPAA available as an add-on; included on Enterprise).
 - **Admin**: Workspace management, user management, audit logging.
-- **SSO/SAML**: Enterprise-tier only.
-- **Audit logging**: Enterprise-tier only.
-- **Custom data retention**: Enterprise-tier only.
+- **SSO/SAML**: included on Enterprise; available as an add-on on Team (per official pricing page, add-ons are purchasable on Team).
+- **Log retention**: 7 days on Pro; 7 days expandable + retention management on Team; log streaming on Enterprise. Insights retention: 7 days Pro / 30 days Team / 180 days Enterprise.
+- **Regional hosting, advanced on-premise, data engineering**: Enterprise.
+
+### Agent Gateway for MCP (AI governance, current)
+- Enterprise control layer to **spin up, version, publish, and deprecate MCP Servers** on a governed path; 700+ MCP servers derived from the connector library.
+- Consolidates many tools into composite workflows to cut token usage (one customer cited 500+ → ~20 MCP tools).
+- Centralized RBAC over which agents/teams access which MCP tools; per-call tracing (user/agent/purpose); dynamic OAuth within composite tools.
+- Agents managed as APIs, connected via **MCP or A2A**, tracked in Tray Insights Hub.
 
 ### API Management
 - **Rate limiting and throttling**: Platform-level controls for APIs exposed from Tray.
@@ -73,36 +79,21 @@ Tray.ai (rebranded from Tray.io in 2024) is an enterprise Integration Platform a
 
 ## Pricing and limits
 
-**Pricing model**: Usage-based — tasks (workflow steps), API calls, connected users. Sales-led — no public self-service signup.
+**Pricing model**: Usage-based — Tasks (workflow steps), API calls, connected users. Sales-led, no public list prices. Per the official pricing page, **cost = base plan + usage + add-ons**, with quarterly overage billing. "Scale on-demand with Tasks that handle any usage, from integration, to automation, MCP and Agents."
 
-**⚠️ Conflicting public data** — use only as directional. Tray's actual pricing is quote-based and varies by contract:
+**Official tier structure (tray.ai/pricing, re-verified 2026-06-13)** — three named editions; **prices are NOT published**, contact sales for a quote:
 
-**Source A (lower-end reports)**:
-| Tier | Price | Features |
-|---|---|---|
-| Professional | $99/month | Visual workflow builder, basic connectors, standard support |
-| Business | $299/month | Advanced connectors, AI agent builder, priority support, enterprise security |
-| Enterprise | $599/month | Unlimited workflows, advanced governance, custom connectors |
+| Tier | Positioning | Workspaces | Insights retention | Log retention | Notable |
+|---|---|---|---|---|---|
+| **Pro** | "For specific use cases" | 3 | 7 days | 7 days | 700+ connectors; Merlin Agent Builder |
+| **Team** | "For multiple use cases within a department" | 20 | 30 days | 7 days, expandable; log-retention management | All add-ons available for purchase |
+| **Enterprise** | "For multiple departments and partner integrations" | Unlimited | 180 days | Log streaming | Advanced on-premise, **SSO, HIPAA, regional hosting**, data engineering, Embedded Bundle |
 
-**Source B (enterprise-realistic reports)**:
-| Tier | Price | Features |
-|---|---|---|
-| Pro | ~$595/month | 25,000 tasks/month, 400+ connectors, multi-step integrations, conditional logic, data mapping, error handling |
-| Team | $1,800/month | 100,000 tasks |
-| Enterprise | Custom (typically starts $36K/year) | Unlimited tasks, SSO/SAML, audit logging, custom data retention, dedicated CSM, SLA |
+**Add-ons model**: SSO, HIPAA, extended/expandable log retention, regional hosting, and support packages are sold as **add-ons** — available for purchase on Team and **included** on Enterprise. (This refines the older "Enterprise-only" framing: Team can buy several governance add-ons; the always-Enterprise items are advanced on-premise, regional hosting, log streaming, and data engineering.)
 
-**Plan-gated (Enterprise-only)**:
-- SSO / SAML
-- Audit logging
-- Custom data retention
-- Dedicated CSM
-- SLA guarantees
-- Advanced governance
-- Custom connectors (via CDK publishing to your org)
-- Private Slack support channel
-- 24/7/365 support with critical response SLAs
+**Directional price points (third-party, unverified on Tray's own page)**: industry reports consistently cite **Pro ≈ $595/mo with 25,000 tasks** and **Team ≈ $1,800/mo with 100,000 tasks**; Enterprise contracts commonly start around $36K/year. Treat as directional only — Tray does not confirm these on its own pricing page.
 
-**Overages**: Task-based consumption is the most common source of bill shock. Tray does not hard-stop workflows at plan limits — monitor consumption proactively. Ask sales for consumption alerts and soft caps before signing.
+**Overages**: Task-based consumption is the most common source of bill shock, billed quarterly. Tray does not hard-stop workflows at plan limits — monitor consumption proactively. Ask sales for consumption alerts and soft caps before signing.
 
 ## Integrations
 

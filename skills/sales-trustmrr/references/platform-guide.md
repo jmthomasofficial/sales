@@ -33,6 +33,7 @@ Revenue verification works with these read-only API integrations:
 | RevenueCat | For mobile app subscriptions |
 | Superwall | For mobile paywall revenue |
 | Creem | Newer indie-focused processor |
+| Whop | Creator/community commerce platform (added; shown on /acquire) |
 
 **Not supported**: Square, Braintree, custom Stripe Connect, manual/bank-transfer revenue, PayPal standalone. If you use one of these, you can't list until TrustMRR adds support.
 

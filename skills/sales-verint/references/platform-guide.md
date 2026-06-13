@@ -1,8 +1,10 @@
-# Verint Open Platform Reference
+# Verint CX Automation Platform Reference
 
 ## Platform overview
 
-Verint Open Platform is an enterprise CX automation platform that has pivoted from legacy workforce engagement management to AI-first customer experience automation. AI ARR ($372M, +21.2% YoY) now exceeds legacy ARR ($356M) for the first time. Verint acquired Calabrio in February 2026, making the combined entity the market leader with 40%+ global WEM market share, serving ~85% of Fortune 500 and managing ~5M agents across 100+ countries. Thoma Bravo acquired Verint for $2B.
+The **Verint CX Automation Platform** (verint.com/cx-automation; still marketed as the "Open Platform" / "Open CCaaS Platform" / "open ecosystem") is an enterprise CX automation platform that has pivoted from legacy workforce engagement management to AI-first customer experience automation. AI ARR ($372M, +21.2% YoY) now exceeds legacy ARR ($356M, down 5.6%) for the first time (Q2 FYE26). Total subscription ARR ~$728M. The combined entity is the market leader with 40%+ global WEM market share, serving ~85% of Fortune 500 and managing ~5M agents across 100+ countries.
+
+**Transaction structure (corrected 2026-06-13)**: Thoma Bravo took Verint private in an all-cash transaction at an enterprise value of **$2B** ($20.50/share), announced Aug 25, 2025. Mechanically, **Calabrio acquired Verint — Verint became a wholly owned subsidiary of Calabrio** and was delisted from Nasdaq. The two were then "combined into one company," and on Feb 18, 2026 the combined organization announced it will move forward under a single corporate name: **Verint**. (The skill previously said "Verint acquired Calabrio," which is backwards.)
 
 **Positioning**: Open, modular platform (vs NICE and Genesys suite-based approaches). Emphasizes hybrid cloud deployment, BYOT (Bring Your Own Telephony), and best-of-breed integrations.
 
@@ -10,7 +12,7 @@ Verint Open Platform is an enterprise CX automation platform that has pivoted fr
 
 ## Da Vinci AI Bots
 
-Verint Da Vinci combines commercial, open-source, and proprietary AI. All bots are powered by the best available AI models for their specific task.
+Verint Da Vinci combines commercial, open-source, and proprietary AI. All bots are powered by the best available AI models for their specific task. The current portfolio (verint.com/open-da-vinci-ai, verint.com/cx-automation) groups several agent-facing bots under the **Agent Copilot Bots** umbrella (real-time, in-call knowledge retrieval, coaching, and post-call wrap-up) and adds newer bots — **Genie Bot**, **PII Redaction Bot**, **Call Risk Scoring Bot**, and **Knowledge Creation Bot** — alongside the established ones below.
 
 ### Quality Bot
 - Automates quality evaluations across up to 100% of interactions (vs typical 2-5% manual sampling)
@@ -50,15 +52,35 @@ Verint Da Vinci combines commercial, open-source, and proprietary AI. All bots a
 - AI surfaces anomalies, trends, and correlations automatically
 - Reduces time spent manually analyzing dashboards
 
+### Genie Bot (newer)
+- Conversational analytics: analysts and supervisors ask questions about CX interaction data in plain (natural) language
+- Generates insights/leadership reports from interaction data without requiring data-science expertise
+- Connects with conversational-intelligence data; one of the four bots first extended to Calabrio customers (Mar 2026)
+
+### Agent Copilot Bots (umbrella)
+- Automate manual agent workflows in real time — in-call knowledge retrieval, coaching, and post-call wrap-up
+- Groups the Coaching Bot and Wrap Up Bot functions into a single real-time agent assistant
+- One of the four bot families first extended to Calabrio customers (Mar 2026)
+
 ### Knowledge Automation Bot
 - Single search bar across all knowledge sources
 - AI summarizes results into curated answers
 - Delivers appropriate knowledge at optimal times during interactions
 
+### Knowledge Creation Bot (newer)
+- GenAI authoring/maintenance of knowledge content to keep the knowledge base current
+
+### PII Redaction Bot (newer)
+- Automatically detects and redacts personally identifiable information in interactions/transcripts
+
+### Call Risk Scoring Bot (newer)
+- Scores interactions for risk (compliance/fraud signals) to prioritize review
+
 ### Intelligent Virtual Assistant (IVA)
-- Powered by Voice and Digital Containment Bots
-- Automates customer conversations across digital and voice channels
+- Powered by Voice and Digital Containment Bots; uses agentic AI
+- Autonomously resolves customer interactions across voice, digital, and messaging channels
 - Reduces inbound volume while maintaining satisfaction scores
+- One of the four bot families first extended to Calabrio customers (Mar 2026)
 
 ## Workforce Management
 
@@ -145,15 +167,21 @@ Estimated ranges (from industry research):
 
 ## API and developer resources
 
-**Developer Portal**: One-stop shop for Verint APIs — behind authentication (not publicly browsable).
+**Developer Portal**: One-stop shop for Verint APIs — behind authentication (not publicly browsable). Verint Customer Engagement Platform customers access it to discover APIs and use cases.
 
-**Authentication**: API key-based authentication. Obtain credentials through developer portal.
+**Authentication (corrected 2026-06-13)**:
+- **Platform identity / SSO**: the Verint Customer Engagement Platform supports **SAML 2.0**, **OpenID Connect (OIDC)**, and native username/password (per the Technical Architecture Overview). APIs are exposed as "developer-friendly open APIs (OAS)."
+- **Da Vinci / Coaching APIs**: use **OAuth 2.0 — `client_credentials` grant**. You request API activation via your CSM/Program Manager, receive `client_id` and `client_secret` (sent encrypted), exchange them for a bearer access token, and use it on subsequent requests. All requests must use HTTPS over TLS. **Basic Auth is deprecated** in favor of OAuth 2.0 client credentials (Verint Coaching API docs, developers.cogitocorp.com).
+- The skill previously said "API key-based authentication." Verint Community (the separate Telligent forum product) does use OAuth 2.0 / legacy API keys / PKCE, but that is a different product from the CX/WEM platform — do not conflate the two.
 
-**API capabilities**:
+**API capabilities** (per Technical Architecture Overview — verbatim use cases):
 - Provisioning new and existing users
-- Enriching interactions during live calls
+- Enriching interactions during the time of live calls
 - Exporting enriched interactions
-- Managing Performance Management KPIs
+- Retrieving adherence data for employees in the Verint Workforce Management application
+- Adding, updating, and retrieving schedules
+- Transcribing audio files via the Verint Da Vinci Speech Transcription API Service
+- Managing and retrieving Performance Management KPIs
 - Webhooks for event notification
 
 **SDKs**:
@@ -167,17 +195,17 @@ Estimated ranges (from industry research):
 
 ## Verint + Calabrio merger
 
-**Announced**: February 2026. Combined entity operates under the Verint name.
+**Structure (corrected 2026-06-13)**: Thoma Bravo entered a definitive agreement to take Verint private for an enterprise value of **$2B** ($20.50/share, all-cash), announced **Aug 25, 2025**. Mechanically, **Calabrio acquired Verint — Verint became a wholly owned subsidiary of Calabrio** and was delisted from Nasdaq. The two were then combined into one company. On **Feb 18, 2026** the combined organization announced a single corporate name: **Verint**. Calabrio solutions "will be supported and enhanced as part of the Verint CX Automation Platform."
 
 **Market impact**: 40%+ global WEM market share, ~85% of Fortune 500, ~5M agents, 100+ countries.
 
 **Brand positioning**:
-- **Verint Open Platform**: Enterprise (large contact centers, complex requirements)
+- **Verint CX Automation Platform** (Open Platform / Open CCaaS Platform): Enterprise (large contact centers, complex requirements)
 - **Calabrio ONE**: Midmarket (simpler deployment, faster time-to-value)
 
-**For existing Calabrio customers**: Continue using Calabrio ONE. Da Vinci AI bots are being expanded to Calabrio customers. First joint event: Verint Engage 2026 in Las Vegas.
+**For existing Calabrio customers**: Continue using Calabrio ONE. Verint AI bots are being expanded to Calabrio customers — the first four extended (announced **Mar 10, 2026**) are the **Genie Bot**, **TimeFlex Bot**, **Agent Copilot Bots**, and **IVA** (integrating into Calabrio WFM and CX Automation Platform). First joint event: Verint Engage 2026.
 
-**Thoma Bravo**: Private equity firm acquired Verint for $2B, likely driving margin optimization.
+**Thoma Bravo**: Private equity firm that financed the $2B take-private, likely driving margin optimization.
 
 ## Workflow setup
 

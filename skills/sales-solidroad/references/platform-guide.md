@@ -35,26 +35,34 @@ Solidroad's key differentiator is the **closed-loop between QA and training**: a
 
 ## Pricing and limits
 
-| Tier | Price | Key features |
-|---|---|---|
-| Personal | ~$10/user/mo | Basic simulations and scoring |
-| Team/Growth | ~$20-30/user/mo | Full QA, team analytics, integrations |
-| Enterprise | ~$50/user/mo + custom | Dedicated CSM, SSO, custom rubrics |
+**Custom pricing only (re-verified 2026-06-13).** Solidroad does **not** publish per-user pricing, named tiers, or a self-serve plan on its website. The official positioning is *"Custom pricing only — no self-serve tier or published pricing for smaller teams to evaluate independently."* Pricing is quote-based and obtained by contacting sales / booking a demo.
 
-- 14-day free trial with Growth-tier features
-- No free version
-- Contact sales for exact tier breakdown — pricing is not fully transparent on the website
+- No public per-user dollar figures. (Earlier versions of this guide cited ~$10 / ~$20-30 / ~$50 per-user tiers; those came from third-party aggregators like SaaSworthy, were never published on solidroad.com, and are no longer reflected anywhere official — do not quote them as Solidroad's pricing.)
+- Enterprise-oriented: expect a custom annual contract, dedicated CSM, SSO, and custom rubrics.
+- SOC 2 Type 2 + ISO 27001 certified.
+- For a current quote, contact Solidroad sales / book a demo.
+
+> **Unverified:** whether a 14-day free trial is still offered. Older notes mentioned a 14-day trial with "Growth-tier" features, but Growth is not a named tier on the current site and the trial could not be confirmed against live docs on 2026-06-13. Confirm with sales.
 
 ## Integrations
 
-### CRM / Service Platforms
-- **Salesforce Service Cloud** — native connector
+### Helpdesk / Service Platforms (native connectors)
+Per the official site (re-verified 2026-06-13), native connectors are:
 - **Zendesk** — native connector
 - **Intercom** — native connector
+- **Gladly** — native connector
+- **Gorgias** — native connector
+- **ServiceNow** — native connector
+- **Help Scout** — native connector (listed on the ecommerce-QA resource page)
 
-### Telephony / Contact Center
-- Genesys, Avaya, Cisco, Five9 — mentioned as integration targets
-- Works within existing CX tech stack
+> Official quote: *"Integrate with Zendesk, Intercom, Gladly, Gorgias, and ServiceNow via native connectors."* The `/quality` page summarizes it as *"Plug into Intercom, Zendesk, and more."*
+>
+> **Salesforce Service Cloud is NOT currently listed** as a native connector anywhere on solidroad.com (checked the homepage, /quality, and the call-center-QA + ecommerce-QA resource pages on 2026-06-13). Earlier versions of this guide listed it; treat a Salesforce integration as unconfirmed — verify with Solidroad sales before relying on it.
+
+### Other integrations / broader CX stack
+- **Gong**, **Guru**, **Front** — listed among "leading tools" Solidroad integrates with on the homepage
+- Solidroad is "building native integrations to connect to your sales stack to automatically score your live calls"
+- Works within existing CX tech stack; legacy telephony/CCaaS targets (Genesys, Avaya, Cisco, Five9) are not named on the current site — confirm during evaluation
 
 ### API
 - **No public API documented.** SaaSworthy lists API support as "NA."
@@ -101,7 +109,7 @@ QA scores conversations → Gaps identified → AI generates targeted simulation
 
 | Platform | Focus | QA | Training | Real-time coaching | Pricing |
 |---|---|---|---|---|---|
-| **Solidroad** | QA + Training closed-loop | 100% automated | AI simulations | No | $10-50/user/mo |
+| **Solidroad** | QA + Training closed-loop | 100% automated | AI simulations | No | Custom (quote-based) |
 | Observe.AI | Enterprise QA + virtual agents | 100% automated | No | Agent Copilot | ~$100-500/user/mo |
 | Balto | Real-time guidance | 100% automated | No | Yes (<200ms) | ~$100-150/agent/mo |
 | Cresta | Enterprise AI stack | 100% automated | No | Yes | $60K-$150K/yr |

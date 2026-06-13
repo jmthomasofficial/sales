@@ -27,11 +27,12 @@ What are you trying to do in Unbounce?
    - H) Use Smart Copy for AI-generated content
 
 2. **Which plan are you on?**
-   - A) Build ($99/mo — landing pages, popups, Smart Copy, no A/B testing)
-   - B) Experiment ($149/mo — A/B testing, DTR, 30K visitors)
-   - C) Optimize ($249/mo — Smart Traffic AI, 50K visitors)
-   - D) Agency / Concierge (enterprise)
-   - E) Free trial / not sure yet
+   - A) Starter ($29/mo — 5 pages, 500 visitors, no AI copywriting, no A/B testing)
+   - B) Build ($99/mo — unlimited pages, popups, Smart Copy, 20K visitors, no A/B testing)
+   - C) Experiment ($149/mo — A/B testing, DTR, 30K visitors)
+   - D) Optimize ($249/mo — Smart Traffic AI, 50K visitors)
+   - E) Agency / Concierge (enterprise)
+   - F) Free trial / not sure yet
 
 Skip-ahead rule: if the user's prompt already contains enough context, skip to Step 2.
 

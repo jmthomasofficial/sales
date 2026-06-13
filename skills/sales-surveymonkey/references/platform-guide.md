@@ -53,7 +53,7 @@ SurveyMonkey is the world's most popular online survey platform, serving 42 mill
 
 | Plan | Price | Responses | Questions | Key features |
 |---|---|---|---|---|
-| **Basic (Free)** | $0 | 40/survey | 10/survey | Basic question types, SurveyMonkey branding, no export |
+| **Basic (Free)** | $0 | 25/survey | 10/survey | Basic question types, SurveyMonkey branding, no export |
 | **Standard Monthly** | $39/mo | 1,000/mo | Unlimited | Custom branding, data export, basic logic |
 | **Advantage Annual** | $32/mo (billed annually) | 15,000/yr | Unlimited | Skip logic, A/B testing, cross-tabulation, data export |
 | **Premier Annual** | $99/mo (billed annually) | 40,000/yr | Unlimited | Advanced branching, text analysis, phone support, custom URL |
@@ -90,14 +90,17 @@ SurveyMonkey is the world's most popular online survey platform, serving 42 mill
 - Common recipes: Survey response → Salesforce lead, Survey response → Slack notification, Survey response → Google Sheets row
 
 ### Webhooks
-- Subscribe to events: `response_completed`, `response_disqualified`, `response_updated`, `collector_created`, `collector_updated`, `collector_deleted`
-- Webhook callback receives a POST with event type, survey ID, response ID
-- Subscription URL must be publicly accessible and return 2xx on HEAD request
+- Subscribe to events: `response_completed`, `response_disqualified`, `response_updated`, `response_created`, `response_deleted`, `response_overquota`, `collector_created`, `collector_updated`, `collector_deleted`, `survey_created`, `survey_updated`, `survey_deleted`
+- Webhook callback POSTs a JSON body with `event_type`, `event_id`, `object_type`, `object_id`, `event_datetime`, and a `resources` object of associated IDs (survey, collector, recipient, respondent, user). The payload carries only IDs — fetch full data via the API afterward.
+- Each callback is signed: `Sm-Apikey` header (Client ID) plus `Sm-Signature` header — a base64 HMAC-SHA1 of the raw body keyed with `api_key&api_secret`. Verify before trusting.
+- Subscription URL must accept a HEAD request and return 200, and must be unique per webhook (no reuse across webhooks in the account)
 
 ### API
 - REST v3, JSON responses, OAuth 2.0 authentication
-- Base URL: `https://api.surveymonkey.com/v3/`
+- Base URL (US): `https://api.surveymonkey.com/v3/`
 - EU datacenter: `https://api.eu.surveymonkey.com/v3/`
+- Canada datacenter: `https://api.surveymonkey.ca/v3/`
+- Rate limits: 120/min and 500/day (starting) for private/draft apps; published public apps get up to 500,000/day
 - See `references/surveymonkey-api-reference.md` for full endpoint documentation
 
 ## Data model

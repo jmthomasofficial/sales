@@ -62,7 +62,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **Plan selection**: Self-Service ($29/mo) for occasional AI-only transcription up to 20 hrs/mo. Enterprise for human-verified accuracy, compliance (HIPAA BAA, SOC 2), SLA guarantees, and volume pricing. No mid-market tier exists — if you need more than 20 hrs/mo but don't need enterprise contracts, compare Sonix ($10/hr PAYG) or Rev ($0.25/min AI).
 
-**API selection**: Use Post-Production API for batch upload workflows. Use Live Booking API for scheduled live captioning events. Use Insights API (Gen.V) for AI-generated summaries, keywords, and quizzes from completed transcripts.
+**API selection**: Use Post-Production API for batch upload workflows. Use Live Booking API for scheduled live captioning events. Use Insights API (Gen.V) for AI-generated summaries, keywords, and quizzes from completed transcripts — note this API lives on a separate host, `https://ai.verbit.co/api/v2/insights`, not the main `api.verbit.co`. For real-time streaming transcription over WebSocket, use the official Python SDK `verbit-streaming-sdk` (`pip install --upgrade verbit-streaming-sdk`). Base URLs: US `api.verbit.co`, EU `eu.api.verbit.co`, sandbox `sandbox-api.verbit.co`.
 
 **Accuracy optimization**: Upload highest-quality audio. Request custom ASR model tuning on Enterprise. Use human review tier for legal/compliance content where 99%+ accuracy is required.
 

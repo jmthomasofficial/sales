@@ -2,14 +2,18 @@
 
 ## Overview
 
-The Sprout Social API provides programmatic access to analytics, publishing, and messaging data. **Requires Advanced or Enterprise plan.**
+The Sprout Social API provides programmatic access to analytics, publishing, messaging, listening, media, and case data. **Requires the Advanced plan** (with API Permissions granted by an Account Owner). Not available on Essentials, Standard, or Professional.
 
 ## Authentication
 
-- **Method**: Bearer token (API key)
-- **Token generation**: Settings → Global Features → API → API Token Management
-- **Header**: `Authorization: Bearer {api_token}`
-- **Permissions**: User generating the token must have API Permissions entitlement (granted by account admin)
+The API supports **both OAuth 2.0 and API tokens** (verified against official docs 2026-06-13). Both use the same header format.
+
+- **Header**: `Authorization: Bearer <OAuth access token OR API token>`
+- **OAuth 2.0 (recommended)** — Sprout issues short-lived JWT access tokens. Two flows:
+  - **Machine-to-Machine** (custom integrations): exchange Client ID + Client Secret for a token via `POST https://identity.sproutsocial.com/oauth2/{app_id}/v1/token` (client_credentials grant).
+  - **User-Based**: for apps that require a user to log in to Sprout.
+- **API tokens (alternative)** — Users with the API Permissions entitlement generate an account-scoped token in Settings → Global Features → API, then paste it into requests. Either token type works interchangeably in the `Authorization: Bearer` header.
+- **Permissions**: API access requires the **Advanced plan**, and the user generating/using the token must have API Permissions granted by an Account Owner.
 
 ## Base URL
 
@@ -17,16 +21,24 @@ The Sprout Social API provides programmatic access to analytics, publishing, and
 https://api.sproutsocial.com
 ```
 
+OAuth token endpoint: `https://identity.sproutsocial.com/oauth2/{app_id}/v1/token`
+
 ## Key endpoints
+
+All endpoints are under `/v1`. `<customer ID>` is obtained from the `/v1/metadata/client` call. (Endpoint list verified against official docs 2026-06-13.)
 
 ### Metadata
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/v1/{customerId}/metadata/customer` | Customer profile metadata — connected profiles, profile groups |
-| GET | `/v2/{customerId}/metadata/customer` | Customer metadata v2 — enhanced profile details |
-| GET | `/v1/metadata/client` | Client-level metadata |
-| GET | `/v1/{customerId}/metadata/customers/users` | User metadata — team members and roles |
+| GET | `/v1/metadata/client` | Client-level metadata — retrieve your customer IDs and names |
+| GET | `/v1/{customerId}/metadata/customer` | Customer profile metadata — connected profiles (includes `network_metadata` with `address`/`store_code` as of Jan 2026) |
+| GET | `/v1/{customerId}/metadata/customer/tags` | Message tags |
+| GET | `/v1/{customerId}/metadata/customer/groups` | Profile groups |
+| GET | `/v1/{customerId}/metadata/customer/users` | Active users (team members and roles; `email` field included) |
+| GET | `/v1/{customerId}/metadata/customer/topics` | Listening topics |
+| GET | `/v1/{customerId}/metadata/customer/teams` | Teams |
+| GET | `/v1/{customerId}/metadata/customer/queues` | Case queues |
 
 ### Analytics
 
@@ -39,8 +51,36 @@ https://api.sproutsocial.com
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/v1/{customerId}/messages` | Retrieve messages with filtering (by profile, date, type, case_id) |
-| POST | `/v1/{customerId}/messages` | Create/publish posts |
+| POST | `/v1/{customerId}/messages` | Query message data with filters (`group_id`, `customer_profile_id`, `message_id`, `created_time`, `action_last_update_time`, `post_type`, `tag_id`, `language_code`, `from.guid`), `fields`, `limit` (default 50, max 100), `timezone`, `sort`, `page_cursor`. Note: querying messages is a **POST with a request body**, not a GET. |
+
+### Listening (requires Listening add-on)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/{customerId}/listening/topics/{topicId}/messages` | Topic messages |
+| POST | `/v1/{customerId}/listening/topics/{topicId}/metrics` | Topic aggregated metrics |
+
+### Publishing
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/{customerId}/publishing/posts` | Create draft publishing posts |
+| GET | `/v1/{customerId}/publishing/posts/{publishing_post_id}` | Retrieve a publishing post |
+
+### Media upload
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/{customerId}/media/` | Upload media < 50MB |
+| POST | `/v1/{customerId}/media/submission` | Start multipart upload (large media) |
+| POST | `/v1/{customerId}/media/submission/{submissionId}/part/{partNumber}` | Continue multipart upload |
+| GET | `/v1/{customerId}/media/submission/{submissionId}` | Complete multipart upload |
+
+### Cases
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/{customerId}/cases/filter` | Retrieve cases with filtering (cursor-paginated) |
 
 ## Data models
 
@@ -49,6 +89,7 @@ https://api.sproutsocial.com
 - `engagements` — total interactions (likes, comments, shares, clicks)
 - `video_views` — video view count
 - `video_view_time` — total video watch time (Instagram)
+- `lifetime.video_view_time` / `lifetime.video_view_time_per_view` — Instagram lifetime video-view metrics (added Apr 8, 2026)
 - `is_boosted` — whether the post was boosted/promoted
 - `clickthrough_link` — destination URL
 
@@ -56,26 +97,37 @@ https://api.sproutsocial.com
 - `case_id` — linked support case ID
 - `sent` — timestamp
 - `inbox_permalink` — direct link to message in Smart Inbox
+- `publishing_post_id` — the Sprout Publishing Calendar post ID for sent messages published via the Sprout publishing workflow (added Apr 15, 2026)
 
 ### Network metadata
+Returned in the `network_metadata` object on customer profile metadata (added Jan 13, 2026):
 - `address` — location data for profiles with physical locations
 - `store_code` — store identifier for multi-location businesses
 
 ## Pagination
 
-Not publicly documented. The API uses cursor-based pagination for message retrieval. Check response headers for pagination tokens.
+(Verified against official docs 2026-06-13.)
+
+- **Analytics endpoints** — index-based via `page` and `limit` (default page size 1000 for profiles, 50 for posts; 1-indexed `page`).
+- **Messages endpoint** — cursor-based via `page_cursor` (forward navigation only); `limit` default 50, max 100.
+- **Cases endpoint** — cursor-based via `page_cursor`.
+- **Listening Messages** — index-based via `page` and `limit`.
+- **Listening Metrics** — no pagination; returns all data in a single response.
 
 ## Rate limits
 
-Not publicly documented. Sprout recommends contacting their support team for rate limit guidance specific to your use case.
+(Verified against official docs 2026-06-13.)
+
+- **60 requests per minute**
+- **250,000 requests per month**
 
 ## Webhooks
 
-Not available. Use polling to check for new messages or analytics updates.
+Not available. No webhook functionality is documented. Use polling to check for new messages or analytics updates.
 
 ## SDK / client libraries
 
-No official SDKs. Use HTTP client libraries in your language of choice. Postman collection available at: Sprout Social API workspace on Postman.
+No official SDKs. Use HTTP client libraries in your language of choice. Postman collection available on the Postman API Network (Sprout Social workspace).
 
 ## Changelog
 

@@ -27,24 +27,25 @@ Supported formats:
 - `metadata` (optional, 256 char limit) — user-provided metadata string
 
 **Errors:**
-- 400 — invalid parameters, unsupported media type, missing filename
-- 403 — insufficient balance
+- 400 — `invalid-parameters`, `unsupported-media-content-type`, `media-missing-filename`
+- 403 — `out-of-credit` (not enough account balance)
 
 ### Get Job Status
 
 **GET** `/jobs/<id>`
 
 Returns job object with fields:
-- `id` — unique identifier
-- `status` — `queued`, `transcribing`, `transcribed`, `failed`
-- `created_on` — ISO-8601 UTC timestamp
-- `callback_url` — webhook URL if set
-- `web_url` — link to Temi online editor
-- `duration_seconds` — audio duration
-- `name` — file name
+- `id` — unique identifier (e.g. `sd233343`)
+- `status` — `in_progress`, `transcribed`, `failed`
+- `created_on` — ISO-8601 UTC timestamp (time the job was created)
+- `callback_url` — webhook URL if set (called when the job completes)
+- `web_url` — link to Temi online editor (to edit the transcript)
+- `duration_seconds` — duration of the file; `null` when not available
+- `name` — file name as Temi shows it; `null` when not available
 - `metadata` — user-provided metadata
-- `failure` / `failure_detail` — error info (on failed jobs)
-- `last_modified_on` — ISO-8601 UTC timestamp
+- `failure` — failure reason on failed jobs; one of `unspecified`, `download_failure`, `insufficient_balance`, `invalid_media`
+- `failure_detail` — human-readable reason why the job failed
+- `last_modified_on` — ISO-8601 UTC timestamp (last edited in the editor)
 
 **Errors:**
 - 400 — invalid parameters
@@ -159,3 +160,12 @@ Properties vary by error type:
 - `allowed_values` — permitted values (on validation errors)
 - `current_value` — the value that was provided (on validation errors)
 - `current_balance` — account balance (on insufficient balance errors)
+
+**Documented error types (slug, HTTP status):**
+- `invalid-parameters` — 400 (API method invoked with invalid parameters)
+- `unsupported-media-content-type` — 400 (media type not in accepted list)
+- `media-missing-filename` — 400 (multipart upload missing filename)
+- `out-of-credit` — 403 (not enough account balance)
+- `job-not-found` — 404 (could not locate the job)
+- `invalid-job-state` — 409 (job state incompatible with operation)
+- `unsupported-transcript-format` — 409 (requested transcript format not supported)

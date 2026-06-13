@@ -14,6 +14,7 @@ Client-side tag orchestration for web. Manages vendor tags (analytics, ads, pers
 - **Async loading** — tags load in parallel to prevent page blocking
 - **Tag timeout** — cancels slow-responding vendor tags to protect page performance
 - **Data layer** — standardized data object (`utag_data`) that feeds all tags
+- **iQ Profiles API (V3)** — programmatically read/update iQ config (variables, tags, load rules, extensions, events, tag templates) via `GET`/`PATCH` at `/v3/tiq/accounts/{account}/profiles/{profile}` (see `tealium-api-reference.md`)
 
 ### EventStream API Hub
 Server-side event processing. Receives events from any source (web, mobile, IoT, API) and routes them to destinations via connectors.

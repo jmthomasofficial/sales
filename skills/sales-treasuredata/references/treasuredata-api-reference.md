@@ -1,4 +1,4 @@
-<!-- Source: https://docs.treasuredata.com/apis/td-api, https://docs.treasuredata.com/apis/endpoints/endpoints, https://docs.treasuredata.com/apis -->
+<!-- Source: https://docs.treasure.ai/apis/td-api, https://docs.treasure.ai/apis/endpoints/endpoints, https://docs.treasure.ai/apis (the docs domain docs.treasuredata.com now 301-redirects to docs.treasure.ai; re-verified 2026-06-13) -->
 
 # Treasure Data API Reference
 
@@ -12,7 +12,7 @@ Treasure Data provides multiple APIs:
 | **Audience API** | https://api-cdp.treasuredata.com | CDP-specific — segments, audiences, activations |
 | **Import API** | https://api-import.treasuredata.com | Batch data ingestion (gzipped msgpack format) |
 | **Postback API** | https://in.treasuredata.com | Real-time small-batch JSON data ingestion |
-| **LLM API** | (see docs) | AI/LLM capabilities |
+| **LLM API** | https://llm-api.treasuredata.com | AI/LLM capabilities — manage AI actions, chat interfaces, prompts, and webhooks for building conversational/automated experiences |
 | **Workflow API** | https://api-workflow.treasuredata.com | Workflow scheduling and management |
 | **Profiles API** | https://cdp.in.treasuredata.com | Unified profile queries |
 | **Personalization API** | https://us01.p13n.in.treasuredata.com | Real-time personalization |
@@ -149,7 +149,16 @@ Official client libraries wrap the REST API:
 
 ## Rate Limits
 
-Rate limits are not publicly documented with specific numbers. Enterprise accounts have higher limits. Contact TD support if you're hitting rate limits — they can adjust per-account.
+Per-request **rate** limits (requests/minute) are not publicly documented with specific numbers. Enterprise accounts have higher limits. Contact TD support if you're hitting rate limits — they can adjust per-account.
+
+TD does publish hard **upper limits** (see docs.treasure.ai → Requirements and Limitations → "List of Upper Limits"):
+- **Query statement length** — Presto/Trino: 1,000,000 chars; Hive: 2,097,152 chars
+- **Job lifetime** — max 90 days
+- **Result download** — 50 MB via browser, 16 GB via Treasure CLI; 10 MB query result without pagination in browser
+- **Streaming ingest (records.in)** — 1–500 events per request, max 1000 KiB per event, max 5 MiB total per request
+- **Columns per table** — 4096 (soft limit); 512 columns for streaming import; 4096 for bulkimport/dataconnector
+- **Workflow concurrent tasks** — 30 max
+- **Profiles API tokens per call** — 5
 
 ## Query Engine Notes
 

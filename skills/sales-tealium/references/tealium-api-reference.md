@@ -122,6 +122,41 @@ Integration-specific endpoint for webhooks. Returns HTTP 204 on success.
 
 - `/v3/collect/regional/event` — region-specific single event
 - `/v3/collect/regional/bulk-event` — region-specific bulk event
+- `/v3/collect/regional/integration/event/accounts/{account}/profiles/{profile}/datasources/{datasourceId}` — region-specific integration/webhook event
+
+Regional endpoints send events to the server in the profile's region; global endpoints route to the nearest (lowest-latency) server.
+
+---
+
+## iQ Profiles API v3
+
+Programmatically read and update iQ Tag Management profile configurations (variables, tags, load rules, JavaScript extensions, events, tag templates). Base path: `/v3/tiq/accounts/{account}/profiles/{profile}`. Bearer token auth (same V3 auth flow).
+
+The API exposes two operation types:
+- **GET** — returns specific content about iQ Tag Management account profiles.
+- **PATCH** — performs create, update, and delete operations on a limited subset of configuration components.
+
+### GET /v3/tiq/accounts/{account}/profiles/{profile}
+
+Retrieve an iQ profile's configuration and version history.
+
+**Query parameters:**
+- `includes` — array of components to return: `loadRules`, `tags`, `extensions`, `variables`, `events`, `versionIDs`
+- `publishVersion` — version ID in format `YYYYMMDDhhmm` (optional)
+
+**Auth:** Bearer token required.
+
+### Sub-APIs (all under the `/v3/tiq/...` base path)
+
+| Sub-API | Manages |
+|---|---|
+| iQ GET Profile API | Whole-profile read |
+| iQ Variables API | Data layer variables |
+| iQ Load Rules API | Load rules |
+| iQ JavaScript Extension API | JavaScript code extensions |
+| iQ Events API | Event listeners |
+| iQ Tags API | Tag configurations |
+| iQ Tag Template API | Tag templates (PATCH for create/update) |
 
 ---
 
@@ -205,7 +240,8 @@ V2 APIs cover additional functionality not yet in V3:
 - **iQ Revisions** — fetch version and publish history of a client-side account/profile
 - **Hosted Data Layer** — upload and access data layer objects or JSON files on Tealium's servers
 - **Omnichannel File Status** — detailed status for omnichannel files
-- **Visitor Privacy** — legacy privacy endpoints
+
+Note: programmatic management of iQ profile *configuration* (variables, tags, load rules, extensions, events, tag templates) is now available in **V3** via the iQ Profiles API (see above) — it is no longer V2-only.
 
 For authenticated endpoints, use V3. V2 authentication uses a separate mechanism documented at `docs.tealium.com/api/v2/getting-started/`.
 

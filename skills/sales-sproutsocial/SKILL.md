@@ -32,12 +32,13 @@ Ask the user:
    - K) Something else — describe it
 
 2. **Which Sprout plan are you on?**
-   - A) Standard ($199/seat/mo)
-   - B) Professional ($299/seat/mo)
-   - C) Advanced ($399/seat/mo)
-   - D) Enterprise (custom)
-   - E) Free trial / evaluating
-   - F) Not sure
+   - A) Essentials ($79/seat/mo, $99 month-to-month)
+   - B) Standard ($199/seat/mo)
+   - C) Professional ($299/seat/mo)
+   - D) Advanced ($399/seat/mo)
+   - E) Enterprise (custom)
+   - F) Free trial / evaluating
+   - G) Not sure
 
 3. **Which social networks are you managing?**
    - A) Instagram + Facebook
@@ -85,7 +86,9 @@ Based on the user's specific question:
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
 - **Listening is a costly add-on.** Social listening is not included in any standard plan. It starts around $999/month on top of your per-seat cost. Budget for this separately — it's not a "just turn it on" feature.
-- **Per-seat pricing adds up fast.** Every user needs their own seat ($199-$399/mo). A 5-person team on Professional = $1,500/month before add-ons. Many features (approval workflows, chatbot, API) require Advanced ($399/seat).
+- **Per-seat pricing adds up fast.** Every user needs their own seat. The entry-level Essentials plan is $79/seat/mo (publishing-focused, 5 profiles, no API); Standard/Professional/Advanced are $199/$299/$399. A 5-person team on Professional = $1,500/month before add-ons. Many features (approval workflows, chatbot, API) require Advanced ($399/seat).
+
+- **API is documented at 60 req/min, 250K req/month.** Sprout's public API now publishes rate limits of 60 requests/minute and 250,000 requests/month. Auth accepts either OAuth 2.0 (recommended — client_credentials machine-to-machine) or an account-scoped API token, both via `Authorization: Bearer`. API access requires the Advanced plan.
 - **HubSpot integration requires Advanced plan.** The HubSpot Service Hub integration is only available on Advanced ($399/seat). Professional plan users cannot connect to HubSpot.
 - **API requires Advanced plan.** No API access on Standard or Professional. If you need programmatic access, budget for Advanced from the start.
 - **Annual contracts auto-renew.** Sprout requires 30 days' written notice before renewal date to cancel. Missing the window locks you into another year. Set a calendar reminder 45 days before renewal.

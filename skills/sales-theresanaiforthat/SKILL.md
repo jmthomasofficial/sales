@@ -1,6 +1,6 @@
 ---
 name: sales-theresanaiforthat
-description: "There's an AI for That (TAAFT) platform help — #1 AI tools directory (42,000+ tools, 3-4M monthly visits, DR76 dofollow, 1M+ newsletter subscribers). Covers tool submissions ($347 paid, free monthly X thread), featured PPC ads (bid-based positioning), highlighted listings, listing optimization, $300 TAAFT-first launch bonus, newsletter inclusion, and ChatGPT plugin API. Use when submitting an AI tool to TAAFT, wondering if the $347 listing is worth it, trying to get featured on TAAFT, want to optimize your TAAFT listing for clicks, comparing TAAFT with Futurepedia or Altern, or need to understand TAAFT's PPC ad system. Do NOT use for multi-directory launch coordination (use /sales-launch-directory). Do NOT use for other AI directories like Altern (use /sales-altern) or Futurepedia (use /sales-futurepedia)."
+description: "There's an AI for That (TAAFT) platform help — #1 AI tools directory (50,000+ tools, ~3M monthly unique visitors, 9M+ monthly pageviews, DR76 dofollow, 1.2M+ newsletter subscribers; launch page cites 5M+ visitors / 2.5M+ subscribers). Covers tool submissions ($347 Maximum Exposure, $49 Website Only, free monthly X thread), Featured PPC ads (bid-based, 1,000–50,000 clicks, ~$2/click example), $99/mo Highlight listings, listing optimization, $300 TAAFT-first launch bonus, newsletter inclusion, and the (now-deprecated ChatGPT plugin) search API. Use when submitting an AI tool to TAAFT, wondering if the $347 listing is worth it, trying to get featured, optimizing a TAAFT listing for clicks, comparing TAAFT with Futurepedia or Altern, or understanding TAAFT's PPC ad system. Do NOT use for multi-directory launch coordination (use /sales-launch-directory). Do NOT use for other AI directories like Altern (use /sales-altern) or Futurepedia (use /sales-futurepedia)."
 argument-hint: "[describe what you need help with on There's an AI for That]"
 license: MIT
 version: 1.0.0
@@ -9,7 +9,7 @@ tags: [sales, product-launch, startup, directory, platform, ai-tools]
 
 # There's an AI for That (TAAFT) Platform Help
 
-Helps with everything related to using There's an AI for That — the #1 AI tools aggregator with 42,000+ tools, 3-4M monthly visits, 1M+ newsletter subscribers, and a task-based discovery model. Founded by Andrei (solopreneur, Bucharest, Romania).
+Helps with everything related to using There's an AI for That — the #1 AI tools aggregator with 50,000+ tools, ~3M monthly unique visitors (9M+ monthly pageviews), 1.2M+ newsletter subscribers, and a task-based discovery model. (Note: the /launch/ submission page cites higher headline figures — 5M+ monthly visitors and 2.5M+ subscribers — than the /get-featured/ page; use the lower /get-featured/ figures when you need conservative numbers.) Founded by Andrei (solopreneur, Bucharest, Romania).
 
 ## Step 1 — Gather context
 
@@ -85,11 +85,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may be outdated.*
 
-- **No free submission path (mostly).** The standard submission is $347. The only free option is a monthly X thread where Andrei picks one tool — low odds, unpredictable timing.
+- **Two paid tiers + one free path.** The headline "Maximum Exposure" submission is $347 (700–10,000+ est. clicks, guaranteed newsletter mention). There's also a cheaper "Website Only" review at $49 one-time (just-released listing, ~50–100 est. first-week clicks, no guaranteed newsletter slot). The only free option is a monthly X thread where Andrei picks one tool — low odds, unpredictable timing.
 - **$300 PPC bonus requires TAAFT-first launch.** Your tool must not have appeared on any other platform before TAAFT. Plan your submission sequence accordingly — submit to TAAFT before other directories.
 - **Manually reviewed.** Average 1-2 days, but no SLA. Budget extra time if coordinating a multi-platform launch.
-- **Featured ad pricing is bid-based.** Higher bids = higher position. There's no fixed rate card — test with small bids first.
-- **Highlighted listing pricing is not public.** Contact TAAFT directly for current rates.
+- **Featured ad pricing is bid-based.** Higher bids = higher position. There's no fixed rate card — you commit to a click volume (min 1,000, max 50,000) and set a per-click bid (the page's example uses $2/click → 2,000 clicks = $4,000). Test with small bids first.
+- **Highlight listings are $99/mo (recurring).** A Highlight subscription keeps your tool on the front page for as long as it's active, claims "up to 4x more clicks," and links directly to your destination site. Cancellable anytime. (This used to be quoted as "contact for pricing" — it's now a public $99/month rate.)
 - **Listings don't expire.** Once listed, your tool stays permanently. The $347 is a one-time fee.
 - **AI tools only.** Non-AI products will be rejected with a refund. If your tool has AI features but isn't primarily AI, emphasize the AI angle.
 - **Newsletter is massive (1M+ subscribers) but inclusion is editorial.** You can't buy newsletter placement separately from listing — it's based on editorial selection.

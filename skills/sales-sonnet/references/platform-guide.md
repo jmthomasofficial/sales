@@ -14,14 +14,12 @@ Target audience: Professionals who want structured meeting notes and CRM automat
 Captures audio directly from the macOS device — no bot joins the meeting. Works across Zoom, Google Meet, Microsoft Teams, Discord, Slack. Windows is in public beta.
 
 ### AI-powered notes
-Post-call processing generates:
+Sonnet records and transcribes in real-time (per the official homepage: "Sonnet records and transcribes in real-time"). Notes/insights are generated as the call progresses and finalized post-call:
 - Structured summaries (customizable format)
 - Action items with assignees and deadlines
 - Concept maps (visual relationship views)
 - Table-format notes
 - Domain-specific templates (sales, legal, medical, recruiting)
-
-Notes are generated after the call ends — there is no live/real-time transcription during the meeting.
 
 ### Template gallery
 Domain-specific templates:
@@ -33,13 +31,13 @@ Domain-specific templates:
 Users can customize what information Sonnet focuses on capturing.
 
 ### CRM auto-update
-Auto-updates CRM records from conversation data:
+The official homepage now frames this as a **built-in CRM** ("Sonnet has a built-in CRM, auto-updated with your conversation data" / "No integrations needed"). Sonnet auto-updates CRM records from conversation data:
 - Meeting summaries logged to contacts/deals
 - Action items with assignees and deadlines
 - Follow-up tasks created automatically
 - Participant context enrichment
 
-Supported CRMs: HubSpot, Salesforce. No manual data entry required — Sonnet maps conversation data to CRM fields.
+The product ships its own built-in CRM that updates itself from conversation data, so no external CRM is required. HubSpot and Salesforce are still listed as supported external CRMs by third-party directories (G2/Capterra/SoftwareSuggest), but the homepage no longer names a specific external CRM — verify current external-CRM connector availability in-app before relying on it. No manual data entry required — Sonnet maps conversation data to CRM fields.
 
 ### Relationship tracker
 Builds context-rich profiles of everyone you meet:
@@ -52,7 +50,7 @@ Calendar integration sends notifications before meetings start with participant 
 
 ## Pricing and limits
 
-*Best-effort as of 2026-04 — verify on sonnetai.com/pricing*
+*Pricing UNVERIFIED as of 2026-06-13 re-check — the official sonnetai.com/pricing page is JS-rendered and did not expose plan numbers to fetch, and third-party directories disagree on the Plus price ($17 vs $25 vs $29). Treat the figures below as the 2026-04 baseline and confirm live on sonnetai.com/pricing before quoting.*
 
 | Plan | Monthly | Annual (per mo) | Recordings/mo | Max per recording | Storage | AI insights/call |
 |---|---|---|---|---|---|---|
@@ -97,15 +95,15 @@ Phone call recording listed as "Coming soon" on Plus tier.
 
 ## Platform availability
 
-- **macOS**: Full support (desktop app)
-- **Windows**: Public beta
+- **macOS**: Full support (desktop app, Apple Silicon + Intel). Requires macOS Ventura (13.0) or later.
+- **Windows**: Public Beta (app v1.0.32, released 2026-06-13 per the official downloads page). Installers may show a security warning during install — expected/safe to proceed.
 - **iOS**: Mobile companion app "launching soon"
 - **Linux**: Not supported
 - **Web-only**: Not supported — desktop app required for recording
 
 ## Language support
 
-~10 languages: English, Spanish, French, German, and approximately 6 others. Significantly less than competitors (Fireflies 60+, Notta 58, Jamy 100+, Sembly 48).
+~10 languages. Third-party directories (Capterra/SoftwareSuggest) list a specific set of ~10: English, Arabic, Chinese (Simplified), Chinese (Traditional), Dutch, French, German, Greek, Hindi, Spanish — not confirmed on the official site, so verify before relying on a specific language. One directory lists "English only"; the official site does not publish a language list. Either way, significantly fewer than competitors (Fireflies 60+, Notta 58, Jamy 100+, Sembly 48).
 
 ## Workflow setup
 

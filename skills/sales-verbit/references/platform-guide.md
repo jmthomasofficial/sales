@@ -17,7 +17,7 @@ AI-powered content generation from transcripts and captions:
 - **Quizzes** — auto-generated assessment questions (education use case)
 - **People & Places** — named entity extraction
 - **Index Transcript** — searchable transcript index
-- Available via Insights API after transcription completes
+- Available via Insights API after transcription completes (`GET https://ai.verbit.co/api/v2/insights`)
 
 ### Live Captioning & Subtitling
 Real-time captions for events, lectures, courtrooms, town halls. Integrates with Zoom, Microsoft Teams, and RTMP/WebSocket streams. Two modes:
@@ -106,7 +106,10 @@ AIM (Accessible Information Management platform)
    - Simpler for server-to-server integrations
 
 ### API base URLs
-- Main API: `https://api.verbit.co/api/`
+- Main API (US): `https://api.verbit.co/api/`
+- Main API (EU): `https://eu.api.verbit.co/api/`
+- Sandbox (testing): `https://sandbox-api.verbit.co/api/`
+- Insights API (Gen V) — separate host: `https://ai.verbit.co/api/v2/insights`
 - Auth: `https://users.verbit.co/api/v1/auth`
 
 ## Workflow setup
@@ -117,7 +120,7 @@ AIM (Accessible Information Management platform)
 3. Specify Zoom meeting details (meeting ID, join URL)
 4. Verbit joins the meeting at scheduled time and provides captions
 5. After session: retrieve transcript via `GET /api/v2/orders/{id}/transcript`
-6. Optionally generate insights via `POST /api/v2/insights/generate`
+6. Optionally generate insights via `POST https://ai.verbit.co/api/v2/insights/generate` (Insights API is on the `ai.verbit.co` host, not the main API host)
 
 ### Post-production batch transcription
 1. Create a job (`POST /job/new`) with profile and name

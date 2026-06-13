@@ -70,7 +70,7 @@ You no longer need the platform guide — focus on the user's specific situation
 - **For identity resolution**: Explain Visitor Switching modes, cross-device stitching, anonymous-to-known progression
 - **For connectors**: Identify the right connector, configure actions, map attributes, set frequency capping
 - **For EventStream**: Help configure event feeds, filters, transformations, and connector triggers
-- **For API questions**: Point to the right API (Collect v3 for ingestion, Visitor Profile for lookups, Visitor Privacy for GDPR)
+- **For API questions**: Point to the right API (Collect v3 for ingestion, Visitor Profile for lookups, Visitor Privacy for GDPR, iQ Profiles v3 for programmatic iQ config — GET/PATCH variables, tags, load rules, extensions)
 - **For warehouse sync**: Walk through Composable CDP or CloudStream setup with Snowflake/BigQuery/Databricks
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.

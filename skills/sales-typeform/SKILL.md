@@ -27,12 +27,13 @@ What are you trying to do with Typeform?
 
 What plan are you on?
 - A) Free (10 responses/mo)
-- B) Basic ($28/mo, 100 responses/mo)
-- C) Plus ($56/mo)
-- D) Business ($91/mo)
-- E) Growth Pro ($266/mo)
-- F) Enterprise (custom)
-- G) Not sure
+- B) Basic ($29/mo, 100 responses/mo)
+- C) Plus ($59/mo, 1,000 responses/mo)
+- D) Business ($99/mo, 10,000 responses/mo)
+- E) Growth Flow ($349/mo, marketing teams)
+- F) Talent ($169/mo, HR teams)
+- G) Enterprise (custom)
+- H) Not sure
 
 Skip-ahead rule: if the user's prompt already contains enough context, skip to Step 2.
 

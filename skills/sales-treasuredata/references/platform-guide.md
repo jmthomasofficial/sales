@@ -108,7 +108,7 @@ AI teammate for campaign research, creation, decision-making, and optimization. 
 
 ## Regional endpoints
 
-Treasure Data operates in four regions. Always use the correct region's URLs:
+Treasure Data operates in four regions. Always use the correct region's URLs. (Official developer docs now live at **docs.treasure.ai** — the old docs.treasuredata.com 301-redirects there. The Ingestion API shares the JS SDK host, e.g. `https://us01.records.in.treasuredata.com`.)
 
 ### US (us01)
 | Service | URL |
@@ -123,6 +123,7 @@ Treasure Data operates in four regions. Always use the correct region's URLs:
 | Trino JDBC | https://api-presto.treasuredata.com |
 | Profiles API | https://cdp.in.treasuredata.com |
 | Personalization | https://us01.p13n.in.treasuredata.com |
+| LLM API | https://llm-api.treasuredata.com |
 
 ### Europe (eu01)
 | Service | URL |
@@ -137,6 +138,7 @@ Treasure Data operates in four regions. Always use the correct region's URLs:
 | Trino JDBC | https://api-presto.eu01.treasuredata.com |
 | Profiles API | https://cdp-eu01.in.treasuredata.com |
 | Personalization | https://eu01.p13n.in.treasuredata.com |
+| LLM API | https://llm-api.eu01.treasuredata.com |
 
 ### Japan (ap01)
 | Service | URL |
@@ -151,6 +153,7 @@ Treasure Data operates in four regions. Always use the correct region's URLs:
 | Trino JDBC | https://api-presto.treasuredata.co.jp |
 | Profiles API | https://cdp-tokyo.in.treasuredata.com |
 | Personalization | https://ap01.p13n.in.treasuredata.com |
+| LLM API | https://llm-api.treasuredata.co.jp |
 
 ### Korea (ap02)
 | Service | URL |
@@ -164,6 +167,7 @@ Treasure Data operates in four regions. Always use the correct region's URLs:
 | Workflow | https://api-workflow.ap02.treasuredata.com |
 | Trino JDBC | https://api-presto.ap02.treasuredata.com |
 | Profiles API | https://cdp-ap02.in.treasuredata.com |
+| LLM API | https://llm-api.ap02.treasuredata.com |
 
 ## Workflow setup — common patterns
 

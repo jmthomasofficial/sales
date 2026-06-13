@@ -78,7 +78,7 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 
 - **Talo is 7-8x more expensive per minute than JotMe.** Starter = $0.275/min ($33/120 min) vs JotMe ~$0.045/min. Justify the premium with SOC 2/ISO 27001 compliance needs, not just translation quality.
 - **The bot is visible to all participants.** Unlike bot-free tools (Transync AI, JotMe), Talo's AI translator joins as a meeting participant. Some organizations block bots.
-- **API pricing is separate from the meeting app.** Palabra API starts at $150/mo (Pro) — don't assume your $33/mo Talo plan includes API access.
+- **API pricing is separate from the meeting app.** Palabra's platform now uses a unified credit subscription (Starter $60/mo → Pro $200/mo → Team $1,000/mo → Business custom, for the Meetings product); API access is credit-billed within those plans, not a standalone tier. Don't assume your $33/mo Talo plan includes Palabra API access. (Verified 2026-06-13.)
 - **Team plan is "coming soon."** As of 2026-04, only Starter, Pro, and Enterprise are live. Multi-seat purchases require Enterprise sales.
 - **No CRM integration.** Talo translates meetings but doesn't transcribe to CRM. Pair with a note-taker (Fathom, Fireflies) if you need CRM sync.
 - **No webhooks.** Palabra API has REST endpoints but no webhook/event system. You must poll or use the streaming API.
@@ -111,7 +111,7 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 1. Points to Palabra API (Talo's parent), not Talo meeting app — API is separate
 2. Shows streaming session creation via REST, then WebSocket/WebRTC connection for audio
 3. Provides Python SDK quickstart with `PalabraAI().run(config)` pattern
-4. Notes API pricing starts at $150/mo (Pro, 150 credits)
+4. Notes Palabra API access is credit-billed within its platform plans, which start at Starter $60/mo (150 credits); API speech-to-speech burns ~30 credits/hr
 5. Flags HIPAA gap — Talo has SOC 2 but no published HIPAA certification. Recommend confirming with Palabra for telehealth compliance.
 **Result**: Working integration path with pricing and compliance caveats.
 
@@ -134,7 +134,7 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 ### Translation quality is poor for technical terms
 **Symptom**: Industry jargon or product names are mistranslated or garbled
 **Cause**: Generic translation models don't know domain-specific vocabulary
-**Solution**: Use Palabra's Glossary API to create custom term lists. Upload a CSV with source→target term pairs. Glossary types: `translation` (override translations), `asr` (improve recognition), `asr_hot` (boost recognition for rare terms). This requires API access ($150+/mo).
+**Solution**: Use Palabra's Glossary API to create custom term lists. Upload a CSV with source→target term pairs. Glossary types: `translation` (override translations), `asr` (improve recognition), `asr_hot` (boost recognition for rare terms). This requires a Palabra platform plan with API credits (Starter $60/mo and up).
 
 ### Overrunning minute limits on Starter plan
 **Symptom**: Translation stops mid-meeting or you hit the 120-minute cap early in the month

@@ -48,7 +48,7 @@ Transkriptor is an AI-powered transcription platform claiming 99%+ accuracy acro
 | Lite | $9.99/mo | — | 300 | Basic transcription, editing, translation |
 | Pro | $19.99/mo | $99.99/yr ($8.33/mo) | 2,400 | Calendar sync, meeting recording, summary templates, AI knowledge base, workspaces |
 | Team | $30/seat/mo | $240/seat/yr ($20/seat/mo) | 3,000/seat | Speaker analysis, sentiment detection, advanced analytics, role-based access, custom bot branding |
-| Enterprise | Custom | Custom | Custom | **API access**, custom development, system integration, priority support, advanced security |
+| Enterprise | Custom | Custom | Custom | Individual/custom API documentation, custom development, system integration, priority support, advanced security (which exact tier first unlocks API access is not stated in official docs — unverified) |
 
 **Bulk plans** (for high-volume transcription):
 | Hours | Monthly | Annual (50% off) |
@@ -59,15 +59,15 @@ Transkriptor is an AI-powered transcription platform claiming 99%+ accuracy acro
 | 1,000 hrs | $600/mo | $300/mo |
 
 **Other notes**:
-- **Free tier**: Homepage mentions ~30 min/day, but specifics are unclear — may be a trial rather than a permanent free plan
+- **Free tier**: pricing page lists a "Free — 90 Minutes" option (surfaced when downgrading)
 - **Education discount**: 50% off all plans for students
 - **Unused minutes do NOT roll over** — monthly allotments reset each billing cycle
-- **API**: Enterprise plan only — no API access on Lite, Pro, or Team
+- **API**: requires a paid subscription. The official docs and pricing page do NOT state a specific tier (Enterprise-only is unverified); confirm API availability in-app for your plan
 
-## Data model (API — Enterprise only)
+## Data model (API — paid plan)
 
 **Key objects**:
-- **File** (transcription result): Contains `order_id`, segments with `text`, `StartTime`, `EndTime`, `Speaker`
+- **File** (transcription result): Contains `order_id`, a `content` array of segments with `text`, `StartTime`, `EndTime`, `VoiceStart`, `VoiceEnd` (all in milliseconds), and `Speaker` (e.g., `SPK_1`)
 - **Folder**: Organizational container for files
 - **Meeting**: Scheduled or ad-hoc meeting recording
 - **Custom vocabulary**: User-defined terms for improved recognition
@@ -91,14 +91,14 @@ Transkriptor is an AI-powered transcription platform claiming 99%+ accuracy acro
 4. Review and edit transcript in built-in editor
 5. Export as PDF, SRT, TXT, or DOCX
 
-### Workflow 3: API pipeline (Enterprise only)
+### Workflow 3: API pipeline (paid plan; exact gating tier unverified)
 1. Get API key from https://app.transkriptor.com/account
-2. Get upload URL: `POST /transcription/local_file/get_upload_url`
+2. Get upload URL: `POST /transcription/local_file/get_upload_url` with `file_name`
 3. Upload file: `PUT {returned upload_url}` with binary body
-4. Start transcription: `POST /transcription/local_file/initiate_transcription` with `url`, `language`, `service` (Standard/Subtitle), optional `folder_id` and `triggering_word`
+4. Start transcription: `POST /transcription/local_file/initiate_transcription` with `url` (the returned `public_url`), `language` (ISO, e.g. `en-US`, required), `service` (Standard/Subtitle, required), optional `folder_id` and `triggering_word`
 5. Poll or use webhook for completion
 6. Fetch result: `GET /files/{order_id}/content`
-7. Export: `POST /files/{order_id}/content/export` with format (pdf/srt/txt/docx) and options
+7. Export: `POST /files/{order_id}/content/export` with `export_type` (txt/srt/pdf/docx) and options
 
 ## Deep dives
 
@@ -106,8 +106,8 @@ Transkriptor is an AI-powered transcription platform claiming 99%+ accuracy acro
 Custom vocabulary improves accuracy for domain-specific terms. Available on paid plans.
 
 **Via app**: Settings → Custom Vocabulary → Add terms one by one or in bulk
-**Via API** (Enterprise):
-- Set: `POST /custom_vocabulary` with term list
+**Via API** (paid plan):
+- Set: `POST /custom_vocabulary` with a `words` array (max 1,000 items, up to 6 words per phrase)
 - Get: `GET /custom_vocabulary`
 - Delete: `DELETE /custom_vocabulary`
 
@@ -118,17 +118,17 @@ Tips:
 - Test with a sample file after adding vocabulary to verify improvement
 
 ### Speaker recognition
-- Transkriptor auto-detects speakers and assigns labels (Speaker 1, Speaker 2, etc.)
+- Transkriptor auto-detects speakers and assigns labels (segments carry `Speaker` identifiers like `SPK_1`)
 - You can rename speakers after transcription in the editor
-- API endpoint: `POST /files/{order_id}/recognize_speakers` — triggers re-analysis
+- API: speaker recognition is managed via speaker profiles under `annotations/profiles` (create a profile from an audio sample or from an existing transcription); there is no single `recognize_speakers` re-run endpoint
 - **Known limitation**: Accuracy drops significantly with overlapping speech or similar-sounding voices
 
-### Webhook integration (Enterprise only)
-- Create: `POST /webhooks` with URL and event types
-- View: `GET /webhooks`
-- Update: `PUT /webhooks/{id}`
-- Delete: `DELETE /webhooks/{id}`
-- Events fire on transcription completion, file creation, and other lifecycle events (specific event types not fully documented)
+### Webhook integration (API; paid plan)
+- Create: `POST /integrations/webhooks` with `url` and formatting options (`export_format` Txt/Json/Csv, `include_timestamps`, `include_speaker_names`, `merge_same_speaker_segments`, `is_single_paragraph`, `paragraph_size`, `folder_id`)
+- View/List: `GET /integrations/webhooks` (optional `webhookType` query param for one webhook)
+- Update: `PUT /integrations/webhooks` (the `webhookType` field in the body identifies the webhook — no ID in the path)
+- Delete: `DELETE /integrations/webhooks?webhookType={id}`
+- Webhooks fire when a transcription completes and POST the formatted transcript to your URL. No discrete event-type names are listed and **no HMAC/signature header is documented** — verify delivery another way (IP allowlist, secret in URL).
 
 ### Affiliate program
 - 30% lifetime recurring commission

@@ -3,6 +3,8 @@
 
 # There's an AI for That API Reference
 
+> **STATUS — verified 2026-06-13.** This API was the search backend for TAAFT's **ChatGPT plugin**. OpenAI discontinued ChatGPT plugins (new plugin chats ended **March 19, 2024**; all plugin chats shut down **April 9, 2024**), so the plugin surface is dead. The `/api/search/` endpoint and `/openapi.json` still resolve on theresanaiforthat.com but now sit behind a **Cloudflare bot challenge** (scripted GET returns HTTP 403 with a "Just a moment…" interstitial), so this can no longer be confirmed as an openly callable public API. TAAFT publishes **no public REST API, no webhooks, and no SDKs**. Treat everything below as historical/best-effort — do not build a supported integration on it.
+
 ## OpenAPI Specification
 
 ```json
@@ -94,7 +96,7 @@
 
 ### GET /api/search/
 
-Search TAAFT's database of 42,000+ AI tools by task/query.
+Search TAAFT's database of 50,000+ AI tools by task/query. (Now Cloudflare-gated — see status banner above.)
 
 **Parameters:**
 | Name | In | Type | Required | Description |
@@ -114,5 +116,6 @@ Array of matching AI tools:
 **Notes:**
 - Results are returned as a JSON array — the ChatGPT plugin reorders by relevance
 - URLs include tracking parameters (`ref=search`, `term={query}`, `from=chatgpt`)
-- The API powers the ChatGPT plugin for AI tool discovery
+- The API powered the (now-deprecated) ChatGPT plugin for AI tool discovery
 - No rate limit documentation is publicly available
+- As of 2026-06-13 the endpoint is behind Cloudflare bot protection (HTTP 403 / "Just a moment…" to scripted requests), so unauthenticated programmatic access can no longer be confirmed

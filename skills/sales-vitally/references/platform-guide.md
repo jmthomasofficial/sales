@@ -273,10 +273,10 @@ Organization (optional parent)
 - **Base URL (US)**: `https://{subdomain}.rest.vitally.io/resources/`
 - **Base URL (EU)**: `https://rest.vitally-eu.io/resources/`
 - **Auth**: Basic Authentication via `Authorization: Basic {base64_encoded_key}`
-- **Rate limit**: 1000 requests/minute (sliding window)
-- **Pagination**: Cursor-based, `limit` (max 100) + `from` (cursor string), `next` returns null at end
-- **Sorting**: `sortBy` parameter accepts `createdAt` or `updatedAt`
-- **HTML fields**: Supports subset of HTML tags (a, img, p, div, br, ul, ol, li, b, u, i, strong, em, code)
+- **Rate limit**: 1000 requests/minute using a **token bucket**. Write requests (POST/PUT/PATCH/DELETE) may count as more than one request against the budget. Headers: `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`.
+- **Pagination**: Cursor-based, `limit` (max/default 100) + `from` (cursor string), `next` returns null at end
+- **Sorting**: `sortBy` parameter accepts `createdAt` or `updatedAt` (default `updatedAt`)
+- **HTML fields**: Supports subset of HTML tags (a, img, p, div, br, ul, ol, nl, li, b, u, i, strong, em, code)
 - **Error codes**: 400 (bad request), 401 (unauthorized), 429 (rate limited)
 - **Subdomain**: Found in your login URL: `https://yoursubdomain.vitally.io`
 

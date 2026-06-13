@@ -61,7 +61,7 @@ POST https://api.typeform.com/forms
 ```
 **Request body** (JSON):
 - `title` (string, required) — form title
-- `type` (string) — form type: `quiz`, `classification`, `score`, `branching`
+- `type` (string) — form type: `quiz`, `classification`, `score`, `branching`, `classification_branching`, `score_branching`
 - `fields` (array) — form questions with properties, validations, attachments
 - `settings` (object) — language, visibility, progress bar, branding options
 - `theme` (object) — theme with `href` and `title`
@@ -263,7 +263,7 @@ DELETE https://api.typeform.com/forms/{form_id}/webhooks/{tag}
 - Fires on every new response submission
 - Payload: JSON with full response data
 - **Timeout**: 30 seconds — your endpoint must return 2XX within 30 seconds
-- **Supports payload signing**: verify webhook authenticity via signature
+- **Supports payload signing**: set a `secret` on the webhook (via the Webhooks API `secret` field). Typeform then signs the raw request body with HMAC SHA-256 and sends the result in the `Typeform-Signature` header, formatted as `sha256={base64-encoded hash}`. Verify by recomputing HMAC SHA-256 over the raw body with your secret, base64-encoding, prefixing `sha256=`, and comparing. If you don't set `secret`, the `Typeform-Signature` header is NOT sent.
 - **Supports HTTP and HTTPS** URLs
 - **Port numbers**: can be included in webhook URLs
 

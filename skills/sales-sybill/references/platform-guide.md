@@ -13,7 +13,7 @@ Automatic AI summaries generated after every call. Includes meeting recap, key t
 
 ### CRM Autofill
 After every call and email, Sybill extracts deal-relevant data and auto-populates CRM fields. Supports MEDDPICC, BANT, SPICED, and custom frameworks. Fields include: budget, authority, need, timeline, competitor mentions, next steps, stakeholder roles.
-- **Business plan required** ($90/user/mo)
+- **Business plan required** ($79/user/mo annual, $108 monthly)
 - Business: 10 CRM fields
 - Enterprise: Unlimited fields
 
@@ -45,9 +45,9 @@ Individual coaching insights and performance diagnostics.
 
 ## Pricing and limits
 
-*Best-effort as of 2026-04 — verify on sybill.ai/pricing.*
+*Re-verified 2026-06-13 against sybill.ai/pricing. Prices below are the discounted annual-billing rate; monthly billing is higher (Pro $36/mo, Business $108/mo). Annual billing = ~34% savings.*
 
-| Feature | Free | Pro ($30/user/mo) | Business ($90/user/mo) | Enterprise (custom) |
+| Feature | Free | Pro ($30/user/mo annual, $36 monthly) | Business ($79/user/mo annual, $108 monthly) | Enterprise (custom) |
 |---|---|---|---|---|
 | Credits/week | 500 | 2,500 | Unlimited | Unlimited |
 | AI summaries | 20/mo (team-wide) | Unlimited | Unlimited | Unlimited |
@@ -58,6 +58,7 @@ Individual coaching insights and performance diagnostics.
 | Pipeline views | No | No | Yes | Yes |
 | Admin controls | No | No | Yes | Yes |
 | Custom Slack channels | No | No | Yes | Yes |
+| Webhooks (automations) | No | Yes | Yes | Yes |
 | API access | No | No | No | Yes |
 | MCP access | No | No | No | Yes |
 | Custom integrations | No | No | No | Yes |
@@ -65,11 +66,11 @@ Individual coaching insights and performance diagnostics.
 | Meeting platforms | Zoom, Teams, Meet | + Webex | + Webex | + Webex |
 | Custom email templates | No | Yes | Yes | Yes |
 
-Annual billing discount: ~34% savings (e.g., Business drops from ~$108/mo to $90/mo).
-
-Minimum seats: Enterprise requires 20+ seats.
+Note on gating: **Webhook automations are available on Pro and up** (pricing page shows checkmarks for Pro/Business/Enterprise). **REST API + MCP access remain Enterprise-only** per the pricing comparison, even though the developer docs (see API reference below) are now publicly published.
 
 14-day free trial available for all paid plans.
+
+Minimum seats: Enterprise has historically required 20+ seats (not re-confirmed on the 2026-06 pricing page — verify with sales).
 
 ## Integrations
 
@@ -95,35 +96,37 @@ Minimum seats: Enterprise requires 20+ seats.
 
 ### Dialers (call capture)
 - **Outreach** — analyzes cold and prospect calls
+- **Salesloft** — native (per integrations page, 2026-06)
+- **Zoom Phone** — native (per integrations page, 2026-06)
+- **Dialpad** — native (per integrations page, 2026-06)
 - **Nooks** — coming soon
-- **Dialpad** — coming soon
 - **Aircall** — coming soon
 - **RingCentral** — coming soon
-- **Kixie** — coming soon
 - **HubSpot Dialer** — coming soon
 - **Salesforce Dialer** — coming soon
 
 ### Automation
-- **Webhooks** — push meeting insights to external apps
+- **Webhooks** — push meeting insights to external apps (Pro+). Single event today: `meeting.new_recording.v1` ("New Meeting Recording"). Delivered via **Svix**, which provides **HMAC signature verification** (verify the signature + timestamp before trusting a payload) and exponential-backoff retries (immediately, then 5s, 5m, 30m, 2h, 5h, then 10h intervals). Configure under Settings → Integrations → Automations with filters by participants, topic trackers, meeting type, and deal parameters.
 - **Zapier** — via webhook URL
 - **Make** — via webhook URL
 
 ### AI/Developer
-- **Claude MCP** (Enterprise only) — bring deal context into Claude or ChatGPT
-- **API** (Enterprise only) — send deal intel to data stacks, ingest custom data sources
+- **REST API** (Enterprise access; docs public at api.sybill.ai/docs) — programmatic access to conversations, deals, accounts, messages, and custom data ingestion. Currently in **alpha** (schemas/limits may change). See the API reference below.
+- **Claude/MCP** — MCP server at `https://mcp.sybill.ai/mcp` (Streamable HTTP transport, OAuth sign-in). Brings Sybill deal data and reasoning into Claude, ChatGPT, Gemini, Cursor, or other agents. Tools: `ask_sybill`, `get_ask_sybill_result`, `list_conversations`, `get_conversation`, `list_deals`, `get_deal`, `list_accounts`, `get_account`. Shares REST API rate limits.
 - **Mobile app** — native app for field recording and task execution
 
-## Data model (Enterprise API)
+## Data model (REST API)
 
-API is Enterprise-only. Key objects based on product behavior:
-- **Meetings** — recording, transcript, summary, action items, participants
-- **Deals** — pipeline stage, health signals, stakeholder map, activity timeline
-- **Contacts** — participant data matched to CRM records
-- **Queries** — Ask Sybill query/response pairs
+The REST API (docs at api.sybill.ai/docs, alpha) exposes these objects:
+- **Conversation** — `conversationId`, `sourceId`, `title`, `startTime`, `endTime`, `type`, `participants`, `crm`, `category`, `summary`, `transcript`, `recordings`
+- **Deal** — `dealId`, `name`, `accountName`, `stage`, `pipeline`, `amount`, `closeDate`, `closed`, `createdDate`, `lastActivityDate`, `owner`, `summary`, `crmAutofill`, `contacts`
+- **Account** — `accountId`, `name`, `website`, `owner`, `createdDate`, `lastActivityDate`, `latestDeal`, `contacts`, `syncedCrmFields`
+- **Message** — `messageId`, `sourceId`, `remoteId`, `threadId`, `subject`, `sender`, `recipients`, `bodyPreview`, `createdAt`, `body`, `attachments`
+- **Row** / **ObjectType** — flexible structured records (custom object schemas) with `fieldDefinitions`
+- **Document** — uploaded files with normalized text representations
+- **Source** — logical origin grouping for ingested data
 
-Auth method: not publicly documented (Enterprise-gated). Webhooks use standard HTTPS POST with event payloads.
-
-No public API documentation available — API access requires Enterprise contract with dedicated account manager.
+**Auth**: `Authorization: Bearer sk_live_<KEY>`. Keys created in dashboard at Settings → Integrations → API Keys; scopes are `read` (GET), `ingest` (POST/PATCH/DELETE), `ask_sybill`. See `references/sybill-api-reference.md` for full endpoint, rate-limit, and pagination detail.
 
 ## Workflow setup
 
@@ -142,12 +145,13 @@ No public API documentation available — API access requires Enterprise contrac
 4. Run a test: have a call, wait 5-10 min, verify fields populated in CRM
 5. Iterate on field mappings based on extraction quality
 
-### Webhook automation setup
-1. Go to Settings → Automations
+### Webhook automation setup (Pro+)
+1. Go to Settings → Integrations → Automations
 2. Add webhook URL (must be publicly accessible HTTPS endpoint)
-3. Select trigger events (e.g., meeting processed, summary generated)
-4. Test with webhook.site or similar tool
-5. Note: webhooks fire after processing (5-30 min after call ends, not immediately)
+3. The available event is `meeting.new_recording.v1` ("New Meeting Recording"); add filters by participants, topic trackers, meeting type, or deal parameters to control which meetings fire
+4. Grab the signing secret from the dashboard and **verify the Svix HMAC signature + timestamp** on every payload before trusting it (use the Svix client libraries)
+5. Test with webhook.site or similar tool
+6. Note: webhooks fire after processing (5-30 min after call ends, not immediately). Svix retries on failure with exponential backoff (5s → 5m → 30m → 2h → 5h → 10h)
 
 ## Deep dives
 

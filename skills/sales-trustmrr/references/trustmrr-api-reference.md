@@ -96,7 +96,7 @@ Returns a paginated list of startups with verified revenue on TrustMRR. Supports
 | country | string \| null | Country code (ISO 3166-1 alpha-2) |
 | foundedDate | string \| null | When the startup was founded (ISO date) |
 | category | string \| null | Primary category (e.g. saas, ai, ecommerce) |
-| paymentProvider | string | Payment provider used for revenue verification (stripe, lemonsqueezy, polar, revenuecat, dodopayment, paddle, superwall, creem) |
+| paymentProvider | string | Payment provider used for revenue verification (stripe, lemonsqueezy, polar, revenuecat, dodopayment, paddle, superwall, creem, whop). Whop is the newest provider shown on /acquire; the API enum string is unverified but follows the lowercase pattern. |
 | targetAudience | string \| null | Target audience (b2b, b2c, or both) |
 | revenue.last30Days | number | Verified revenue in the last 30 days, in USD cents |
 | revenue.mrr | number | Monthly recurring revenue, in USD cents |

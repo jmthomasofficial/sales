@@ -24,8 +24,8 @@ If `references/learnings.md` exists, read it first for accumulated platform know
 
 2. **Which Sybill plan are you on?**
    - A) Free
-   - B) Pro ($30/user/mo)
-   - C) Business ($90/user/mo)
+   - B) Pro ($30/user/mo annual, $36 monthly)
+   - C) Business ($79/user/mo annual, $108 monthly)
    - D) Enterprise (custom)
    - E) Not sure / evaluating
 
@@ -59,7 +59,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **Plan selection**: Free for solo evaluation. Pro if you just need summaries + Ask Sybill without CRM. Business if CRM autofill and deal workspace are requirements. Enterprise if you need API/MCP access or unlimited autofill fields.
 
-**Webhook setup**: Use Sybill's webhook automations to push meeting insights to external tools. For Zapier/Make integrations, connect through the webhook URL.
+**Webhook setup**: Webhook automations are available on Pro and up (Settings → Integrations → Automations). The current event is `meeting.new_recording.v1`. Delivery is via Svix with **HMAC signature verification** — verify the signature + timestamp using the dashboard signing secret before trusting any payload. For Zapier/Make, connect through the webhook URL.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -67,11 +67,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **CRM Autofill requires Business plan ($90/user/mo)** — the most requested feature is completely unavailable on Free and Pro. Free gets 20 team-wide summaries/month; Pro gets unlimited summaries but no CRM.
+- **CRM Autofill requires Business plan ($79/user/mo annual, $108 monthly)** — the most requested feature is completely unavailable on Free and Pro. Free gets 20 team-wide summaries/month; Pro gets unlimited summaries but no CRM.
 - **Insights are NOT real-time** — even short meetings take 5+ minutes for summaries to generate. Behavioral insights (Buyer EQ) take up to 30 minutes and are Zoom-only.
 - **Behavioral insights (Buyer EQ) only work on Zoom** — Google Meet and Teams get transcription and summaries but not the body language / engagement analysis.
 - **Deactivating Sybill from meetings is not straightforward** — users report it joining unwanted meetings. Check calendar integration settings to exclude internal meetings or specific calendar types.
-- **API and MCP access are Enterprise-only** — you cannot programmatically access deal data or build custom integrations on Free/Pro/Business plans.
+- **REST API and MCP access are gated to Enterprise** — but the developer docs are now public at api.sybill.ai/docs (REST, alpha) with an MCP server at `https://mcp.sybill.ai/mcp` (OAuth). Auth is `Authorization: Bearer sk_live_...`, rate limits 60/min, 1,000/hr, 10,000/day. **Webhooks, by contrast, are available on Pro+** (not Enterprise-only).
 - **Business plan caps CRM Autofill at 10 fields** — Enterprise gets unlimited. If you need more than 10 auto-populated fields, you need Enterprise.
 - **500 credits/week on Free** — credits are consumed by AI tasks (summaries, follow-ups, Ask Sybill queries). Heavy users burn through this quickly.
 
@@ -99,7 +99,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **User says**: "Is Sybill Business worth the jump from Pro for a 12-person team?"
 **Skill does**:
 1. Identifies what Business adds: CRM Autofill (10 fields), Deal Workspace, pipeline views, unlimited credits, custom Slack channels, admin controls
-2. Calculates cost delta: 12 × ($90 - $30) = $720/mo or $8,640/yr
+2. Calculates cost delta on annual billing: 12 × ($79 - $30) = $588/mo or $7,056/yr (more on monthly billing: 12 × ($108 - $36) = $864/mo)
 3. Frames ROI: if reps save 2+ hrs/week on CRM entry and deal prep, the cost pays for itself
 4. Notes Enterprise alternative if they need >10 autofill fields or API access
 **Result**: Clear plan comparison with cost math and ROI framework.
@@ -127,4 +127,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Webhooks not firing after meetings
 **Symptom**: Configured webhook URL but not receiving events after calls.
 **Cause**: Webhook automations require proper URL configuration and the meeting must be successfully processed first. Sybill sends webhook events after processing completes (5-30 min delay).
-**Solution**: Verify webhook URL is publicly accessible and returns 200 on POST. Check Sybill's automation logs for delivery failures. Test with a tool like webhook.site first. Note the processing delay — webhooks fire after summary generation, not immediately after the call ends.
+**Solution**: Confirm you're on Pro or above (webhooks are gated below Pro). Verify the webhook URL is publicly accessible and returns 2xx on POST. Webhooks are delivered via Svix and are HMAC-signed — if your handler rejects unsigned/invalid requests, make sure you're verifying with the dashboard signing secret (Svix signature + timestamp) and not accidentally dropping valid events. Svix retries failed deliveries with exponential backoff (5s → 5m → 30m → 2h → 5h → 10h). Test with webhook.site first. Note the processing delay — webhooks (event `meeting.new_recording.v1`) fire after summary generation, not immediately after the call ends.
