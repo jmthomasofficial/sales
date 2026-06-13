@@ -2,7 +2,9 @@
 
 ## Overview
 
-SnitchFeed is an intent-based social listening platform for startups and SMBs that monitors Reddit, X/Twitter, LinkedIn, and Bluesky for high-intent buyer signals. Differentiator: keyword-level relevance context (plain English intent descriptions per keyword, not just keyword matching) with AI scoring to filter noise. Target audience: GTM teams at startups, solo founders, and lean marketing teams who want to find and engage prospects before competitors.
+SnitchFeed is an intent-based social listening platform for startups and SMBs that monitors Reddit, X/Twitter, LinkedIn, and Bluesky for high-intent buyer signals. Differentiator: keyword-level relevance context ("Define intent in natural language" — plain English intent descriptions per keyword, not just keyword matching) with AI scoring to filter noise. Target audience: GTM teams at startups, solo founders, and lean marketing teams who want to find and engage prospects before competitors.
+
+**Live platforms (verified 2026-06-13):** Reddit and Bluesky refresh in real-time; LinkedIn and X (Twitter) refresh hourly. **Roadmap ("Soon" on homepage):** Hacker News, GitHub, dev.to, YouTube, and Newsletters. Verify current coverage in-dashboard before relying on a platform.
 
 ## Capabilities & automation surface
 
@@ -10,53 +12,64 @@ SnitchFeed is an intent-based social listening platform for startups and SMBs th
 |---|---|---|
 | Keyword monitoring | Tracks posts and comments across Reddit, X, LinkedIn, Bluesky | UI — all plans |
 | AI relevance scoring | Scores each mention for relevance based on keyword context | UI — all plans |
-| AI sentiment scoring | Classifies mentions as positive/negative | UI — Pro+ only |
-| Automated intent tagging | Tags mentions as Buy Intent, Competitor Mention, Customer Testimonial, Promotional Post, Own Brand Mention, Industry Insights, Hiring, Event | UI — Pro+ only |
+| AI sentiment scoring + filtering | Classifies mentions as positive/negative | UI — Pro+ only |
+| Automated intent tagging | Tags mentions as Buy Intent, Competitor Mention, Customer Testimonial, Promotional Post, Brand Mention, Industry Insights, Hiring, Event; "Filter by tags" control is Pro+ | UI — tagging all plans, tag filtering Pro+ |
+| AI language detection | Detects the language of each mention | UI — all plans |
 | One-line AI summaries | Generates brief summary per mention | UI — all plans |
-| Keyword-level relevance context | Plain English description of what you're looking for, per keyword | UI — all plans |
+| Keyword-level relevance context | Plain English description of what you're looking for, per keyword ("Define intent in natural language") | UI — all plans |
 | Upvote/downvote feedback | Trains AI filter accuracy per keyword | UI — all plans |
-| Saved views | Multiple dashboard views per user for different monitoring scenarios | UI — all plans |
-| CSV export | Export mentions for offline analysis or enrichment | UI — all plans |
+| Saved views | Per-user dashboard views (Starter 3, Pro 10) | UI — all plans |
+| Chat with mentions | Conversational AI over your mention feed | UI — Pro+ only |
+| CSV export | Export mentions for offline analysis or enrichment (100 credits/export) | UI — Pro+ only |
 | Slack alerts | Real-time, daily, or weekly delivery | Integration — all plans |
 | Discord alerts | Real-time, daily, or weekly delivery | Integration — all plans |
 | Email alerts | Real-time, daily, or weekly delivery | Integration — all plans |
-| Webhook automation | Push mention payloads to external endpoints | Integration — Pro+ only |
-| HubSpot integration | Native connector for CRM sync | Integration — plan unknown |
-| Instantly integration | Native connector for outreach sequences | Integration — plan unknown |
-| Google Sheets integration | Sync mentions to spreadsheet | Integration — plan unknown |
-| Zendesk integration | Push mentions to support tickets | Integration — plan unknown |
-| Linear integration | Push mentions to issue tracking | Integration — plan unknown |
-| Apollo enrichment | Enrich mention contacts via Apollo | Integration — plan unknown |
-| Clay enrichment | Enrich mention contacts via Clay | Integration — plan unknown |
+| Webhook automations | Push mention payloads to external endpoints (Zapier, n8n, etc.) | Integration — Pro+ only |
+| API | Listed as "API included" on every plan; API calls consume credits | All plans (see API note below) |
+| HubSpot / Instantly / Clay | Homepage: "Plugs into Clay, Instantly, HubSpot, Slack, and more" | Integration — plan/detail unverified |
 | Team collaboration | Invite users, shared views | UI — Starter (1 user), Pro (5 users) |
 
-**No public REST API.** SnitchFeed provides outbound webhooks (Pro+) and native integrations but no inbound API endpoints. You cannot query, search, or pull mentions programmatically. No Zapier/Make apps. No MCP server.
+### API note (verified 2026-06-13)
+The snitchfeed.com/pricing feature list now shows **"API included"** on all plans, and the credit explainer lists **"API calls"** as a credit-consuming action — so an API exists and is metered. However, **no public developer documentation** (endpoints, auth scheme, rate limits, SDKs) was found on snitchfeed.com as of 2026-06-13. Treat the API surface as undocumented: contact SnitchFeed for API access details; do not assume a queryable REST schema until docs are published. Outbound **webhook automations** (Pro+, "via Zapier, n8n, etc.") remain the documented automation path. No MCP server.
 
 ## Pricing, limits & plan gates
 
-*Best-effort from research — verify current pricing at snitchfeed.com*
+*Pricing re-verified against snitchfeed.com/pricing on 2026-06-13. Plans are now metered by a **credit** system rather than a hard "mentions/month" cap.*
 
-| Feature | Starter ($45/mo) | Pro ($99/mo) | Custom ($399+/mo) |
+| Feature | Starter ($59/mo, $47/mo annual) | Pro ($119/mo, $95/mo annual) | Enterprise ($399+/mo) |
 |---|---|---|---|
-| **Keywords** | 3 | 50 | Custom |
+| **Credits/mo** | 7,000 | 21,000 | Custom |
+| **Keywords** | 10 | 30 | Custom |
 | **Listeners** | 3 | 10 | Custom |
-| **Mentions/mo** | 3,000 | 20,000 | Custom |
-| **Users** | 1 | 5 | Custom |
-| **Data retention** | 3 months | 6 months | Custom |
-| **Platforms** | Reddit, X, LinkedIn, Bluesky | All | All |
-| **AI relevance scoring** | Yes | Yes | Yes |
-| **AI sentiment scoring** | No | Yes | Yes |
-| **AI intent tagging** | No | Yes | Yes |
-| **Slack/Discord/email** | Yes | Yes | Yes |
-| **Webhooks** | No | Yes | Yes |
-| **Native integrations** | Unknown | HubSpot, Instantly, Google Sheets, Zendesk, Linear | Custom |
-| **CSV export** | Yes | Yes | Yes |
-| **Apollo/Clay enrichment** | Unknown | Yes | Yes |
+| **Users** | 1 | 5 | Unlimited |
+| **Saved views** | 3 | 10 | Custom |
+| **Data retention** | 3 months | 6 months | Unlimited |
+| **Platforms** | Reddit, X, LinkedIn, Bluesky | Reddit, X, LinkedIn, Bluesky | All |
+| **AI relevance scoring + filtering** | Yes | Yes | Yes |
+| **AI sentiment scoring + filtering** | No | Yes | Yes |
+| **Filter by tags (intent tag filtering)** | No | Yes | Yes |
+| **Slack/Discord/email alerts** | Yes | Yes | Yes |
+| **Webhook automations** | No | Yes | Yes |
+| **API** | Yes (listed "API included") | Yes | Yes |
+| **CSV exports** | No | Yes | Yes |
+| **Chat with mentions** | No | Yes | Yes |
 
-- **20% annual discount** available on all plans
-- **7-day free trial** — no credit card required
-- **480+ active customers** (per homepage)
-- Mention caps are hard limits — broad keywords burn through caps quickly
+### Credit model (verified 2026-06-13, snitchfeed.com/pricing)
+
+"Credits are consumed for certain actions in SnitchFeed like scanning LinkedIn or Twitter, AI scoring mentions, API calls, etc."
+
+| Action | Credit cost |
+|---|---|
+| X (Twitter) scan | 2 per keyword per scan |
+| LinkedIn scan | 4 per keyword per scan |
+| AI scoring a mention | 0.2 per mention |
+| CSV export | 100 (flat) |
+| API calls | Consume credits (rate not quantified on pricing page) |
+
+- **~20% annual discount** (annual prices ~$47/$95 vs monthly $59/$119)
+- **7-day free trial with 800 free credits** — no credit card required
+- Credits are the limiting factor — broad keywords on metered platforms (X/LinkedIn) burn credits fastest; Reddit/Bluesky are real-time and cheaper to monitor.
+- "Filter by tags" / sentiment scoring / webhooks / CSV exports / chat-with-mentions all gate to **Pro+**.
 
 ## Integrations
 
@@ -65,17 +78,15 @@ SnitchFeed is an intent-based social listening platform for startups and SMBs th
 | Slack | SnitchFeed → Slack | Real-time, daily, or weekly alerts. All plans. |
 | Discord | SnitchFeed → Discord | Same alert options as Slack. All plans. |
 | Email | SnitchFeed → Email | Same alert options. All plans. |
-| Webhooks | SnitchFeed → endpoint | JSON payload per mention. Pro+ only. |
-| HubSpot | SnitchFeed → HubSpot | Native integration. Plan gate unclear. |
-| Instantly | SnitchFeed → Instantly | Native integration for outreach. Plan gate unclear. |
-| Google Sheets | SnitchFeed → Sheets | Mention sync. Plan gate unclear. |
-| Zendesk | SnitchFeed → Zendesk | Support ticket creation. Plan gate unclear. |
-| Linear | SnitchFeed → Linear | Issue creation. Plan gate unclear. |
-| Apollo | SnitchFeed → Apollo | Contact enrichment. Plan gate unclear. |
-| Clay | SnitchFeed → Clay | Contact enrichment. Plan gate unclear. |
-| CSV export | Manual | Download mention data. All plans. |
+| Webhook automations | SnitchFeed → endpoint | JSON payload per mention; SnitchFeed positions these as "via Zapier, n8n, etc." Pro+ only. |
+| API | bidirectional (undocumented) | "API included" on all plans per pricing page; API calls consume credits. No public endpoint/auth docs found 2026-06-13. |
+| HubSpot | SnitchFeed → HubSpot | Homepage lists it ("Plugs into Clay, Instantly, HubSpot, Slack"). Plan gate/detail unverified. |
+| Instantly | SnitchFeed → Instantly | Homepage lists it. Plan gate/detail unverified. |
+| Clay | SnitchFeed → Clay | Homepage lists it. Plan gate/detail unverified. |
+| Google Sheets / Zendesk / Linear / Apollo | SnitchFeed → tool | Not found on current official pages (2026-06-13) — unverified; may have been removed or never shipped. |
+| CSV export | Manual | Download mention data. **Pro+ only** (100 credits/export). |
 
-**No Zapier/Make/n8n native apps.** Use webhooks (Pro+) as the automation bridge — trigger Zapier/Make scenarios via webhook URL.
+**Automation path:** outbound **webhook automations** (Pro+) are the documented bridge — trigger Zapier/n8n/Make scenarios via webhook URL. An **API** is advertised on all plans but undocumented (see API note above). No native MCP server.
 
 ## Data model
 
@@ -105,7 +116,7 @@ SnitchFeed is an intent-based social listening platform for startups and SMBs th
 }
 ```
 
-*Note: This is a representative shape constructed from feature descriptions — SnitchFeed has no public API, so field names are inferred. Webhook payloads may differ.*
+*Note: This is a representative shape constructed from feature descriptions. SnitchFeed advertises an API (all plans) but publishes no public schema/field reference as of 2026-06-13, so field names are inferred. Webhook payloads may differ — test with webhook.site to confirm the real structure.*
 
 ## Quick-start recipes
 
@@ -119,7 +130,7 @@ SnitchFeed is an intent-based social listening platform for startups and SMBs th
 4. Set alert frequency to "real-time" for immediate notifications
 5. Review first 20-30 mentions, upvote relevant ones, downvote noise to train the AI
 
-**Gotcha**: Starter plan caps at 3 keywords and 3,000 mentions/mo. Start narrow and expand if you have capacity.
+**Gotcha**: Starter plan caps at 10 keywords and 7,000 credits/mo (credits are spent per scan + per AI-scored mention, not per raw mention). X scans cost 2 credits/keyword and LinkedIn 4/keyword, so broad keywords on those platforms burn credits fastest. Start narrow and expand if you have capacity.
 
 ### Recipe 2: Push mentions to HubSpot via webhook (Pro plan)
 
@@ -175,7 +186,7 @@ def handle_mention():
 4. Set up a weekly digest alert to track sentiment trends around competitors
 5. Export CSV monthly for share-of-voice analysis
 
-**Gotcha**: Each listener consumes from your keyword quota (Starter: 3, Pro: 50). Group related competitor keywords in a single listener if possible.
+**Gotcha**: Keywords are quota-limited (Starter: 10, Pro: 30) and listeners too (Starter: 3, Pro: 10). Group related competitor keywords in a single listener, and remember CSV export is Pro-only and costs 100 credits per export.
 
 ## Integration patterns
 

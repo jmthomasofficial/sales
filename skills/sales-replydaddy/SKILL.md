@@ -26,8 +26,8 @@ Ask the user:
    - G) Something else — describe it
 
 2. **How are you using ReplyDaddy?**
-   - A) LTD (lifetime deal via RocketHub, BYOK API key)
-   - B) Subscription (Free / Starter $99/mo / Growth $299/mo / Scale $799/mo)
+   - A) LTD (lifetime deal via RocketHub, $59/$159/$259, BYOK Anthropic key)
+   - B) Subscription (Free / Solopreneur $49/mo / Growing Business $199/mo / Marketing Teams & Agencies $799/mo / Enterprise custom — AI cost included)
    - C) Not sure / just evaluating
 
 3. **What are you trying to accomplish?** (describe your specific goal)
@@ -66,9 +66,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about pricing model and BYOK costs that may change.*
 
-- **Two pricing models exist.** ReplyDaddy sells both a ~$59 lifetime deal (via RocketHub, BYOK) and monthly subscriptions ($99-799/mo). The LTD requires your own Anthropic/OpenAI API key, adding $10-50+/mo in token costs. The subscription model's per-tier feature limits are unclear from public docs.
+- **Two pricing models exist.** ReplyDaddy sells both a lifetime deal (via RocketHub, $59 Solopreneur / $159 Growing Business / $259 Agency, BYOK) and monthly subscriptions ($49 Solopreneur / $199 Growing Business / $799 Marketing Teams & Agencies, plus a free tier and custom Enterprise — annual saves ~2 months). Subscriptions include AI generation cost. The LTD requires your own **Anthropic** API key (OpenAI is not supported per current docs); at the official $0.003-$0.015/response, expect ~$10-30/mo in Anthropic credits for active use. ReplyDaddy's default key covers onboarding/setup only.
 - **No API, no webhooks, no integrations.** ReplyDaddy is UI-only. You cannot export leads, push to CRM, or integrate into automation pipelines. Manual copy-paste workflow only.
-- **BYOK costs are unpredictable.** Each scan and reply generation costs API tokens. At 30 replies and 10 scans/day, monthly API costs can reach $20-50+. Heavy usage may exceed the cost of competing tools with flat pricing.
+- **BYOK costs scale with usage (LTD only).** Each scan and reply generation consumes Anthropic credits. At the official rate of $0.003-$0.015 per response, ~900 replies/mo runs roughly $3-14 plus scanning; heavy multi-keyword scanning across hot/rising/new pushes it toward $20-30+. Subscription plans bundle AI cost so this only applies to the LTD/BYOK path.
 - **Manual control is the product.** ReplyDaddy never requests Reddit credentials or posts on your behalf. This is a safety feature — but it means every response requires you to manually copy, edit, and post on Reddit.
 - **Solo developer product.** Early-stage with limited community knowledge and potential LTD abandonment risk. Factor this into long-term tool selection.
 - **Relevance scoring ≠ buying intent.** The 70% relevance weighting tells you a post is topically related, not that the person is ready to buy. Manually filter for purchase-intent language.
@@ -102,7 +102,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Skill does**:
 1. Reads platform-guide.md pricing section about BYOK model
 2. Explains that every scan, reply draft, and analysis consumes API tokens — this is expected with BYOK
-3. Calculates: at ~$0.01-0.05 per reply and heavy scanning, $47/mo is within normal range for active use
+3. Calculates: at the official ~$0.003-$0.015 per reply, $47/mo implies heavy scanning/volume — on the high side but plausible for very active multi-keyword use across hot/rising/new
 4. Suggests optimizing: reduce scan frequency, narrow keywords to avoid wasted analysis, batch daily engagement into focused sessions
 5. Compares total cost ($59 + $47/mo = ~$47/mo ongoing) against flat-rate alternatives like Reppit AI ($29/mo) or Subtle AI ($20/mo)
 **Result**: User understands their cost structure and can make informed decision
@@ -125,9 +125,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Solution**: Use intent-rich keywords: "looking for [your category]", "[competitor] alternative", "frustrated with [competitor]". Drop subreddits with 1M+ members and focus on niche communities where your ICP actually posts. Review the relevance score threshold and only engage with high-scoring posts.
 
 ### API token costs higher than expected
-**Symptom**: Monthly Anthropic/OpenAI bill exceeds $30-50 despite moderate usage (BYOK users only)
+**Symptom**: Monthly Anthropic bill exceeds $30-50 despite moderate usage (LTD/BYOK users only)
 **Cause**: Each scan, analysis, and reply generation consumes tokens — scanning hot/rising/new posts across multiple keywords burns through tokens fast
-**Solution**: Reduce active keywords to only your top performers. Batch engagement into one focused session per day instead of checking throughout the day. Use fewer scan categories (hot only, skip rising/new). Consider switching to subscription pricing if total cost (LTD + API) consistently exceeds $99/mo.
+**Solution**: Reduce active keywords to only your top performers. Batch engagement into one focused session per day instead of checking throughout the day. Use fewer scan categories (hot only, skip rising/new). Consider switching to a subscription (Solopreneur $49/mo or Growing Business $199/mo, AI cost included) if managing your own Anthropic key and credits isn't worth it for your usage.
 
 ### Responses flagged or removed on Reddit
 **Symptom**: Your manually-posted ReplyDaddy-suggested responses get removed by moderators

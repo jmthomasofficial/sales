@@ -69,8 +69,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about feature limitations that may change with updates.*
 
-- **Gmail-only.** Mimestream only works with Gmail and Google Workspace. No Outlook, iCloud, Yahoo, or IMAP support. Microsoft 365 and IMAP are on the roadmap but no ETA.
-- **Mac-only — no iOS app.** There is no iPhone or iPad app. iOS app is in development (TestFlight beta expected). This means you need a separate email app for mobile.
+- **Gmail-only.** Mimestream only works with Gmail and Google Workspace. No Outlook, iCloud, Yahoo, or IMAP support today. Per the official FAQ, the roadmap names Microsoft 365 / Outlook, IMAP, and JMAP — but no ETA.
+- **Mac-only — no public iOS app yet.** There is no App Store iPhone/iPad app. A native iOS app is now in a TestFlight beta (requires iOS 26 or later, capacity limited); as of mid-2026 invites have gone to customers who've been subscribers for at least 36 months, with access expanding to longest-tenured customers first. No public App Store release date announced. You still need a separate email app for mobile in the meantime.
 - **No AI features at all.** No AI triage, no AI writing, no AI summarization. If you want AI, use Superhuman ($30/mo), Shortwave ($7+/mo), or pair Mimestream with SaneBox ($7/mo) for server-side filtering.
 - **No public API or automation.** No REST API, no webhooks, no Zapier, no Make, no MCP server. Cannot be programmatically controlled beyond macOS Accessibility API.
 - **No free tier.** 14-day trial only. After that, $4.99/mo or $49.99/yr. Not available on the Mac App Store.

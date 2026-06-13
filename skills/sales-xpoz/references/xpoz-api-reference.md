@@ -14,17 +14,24 @@ There is no traditional REST API with documented HTTP endpoints. The MCP server 
 
 ## Authentication
 
-### MCP (OAuth 2.1)
-- No API key needed
-- Google OAuth triggered on first connection
+### MCP — OAuth 2.1 (Google)
+- Used by clients that support OAuth: Claude Desktop, Cursor, Windsurf, ChatGPT
+- Google login popup triggered on first connection; no API key to manage
 - Single auth covers all platforms
 
+### MCP — API key (Bearer header)
+- **Required** for agents that do NOT support OAuth: **Claude Code, Gemini CLI, n8n**
+- Get your key from your account settings at `xpoz.ai/settings`
+- Pass it in the `Authorization: Bearer <key>` HTTP header
+
 ### SDK (API Key)
-- Obtain free key at `xpoz.ai/get-token` (no credit card)
+- Get your key from your account settings at `xpoz.ai/settings` (free, no credit card)
 - Pass as environment variable `XPOZ_API_KEY`
 - Same key works for all platforms and tools
 
 ## MCP Server Configuration
+
+OAuth clients (Claude Desktop, Cursor, Windsurf, ChatGPT):
 
 ```json
 {
@@ -37,7 +44,15 @@ There is no traditional REST API with documented HTTP endpoints. The MCP server 
 }
 ```
 
-Compatible with: Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex, ChatGPT.
+Claude Code / Gemini CLI / n8n (API key required — run from your system terminal, not inside the agent CLI):
+
+```bash
+claude mcp add --transport http --scope user xpoz \
+  https://mcp.xpoz.ai/mcp \
+  --header "Authorization: Bearer <your Xpoz API token>"
+```
+
+Compatible with: Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex, ChatGPT, Gemini CLI.
 
 ## Tools (MCP endpoints)
 
@@ -62,15 +77,19 @@ Compatible with: Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Co
 
 ### Instagram — 9 tools
 
-User search, profile retrieval, keyword-based user discovery, post search, connection retrieval, comment access, interaction analytics.
+`searchInstagramUsers`, `getInstagramUser`, `getInstagramUsersByKeywords`, `getInstagramUserConnections`, `getInstagramPostsByKeywords`, `getInstagramPostsByUser`, `getInstagramPostsByIds`, `getInstagramPostInteractingUsers`, `getInstagramCommentsByPostId`.
 
-### Reddit �� 6 tools
+### Reddit — 9 tools
 
-User search, profile retrieval, keyword-based user discovery, post/comment search with subreddit and thread context.
+`searchRedditUsers`, `getRedditUser`, `getRedditUsersByKeywords`, `getRedditPostsByKeywords`, `getRedditPostWithCommentsById`, `getRedditCommentsByKeywords`, `searchRedditSubreddits`, `getRedditSubredditWithPostsByName`, `getRedditSubredditsByKeywords`. Subreddit-level search and retrieval supported.
 
-### TikTok — coming soon
+### TikTok — 7 tools (fully available)
 
-Listed but not fully available.
+`searchTiktokUsers`, `getTiktokUser`, `getTiktokUsersByKeywords`, `getTiktokPostsByKeywords`, `getTiktokPostsByUser`, `getTiktokPostsByIds`, `getTiktokCommentsByPostId`. Live — no longer "coming soon."
+
+### Tracking & monitoring — 3 tools
+
+`addTrackedItems`, `getTrackedItems`, `removeTrackedItems` — register keywords/users for continuous server-side collection of new matching posts (capped by tier's tracked-item limit). Pull-only: you still read results by querying the platform tools (no webhooks/push).
 
 ## Common parameters
 
@@ -98,7 +117,7 @@ Large data exports run asynchronously:
 1. Initiate export (returns `operation_id`)
 2. Poll `checkOperationStatus` with the `operation_id`
 3. When status is "completed", retrieve the result URL
-4. Download CSV (up to 500K rows)
+4. Download CSV — row cap is **per tier**: Free 10,000 (500 rows/file), Pro 50,000/mo, Max 250,000/mo, Enterprise custom. Extra rows bill at $1/1k on paid tiers.
 
 Use `cancelOperation` to abort a running export.
 
@@ -145,6 +164,6 @@ print(len(results.data))
 - Rate limit numbers not published
 - Pagination cursor/offset mechanism not documented
 - Error response schema not documented
-- Webhook/push notifications: none — pull only
-- TikTok tool specifications not available (coming soon)
-- Instagram and Reddit tool parameter details not individually documented
+- Webhook/push notifications: none — pull only (use `addTrackedItems` for continuous server-side collection, but reads are still via tool queries)
+- Per-tool parameter schemas for Instagram/Reddit/TikTok tools not individually documented (tool names confirmed; param lists not published)
+- Credit cost is per query by platform (Reddit/Twitter 2, TikTok 5, Instagram 12); rows returned do not affect credit spend

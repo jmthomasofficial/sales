@@ -1,4 +1,4 @@
-<!-- Source: https://github.com/joshwallerr/ForumScout-API, https://apidirect.io/, https://apidirect.io/endpoints/forums -->
+<!-- Source: https://github.com/joshwallerr/ForumScout-API, https://apidirect.io/, https://apidirect.io/endpoints, https://apidirect.io/endpoints/forums, https://apidirect.io/endpoints/reddit-comments — re-verified 2026-06-13 -->
 
 # ForumScout / API Direct API Reference
 
@@ -52,6 +52,14 @@ Same parameters as Forum Posts. **Cost**: $0.003/request
 GET /v1/reddit/comments
 ```
 
+Same parameters as Forum Posts. **Cost**: $0.003/page. Each page returns ~20 comments; you can request 1–5 pages in a single call.
+
+### Reddit Users Search
+
+```
+GET /v1/reddit/users
+```
+
 Same parameters as Forum Posts. **Cost**: $0.003/request
 
 ### Twitter/X Search
@@ -60,7 +68,7 @@ Same parameters as Forum Posts. **Cost**: $0.003/request
 GET /v1/x/posts
 ```
 
-Same parameters as Forum Posts. **Cost**: $0.006/request
+Same parameters as Forum Posts. **Cost**: $0.006/page
 
 ### LinkedIn Search
 
@@ -84,7 +92,15 @@ Same parameters as Forum Posts. **Cost**: $0.006/request
 GET /v1/youtube/videos
 ```
 
-Same parameters as Forum Posts. **Cost**: $0.005/request
+Same parameters as Forum Posts. **Cost**: $0.005/page
+
+### YouTube Channels Search
+
+```
+GET /v1/youtube/channels
+```
+
+Same parameters as Forum Posts. **Cost**: $0.005/page
 
 ### TikTok Search
 
@@ -135,6 +151,24 @@ GET /v1/news/articles
 
 **Cost**: $0.008/request
 
+### Web & Google Search
+
+```
+GET /v1/web/search              # General web search       — $0.004/page
+GET /v1/google/ai_mode          # Google AI Mode answer    — $0.005/request
+```
+
+### Google Places
+
+```
+GET /v1/places/search           # Search places            — $0.01/page
+GET /v1/places/details          # Place details            — $0.003/request
+GET /v1/places/reviews          # Place reviews            — $0.01/page
+GET /v1/places/photos           # Place photos             — $0.01/page
+```
+
+> **Billing note**: Many endpoints are priced **per page**, not per request — a single API call can fetch multiple pages (e.g. Reddit Comments returns ~20 items/page and accepts 1–5 pages per call), and each page is billed. Per-request pricing applies to detail/profile-style endpoints. Confirm the unit on each endpoint's docs page. Endpoint paths above are inferred from API Direct's `/v1/{platform}/{resource}` convention; verify exact resource names against apidirect.io/endpoints.
+
 ## Response Format
 
 All endpoints return consistent JSON:
@@ -182,9 +216,10 @@ Each result includes:
 
 ## Rate Limits
 
-- **Free tier**: 50 requests/month per endpoint
+- **Free credit**: $5 free credit included with every new account
+- **Free tier**: first 50 requests/month per endpoint are free, no card required
 - **Concurrency**: 3 simultaneous requests per endpoint per user
-- No monthly fee — pure pay-per-request after free tier
+- No monthly fee — pure pay-per-request (many endpoints billed per page) after free tier/credit
 
 ## Error Responses
 

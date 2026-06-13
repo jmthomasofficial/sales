@@ -8,34 +8,39 @@ MentionDrop monitors web mentions (via Ahrefs Firehose) and Reddit discussions f
 
 | Capability | Description | Access |
 |---|---|---|
-| **Keyword monitoring** | Track brand, product, and competitor keywords across web and Reddit | UI-only (create/manage) |
+| **Keyword monitoring** | Track brand, product, and competitor keywords across web and Reddit | UI **and API** (list/create/update via `/keywords`) |
 | **AI summaries** | Gemini Flash-Lite summarizes each mention with context | Automatic on all mentions |
 | **Sentiment analysis** | Positive/neutral/negative classification per mention | API-accessible (filter param) |
 | **Relevance scoring** | AI scores each mention for relevance to your keyword context | API-accessible (in response) |
-| **Suggested actions** | Respond, share, monitor, or ignore — AI-generated per mention | UI-only |
+| **Suggested actions** | Respond, share, monitor, or ignore — AI-generated per mention | API-accessible (in response) |
+| **Relevance feedback** | Mark a mention relevant / not-relevant to tune the model | API (`PATCH /mentions/{id}`) and UI |
+| **Reply drafts** | AI-generated reply or outreach-email draft for a mention | API (`POST /reply-drafts`) and UI |
+| **Digest** | Grouped view: owned-brand / competitor / demand / reply-worthy | API (`GET /digest`) and UI |
 | **Real-time dashboard** | Live-streaming mention feed via Supabase real-time | UI-only |
 | **Email alerts** | New mention notifications to inbox | UI — configure in settings |
 | **Slack alerts** | New mention notifications to Slack channel | UI — configure in settings |
 | **Webhook alerts** | HTTP POST to custom endpoint on new mentions | UI — configure in settings |
-| **Mentions API** | Read-only endpoint to pull processed mentions | API-accessible |
+| **Mentions API** | List/get processed mentions, save feedback | API-accessible (read + feedback write) |
 
 ## Pricing, limits & plan gates
 
-| Feature | Free | Starter ($29/mo) | Pro ($59/mo) |
-|---|---|---|---|
-| Keywords | 1 | 5 | 20 |
-| AI summaries | Yes | Yes | Yes |
-| Sentiment analysis | Yes | Yes | Yes |
-| Email alerts | Yes | Yes | Yes |
-| Slack alerts | Likely | Yes | Yes |
-| Webhooks | Likely | Yes | Yes |
-| API access | Likely | Yes | Yes |
-| Credit card required | No | Yes | Yes |
-| Money-back guarantee | — | 14 days | 14 days |
+As of 2026-06-13 the public `/pricing` page brands the two paid tiers **Monitor** and **Radar** (previously "Starter" / "Pro"). Both list the same feature set; they differ on keyword count and history retention. The page shows only these two paid tiers (no Free plan listed on `/pricing`), though the API `/me` plan enum still includes a `free` code and some third-party listings still describe a free tier with 1 keyword / 7-day history — treat Free as unverified.
 
-<!-- Plan-gated features for Slack, webhooks, and API on Free tier not confirmed — verify against live account -->
+| Feature | Monitor ($29/mo) | Radar ($59/mo) — Most Popular |
+|---|---|---|
+| Keywords | 5 | 20 |
+| Mention history | 30 days | 90 days |
+| AI summaries + sentiment | Yes | Yes |
+| Competitor share-of-voice | Yes | Yes |
+| Reply drafts | Yes | Yes |
+| Slack + email alerts | Yes | Yes |
+| Webhook delivery | Yes | Yes |
+| Noise filters | Yes | Yes |
+| Money-back guarantee | 14 days (full refund, no questions) | 14 days |
 
-**No annual contracts.** Monthly billing only. No sales calls required.
+Note: the OpenAPI `/me` plan codes (`free`/`starter`/`pro`) are internal and do not match the public tier names (`Monitor`/`Radar`).
+
+**No annual contracts. Cancel anytime, no contracts.** Monthly billing only via Stripe. No sales calls required.
 
 ## Integrations
 
@@ -44,7 +49,7 @@ MentionDrop monitors web mentions (via Ahrefs Firehose) and Reddit discussions f
 | **Slack** | MentionDrop → Slack | Push notifications for new mentions |
 | **Webhooks** | MentionDrop → Your endpoint | HTTP POST on new mentions |
 | **Email** | MentionDrop → Inbox | Digest or real-time email alerts |
-| **API** | Your app → MentionDrop | Pull processed mentions (read-only) |
+| **API** | Both directions | Read mentions/keywords/digest; write keyword create/update, mention feedback, reply drafts |
 
 **No native Zapier/Make apps.** Use webhooks to trigger Zapier Webhooks or Make HTTP modules.
 
@@ -54,34 +59,47 @@ MentionDrop monitors web mentions (via Ahrefs Firehose) and Reddit discussions f
 
 ### Mention object
 
-<!-- Constructed from OpenAPI spec and docs — verify against live API -->
+Per the OpenAPI spec. The keyword is embedded under `keywords` (not a flat `keyword_id`); timestamps are `matched_at`; `content_type` is a query filter, not a response field.
 
 ```json
 {
   "id": "uuid",
-  "keyword_id": "uuid",
   "url": "https://reddit.com/r/SaaS/comments/...",
   "title": "Looking for a project management tool",
   "summary": "User is asking for recommendations for lightweight PM tools for a 5-person remote team. Mentions frustration with Asana's complexity.",
   "sentiment": "negative",
   "relevance_score": 0.87,
-  "content_type": "comment",
   "suggested_action": "respond",
   "source": "reddit",
-  "published_at": "2026-05-06T14:30:00Z",
-  "created_at": "2026-05-06T14:34:12Z"
+  "source_domain": "reddit.com",
+  "matched_at": "2026-05-06T14:34:12Z",
+  "keywords": {
+    "id": "uuid",
+    "keyword": "TaskFlow",
+    "role": "own_brand",
+    "context": "TaskFlow is a project management SaaS tool",
+    "is_active": true,
+    "min_relevance": 60,
+    "mention_count_30d": 12
+  }
 }
 ```
 
+### Sources
+
+Mentions carry a `source` enum: `firehose`, `reddit`, `brave`, `google_news`, `serper`.
+
 ### Content types
 
-Enum values: `article`, `comment`, `job_posting`, `cv`, `course`, `documentation`, `other`
+Enum values (used as the `content_type` query filter): `article`, `comment`, `job_posting`, `cv`, `course`, `documentation`, `other`
 
-### Keyword object (UI-only — not API-accessible)
+### Keyword object (API-manageable)
 
-Keywords are created and managed in the dashboard. Each keyword has:
-- **Term**: The phrase to monitor (e.g., "TaskFlow")
-- **Context**: Description to help AI distinguish ambiguous terms (e.g., "TaskFlow is a project management SaaS tool")
+Keywords can be listed, created, and updated via the API (`/api/v1/keywords`) as well as the dashboard. Fields:
+- **keyword**: The phrase to monitor, 2–100 chars (e.g., "TaskFlow")
+- **role**: `own_brand`, `competitor`, or `industry`
+- **context**: Description (max 300 chars) to help the AI distinguish ambiguous terms (e.g., "TaskFlow is a project management SaaS tool")
+- **is_active**: boolean; **min_relevance**: integer 0–100; plus update-only filters `excluded_content_types` and `exclusion_terms` (max 20)
 
 ## Quick-start recipes
 
@@ -118,7 +136,7 @@ for mention in resp.json().get("mentions", []):
     print()
 ```
 
-**Gotchas:** API is read-only — you can't mark mentions as "handled" via API. Track triage state in your own system.
+**Gotchas:** The mention list returns a `pagination` object (`page`/`limit`/`hasNext`/`hasPrev`), not a flat `total`. There's no "handled" flag, but you can record relevance feedback via `PATCH /api/v1/mentions/{id}` (`verdict`: `relevant`/`not_relevant`) to tune the model; track full triage state in your own system.
 
 ### Recipe 2: Webhook to Slack via n8n
 
@@ -190,7 +208,7 @@ for m in sorted(
     print(f"  - {m['title']} ({m['url']})")
 ```
 
-**Gotchas:** Pagination returns max 100 per page. If you monitor high-volume keywords, you may need many pages. Check the response for total count or next-page indicators.
+**Gotchas:** Pagination returns max 100 per page. If you monitor high-volume keywords, you may need many pages. There's no `total` count in the response — loop while `pagination.hasNext` is true (or until `mentions` is empty / shorter than `limit`).
 
 ## Integration patterns
 

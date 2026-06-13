@@ -1,6 +1,6 @@
 # MutualGro Platform Reference
 
-<!-- Source: https://www.mutualgro.com (homepage + pricing + how-it-works + blog content). Research date 2026-05-30. Pricing in GBP and feature gates may shift; verify against the current /pricing page before quoting hard numbers. -->
+<!-- Source: https://www.mutualgro.com (homepage carries the live pricing; the standalone /pricing path now 404s). Research date 2026-05-30; re-verified 2026-06-13. Pricing in GBP and feature gates may shift; verify against the live homepage pricing section before quoting hard numbers. -->
 
 ## Overview
 
@@ -28,10 +28,10 @@ MutualGro (mutualgro.com) is a UK-based creator collaboration platform. Indie fo
 | Plan | Price | Projects | Matching | Posting | Dashboard | Notes |
 |---|---|---|---|---|---|---|
 | **Explorer** | Free | 1 | Manual browse | None | Basic | Unlimited partnership requests, partnership proposals, growth scoring |
-| **Collaborator** | £3.99/mo or £47.90/yr (~$5/mo, ~$60/yr at current rates) | Unlimited | AI-powered smart matching | Scheduled X + LinkedIn + AI copy | Partnership intelligence dashboard | + Priority discovery placement, success tracking, project boosts |
+| **Collaborator** | £3.99/mo, or billed annually at £47.90/yr (shown as £59.88/yr list price with a "Save 20%" badge) | Unlimited | AI-powered smart matching | Scheduled X + LinkedIn + AI copy | Partnership intelligence dashboard | + Priority discovery placement, success tracking, project boosts |
 | **Custom** | Contact sales | Custom | Custom | Custom | Custom | For enterprises and agencies managing multiple brands |
 
-**Annual billing**: ~12 months for the price of 12 (the £47.90/yr math is essentially flat — no advertised annual discount, just the monthly rate × 12).
+**Annual billing**: The pricing page advertises annual at a "Save 20%" discount — the list/anchor price is £59.88/yr, but you're billed £47.90/yr. Effectively £47.90/yr works out to roughly the monthly rate × 12 (£3.99 × 12 = £47.88), with the £59.88 figure serving as the anchor the 20% is taken off.
 
 ## Integrations
 

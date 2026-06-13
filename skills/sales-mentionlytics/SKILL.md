@@ -26,11 +26,11 @@ Ask the user:
 
 2. **Which Mentionlytics plan are you on?**
    - A) Basic ($69/mo)
-   - B) Essential ($139/mo)
-   - C) Advanced ($249/mo)
-   - D) Pro ($399/mo — API access)
-   - E) Agency ($599/mo)
-   - F) Enterprise ($950/mo)
+   - B) Essential ($169/mo)
+   - C) Advanced ($299/mo)
+   - D) Pro ($499/mo — API access)
+   - E) Business ($749/mo)
+   - F) Enterprise ($1,299+/mo)
    - G) Free trial / not sure
 
 3. **What are you monitoring?**
@@ -74,7 +74,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **API is read-only.** You can pull data out but cannot create keywords, update mentions, or write back. All setup must happen in the dashboard UI.
-- **API access requires Pro plan ($399/mo) or higher.** Basic through Advanced plans have no API access. Verify your plan before building integrations.
+- **API access requires Pro plan ($499/mo) or higher.** API is available on Pro, Business, and Enterprise plans only — Basic through Advanced have no API access. Verify your plan before building integrations.
 - **Mentions can take up to 24 hours to appear.** Mentionlytics is not truly real-time for all sources. Web mentions especially can be delayed. Higher plans reportedly get faster scanning.
 - **No Zapier or Make integration.** Unlike competitors (Brand24, Mention, Awario), Mentionlytics has no native iPaaS connector. Your only automation options are the REST API (Pro+) or Hootsuite.
 - **X/Twitter and LinkedIn data may differ from dashboard.** Platform-imposed API restrictions mean some social mentions accessible in the UI may not appear in API responses.

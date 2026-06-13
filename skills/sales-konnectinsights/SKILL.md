@@ -67,7 +67,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Zapier requires the "All-in-one" plan.** If you're on Getting Started or Startup, Zapier integration won't work — you need to upgrade or use native integrations instead.
-- **No TikTok monitoring.** Konnect Insights does not currently capture TikTok activity. If TikTok is important, supplement with another tool.
+- **TikTok is now a supported channel.** Konnect Insights monitors TikTok as part of its 30+ channel coverage and publishes dedicated TikTok social-listening guides (konnectinsights.com/blogs/tiktok-social-listening-a-complete-guide/, konnectinsights.com/whitepapers/understanding-social-listening-for-tiktok/). Earlier docs that said TikTok was unsupported are outdated — confirm exact TikTok data depth (mentions vs. hashtag vs. account analytics) for your use case in a demo.
 - **Advanced workflow setup takes time.** Configuring custom dashboards and automation rules for specific client reporting formats requires initial investment — start with pre-built templates.
 - **Support response times can be slow.** Implementation requests and feedback may take longer than expected. Plan for self-service configuration where possible.
 - **API docs are partially JS-rendered.** The developer portal at developer.konnectinsights.com may not show all endpoints without JavaScript. Use Zapier triggers as an alternative integration path.

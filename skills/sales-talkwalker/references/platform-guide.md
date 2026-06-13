@@ -18,7 +18,7 @@ Talkwalker is an enterprise social listening and consumer intelligence platform,
 | **LLM Insights** | Monitor brand mentions in AI assistant responses | UI-only |
 | **Topic Management** | Create and manage monitoring topics/queries | API-accessible (Topic API) |
 | **Source Panels** | Configure and manage source filters | API-accessible (Source panels API) |
-| **Document Modification** | Update tags, sentiment, or delete documents | API-accessible (Modify documents API) |
+| **Document Modification** | Create, update, upsert, delete, undelete documents | API-accessible (Documents API v2 — `/api/v2/docs/p/<project_id>/...`) |
 | **Dashboards & Reports** | Visual dashboards, scheduled reports, IQ Apps | UI-only |
 
 ## Pricing, limits & plan gates
@@ -56,11 +56,16 @@ Talkwalker does not publish pricing. All plans require sales engagement and annu
 | Histogram (inside project) | 30 calls/min |
 | Document Import | 120 calls/min |
 | Image Detection | 300 calls/min |
+| Streaming (create stream / project data access) | 5 calls/min |
 
 **API credit costs:**
 - Search: 1 credit per result, minimum 10 per call
+- Histogram: 10 credits per call
+- Streaming: 1 credit per new result (updated documents are free)
+- Document create/update/delete: no credits
 - Summaries: 20 credits each (requires hpp > 100)
-- Twitter export: limited to 1.5M docs/month/account
+- X (Twitter) export: limited to ~1.5M docs/month/account
+- Credits reset monthly, on the day of the subscription at 03:00 UTC
 
 ## Integrations
 
@@ -223,10 +228,10 @@ for detection in resp.json().get("result_image", {}).get("detections", []):
 
 **cURL:**
 ```bash
-# Create a stream with rules
+# Create a stream with rules (each rule = rule_id + query)
 curl -X PUT 'https://api.talkwalker.com/api/v3/stream/s/my-brand-stream?access_token=YOUR_TOKEN' \
   -H 'Content-Type: application/json' \
-  -d '{"rules": [{"q": "\"Your Brand\"", "lang": "en"}]}'
+  -d '{"rules": [{"rule_id": "rule-1", "query": "\"Your Brand\""}]}'
 
 # Connect to stream
 curl 'https://api.talkwalker.com/api/v3/stream/s/my-brand-stream/results?access_token=YOUR_TOKEN'
@@ -241,11 +246,11 @@ BASE = "https://api.talkwalker.com/api/v3"
 TOKEN = "YOUR_TOKEN"
 STREAM_ID = "my-brand-stream"
 
-# Create stream
+# Create stream (rate-limited to 5 calls/min)
 requests.put(
     f"{BASE}/stream/s/{STREAM_ID}",
     params={"access_token": TOKEN},
-    json={"rules": [{"q": '"Your Brand"', "lang": "en"}]},
+    json={"rules": [{"rule_id": "rule-1", "query": '"Your Brand"'}]},
 )
 
 # Connect and consume (persistent connection)
@@ -277,7 +282,7 @@ with requests.get(
 2. Paginate with `offset` + `hpp` (max hpp=500, offset+hpp <= 10,000)
 3. Use `time_range` to scope to last 24 hours for daily batch
 4. Parse `published` (millisecond timestamp) for partitioning
-5. Watch for export restrictions: FB/IG aggregated only, Twitter ID+author+sentiment only
+5. Watch for export restrictions: FB/IG not exportable (aggregated only), X (Twitter) capped at ~1.5M docs/mo/account, online news + TV Eyes truncated, LinkedIn / raw Reddit / raw TikTok not exportable
 
 ### Zapier integration
 
@@ -289,4 +294,4 @@ Talkwalker connects to Zapier for triggering workflows based on mentions. Use Za
 2. Filter by sentiment (positive + neutral) and engagement thresholds
 3. Extract author info and URL
 4. Create/update CRM records via CRM API (HubSpot, Salesforce)
-5. Tag processed mentions via Modify documents API to avoid duplicates
+5. Tag processed mentions via the Documents API v2 (`POST /api/v2/docs/p/<project_id>/update`) to avoid duplicates

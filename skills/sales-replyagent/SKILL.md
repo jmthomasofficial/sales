@@ -27,7 +27,7 @@ Ask the user:
 
 2. **How are you using ReplyAgent?**
    - A) Just started (free trial credits)
-   - B) Active — pay-per-post ($3/comment)
+   - B) Active — $79/mo subscription + pay-as-you-go ($4/comment, $8/post)
    - C) Enterprise plan
    - D) Evaluating — haven't signed up yet
 
@@ -74,9 +74,9 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 *Best-effort from research — review these, especially items about managed accounts and moderation risk.*
 
 - **You don't control the posting accounts.** ReplyAgent uses managed accounts you don't own. You can't build karma, post history, or community reputation on these accounts.
-- **Moderators can still remove posts.** Managed accounts reduce ban risk to YOUR account, but subreddit moderators can remove any comment. The 30-day warranty refunds credits for removed posts.
-- **No webhooks or real-time notifications via API.** The API only supports importing posts and approving comments. No push notifications — rely on email digests for monitoring.
-- **Pay-per-post adds up.** At $3/comment across 10 subreddits with daily posting, expect ~$450-900/month. Budget carefully.
+- **Moderators can still remove posts.** Managed accounts reduce ban risk to YOUR account, but subreddit moderators can remove any comment. A single removal check (24h for comments, 48h for posts) refunds 70% of the cost if the content was removed by then.
+- **No webhooks or real-time notifications via API.** The API only supports importing posts, approving comments, and listing comments. No push notifications — rely on email digests for monitoring.
+- **Costs add up.** A $79/mo (or $699/yr) subscription unlocks AI features, then it's $4/comment and $8/post pay-as-you-go. At 10 comments/day across subreddits expect ~$79 + ~$1,200/month. Budget carefully.
 - **AI comments need input quality.** Vague product descriptions produce vague comments. Write specific, detailed descriptions with use cases and differentiators.
 - **Reddit-only platform.** Does not monitor X, LinkedIn, HN, or other platforms. Pair with another tool for multi-platform coverage.
 
@@ -106,7 +106,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 **User says**: "I found Reddit posts through my own monitoring and want to import them into ReplyAgent for comment generation"
 **Skill does**:
 1. Reads platform guide API section
-2. Shows Import Comment endpoint: POST with Bearer auth, array of Reddit URLs
+2. Shows Import Comment endpoint: POST /api/products/{productId}/ai-comments/manual-import with Bearer (sk_) auth and an `imports` array of `{url}` objects
 3. Walks through generating an API key from the dashboard
 4. Notes imported posts appear in preview state — still need manual approval before posting
 **Result**: Custom monitoring pipeline feeding into ReplyAgent's managed posting
@@ -117,7 +117,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 1. Reads platform guide for moderation risk management
 2. Reviews subreddit selection — some subreddits aggressively remove promotional content
 3. Suggests reducing volume per subreddit, targeting question-style threads, and ensuring comments add genuine value before mentioning products
-4. Notes the 30-day warranty refunds credits for removed posts
+4. Notes the removal-check refund returns 70% of credits if the comment is removed by the 24h check (48h for posts)
 **Result**: Better subreddit and thread selection reduces removal rate
 
 ## Troubleshooting
@@ -125,7 +125,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 ### Comments getting removed by moderators
 **Symptom**: Many comments disappear within hours or days of posting
 **Cause**: Subreddits have anti-promotional rules, comment sounds too promotional, or volume too high in one community
-**Solution**: Review which subreddits remove comments most. Drop subreddits with strict self-promotion rules. Ensure comments lead with genuine help before any product mention. Reduce to 1-2 comments per subreddit per day. ReplyAgent's 30-day warranty refunds credits for removed posts.
+**Solution**: Review which subreddits remove comments most. Drop subreddits with strict self-promotion rules. Ensure comments lead with genuine help before any product mention. Reduce to 1-2 comments per subreddit per day. ReplyAgent's removal check (24h comments / 48h posts) refunds 70% of the cost for content removed by then.
 
 ### Low conversion despite high comment volume
 **Symptom**: Lots of comments posted but UTM tracking shows minimal clicks or conversions

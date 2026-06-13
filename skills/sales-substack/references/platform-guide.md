@@ -27,7 +27,7 @@ Substack has no tiered plans — everyone gets the same features.
 | Publishing (free newsletter) | Free |
 | Paid subscriptions enabled | 10% of gross revenue to Substack |
 | Stripe processing | ~2.9% + $0.30 per transaction |
-| Stripe Billing (recurring) | 0.5% per recurring charge |
+| Stripe Billing (recurring) | 0.7% per recurring charge (raised from 0.5% in July 2024; legacy 0.5% pricing ended June 30, 2025) |
 | **Effective total take** | **~13-16% of gross revenue** |
 
 **No feature gates** — all publishers get the same editor, analytics, Notes, podcast hosting, and custom domain support. The only cost trigger is enabling paid subscriptions.
@@ -62,6 +62,16 @@ Substack has **no native integrations** — no Zapier, no Make, no webhooks, no 
 ### CSV export → manual sync
 - Settings > Subscribers > Export — downloads CSV with email, subscription status, join date
 - Import into any ESP for batch operations
+
+### Official Developer API (public-profile lookup only)
+
+Substack's only official API queries public profile data by LinkedIn handle — it cannot manage posts, subscribers, payments, or analytics. After approval (7-10 business days via a Terms-of-Use form), generate a token under **Settings > Developer API > Create new token** and call:
+
+```
+GET https://substack.com/profile/search/linkedin/{linkedin-handle}
+```
+
+Returns public fields like `identityHandle`, `profileUrl`, `leaderboardStatus`, `bestsellerTier`, `roughNumFreeSubscribers`, and `followerCount`. Useful for discovery/lead-research on creators, not for automating your own publication. See `substack-api-reference.md` for full details.
 
 ### Unofficial API (reverse-engineered — use at your own risk)
 

@@ -1,6 +1,6 @@
 # ReferralKit Platform Reference
 
-<!-- Source: https://referralkit.co (homepage, attempted /pricing returned 404), plus third-party comparisons (viral-loops.com SparkLoop alternatives roundup, IndieHackers thread, todaytesting.com SparkLoop review). Research date 2026-05-30. Pricing model and ESP integration list may shift; verify before quoting hard numbers. -->
+<!-- Source: https://referralkit.co (homepage; /pricing and /plans both return HTTP 404) and the official AWeber partner page https://www.aweber.com/integrations/other/referralkit/, plus third-party comparisons (viral-loops.com SparkLoop alternatives roundup, IndieHackers thread, todaytesting.com SparkLoop review). Research date 2026-05-30; API/pricing/ESP claims re-verified 2026-06-13 (no drift). Pricing model and ESP integration list may shift; verify before quoting hard numbers. -->
 
 ## Overview
 
@@ -18,14 +18,14 @@ ReferralKit (referralkit.co — NOT referralkit.io, which returns ECONNREFUSED) 
 
 ## Pricing, limits & plan gates
 
-<!-- Pricing data uncertain. Homepage states "100% free for your first 10,000 leads." /pricing returned 404 at research time. Third-party sources from earlier years mention "$19/mo for 3K subs" — this conflicts with the current homepage and the pricing model appears to have changed. Verify before quoting. -->
+<!-- Pricing data uncertain. Homepage (verified 2026-06-13) states "100% free for your first 10,000 leads." /pricing AND /plans both return HTTP 404. The official AWeber partner page (aweber.com/integrations/other/referralkit/, verified 2026-06-13) instead describes a "30-day free trial" including "200 subscribers, unlimited referrals, unlimited rewards, and unlimited team members" — a trial-based model that coexists with the homepage free-10K claim. Older third-party sources also mention "$19/mo for 3K subs." These framings conflict; verify the live model with support before quoting hard numbers. -->
 
 | Plan | Price | Lead cap | Notes |
 |---|---|---|---|
 | **Free** | $0 | 10,000 leads | All features included; "100% free for your first 10,000 leads" per homepage |
 | **Premium tiers** | Not disclosed publicly | Above 10K | Tiers exist but details not visible — /pricing page 404 at research time |
 
-**Free trial**: Older sources mentioned a 30-day free trial; current model appears to have moved to a permanent free tier instead. Confirm with support.
+**Free trial**: The official AWeber partner page (verified 2026-06-13) still describes a "30-day free trial" with 200 subscribers, while the homepage advertises a permanent "free for your first 10,000 leads" tier. Both framings are live simultaneously — confirm the actual current model with support before quoting.
 
 **What "leads" means**: Homepage uses "leads"; third-party sources use "subscribers." The definition (signups? referrals? both?) is not crystal clear — confirm with support before quoting.
 

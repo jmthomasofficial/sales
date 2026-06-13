@@ -1,4 +1,4 @@
-<!-- Source: https://www.substackexplorer.com/api-docs, https://substack-api.readthedocs.io/, https://support.substack.com/hc/en-us/articles/45099095296916-Substack-Developer-API -->
+<!-- Source: https://www.substackexplorer.com/api-docs, https://substack-api.readthedocs.io/, https://support.substack.com/hc/en-us/articles/45099095296916-Substack-Developer-API, https://substack.com/api-tos -->
 
 # Substack API Reference
 
@@ -6,11 +6,27 @@
 
 Substack's official Developer API is extremely limited — it only allows querying public Substack profile information by LinkedIn handle. It does NOT provide access to posts, subscribers, analytics, or any publisher functionality.
 
-**Access:** Requires Substack account + Terms of Use agreement via form. Approval takes 7-10 business days.
+**Access:** Requires Substack account + Terms of Use agreement via form. Approval takes 7-10 business days. Once approved, generate an API token under your account **Settings > Developer API > Create new token** (token-based auth, not a session cookie).
 
 **What it does:** Retrieve public information on Substack profiles by querying a creator's public LinkedIn handle.
 
 **What it does NOT do:** Create posts, manage subscribers, access analytics, manage paid subscriptions, trigger automations, or anything else a publisher would need.
+
+### Endpoint
+
+```
+GET https://substack.com/profile/search/linkedin/{linkedin-handle}
+```
+
+| Path param | Description |
+|---|---|
+| `linkedin-handle` | The handle from the creator's public LinkedIn URL (e.g. `johndoe` from `linkedin.com/in/johndoe`) |
+
+Authenticate with the token generated in Settings. Returns a JSON array of matching public profiles.
+
+**Authorized response fields** (per the Developer API Terms of Use): name, LinkedIn URL, social identity URLs, total/rough subscriber count, bestseller status (tier), leaderboard recognitions/status, profile summary, profile URL, and publication URL — surfaced in fields such as `identityHandle`, `profileUrl`, `leaderboardStatus`, `bestsellerTier`, `roughNumFreeSubscribers`, and `followerCount`.
+
+**Permitted use** is limited to displaying public info and enabling discovery/analytics; the TOS prohibits aggregating data for surveillance, selling datasets, or competing with Substack. Usage is subject to undocumented rate limits/quotas set by Substack at its discretion.
 
 ## Unofficial / Reverse-Engineered Endpoints
 
@@ -104,5 +120,5 @@ No documented rate limits. Unofficial guidance from community wrappers:
 - **No official publisher API** — cannot create posts, manage subscribers, or access analytics programmatically
 - **No webhooks** — no way to receive real-time notifications of new subscribers, posts, or payments
 - **No native Zapier/Make integration** — Substack is not listed as an app on Zapier or Make
-- **Official Developer API docs returned 403** — could not fetch the support page. Info sourced from search snippets.
+- **Official Developer API support page returns 403 to direct fetch** — endpoint (`GET /profile/search/linkedin/{handle}`), token auth, and response fields confirmed via the official Developer API Terms of Use (`substack.com/api-tos`) and corroborating search snippets quoting the support article. Exact auth header format (Bearer vs `X-API-Key`) and numeric rate limits remain undocumented publicly.
 - **Authenticated endpoints undocumented** — the TypeScript wrapper supports content creation via session cookie, but specific endpoints and payloads are not publicly documented

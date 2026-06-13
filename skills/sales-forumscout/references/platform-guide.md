@@ -31,7 +31,7 @@ ForumScout is an AI-powered social listening tool that monitors mentions across 
 |---|---|---|---|
 | Keywords | 10 | 20 | 30 |
 | Scan frequency | Every 6 hours | Every 3 hours | Every hour |
-| Historical data | 3 months | 6 months | 12 months |
+| Historical data (post retention) | 30 days | 60 days | 180 days |
 | Unlimited leads | Yes | Yes | Yes |
 | AI filtering | Yes | Yes | Yes |
 | Webhooks | Yes | Yes | Yes |
@@ -140,9 +140,9 @@ curl -H "X-API-Key: YOUR_API_KEY" \
 
 **Gotchas**:
 - API Direct is a separate product from ForumScout — you need a separate API key from apidirect.io
-- Free tier: 50 requests/month per endpoint
+- Every new account gets $5 free credit; first 50 requests/month per endpoint are free
 - Rate limit: 3 concurrent requests per endpoint per user
-- Reddit endpoint costs $0.003/request
+- Reddit posts endpoint costs $0.003/request; many endpoints (Reddit comments, X, YouTube, Web, Places) are billed per page, not per request
 
 ### Recipe 3: Connect MCP server to Claude
 

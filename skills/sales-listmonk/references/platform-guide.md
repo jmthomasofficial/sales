@@ -13,12 +13,13 @@ Listmonk is a free, open-source (AGPLv3), self-hosted newsletter and mailing lis
 | **Campaigns** | Draft, schedule, send; A/B content; archive to public page | **API-accessible** — create, update, status change, analytics |
 | **Templates** | Go `html/template` engine with 100+ functions, WYSIWYG + code editor | **API-accessible** — CRUD on templates |
 | **Transactional email** | API-driven messages using predefined templates with custom data | **API-accessible** — POST /api/tx |
-| **Bounce processing** | Inbound webhook receivers for SES (SNS), SendGrid, Postmark | **Webhook-accessible** (inbound only) |
+| **Bounce processing** | Inbound webhook receivers for SES (SNS), SendGrid/Twilio, Postmark, Forward Email, Lettermint (v6.1.0+), plus a generic `/webhooks/bounce` endpoint | **Webhook-accessible** (inbound only) |
 | **Analytics** | Opens, clicks, bounces, link tracking, campaign stats | **API-accessible** — GET endpoints |
 | **Media library** | Upload images/attachments, local or S3-compatible storage | **API-accessible** |
 | **Multi-SMTP** | Multiple SMTP providers with round-robin and rate limiting | **Config file** (config.toml) |
 | **Messengers** | Extensible HTTP webhook messengers for SMS, WhatsApp, FCM | **Config file** + webhook |
-| **Authentication** | OIDC SSO, role-based permissions, granular API tokens | **Admin UI** |
+| **Authentication** | OIDC SSO (Google/Microsoft/Auth0/GitHub), role-based permissions (user roles + list roles), granular API tokens with per-scope permissions (e.g. `campaigns:send` is separate from `campaigns:manage` as of v6.1.0) | **Admin UI** |
+| **Privacy/tracking** | Global Privacy setting to disable view + click tracking; optional S3 media proxying through Listmonk (v6.1.0+) | **Admin UI** |
 
 ## Pricing, limits & plan gates
 
@@ -49,11 +50,13 @@ Listmonk is dramatically cheaper at scale, but you pay with setup time and maint
 ## Integrations
 
 ### SMTP providers (configure in config.toml or Admin UI)
-- **Amazon SES** — cheapest at scale, requires bounce/complaint SNS setup
-- **Mailgun** — easy setup, webhook bounce processing
-- **Postmark** — best deliverability, webhook bounce processing
-- **SendGrid** — common, event webhook for bounces
-- **Any SMTP server** — including self-hosted Postal, Haraka, etc.
+- **Amazon SES** — cheapest at scale, requires bounce/complaint SNS setup (`/webhooks/service/ses`)
+- **Mailgun** — easy setup (no native bounce webhook endpoint — use the generic `/webhooks/bounce`)
+- **Postmark** — best deliverability, native bounce webhook (`/webhooks/service/postmark`)
+- **SendGrid / Twilio** — common, native event webhook for bounces (`/webhooks/service/sendgrid`)
+- **Forward Email** — native bounce webhook (`/webhooks/service/forwardemail`)
+- **Lettermint** — native bounce webhook added in v6.1.0 (`/webhooks/service/lettermint`)
+- **Any SMTP server** — including self-hosted Postal, Haraka, etc. (use the generic `/webhooks/bounce` endpoint for custom bounce ingestion)
 
 ### iPaaS / automation
 - **n8n** — community node: `n8n-nodes-listmonk` (GitHub: wiesinghilker/n8n-nodes-listmonk)
@@ -297,7 +300,7 @@ requests.put(
 )
 ```
 
-**Gotcha:** Campaign status transitions are strict: `draft` → `running` or `draft` → `scheduled`. You cannot go directly from `draft` to `cancelled`. A running campaign can be `paused` then `cancelled`.
+**Gotcha:** Campaign status transitions are strict (per official docs): only `paused` and `draft` campaigns can start (`running`); only `scheduled` can revert to `draft`; only `draft` can become `scheduled`; only a `running` campaign can be `paused` or `cancelled`. So you cannot cancel a `paused` campaign directly — resume it to `running` first, then cancel. Also note: starting a send via `PUT /api/campaigns/{id}/status` requires the `campaigns:send` permission (v6.1.0+), which is separate from `campaigns:manage` — a token without it returns 403.
 
 ## Integration patterns
 

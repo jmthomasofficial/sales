@@ -1,6 +1,6 @@
 ---
 name: sales-vistasocial
-description: "Vista Social platform help — all-in-one social media management with publishing (15+ networks including Threads, Bluesky, Reddit), unified inbox, analytics, social listening add-on, review management, DM automations, employee advocacy, Vista Page link-in-bio, AI Assistant. Use when Vista Social posts aren't publishing on schedule or failing silently, profile connections keep disconnecting or throwing errors, you need to connect Vista Social to your CRM or other tools via Zapier or Make, DM automations aren't collecting leads as expected, the AI Assistant is suggesting irrelevant hashtags or captions, analytics reports don't match what you see natively on each platform, you're trying to set up social listening but the $75/mo add-on isn't clear, or you want to schedule posts programmatically via the Vista Social API. Do NOT use for social media management strategy across tools (use /sales-social-media-management) or social listening strategy across tools (use /sales-social-listening)."
+description: "Vista Social platform help — all-in-one social media management with publishing (15+ networks including Threads, Bluesky, Reddit), unified inbox, analytics, social listening add-on, review management, DM automations, employee advocacy, Vista Page link-in-bio, AI Assistant. Use when Vista Social posts aren't publishing on schedule or failing silently, profile connections keep disconnecting or throwing errors, you need to connect Vista Social to your CRM or other tools via Zapier, Make, n8n, or the MCP server, DM automations aren't collecting leads, the AI Assistant suggests irrelevant hashtags, analytics don't match each platform's native numbers, you're setting up social listening but the $75/mo add-on isn't clear, or you want to schedule posts programmatically via the Vista Social API (api-key header / OAuth 2.0). Do NOT use for social media management strategy across tools (use /sales-social-media-management) or social listening strategy across tools (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Vista Social]"
 license: MIT
 version: 1.0.0
@@ -73,11 +73,13 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Zapier/Make/n8n require Advanced ($149/mo) or higher.** Professional plan has no automation integrations. The API is a separate paid add-on on top of your plan.
-- **Social listening is a $75/mo add-on per listener.** The basic listening included in plans is limited to your own social profiles. Full web + news + social monitoring requires the paid add-on.
+- **Zapier/Make/n8n require Advanced ($149/mo) or higher.** Professional plan has no automation integrations. Zapier and Make do NOT need the separate API add-on (unless you make custom API calls), but **n8n always requires the API add-on** because it uses direct API calls. The direct API and MCP server also require the paid API add-on and account provisioning by your Vista Social rep.
+- **MCP server is the AI-assistant integration.** Vista Social exposes 47 MCP tools (publishing, analytics, inbox, Vista Pages, etc.). Add the Remote MCP Server URL from integrations settings as a connector in Claude/ChatGPT with "No authentication" — the API key is embedded in the URL. 60 req/min limit.
+- **API auth is the `api-key` header, NOT `Authorization: Bearer`.** OAuth 2.0 (Authorization Code + PKCE S256) is also supported. Direct-API rate limit is 60/min (3,600/hr) — watch the `x-vs-rate-limit-remaining` header; exceeding the limit >10 times/hour deactivates your key.
+- **Social listening is a $75/mo add-on.** Own-profile listening is free; full web + news + social monitoring requires the paid add-on.
 - **Employee advocacy is $199/mo add-on.** Only 3 advocates are included free. 25 employees cost $199/mo extra.
 - **Instagram is limited to 10 images per post.** This is a Meta API restriction, not Vista Social's fault. Native Instagram allows 20.
-- **X/Twitter is a separate add-on.** Available across all tiers but costs extra due to X API pricing.
+- **X/Twitter is a separate $29/mo add-on.** Available across all tiers but costs extra due to X API pricing.
 - **Listener results refresh every 4-6 hours.** Not real-time — expect delays in mention capture for both internal and external listeners.
 - **Premium Zapier actions cost more.** Reply, Get Daily Metrics, Get Inbox, Get Post Metrics, Create/Edit Profile Group are all premium Zapier endpoints.
 - **Sentiment detection on messages is Enterprise-only.** Lower tiers get sentiment in listening but not in the inbox.

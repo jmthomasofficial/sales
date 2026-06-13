@@ -10,8 +10,10 @@
 
 OAuth 2.0 with OpenID Connect 1.0 and PKCE.
 
-**Authorization URL**: `https://gmelius.io/oauth/authorize`
+**Authorization URL**: `https://app.gmelius.com/oauth/authorize`
 **Token endpoint**: `POST https://api.gmelius.com/public/v2/token`
+**Token introspection**: `POST https://api.gmelius.com/public/v2/token/introspection`
+**Token revocation**: `POST https://api.gmelius.com/public/v2/token/revocation`
 
 Parameters:
 - `client_id` — your app's client ID
@@ -23,7 +25,7 @@ Parameters:
 - Access token: expires after 1 hour
 - Refresh token: valid for 60 days, renew at 30-day mark
 
-**Plan requirement**: API access requires Growth plan ($25/user/mo) or above. Admin/manager credentials required.
+**Plan requirement**: API access requires Growth plan ($25/user/mo) or above. Admin/manager credentials required. (Note: Gmelius developer docs phrase access as "restricted to Growth and Enterprise plans" — the live pricing page lists "Most Integrations + API" starting at Growth, so Growth/Pro/Enterprise all have API access.)
 
 ## Scopes
 
@@ -74,8 +76,12 @@ All responses follow this structure:
 | Method | Path | Description |
 |---|---|---|
 | GET | `/auth/boards/columns/{id}/cards` | List cards in column |
-| GET | `/auth/boards/cards/{id}` | Get card details |
-| PATCH | `/auth/boards/cards/{id}` | Update card |
+| POST | `/auth/boards/columns/{id}/cards` | Create card in column |
+| GET | `/auth/boards/cards/{id}` | Get card details (`?format=minimal\|full`) |
+| PATCH | `/auth/boards/cards/{id}` | Update card (subject, snippet, due_date, status, assignee_email) |
+| DELETE | `/auth/boards/cards/{id}` | Delete card |
+| POST | `/auth/boards/cards/{id}/tags` | Create tag on card |
+| DELETE | `/auth/boards/cards/{id}/tags/{tag_id}` | Delete card tag |
 
 **Pagination for cards**:
 - `limit` (query, number): defaults to 50
@@ -86,14 +92,31 @@ All responses follow this structure:
 
 | Method | Path | Description |
 |---|---|---|
+| GET | `/auth/shared-folders` | List user's shared folders |
+| GET | `/auth/shared-folders/{id}` | Get shared folder |
 | GET | `/auth/shared-folders/{id}/conversations` | List conversations in shared folder |
 | GET | `/auth/conversations/{id}` | Get conversation |
 | POST | `/auth/conversations/{id}/notes` | Create note on conversation |
-| POST | `/auth/conversations/{id}/replies` | Reply to conversation |
+| POST | `/auth/conversations/{id}/reply` | Reply to conversation |
 | POST | `/auth/conversations/{id}/drafts` | Create draft on conversation |
 | POST | `/auth/conversations/{id}/tags` | Add tag to conversation |
-| PATCH | `/auth/conversations/{id}/assignee` | Assign conversation |
+| POST | `/auth/conversations/{id}/assign` | Assign conversation |
 | PATCH | `/auth/conversations/{id}/status` | Update conversation status |
+
+### Notes & Tags (metadata)
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/auth/notes` | Create note |
+| PATCH | `/auth/notes/{id}` | Update note |
+| DELETE | `/auth/notes/{id}` | Delete note |
+| PATCH | `/auth/tags/{id}` | Update tag |
+
+### User
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/me` | Get authenticated user info |
 
 ### Sequences
 
@@ -101,8 +124,8 @@ All responses follow this structure:
 |---|---|---|
 | GET | `/auth/sequences` | List user's sequences |
 | GET | `/auth/sequences/{id}` | Get sequence details |
-| POST | `/auth/sequences/{id}/enrollments` | Enroll contact in sequence |
-| DELETE | `/auth/sequences/{id}/enrollments/{user_id}` | Disenroll contact |
+| POST | `/auth/sequences/{id}/enroll` | Enroll contact in sequence |
+| POST | `/auth/sequences/{id}/disenroll` | Disenroll contact |
 
 ### Webhooks (Pro plan required)
 

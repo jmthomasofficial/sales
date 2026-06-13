@@ -2,7 +2,7 @@
 
 ## Overview
 
-ReplyDaddy (replydaddy.com) is a Reddit marketing co-pilot that uses AI (Claude Sonnet 4) to discover relevant Reddit posts and generate authentic responses. Differentiated by manual-control-first design — it never requests Reddit credentials or posts on your behalf. Available as both a monthly subscription and a lifetime deal with BYOK (Bring Your Own Key) AI model.
+ReplyDaddy (replydaddy.com) is a Reddit marketing co-pilot that uses AI (Claude Sonnet 4) to discover relevant Reddit posts and generate authentic responses. Differentiated by manual-control-first design — it never requests Reddit credentials or posts on your behalf. Available as both a monthly/annual subscription (AI costs included) and a lifetime deal with a BYOK (Bring Your Own Key) Anthropic API model. Re-verified against live official docs 2026-06-13.
 
 ## Capabilities & automation surface
 
@@ -14,10 +14,15 @@ ReplyDaddy (replydaddy.com) is a Reddit marketing co-pilot that uses AI (Claude 
 | Subreddit rule compliance checking | UI-only |
 | Post eligibility verification | UI-only |
 | Persona-based reply customization | UI-only |
+| Two-prompt system (Analysis prompt + Reply prompt) | UI-only |
+| 0-100 relevancy scoring | UI-only |
+| Post Generator (Beta) with eligibility checking | UI-only |
+| Subreddit Intelligence dashboard | UI-only |
 | 90-day marketing plan generator | UI-only |
 | Daily engagement habit builder | UI-only |
 | Marketing Momentum Tracker | UI-only |
-| Multi-project support | UI-only |
+| Multi-project support (multiple brands per account) | UI-only |
+| Scheduled scans | Coming soon (manual scans only today) |
 
 **No public API.** No webhooks. No Zapier/Make/MCP integration. No programmatic access. All interaction happens through the web dashboard.
 
@@ -25,31 +30,46 @@ ReplyDaddy (replydaddy.com) is a Reddit marketing co-pilot that uses AI (Claude 
 
 ## Pricing, limits & plan gates
 
-### Subscription Plans
+### Subscription Plans (verified live 2026-06-13 — AI costs included, no BYOK needed)
 
-| Feature | Free ($0) | Starter ($99/mo) | Growth ($299/mo) | Scale ($799/mo) |
-|---|---|---|---|---|
-| Specific feature limits | Unknown | Unknown | Unknown | Unknown |
+| Plan | Monthly | Annual | Notes |
+|---|---|---|---|
+| Free | $0 | $0 | 5 subreddits, 10 keywords, 30 scans/mo, up to 60 posts/mo |
+| Solopreneur | $49/mo | $490/yr (save $98) | Entry paid tier |
+| Growing Business | $199/mo | $1,990/yr (save $398) | Marked "most popular" |
+| Marketing Teams & Agencies | $799/mo | $7,990/yr (save $1,598) | Multi-project / team |
+| Enterprise | Custom (book a call) | Custom | Custom limits + dedicated support |
 
-<!-- Per-plan feature limits are not publicly documented as of research date. The pricing page lists only plan names and prices without per-tier breakdowns. -->
+<!-- Source: replydaddy.com (rendered) re-verified 2026-06-13. Subscription tiers were previously documented as Starter $99 / Growth $299 / Scale $799 — those names/prices are no longer current. Subscription plans include AI generation costs (no API key required); the LTD is the only BYOK path. -->
 
-### Lifetime Deal (BYOK)
+### Lifetime Deal (BYOK — Anthropic key)
 
-- **Base cost:** ~$59 one-time (via RocketHub)
-- **BYOK model:** User provides own Anthropic or OpenAI API key
-- **Additional cost:** $10-50+/month in API token fees depending on usage
-- **Per-action cost:** ~$0.01-0.05 per reply draft, plus scanning costs
+Sold via RocketHub in three one-time tiers (all marked SOLD OUT on RocketHub as of 2026-06-13 — availability may rotate):
+
+| LTD tier | One-time | Projects | Subreddits/project | Keywords/project | Posts/day/project | Scans/day/project | Replies/day |
+|---|---|---|---|---|---|---|---|
+| Solopreneur | $59 | 1 | 10 | 10 | 2 | 1 | Unlimited |
+| Growing Business | $159 | 5 | 15 | 15 | 10 | 2 | Unlimited |
+| Agency | $259 | 10 | 30 | 30 | 30 | 10 | Unlimited |
+
+- **BYOK model:** User provides own **Anthropic** API key (console.anthropic.com). OpenAI is NOT referenced in current official docs — Anthropic only.
+- **Default key caveat:** ReplyDaddy's default API key works only for onboarding/project setup. For day-to-day usage (scanning, generating replies, creating posts) you must add your own Anthropic key.
+- **Per-action cost (official):** $0.003-$0.015 per AI-generated response; $10-20 in Anthropic credits covers ~1,000-3,000 responses.
+- **30-day money-back guarantee** on the LTD.
 
 **Cost comparison at typical usage (30 replies + 10 scans/day):**
 
+At the official rate of $0.003-$0.015 per response, ~30 replies/day ≈ 900/mo ≈ $3-14/mo in Anthropic credits (scanning adds some on top). Heavy multi-keyword scanning across hot/rising/new pushes this higher.
+
 | Pricing path | Month 1 | Month 3 | Month 6 |
 |---|---|---|---|
-| LTD + BYOK (~$35/mo API) | $94 | $164 | $269 |
-| Starter subscription | $99 | $297 | $594 |
+| LTD + BYOK (~$15-30/mo Anthropic) | $74-89 | $104-149 | $149-239 |
+| Solopreneur subscription ($49/mo, AI included) | $49 | $147 | $294 |
+| Growing Business subscription ($199/mo, AI included) | $199 | $597 | $1,194 |
 | Reppit AI (flat rate) | $29 | $87 | $174 |
 | Subtle AI (cheapest tier) | $20 | $60 | $120 |
 
-The LTD is cost-effective only if monthly API costs stay under ~$40. At higher usage, the LTD + BYOK total can exceed flat-rate competitors.
+The LTD ($59 + Anthropic credits) is the cheapest long-run path for most solo users, since subscriptions bundle AI cost into a recurring fee. Subscriptions only win if you want zero key management or need team/agency seats.
 
 ### Key limits to watch
 
@@ -114,7 +134,7 @@ No API means no programmatic data model. The conceptual objects:
 
 **Steps:**
 1. Sign up at replydaddy.com (or activate LTD via RocketHub)
-2. If BYOK: add your Anthropic or OpenAI API key in settings
+2. If BYOK (LTD): add your own Anthropic API key in Settings → Configuration (create it at console.anthropic.com and add credits). The built-in default key only covers onboarding/setup — day-to-day scanning and reply generation require your own key. Subscription plans include AI cost, so no key is needed.
 3. Create a project — enter your website URL. ReplyDaddy's AI scans it to build brand knowledge automatically
 4. Configure a persona — define background, expertise, and tone for reply generation
 5. Set up keywords:

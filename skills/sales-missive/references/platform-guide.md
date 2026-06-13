@@ -154,7 +154,7 @@ Annual billing gets 20% off. No permanent free plan — 30-day trial only. AI fe
 
 ```bash
 # Create and send a draft immediately
-curl -X POST https://mail.missiveapp.com/v1/drafts \
+curl -X POST https://public.missiveapp.com/v1/drafts \
   -H "Authorization: Bearer YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -173,7 +173,7 @@ curl -X POST https://mail.missiveapp.com/v1/drafts \
 import requests
 
 resp = requests.post(
-    "https://mail.missiveapp.com/v1/drafts",
+    "https://public.missiveapp.com/v1/drafts",
     headers={
         "Authorization": "Bearer YOUR_API_TOKEN",
         "Content-Type": "application/json",
@@ -236,8 +236,8 @@ def handle_webhook():
 **Use case**: Build a dashboard or sync conversations to an external system.
 
 ```bash
-# List conversations for a specific team inbox
-curl "https://mail.missiveapp.com/v1/conversations?mailbox=MAILBOX_ID&limit=50" \
+# List conversations for a specific team inbox (mailbox filter is required)
+curl "https://public.missiveapp.com/v1/conversations?inbox=true&limit=25" \
   -H "Authorization: Bearer YOUR_API_TOKEN"
 ```
 
@@ -245,15 +245,15 @@ curl "https://mail.missiveapp.com/v1/conversations?mailbox=MAILBOX_ID&limit=50" 
 import requests
 
 resp = requests.get(
-    "https://mail.missiveapp.com/v1/conversations",
+    "https://public.missiveapp.com/v1/conversations",
     headers={"Authorization": "Bearer YOUR_API_TOKEN"},
-    params={"mailbox": "MAILBOX_ID", "limit": 50},
+    params={"all": "true", "limit": 25},
 )
 for conv in resp.json().get("conversations", []):
     print(f"{conv['subject']} — {conv['messages_count']} messages")
 ```
 
-**Gotcha**: The conversations endpoint requires a `mailbox` filter — you can't list all conversations across all inboxes in one call. Use `GET /v1/organizations` first to find your org ID, then list mailboxes.
+**Gotcha**: The conversations endpoint requires at least one mailbox filter — pass exactly one of `inbox`, `all`, `assigned`, `closed`, `snoozed`, `flagged`, `trashed`, `junked`, `drafts`, `shared_label`, `team_inbox`, `team_closed`, or `team_all`. The conversations list defaults to `limit` 25 (max 50), lower than other endpoints.
 
 ## Integration patterns
 
@@ -270,6 +270,6 @@ for conv in resp.json().get("conversations", []):
 - **Conversation assigned → Slack notification**: Trigger "Conversation Assigned" → Action "Send Slack Message"
 
 ### Batch pipeline
-- **Pagination**: Use `limit` (max 200) and `offset` params. Default limit is 50.
-- **Rate limits**: Not officially documented — implement exponential backoff on 429 responses.
-- **Error recovery**: Check HTTP status; retry on 5xx with backoff. Log failed IDs for manual review.
+- **Pagination**: Use `limit` and `offset` params. Defaults/maxes are per-endpoint — conversations default 25 (max 50), contacts/contact books default 50 (max 200), messages default 10 (max 10). Some endpoints support an `until` Unix-timestamp cursor.
+- **Rate limits** (documented): 5 concurrent requests, 300 req/min (5/sec), 900 req/15 min (1/sec sustained). On `429`, honor `Retry-After`; also read `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset`. Sustain 1 req/sec for continuous querying or burst up to 5/sec.
+- **Error recovery**: Check HTTP status; retry on 5xx and 429 with backoff. Log failed IDs for manual review.

@@ -25,11 +25,11 @@ Ask the user:
    - G) Chrome extension usage and posting workflow
    - H) Something else — describe it
 
-2. **Which plan are you on?**
-   - A) Starter ($59/mo — 150 comments, 10 AI prompts, 1 domain)
-   - B) Growth ($149/mo — 450 comments, 100 AI prompts, 3 domains, Slack)
-   - C) Pro ($299/mo — 750 comments, 200 AI prompts, 5 domains)
-   - D) Enterprise (custom)
+2. **Which plan are you on?** (prices are annual-billed effective monthly; monthly billing ~20% higher)
+   - A) Starter ($79/mo — 1 Reddit account, 150 comments, 50 AI prompts, 1 domain)
+   - B) Growth ($159/mo — 3 accounts, 450 comments, 200 AI prompts, 3 domains, Slack)
+   - C) Pro ($319/mo — unlimited accounts, 750 comments, 300 AI prompts, 5 domains, AEO API)
+   - D) Agency (from $1,000/mo) / Enterprise (custom)
    - E) Free trial / evaluating
 
 3. **What's your goal?**
@@ -76,9 +76,10 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Human-in-the-loop required.** ReddGrow never auto-posts. Every comment goes through AI draft → human review → Chrome extension posting. This is safer but slower than auto-reply tools.
-- **Slack integration is Growth+ only.** Starter plan users get email alerts only. Upgrade to Growth ($149/mo) for Slack notifications.
-- **AI prompts are limited per plan.** Starter gets 10 AI prompts/mo, Growth 100, Pro 200. Running out means no AI Visibility Scanning until the next billing cycle.
-- **No webhooks or Zapier/Make.** Integration is limited to the REST API and CLI. No push notifications — poll the API or use email/Slack alerts.
+- **Slack integration is Growth+ only.** Starter plan users get email alerts only. Upgrade to Growth ($159/mo) for Slack notifications.
+- **AI Visibility prompts are limited per plan.** Starter gets 50 prompts/mo, Growth 200, Pro 300. Running out means no AI Visibility Scanning until the next billing cycle.
+- **The AEO API is Pro-only.** Programmatic AI-visibility data (`/v1/aeo/*` — visibility, citations, sources, brand ranking, score transparency) requires the Pro plan; it returns HTTP 402 below Pro. The Agent API (`/agent/*`) is available on all plans.
+- **No webhooks or Zapier/Make.** Both APIs are read-only (GET-only) — integration is limited to the REST API and CLI. No push notifications — poll the API or use email/Slack alerts.
 - **Comment limits are strict.** 150/mo on Starter means ~5/day. If you're monitoring 10+ subreddits, you'll burn through comments quickly. Prioritize high-intent threads.
 - **GEO results take weeks to months.** Reddit engagement influences AI answers over time, not immediately. Set expectations accordingly.
 
@@ -108,9 +109,9 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 **User says**: "I want to build a custom pipeline that tracks whenever my domain gets mentioned on Reddit"
 **Skill does**:
 1. Reads platform guide API section
-2. Shows the domain mentions endpoint: `GET /agent/domains/{domain}/mentions` with `x-api-key` auth
-3. Walks through getting an API key from Settings > API Keys (keys prefixed `rg_`)
-4. Notes rate limits: 60 req/min, 1K req/hr, 1 credit per lookup
+2. Shows the domain mentions endpoint: `GET /agent/domains/{domain}/mentions` with `x-api-key` auth (returns a flat array of post objects, `?limit=` max 100)
+3. Walks through getting an API key from Settings → API Keys (keys prefixed `rg_`)
+4. Notes rate limits: 60 req/min, 1K req/hr; domain mentions is a heavy call (5 credits); credit headers `X-Credits-Remaining` returned on each response
 5. Suggests polling on a schedule and piping results to Slack via a simple script
 **Result**: Custom domain monitoring pipeline using the ReddGrow API
 

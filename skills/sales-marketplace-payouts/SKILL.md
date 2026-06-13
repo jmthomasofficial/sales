@@ -71,7 +71,7 @@ Pick the platform based on **the dimension that will break first** if you pick w
 | **Payout speed** (daily / on-demand vs weekly) | If competing on supply recruiting in a tight labor market. Branch and Stripe Instant Payouts unlock <24hr. |
 | **Multi-currency / multi-country** | If ANY worker is outside the US. Wise, Hyperwallet, Trolley, Nium dominate; Stripe Connect is good in 50+ countries but with caveats. |
 | **Hold / release for disputes** | If buyer disputes drive chargebacks. Stripe Connect, Adyen handle this natively; per-payout APIs don't. |
-| **Tax form generation** (1099-K, 1099-NEC, W-9, W-8) | If you'll cross 1099 thresholds. Trolley, Tipalti, Stripe Connect handle 1099 forms; Wise and Tremendous don't. The 1099-K threshold dropped to $5K starting 2024 — affects more marketplaces than before. |
+| **Tax form generation** (1099-K, 1099-NEC, W-9, W-8) | If you'll cross 1099 thresholds. Trolley, Tipalti, Stripe Connect handle 1099 forms; Wise and Tremendous don't. The 1099-K threshold was briefly lowered ($5K for TY2024) but the One Big Beautiful Bill Act (2025) reverted it to **$20,000 AND 200 transactions**, retroactive to 2022 (IRS IR-2025-107). Separately, the **1099-NEC/1099-MISC threshold rises from $600 to $2,000 starting tax year 2026** (inflation-indexed from 2027). |
 | **Embedded vs custom UX** | If branded onboarding matters. Stripe Custom + Adyen Custom = full white-label; Stripe Standard = co-branded. |
 | **Worker classification risk** | If payment design contributes to misclassification (see 4.4). |
 
@@ -135,7 +135,7 @@ Payment-design factors that improve it:
 - Worker controls payout timing (Branch / Stripe Instant Payouts)
 - Clean 1099-NEC issued every year above threshold
 
-**The 1099-K shift to $5K threshold** (effective tax year 2024, ramping further) means many small marketplaces now hit the threshold who didn't before. Pick a platform that handles 1099-K generation natively (Trolley, Stripe Connect, Tipalti) or budget engineering time to do it yourself.
+**The 1099-K threshold reverted to $20,000 AND 200 transactions.** It was briefly lowered ($5K for TY2024 under the American Rescue Plan ramp-down), but the One Big Beautiful Bill Act (signed July 2025) restored the pre-2021 threshold of **$20,000 and more than 200 transactions**, retroactive to 2022 (IRS IR-2025-107 / Fact Sheet 2025-08). The feared drop toward $600 is dead. Separately, the **1099-NEC / 1099-MISC threshold rises from $600 to $2,000 for tax year 2026** (indexed for inflation from 2027). Either way, pick a platform that handles 1099-K and 1099-NEC generation natively (Trolley, Stripe Connect, Tipalti) or budget engineering time to do it yourself — the form-generation requirement persists, just at a higher revenue bar than the panic of 2023-24 implied.
 
 Read your state's specific rules — California (AB5), New Jersey, Massachusetts have aggressive ABC tests. A misclassification ruling can wipe out 24+ months of margin.
 
@@ -147,7 +147,7 @@ If you discover something not covered here, append it to `references/learnings.m
 
 1. **Stripe Connect is three products, not one.** Standard / Express / Custom have very different onboarding UX and developer surface. Picking Custom when Express would have worked = months of unnecessary engineering.
 2. **"Multi-currency" varies wildly.** Some platforms support sending to 50+ countries but only in USD; others convert to local currency at midmarket rates. Read the fine print before assuming Hyperwallet, Wise, and Stripe Connect are interchangeable.
-3. **The 1099-K threshold drop changes the calculus.** Until 2023 the threshold was $20K + 200 transactions. From 2024 it's stepping down toward $600 (currently $5K as of latest IRS guidance). Many platforms that didn't issue 1099-Ks now have to — pick infra that handles this.
+3. **The 1099-K threshold went down, then back UP — don't quote the old panic numbers.** The American Rescue Plan ramp-down ($5K for TY2024, planned $2.5K then $600) was REVERSED by the One Big Beautiful Bill Act in 2025. The 1099-K threshold is now back at **$20,000 AND more than 200 transactions**, retroactive to 2022 (IRS IR-2025-107). The $600 1099-K never took effect. Separately, the 1099-NEC/1099-MISC filing threshold rises from $600 to **$2,000 in tax year 2026**. Still pick infra that auto-generates these forms — the bar just moved higher than the 2023-24 guidance implied.
 4. **On-demand pay is a supply-retention weapon.** In tight labor markets, "you can withdraw what you earned today" wins workers from competitors. If you don't offer it and a competitor does, you'll see churn even with identical pay rates.
 5. **Per-payout fees compound at scale.** $0.25 per payout × 1000 payouts/week = $13K/year just in fees. Negotiate at scale; some platforms bundle by transaction volume.
 6. **Hold/release for disputes only works inside the connected-account model.** If you picked a mass-payout API, you can't claw back a payment after a buyer dispute — you ate it.
@@ -173,7 +173,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ### Example 1: Small US cleaning marketplace picking its first payout API
 **User says**: "I have a cleaning marketplace with 30 active 1099 cleaners in Phoenix. Weekly payouts. Stripe Connect, Hyperwallet, or Tipalti?"
-**Skill does**: Recommends Stripe Connect Express. Reasoning: US-only at 30 workers means multi-currency isn't a factor, Hyperwallet is overkill, Tipalti's AP-approval flow is wrong for direct worker payouts. Stripe Express has the best onboarding UX (which is what will break first at 30 workers since each onboarding is a churn moment), free until you scale, and 1099-NEC generation is native. Notes that if any worker is outside the US, switch to Hyperwallet or Trolley. References the 1099-K $5K threshold dropping and confirms Stripe Express handles it.
+**Skill does**: Recommends Stripe Connect Express. Reasoning: US-only at 30 workers means multi-currency isn't a factor, Hyperwallet is overkill, Tipalti's AP-approval flow is wrong for direct worker payouts. Stripe Express has the best onboarding UX (which is what will break first at 30 workers since each onboarding is a churn moment), free until you scale, and 1099-NEC generation is native. Notes that if any worker is outside the US, switch to Hyperwallet or Trolley. Notes that the 1099-K threshold reverted to $20,000 / 200 transactions (OBBBA 2025) so most of these cleaners will get a 1099-NEC, not a 1099-K — and confirms Stripe Express generates both natively.
 **Result**: User picks Stripe Express, onboards cleaners in <5 min each, has clean 1099-NEC end of year.
 
 ### Example 2: Supply churn from slow payouts
@@ -200,5 +200,5 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ### Tax form generation broke — 1099-K threshold confusion
 **Symptom**: It's tax season and you don't know which workers need 1099-Ks vs 1099-NECs
-**Cause**: The 1099-K threshold dropped from $20K + 200 transactions to $5K (and trending toward $600). You probably weren't issuing 1099-Ks at all before; now you have to.
+**Cause**: The thresholds moved. The 1099-K threshold was briefly lowered to $5K (TY2024) but the One Big Beautiful Bill Act (2025) reverted it to **$20,000 AND more than 200 transactions** (IRS IR-2025-107), so fewer recipients need a 1099-K than the 2023-24 guidance implied. Meanwhile the 1099-NEC/1099-MISC threshold rises from $600 to **$2,000 starting tax year 2026**. Most gig-worker payouts route to 1099-NEC (your direct payment to the worker), not 1099-K (which is a third-party-settlement form).
 **Solution**: Use a platform that auto-generates both 1099-NEC and 1099-K (Stripe Connect, Trolley, Tipalti). If on a mass-payout API that doesn't generate forms (Routable, Wise, Tremendous), budget engineering time to integrate with a tax-filing service (Track1099, Tax1099) or migrate to a platform that handles it inline. Don't try to hand-issue forms above 50 workers.

@@ -12,7 +12,7 @@ Gmail-native AI email collaboration platform. Meli AI assistant + shared inboxes
 | **Shared Inboxes** | Real-time collaborative email for team addresses — assignment, notes, @mentions, collision detection | API-accessible (conversations endpoints) |
 | **Kanban Boards** | Visual email management — draggable cards, columns, tags, status tracking | API-accessible (boards/columns/cards endpoints) |
 | **Automation Rules** | Multi-step if-then workflows — routing, tagging, assignment, SLA timers | UI-only (configure in dashboard, execute server-side) |
-| **Email Sequences** | Outbound email sequences with variable personalization | API-accessible (sequences/enrollments endpoints) |
+| **Email Sequences** | Outbound email sequences with variable personalization | API-accessible (sequences enroll/disenroll endpoints) |
 | **SLA Management** | Response/resolution time tracking with breach alerts | UI-only |
 | **Analytics** | Response times, volume, workload, team performance | UI-only |
 | **Collision Detection** | Prevents two agents from replying to the same email | Automatic — no configuration needed |
@@ -139,7 +139,7 @@ for conv in conversations:
 
 **cURL**:
 ```bash
-curl -X POST "https://api.gmelius.com/public/v2/auth/sequences/{sequence_id}/enrollments" \
+curl -X POST "https://api.gmelius.com/public/v2/auth/sequences/{sequence_id}/enroll" \
   -H "Authorization: Bearer {access_token}" \
   -H "Content-Type: application/json" \
   -d '{"email": "lead@example.com", "variables": {"first_name": "Jane", "company": "Acme"}}'
@@ -148,7 +148,7 @@ curl -X POST "https://api.gmelius.com/public/v2/auth/sequences/{sequence_id}/enr
 **Python**:
 ```python
 resp = requests.post(
-    f"{BASE_URL}/auth/sequences/{sequence_id}/enrollments",
+    f"{BASE_URL}/auth/sequences/{sequence_id}/enroll",
     headers=headers,
     json={
         "email": "lead@example.com",
@@ -200,7 +200,7 @@ curl -X POST "https://api.gmelius.com/public/v2/auth/webhooks" \
 ## Authentication reference
 
 **OAuth 2.0 + PKCE flow**:
-1. Redirect user to: `https://gmelius.io/oauth/authorize?client_id={id}&redirect_uri={uri}&code_challenge={challenge}&scope={scopes}`
+1. Redirect user to: `https://app.gmelius.com/oauth/authorize?client_id={id}&redirect_uri={uri}&code_challenge={challenge}&scope={scopes}`
 2. Exchange code: `POST https://api.gmelius.com/public/v2/token`
 3. Use `Authorization: Bearer {access_token}` header on all API calls
 4. Refresh before expiry: access tokens last 1 hour, refresh tokens last 60 days

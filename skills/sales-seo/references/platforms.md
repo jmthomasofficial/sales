@@ -11,14 +11,14 @@
 
 ### Ahrefs
 - **Best for**: Backlink analysis and competitive link research — the gold standard for link data
-- **Pricing**: Lite $129/mo (500 keywords), Standard $249/mo, Advanced $449/mo
+- **Pricing**: Starter $29/mo (new entry tier, monthly-only — 1 project, 100 tracked keywords, no rank tracking), Lite $129/mo (500 keywords), Standard $249/mo, Advanced $449/mo, Enterprise from $1,499/mo (annual)
 - **Strengths**: Best backlink index (freshness + historical), excellent Site Explorer, Content Explorer for content gap analysis, free Webmaster Tools for your own site
 - **Weaknesses**: No content optimization tools, no AI visibility, no Zapier/Make integration, higher per-keyword cost than Semrush
 - **Budget verdict**: Worth it if backlinks are your primary concern. For general SEO, Semrush or SE Ranking are more cost-effective.
 
 ### SE Ranking
 - **Best for**: Best-value all-in-one — full feature set at a fraction of Semrush/Ahrefs pricing
-- **Pricing**: Essential $55/mo (annual), Pro $109/mo, Business $239/mo
+- **Pricing**: As of 2026 the official site lists plans as Core / Growth / Enterprise (the older Essential / Pro / Business naming was retired). The default storefront prices in EUR (~Core €87.20/mo monthly or €109/mo annual; Growth €188/mo monthly or €235/mo annual; Enterprise custom). USD figures vary by region and have changed more than once in 2025-2026 — re-check seranking.com/prices for current numbers before quoting.
 - **Strengths**: Keyword research, site audit, rank tracking, backlink checker, AI-powered features, white-label reports, 14-day free trial
 - **Weaknesses**: Smaller keyword/backlink database than Semrush or Ahrefs, less recognized brand
 - **Budget verdict**: Best pick for solopreneurs wanting an all-in-one under $60/mo.
@@ -48,13 +48,13 @@
 
 ### Surfer SEO
 - **Best for**: Real-time content optimization while writing — tells you what terms to include, ideal word count, structure
-- **Pricing**: Essential $89/mo, Scale $129/mo, Scale AI $219/mo (annual pricing lower)
+- **Pricing**: Plans were renamed in 2026 to Discovery / Standard / Pro / Peace of Mind / Enterprise (the older Essential / Scale / Scale AI tiers are gone). Storefront prices in EUR on annual billing: Discovery €49/mo, Standard €99/mo, Pro €182/mo, Peace of Mind €299/mo (adds API access + VIP support), Enterprise €999/mo. API access is now gated to the Peace of Mind tier.
 - **Strengths**: Content Editor with NLP-based term suggestions, SERP Analyzer, integrates with Google Docs and WordPress
 - **Weaknesses**: Not an all-in-one SEO tool — you still need keyword research and site audit elsewhere
 
 ### Clearscope
 - **Best for**: Enterprise-grade content optimization — used by large content teams
-- **Pricing**: Essentials $189/mo, Business custom
+- **Pricing**: Essentials $129/mo, Business $399/mo, Enterprise custom
 - **Strengths**: Content grading, competitive analysis, Google Docs integration, team workflow
 - **Weaknesses**: Expensive for solopreneurs, overkill for small sites
 
@@ -69,8 +69,8 @@
 
 ### Rank Math
 - **Best for**: Best free WordPress SEO plugin — more free features than any competitor
-- **Pricing**: Free (5 focus keywords, redirects, schema, GSC integration), Pro $6.99/mo, Business $20.99/mo
-- **Strengths**: 5 focus keywords free (vs 1 for Yoast), built-in redirect manager (free), 18+ schema types (free), GSC/GA4 integration (free), smaller codebase (faster), WooCommerce SEO (free)
+- **Pricing**: Free (now advertises unlimited focus keywords, redirects, 18 schema types, GSC integration), Pro $5.99/mo, Business $19.99/mo, Agency $44.99/mo (all billed annually)
+- **Strengths**: Unlimited focus keywords free (vs 1 for Yoast), built-in redirect manager (free), 18+ schema types (free), GSC/GA4 integration (free), smaller codebase (faster), WooCommerce SEO (free)
 - **Weaknesses**: Newer than Yoast (smaller community), Pro/Business features overlap with what Yoast Premium offers
 
 ### All in One SEO (AIOSEO)
@@ -81,8 +81,8 @@
 
 ### SEOPress
 - **Best for**: Developers who want clean, lightweight code — no ads or upsells
-- **Pricing**: Free (generous), Pro $49/yr (unlimited sites)
-- **Strengths**: Lightweight, unlimited sites on Pro, no admin nag screens, clean code, white-label ready
+- **Pricing**: Free (generous), Pro $49/yr (1 site), $59/yr (5 sites), $149/yr (unlimited sites) — restructured Aug 2025; the single $49/yr unlimited-sites deal no longer exists
+- **Strengths**: Lightweight, unlimited-sites tier available, no admin nag screens, clean code, white-label ready
 - **Weaknesses**: Smaller community, fewer integrations, less hand-holding for beginners
 
 ## Free tools
@@ -97,12 +97,12 @@
 
 ### Screaming Frog SEO Spider
 - **What**: Desktop crawler for technical SEO audits — finds broken links, redirect chains, duplicate titles, missing meta descriptions
-- **Pricing**: Free (500 URL limit), Paid $259/yr (unlimited)
+- **Pricing**: Free (500 URL limit), Paid £199/yr (unlimited; priced in GBP with USD/EUR options at checkout, per-user license)
 - **Why useful**: More thorough technical audits than cloud-based tools, runs locally
 
 ### AnswerThePublic
 - **What**: Visual keyword research tool showing questions people ask about a topic
-- **Pricing**: Free (limited daily searches), Pro $9/mo
+- **Pricing**: No free plan anymore. Starter $20/mo (or $99 one-time lifetime), Growth $99/mo ($490 lifetime), Business $199/mo ($990 lifetime)
 - **Why useful**: Great for finding long-tail content ideas in question format
 
 ## Quick decision table
@@ -110,10 +110,10 @@
 | Budget | Primary need | Recommended tool |
 |---|---|---|
 | $0 | Starting out | Google Search Console + Rank Math + Ubersuggest free |
-| $29/mo | Keyword research | Mangools |
-| $55/mo | All-in-one | SE Ranking |
-| $129/mo | Backlink focus | Ahrefs |
-| $140/mo | Everything + content + API | Semrush |
+| $29/mo | Keyword research | Mangools (or Ahrefs Starter $29/mo for backlink data) |
+| ~$55-65/mo | All-in-one | SE Ranking (entry tier — verify current price/plan name) |
+| $129/mo | Backlink focus | Ahrefs Lite |
+| $140/mo | Everything + content + API | Semrush Pro |
 
 ## WordPress plugin quick decision
 

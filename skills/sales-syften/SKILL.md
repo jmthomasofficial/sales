@@ -1,6 +1,6 @@
 ---
 name: sales-syften
-description: "Syften platform help — AI-filtered keyword monitoring across Reddit, Hacker News, X, Bluesky, Mastodon, GitHub, YouTube, Stack Exchange, Dev.to, Lobste.rs, Indie Hackers, Slack communities, newsletters, podcasts. Sub-minute Reddit alerts, Boolean search, AI noise filtering, tag-based routing, Slack integration, webhooks (PRO), REST API (Standard+), Zapier (1 trigger). Use when Syften keyword alerts are returning too much noise and you need to tune filters or exclusions, you're not getting alerts fast enough and need to understand monitoring latency, AI filtering is suppressing mentions you actually want to see, you want to push Syften mentions to your CRM or dashboard via API or webhooks, tag routing isn't sending results to the right Slack channel, or you need a GummySearch replacement that covers Reddit plus other developer communities. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
+description: "Syften platform help — AI-filtered keyword monitoring across Reddit, Hacker News, Bluesky, Mastodon, GitHub, Stack Exchange, Dev.to, Lobste.rs, Indie Hackers, Product Hunt, Slack communities, newsletters, podcasts (X/Twitter and YouTube are paid add-ons). Sub-minute Reddit alerts, Boolean search, AI noise filtering, tag-based routing, Slack integration, POST REST API at /api/0.0 (Standard+), webhooks + MCP server (PRO). Use when Syften keyword alerts return too much noise and you need to tune filters or exclusions, you're not getting alerts fast enough and need to understand monitoring latency, AI filtering is suppressing matches you actually want, you want to push Syften matches to your CRM or dashboard via API or webhooks, tag routing isn't sending results to the right Slack channel, or you need a GummySearch replacement covering Reddit plus other developer communities. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Syften — e.g., 'alerts have too much noise' or 'how do I use the API to pull mentions']"
 license: MIT
 version: 1.0.0
@@ -26,10 +26,10 @@ Ask the user:
    - G) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Entry (€19.95/mo — 3 filters, 100/day)
-   - B) Standard (€39.95/mo — 20 filters, 200/day, API, Slack, AI filtering)
-   - C) PRO (€99.95/mo — 100 filters, 500/day, webhooks, unlimited archive)
-   - D) Custom / not sure
+   - A) Entry ($19.95/mo — 3 filters, 100/day, 7-day archive)
+   - B) Standard ($39.95/mo — 20 filters, 200/day, API, Slack, AI filtering, 1-month archive)
+   - C) PRO ($99.95/mo — 100 filters, 500/day, webhooks, MCP server, unlimited archive)
+   - D) Tailor Made / not sure
 
 3. **What platforms are you monitoring?**
    - A) Reddit primarily
@@ -60,7 +60,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 - **Noise reduction**: Start narrow (3-5 keywords), add NOT exclusions for recurring false positives, use AI filtering (Standard+), use tags to separate signal streams
 - **Speed optimization**: Reddit is sub-minute; X is ~15 minutes. If speed matters, prioritize Reddit-heavy monitoring
-- **Integration**: API on Standard+, webhooks on PRO only. For Standard users needing push delivery, use Zapier "New Mention" trigger as a workaround
+- **Integration**: API on Standard+ (`POST https://syften.com/api/0.0/items/get`), webhooks + MCP server on PRO only. For Standard users needing push delivery, poll `items/get` on a schedule or wire Zapier via the token under Setup → API and Zapier
 - **Scaling**: If hitting daily result limits, split broad keywords into focused filters with exclusions rather than upgrading
 
 If you discover a gotcha or tip not covered in `references/learnings.md`, append it there.
@@ -70,10 +70,14 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **No LinkedIn monitoring.** Syften does not monitor LinkedIn. If LinkedIn is critical, supplement with another tool.
-- **API requires Standard plan (€39.95/mo).** Entry plan has no API access. Webhooks require PRO (€99.95/mo).
-- **AI filtering is Standard+ only.** Entry plan gets raw keyword matches without AI noise suppression.
+- **X/Twitter and YouTube are paid add-ons.** They are NOT in the base plan — they're paid add-ons available on Standard and PRO. Exact add-on prices aren't published (listed only as "Paid addon").
+- **API requires Standard plan ($19.95/$39.95/$99.95 USD).** Entry plan has no API access. API base URL is `https://syften.com/api/0.0` and every endpoint is POST (`/items/get`, `/filters/get`, `/filters/set`, `/settings/get`, `/info/get`). Webhooks and the MCP server (`https://syften.com/mcp`) require PRO ($99.95/mo).
+- **Webhook payload is a JSON ARRAY of item objects** — not a single wrapped event. Return any 2xx to ack. Failed deliveries retry for up to 48h (5-min min backoff, up to 12h between attempts); invalid URLs are skipped, not retried. No documented HMAC signature.
+- **AI verdict is `item.analysis.accept` (bool).** There is no `ai_verdict`/`ai_confidence`; the source is `item.backend`, the link is `item.item_url`.
+- **`filters/set` replaces ALL filters.** There's no per-filter CRUD endpoint — `filters/get`, edit the array, `filters/set` the whole list.
 - **Daily result limits are hard caps.** Entry: 100/day, Standard: 200/day, PRO: 500/day. Exceeding means missed mentions until the next day.
 - **Filter limits constrain monitoring breadth.** Entry: 3 filters, Standard: 20, PRO: 100. Each keyword variation or platform combo uses a filter slot.
+- **Archive retention is plan-gated.** Entry: 7 days, Standard: 1 month, PRO: unlimited.
 - **No scheduling for daily email digests.** You cannot choose what time daily emails arrive.
 - **Thread aggregation is basic.** High-volume keywords may surface duplicate threads from the same conversation.
 

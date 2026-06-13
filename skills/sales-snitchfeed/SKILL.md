@@ -61,12 +61,13 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Webhooks and AI tagging are Pro-only ($99/mo).** Starter ($45/mo) gets email, Slack, and Discord alerts but no webhook automation and no automated intent tags. Budget for Pro if CRM integration matters.
-- **No public REST API.** SnitchFeed has outbound webhooks but no inbound API — you can't query mentions programmatically. Export via CSV or webhook push only.
-- **Keyword-level relevance context is the key differentiator.** Each keyword gets its own AI filtering context — describe what you're looking for in plain English per keyword, not just the keyword itself. Generic keywords without context produce noisy results.
-- **Mention caps are hard limits.** Starter caps at 3,000 mentions/mo, Pro at 20,000. Broad keywords on high-volume platforms can burn through caps quickly.
-- **LinkedIn monitoring is not yet available.** Despite being listed on the homepage, LinkedIn and some platforms may still be rolling out. Verify current platform coverage in your dashboard.
-- **Pricing discrepancy across pages.** Blog posts reference $24-36/mo while the pricing page shows $45/mo Starter. The pricing page is authoritative — blog posts may reflect old or promotional rates.
+- **Webhooks, sentiment scoring, tag filtering, CSV export, and "chat with mentions" are Pro-only ($119/mo, $95/mo annual).** Starter ($59/mo, $47/mo annual) gets email/Slack/Discord alerts and relevance scoring but none of the above. Budget for Pro if CRM automation, sentiment, or exports matter. (Verified 2026-06-13.)
+- **Billing is now credit-metered, not a flat "mentions/mo" cap.** Starter = 7,000 credits/mo, Pro = 21,000. Credits are spent on platform scans and AI scoring: X scan 2 credits/keyword, LinkedIn scan 4 credits/keyword, AI scoring 0.2/mention, CSV export 100 flat, plus API calls. Reddit/Bluesky are real-time and cheaper; X/LinkedIn (hourly refresh) burn credits fastest. Trial = 800 free credits, no card. (Verified 2026-06-13.)
+- **API: advertised but undocumented.** The pricing page now lists "API included" on all plans and API calls consume credits, but SnitchFeed publishes no public developer docs (no endpoints/auth/rate-limit reference found 2026-06-13). Don't promise a queryable REST schema — contact SnitchFeed for access, and treat outbound webhook automations (Pro+, "via Zapier/n8n") as the documented automation path.
+- **Keyword-level relevance context is the key differentiator.** Each keyword gets its own AI filtering context — describe what you're looking for in plain English per keyword ("Define intent in natural language"), not just the keyword itself. Generic keywords without context produce noisy results.
+- **Keyword limits changed.** Starter = 10 keywords / 3 listeners, Pro = 30 keywords / 10 listeners (verified 2026-06-13). Older docs citing 3/50 keywords are stale.
+- **Platform coverage.** Live: Reddit, X, LinkedIn, Bluesky (Reddit/Bluesky real-time, LinkedIn/X hourly). Marked "Soon" on the homepage: Hacker News, GitHub, dev.to, YouTube, Newsletters. Verify in-dashboard before relying on a platform.
+- **Pricing discrepancy across pages.** Blog/comparison pages still cite $24-36/mo or "$47/mo" figures; the live pricing page ($59/$119 monthly, $47/$95 annual) is authoritative — older numbers reflect annual-only or promotional rates.
 
 ## Related skills
 
@@ -91,7 +92,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 2: Push SnitchFeed leads to CRM via webhooks
 **User says**: "How do I get SnitchFeed mentions into HubSpot automatically?"
 **Skill does**:
-1. Confirms user is on Pro plan (webhooks are Pro-only at $99/mo)
+1. Confirms user is on Pro plan (webhooks are Pro-only at $119/mo, $95/mo annual)
 2. Walks through webhook setup: configure endpoint URL in SnitchFeed dashboard
 3. Suggests using Zapier or Make as middleware between webhook and HubSpot
 4. Notes native HubSpot integration is also available — check if it covers the user's use case
@@ -115,10 +116,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Webhook notifications not arriving
 **Symptom**: Configured a webhook endpoint but no payloads are being received
-**Cause**: Webhook is Pro-only ($99/mo), endpoint URL may be incorrect, or endpoint isn't returning 200 OK
+**Cause**: Webhook is Pro-only ($119/mo, $95/mo annual), endpoint URL may be incorrect, or endpoint isn't returning 200 OK
 **Solution**: Verify you're on the Pro plan. Check the webhook URL is correct and publicly accessible. Ensure your endpoint returns HTTP 200 within a reasonable timeout. Test with a webhook debugging service (e.g., webhook.site) first. Check if SnitchFeed has a webhook log or test button in the dashboard.
 
 ### AI intent tags seem wrong
 **Symptom**: Mentions tagged as "Buy Intent" are actually casual discussions, or real buying signals are tagged as "Industry Insights"
 **Cause**: AI tagging works best with specific keywords and clear relevance context
-**Solution**: Review your keyword context — vague descriptions lead to poor tagging. Upvote/downvote mentions to provide feedback. Focus on the mentions with highest relevance scores first. Note that AI tagging requires Pro plan — Starter only gets basic relevance filtering without intent categories.
+**Solution**: Review your keyword context — vague descriptions lead to poor tagging. Upvote/downvote mentions to provide feedback. Focus on the mentions with highest relevance scores first. Note that sentiment scoring and the "Filter by tags" control require the Pro plan — Starter gets relevance scoring/filtering but not sentiment or tag filtering.

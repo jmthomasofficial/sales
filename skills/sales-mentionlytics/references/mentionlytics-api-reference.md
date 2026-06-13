@@ -11,8 +11,8 @@
 - **Base URL (v1, deprecated):** `https://app.mentionlytics.com/api/`
 - **Base URL (v2):** `https://api.mentionlytics.com/v2/` (full docs at `https://api.mentionlytics.com/v2/docs`, requires auth)
 - **Auth:** Dual-token system (Bearer + Refresh tokens)
-- **Rate limit:** 100 requests/minute
-- **Plan requirement:** Pro ($399/mo), Agency ($599/mo), or Enterprise ($950/mo)
+- **Rate limit:** 100 requests/minute (documented for v1; the v2 docs state only that "all endpoints are subject to rate limiting" without publishing a specific number — treat 100/min as a working assumption and back off on errors)
+- **Plan requirement:** Pro ($499/mo), Business ($749/mo), or Enterprise ($1,299+/mo). (Per official v2 docs, API functionality is available on Pro, Business, and Enterprise plans. The former "Agency" tier is now "Business.")
 
 ## Authentication
 
@@ -21,6 +21,10 @@
 1. Log in to Mentionlytics dashboard
 2. Navigate to Settings > API / Access Tokens (v2) or Settings > User Setup > Get API Token (v1)
 3. Copy Bearer Token and Refresh Token
+
+**Two token types (v2):**
+- **User API Tokens** — tied to an individual user account. Note: the token changes if you change your Mentionlytics password, so you must regenerate it.
+- **Account Access Tokens** — account-level tokens with a configurable expiration period (**default is 30 days**), better suited for long-lived integrations.
 
 ### Using tokens
 
@@ -212,11 +216,11 @@ Retrieve language-based statistics.
 | 4 | YouTube |
 | 5 | Instagram |
 | 7 | Reviews |
-| 99 | Others (Reddit, forums, etc.) |
+| 99 | Others (LinkedIn, Reddit, TikTok, Bluesky, forums, etc.) |
 
 ## Rate Limits
 
-- **100 requests per minute** across all endpoints
+- **100 requests per minute** across all endpoints (this figure is documented in the v1 help article; the official v2 article only says all endpoints are "subject to rate limiting" without a published number)
 - No documented rate limit headers — implement client-side throttling
 - Recommended: max 1 request/second with exponential backoff on errors
 

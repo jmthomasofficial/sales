@@ -58,10 +58,10 @@ Cash-heavy SMBs aren't on Apollo. The right data sources are local-business APIs
 
 | Source | What it's for | Cost | Best fit |
 |---|---|---|---|
-| Google Maps Places API | Authoritative business directory + hours + category | Pay-per-request | Any corridor list |
-| Yelp Fusion API | Categories + ratings + photo proof | Free tier, then paid | Restaurant / hospitality |
-| Foursquare Places API | Foot traffic + category richer than Google | Free tier | Retail-heavy corridors |
-| Outscraper | Google Maps / Yelp / Foursquare scraping at scale | $50-200/mo flat | When API rate limits bite |
+| Google Maps Places API | Authoritative business directory + hours + category | Pay-per-request (~$2-30/1k, $200/mo free credit) | Any corridor list |
+| Yelp Fusion API | Categories + ratings + photo proof | Free trial, then paid commercial plans (no standing free tier) | Restaurant / hospitality |
+| Foursquare Places API | Foot traffic + category richer than Google | 500 free Pro calls/mo (as of Jun 2026), then ~$15/1k; Premium endpoints no free tier | Retail-heavy corridors |
+| Outscraper | Google Maps / Yelp / Foursquare scraping at scale | Pay-as-you-go: 500 free, then $3/1k records ($1/1k above 100k) | When API rate limits bite |
 | Phantombuster | Generic scraping for niche directories | $69/mo+ | Salon / gym / contractor sites |
 | Manual + walk-by audit | Validate the scrape against what's actually open | Time only | First corridor only — always do this once |
 

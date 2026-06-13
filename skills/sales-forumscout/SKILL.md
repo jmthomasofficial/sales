@@ -71,7 +71,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Sentiment analysis requires Pro ($49/mo).** Starter plan has AI filtering and webhooks but no sentiment analysis, competitive intelligence, or share of voice. These are the features most users expect from a social listening tool.
 - **Auto-replies are plan-gated and limited.** Pro gets 100/month, Ultra gets 1,500. Auto-replies post to the original platform — monitor quality carefully to avoid account flags.
 - **Scan frequency varies by plan.** Starter scans every 6 hours, Pro every 3 hours, Ultra every hour. None are real-time. If you need faster alerts, webhooks fire when new matches are found during scans.
-- **Historical data is limited.** Starter: 3 months, Pro: 6 months, Ultra: 12 months. No way to access older data.
+- **Historical data is limited.** Posts are stored for Starter: 30 days, Pro: 60 days, Ultra: 180 days. No way to access older data.
 - **MCP server is via API Direct.** The MCP endpoint at `apidirect.io/mcp?token=YOUR_API_KEY` connects to the API Direct search API, not your ForumScout dashboard data.
 
 ## Related skills

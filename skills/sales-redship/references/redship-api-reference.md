@@ -210,11 +210,12 @@ No hard rate limit numbers documented. RedShip states: "Please keep requests rea
 
 ## Webhooks
 
-RedShip supports HTTPS webhook push notifications. Configuration is in the dashboard settings.
+RedShip supports HTTPS webhook push notifications. Configuration is in the dashboard settings. **Webhooks are gated to the Company plan ($79/mo)** — the Founder plan ($29/mo) only has Email & Slack alerts (verified on https://redship.io/pricing, 2026-06-13).
 
 **What's documented:**
 - Webhook URL must be HTTPS
 - Fires when new inbox items are detected
+- Requires the Company plan
 
 **What's NOT documented:**
 - Exact payload schema (likely mirrors inbox item JSON — verify by logging)

@@ -1,6 +1,6 @@
 ---
 name: sales-socialhose
-description: "Socialhose platform help — social listening and media monitoring with real-time and high-frequency monitoring modes, crisis detection, competitor analysis, webhook integrations (Pro+), no annual contracts. Use when Socialhose mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is filling up before the month ends, smart alerts aren't catching the spikes you care about, webhook integrations aren't delivering payloads to your endpoint, high-frequency monitoring seems delayed or inconsistent, you want to upgrade from Starter to Pro or Agency and need to understand feature differences, or crisis mode isn't activating when it should. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
+description: "Socialhose platform help — social listening and media monitoring with real-time and high-frequency monitoring modes, crisis detection, competitor analysis, public REST API (OpenAPI 3.1, Pro+), webhook integrations (Pro+), no annual contracts. Use when Socialhose mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is filling up before the month ends, smart alerts aren't catching the spikes you care about, you're wiring the Socialhose API or webhooks into a CRM/warehouse and payloads aren't arriving, high-frequency monitoring seems delayed, you want to upgrade from Starter to Pro or Agency and need to understand feature differences, or crisis mode isn't activating when it should. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Socialhose]"
 license: MIT
 version: 1.0.0
@@ -27,8 +27,8 @@ Ask the user:
 
 2. **Which plan are you on?**
    - A) Starter ($149/mo — 5K mentions, 50 keywords, 1 seat)
-   - B) Pro ($399/mo — 25K mentions, 100 keywords, webhooks)
-   - C) Agency ($999/mo — 100K mentions, unlimited keywords, crisis mode)
+   - B) Pro ($399/mo — 25K mentions, 100 keywords, public API + webhooks + export)
+   - C) Agency ($999/mo — 100K mentions, unlimited keywords, crisis mode, 10 smart alerts)
    - D) Not sure / evaluating
 
 **If the user's request already provides most of this context, skip directly to Step 2.**
@@ -64,12 +64,12 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **No public REST API.** Socialhose does not expose a documented REST API for the hosted service. Webhooks (Pro+) are the only programmatic integration path. If you need full API access, consider the open-source self-hosted PHP version on GitHub (BSD-3-Clause).
+- **Public REST API is Pro+ (added ~2026).** Socialhose now ships a documented public REST API (OpenAPI 3.1 spec at `socialhose.net/api/public/v1/docs/`) with organization-scoped API keys — read AI-enriched mentions, manage campaigns/live searches, and monitor TikTok Live. API access is plan-gated to **Pro and Agency** (not Starter). Webhooks (Pro+) remain a separate push path. The open-source self-hosted PHP version on GitHub (BSD-3-Clause) is still an option for unlimited mentions / full data control.
 - **Webhook limits are strict.** Pro gets 3 webhook integrations, Agency gets 5. You cannot split data across more endpoints without upgrading or consolidating.
 - **Mention overages are expensive.** $29 per 1,000 mentions adds up fast. Monitor usage weekly and set internal alerts at 80% consumption.
 - **Crisis mode is Agency-only.** There's no way to get real-time escalation monitoring on Starter or Pro. The crisis upgrade add-on costs $950/search/month.
 - **High-frequency monitoring requires Pro+.** Starter only gets daily monitoring cadence. If you need faster refresh, budget for Pro ($399/mo) minimum.
-- **No Zapier/Make/MCP support.** Webhooks are the only automation surface — no iPaaS connectors available.
+- **No Zapier/Make/MCP support.** The automation surfaces are the public REST API (Pro+) and outbound webhooks (Pro+) — there are no native iPaaS connectors. To reach a CRM, route the API or a webhook through your own middleware (e.g. a Cloudflare Worker) into the CRM's API.
 
 ## Related skills
 

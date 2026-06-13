@@ -29,17 +29,18 @@ Reletter is a newsletter search engine indexing 7M+ email newsletters across Sub
 | Priority Support | No | No | Yes |
 | **API add-on** | +$59/mo (5K req) | +$59/mo (5K req) | +$59/mo (5K req) |
 
-- 7-day free trial (credit card required, cancel anytime)
+- 7-day free trial (credit card required, cancel anytime); full refund within 30 days if the service is unused
 - Yearly billing: 2 months free
-- API is a separate add-on on any plan
+- API is a separate add-on on any plan: $59/mo for 5,000 requests, scaling up to 50,000 requests/month ($429/mo); 2,000 req/team/hour burst limit applies
 
 ## Integrations
 
-- **API**: REST API with Python SDK and CLI
-- **MCP Server**: `mcp.reletter.com` — works with Claude, ChatGPT, Cursor
+- **API**: REST API at `https://api.reletter.com` (auth header `x-reletter-api-key`) with Python SDK and CLI
+- **MCP Server**: `https://mcp.reletter.com` — works with Claude, ChatGPT, Cursor, or any MCP client
 - **CRM export**: Export lists to CSV for CRM import
 - **No Zapier/Make**: No iPaaS connectors available
-- **No webhooks**: No event-driven integrations
+- **No webhooks**: No event-driven integrations (no webhooks/callbacks anywhere in the docs)
+- **Agent-native purchase**: API keys can be bought programmatically via `POST /api/payments/buy/` (HTTP 402 / IETF MPP) for autonomous agents
 
 ## Data model
 
@@ -83,19 +84,19 @@ Reletter is a newsletter search engine indexing 7M+ email newsletters across Sub
 {
   "results": [
     {
-      "slug": "...",
+      "id": "doomberg",
       "name": "...",
       "subscribers": 50000,
-      "topics": ["..."],
-      "relevance_score": 0.92
+      "topics": ["..."]
     }
   ],
-  "total": 1247,
   "page": 1,
-  "per_page": 20
+  "per_page": 25,
+  "count": 1247,
+  "more": true
 }
 ```
-<!-- Constructed from docs — verify against live API -->
+<!-- Pagination fields (page, per_page, count, more) verified 2026-06-13 against /llms-full.txt. Default per_page=25, max 100. Publications keyed by slug in the `id` field. -->
 
 ## Quick-start recipes
 
@@ -128,15 +129,15 @@ for pub in results:
 ```bash
 export RELETTER_API_KEY="your_key"
 
-# Search publications
-curl -H "Authorization: Bearer $RELETTER_API_KEY" \
-  "https://api.reletter.com/v1/search/publications?query=artificial+intelligence&filters[subscribers][gte]=10000&filters[active]=true"
+# Search publications (filters DSL: name:operator:value, comma-separated)
+curl -H "x-reletter-api-key: $RELETTER_API_KEY" \
+  "https://api.reletter.com/api/search/publications/?query=artificial+intelligence&filters=subscribers:gte:10000,active:is:true"
 
-# Get contact for a specific publication
-curl -H "Authorization: Bearer $RELETTER_API_KEY" \
-  "https://api.reletter.com/v1/contacts/doomberg"
+# Get contacts for a specific publication (by slug)
+curl -H "x-reletter-api-key: $RELETTER_API_KEY" \
+  "https://api.reletter.com/api/contacts/?publication_id=doomberg"
 ```
-<!-- Constructed from SDK docs — verify base URL and exact endpoint paths against live API -->
+<!-- Base URL, x-reletter-api-key header, /api/... paths, and filters DSL verified 2026-06-13 against reletter.com/developers + /llms-full.txt -->
 
 **Gotcha**: API is $59/mo add-on. Make sure it's enabled before running API calls.
 
@@ -214,8 +215,8 @@ reletter account quota
 Connect Reletter to Claude, ChatGPT, or Cursor via MCP:
 
 ```
-Server URL: mcp.reletter.com
-Auth: RELETTER_API_KEY (Bearer token)
+Server URL: https://mcp.reletter.com
+Auth: RELETTER_API_KEY (REST API uses the x-reletter-api-key header, not Bearer)
 ```
 
 Available through the MCP server: publication search, contact lookup, issue search, and chart data. Set up your API key in the MCP client configuration.

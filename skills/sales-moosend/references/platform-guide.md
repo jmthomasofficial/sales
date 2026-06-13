@@ -29,15 +29,16 @@ Moosend is a budget email marketing platform offering drag-and-drop campaigns, v
 | **Moosend+** | Custom | Custom | Unlimited | Dedicated IP, priority support, custom reporting |
 | **Enterprise** | Custom | Custom | Unlimited | SSO/SAML, migration services, SLA, dedicated CSM |
 
-Pricing scales by subscriber count on Pro:
-- 500 subs: $7/mo
-- 2,500 subs: ~$16/mo
-- 5,000 subs: ~$24/mo
-- 10,000 subs: ~$44/mo
-- 25,000 subs: ~$100/mo
-- 50,000 subs: ~$180/mo
+Pricing scales by subscriber count on Pro (monthly rates, verified against moosend.com/pricing 2026-06-13):
+- 500 subs: ~$9/mo
+- 1,000 subs: ~$16/mo
+- 2,000 subs: ~$24/mo
+- 5,000 subs: ~$48/mo
+- 10,000 subs: ~$88/mo
 
-<!-- Pricing is approximate — verify against moosend.com/pricing -->
+Billing discounts: pay 6 months upfront to save 15%, or annually to save 20% (so the entry tier is ~$7/mo on the annual plan). Moosend also sells one-off **email credits** that never expire (e.g., 350,000 credits for $350, up to 1,000,000 for $1,000) as an alternative to a subscription.
+
+<!-- Re-verified against moosend.com/pricing 2026-06-13; ladder may shift, re-check before quoting -->
 
 **Plan gates:**
 - Landing pages: Pro+ only (included in trial)
@@ -183,14 +184,17 @@ print(resp.json())
 # Get all mailing lists to find the target list ID
 curl "https://api.moosend.com/v3/lists.json?apikey=YOUR_API_KEY"
 
-# Get all campaigns (to check existing drafts)
-curl "https://api.moosend.com/v3/campaigns.json?apikey=YOUR_API_KEY&Page=1&PageSize=10"
+# Get campaigns page 1, 10 per page (Page/PageSize are PATH segments, not query params)
+curl "https://api.moosend.com/v3/campaigns/1/10.json?apikey=YOUR_API_KEY"
 
 # Send a draft campaign (replace CAMPAIGN_ID)
 curl -X POST "https://api.moosend.com/v3/campaigns/CAMPAIGN_ID/send.json?apikey=YOUR_API_KEY"
 
-# Get campaign stats after sending
-curl "https://api.moosend.com/v3/campaigns/CAMPAIGN_ID/stats.json?apikey=YOUR_API_KEY"
+# Get campaign summary stats after sending
+curl "https://api.moosend.com/v3/campaigns/CAMPAIGN_ID/view_summary.json?apikey=YOUR_API_KEY"
+
+# Or get activity by type (Sent, Opened, Clicked, Bounced, ...)
+curl "https://api.moosend.com/v3/campaigns/CAMPAIGN_ID/stats/Opened.json?apikey=YOUR_API_KEY"
 ```
 
 ```python
@@ -208,10 +212,10 @@ resp = requests.post(
 )
 print(f"Send status: {resp.json()}")
 
-# Wait, then fetch stats
+# Wait, then fetch summary stats (per-type detail is at /stats/{Type}.json)
 time.sleep(60)
 stats = requests.get(
-    f"{BASE}/campaigns/{campaign_id}/stats.json",
+    f"{BASE}/campaigns/{campaign_id}/view_summary.json",
     params={"apikey": API_KEY}
 )
 data = stats.json()["Context"]

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Redreach is an AI-powered Reddit lead generation tool that auto-discovers keywords from your website and competitors, monitors Reddit for relevant conversations, detects Google-ranking threads, and provides AI reply suggestions. It also offers an Outbound Chrome extension for Reddit DM automation. Reddit-only — no other platforms.
+Redreach is an AI-powered Reddit lead generation tool that auto-discovers keywords from your website and competitors, scans 100,000+ subreddits daily for relevant conversations, detects Google-ranking threads ("parasite SEO"), and provides AI reply suggestions. It also offers an Outbound Chrome extension for Reddit DM automation (spintax personalization + smart delays + account-age-based limits) with a built-in CRM for tracking those DM conversations. Reddit-only — no other platforms.
 
 ## Capabilities & automation surface
 
@@ -17,7 +17,8 @@ Redreach is an AI-powered Reddit lead generation tool that auto-discovers keywor
 | Competitor monitoring | Tracks competitor brand mentions across Reddit | UI-only |
 | Brand mention tracking | Monitors your own brand mentions | UI-only |
 | Post management | Save, organize, and track posts and comment history | UI-only |
-| Outbound DM automation | Chrome extension for sending Reddit DMs at scale with anti-detection | Chrome extension only |
+| Outbound DM automation | Chrome extension for sending Reddit DMs at scale; spintax message variations + smart delays + account-age-based limits ("anti-ban protection") | Chrome extension only |
+| Outbound built-in CRM | Tracks every DM conversation, organizes leads by campaign, monitors response rates (lives inside the Outbound tool) | Chrome extension only |
 | Notification alerts | Push alerts via email, Slack, Telegram, webhooks | Push-only (no pull API) |
 
 **No public REST API.** All lead data is accessible only through the Redreach dashboard. Webhook alerts push notifications but do not expose structured lead data for programmatic access.
@@ -28,12 +29,14 @@ Redreach is an AI-powered Reddit lead generation tool that auto-discovers keywor
 
 | Plan | Price | Seats | Key features |
 |---|---|---|---|
-| 3-day trial | $12 one-time | 1 | Full access for 3 days |
-| Starter | ~$19/mo | 1 (owner) | AI keyword discovery, monitoring, AI replies, alerts |
-| Growth | ~$29/mo | 2 (owner + 1) | Everything in Starter + team collaboration |
+| 3-day pass | $12 one-time | 1 | Full access to Pro features for 3 days, except daily mention tracking |
+| Startup | ~$19/mo | 1 (owner) | AI keyword discovery, monitoring, AI replies, alerts |
+| Growth | ~$29/mo | 2 (owner + 1) | Everything in Startup + team collaboration |
 | Professional | Higher | 3 (owner + 2) | Everything in Growth + additional capacity |
 
-- **48-hour money-back guarantee** after payment
+- Official plan names per redreach.ai (2026-06-13): **Startup** (1 seat) / **Growth** (2 seats) / **Professional** (3 seats). Exact Growth/Professional monthly prices are JS-rendered/behind signup; ~$19 (Startup) and ~$29 (Pro) are corroborated by third-party reviews but not pinned on the live pricing page.
+- **48-hour money-back guarantee** after payment ("48 hours after payment", per redreach.ai)
+- **3-day pass** grants full access to Pro features *except daily mention tracking*
 - **Unlimited AI replies** on all plans (no token/credit limits reported)
 - **Unlimited discovery** — no cap on keywords or subreddits tracked (per marketing claims)
 - **Outbound DM limits** — Chrome extension has daily DM caps that vary by plan

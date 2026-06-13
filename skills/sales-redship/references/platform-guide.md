@@ -16,8 +16,9 @@ RedShip is an AI-powered Reddit monitoring tool that finds relevant conversation
 | Auto DMs | All plans (30-300/day by plan, UI-only) |
 | Email alerts | All plans |
 | Slack alerts | All plans |
-| Webhook alerts | All plans |
-| REST API (inbox read/update) | All plans (Bearer auth) |
+| Webhook alerts | Company plan only ($79/mo — Founder is Email & Slack only) |
+| Competitor tracking | All plans (Founder 3, Company 10) |
+| REST API (inbox read/update) | Bearer auth (pricing page does not list API per-tier; auth + endpoints documented) |
 | Subreddit exclusions | All plans (UI-only config) |
 | Username exclusions (bots, spam) | All plans (UI-only config) |
 | Team seats | Plan-gated (1/3/10) |
@@ -30,23 +31,29 @@ RedShip is an AI-powered Reddit monitoring tool that finds relevant conversation
 
 ## Pricing, limits & plan gates
 
-| Feature | Starter ($19/mo) | Growth ($39/mo) | Professional ($89/mo) |
+*Re-verified against https://redship.io/pricing on 2026-06-13. The earlier 3-tier structure (Starter $19 / Growth $39 / Professional $89) has been replaced by 2 recurring tiers plus a one-time pass.*
+
+| Feature | Founder ($29/mo) | Company ($79/mo) | 7-Day Pass ($15 one-time) |
 |---|---|---|---|
-| Websites monitored | 1 | 3 | 10 |
-| Keywords | 10 | 30 | 80 |
-| Auto DMs per day | 30 | 100 | 300 |
-| Team seats | 1 | 3 | 10 |
+| Websites monitored | 1 | 3 | Everything in Founder, 7 days |
+| Keywords | 10 | 30 | (Founder limits) |
+| Competitors tracked | 3 | 10 | (Founder limits) |
+| Auto DMs per day | 30 | 100 | (Founder limits) |
+| Team seats | 1 | 3 | 1 |
 | AI reply suggestions | Unlimited | Unlimited | Unlimited |
 | SEO scans | Weekly | Weekly | Weekly |
 | Real-time monitoring | Yes | Yes | Yes |
-| API access | Yes | Yes | Yes |
-| Webhooks | Yes | Yes | Yes |
+| Email alerts | Yes | Yes | Yes |
 | Slack alerts | Yes | Yes | Yes |
+| Webhook notifications | No | Yes | No |
 
-- No free plan; no free trial mentioned
-- All plans include full API access and webhook support
-- Keyword limits are hard caps — no overage
-- Auto DM limits reset daily
+- No free plan. A **$15 7-Day Pass** (one-time, no subscription) unlocks everything in Founder for 7 days.
+- **Webhooks are Company-tier only** ($79/mo) — Founder is Email & Slack alerts only.
+- The pricing page does not break out REST API access per tier; the API (Bearer auth, inbox read/update endpoints) is documented in the API reference. Treat per-tier API availability as unverified.
+- Keyword limits are hard caps — no overage.
+- Auto DM limits reset daily.
+
+*Note: RedShip's docs nav references a "Creator plan" (`/docs/create` — Drafts, Calendar, Knowledge). This plan is not surfaced on the public pricing page, so its price and gating are unverified here.*
 
 ## Integrations
 
@@ -56,6 +63,7 @@ RedShip is an AI-powered Reddit monitoring tool that finds relevant conversation
 - Data flow: RedShip → Slack (one-way)
 
 ### Webhooks
+- **Company plan only ($79/mo)** — Founder plan ($29/mo) does not include webhook notifications
 - HTTPS push notifications for new inbox items
 - Configuration in dashboard settings
 - Payload schema: undocumented publicly (test with request catcher)
@@ -286,7 +294,7 @@ RedShip auto-generates keywords when you add a website. Refine by:
 
 | Tool | Price | AI scoring | AI replies | Auto-post | API | Platforms |
 |---|---|---|---|---|---|---|
-| **RedShip** | $19/mo | Yes (0-100) | Yes (drafts) | No (DMs only) | Yes (REST) | Reddit |
+| **RedShip** | $29/mo | Yes (0-100) | Yes (drafts) | No (DMs only) | Yes (REST) | Reddit |
 | **KeyMentions** | Free-$79/mo | No | Yes (generation) | Yes (auto-publish) | No | Reddit |
 | **ThreadRadar** | $19.95/mo | No | Yes (drafts) | No | No | Reddit + Quora |
 | **Syften** | €19.95/mo | AI filtering | No | No | Yes (REST + webhooks) | 15+ platforms |
@@ -299,7 +307,7 @@ RedShip auto-generates keywords when you add a website. Refine by:
 - You want **AI relevance scoring** to cut through noise (not just keyword matching)
 - You want **AI reply drafts** as starting points for engagement
 - You value the **SEO discovery** angle (find posts already ranking on Google)
-- You need **API access** for custom integrations at an affordable price ($19/mo)
+- You need **API access** for custom integrations at an affordable price (from $29/mo)
 - You prefer **manual posting** (human voice, lower ban risk) over auto-publish
 
 ### When to choose something else

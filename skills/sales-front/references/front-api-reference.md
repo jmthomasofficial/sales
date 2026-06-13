@@ -27,10 +27,11 @@ curl -s "https://api2.frontapp.com/me" \
 
 ### Token scopes
 
-Tokens support three feature types:
+Tokens support four feature types:
 - **Access resources** — manage Core API resources (conversations, contacts, inboxes)
-- **Auto-provisioning** — manage SCIM provisioning resources
-- **Application triggers** — process external service events
+- **Auto-provisioning** — manage SCIM provisioning resources (requires contacting Front)
+- **Application triggers** — process external service events (OAuth tokens excluded)
+- **MCP server** — connect Front data to MCP clients like Claude and ChatGPT
 
 Granular permissions: read, write, delete, send. Namespace: global, shared, or private resources.
 
@@ -105,6 +106,10 @@ When `_pagination.next` is `null`, no more results exist. Always use the `next` 
 
 Partner integrations (OAuth): 120 rpm per-company (separate from customer's quota).
 
+Integrations installed by a customer do NOT count against the customer's rate limit — the only exception is the Zapier integration, which does count against it.
+
+**Server connection limit**: Calls Front makes to your configured app servers (e.g. application webhooks / connectors) are limited to 600 rpm.
+
 ### Response headers
 
 | Header | Description |
@@ -145,11 +150,24 @@ x-front-tier: standard
 
 ### Event types
 
-Webhooks fire for conversation, message, tag, and teammate events. Mass actions (batch status changes, inbox migrations, historical imports) are excluded.
+Webhooks fire for conversation, message, tag, comment, link, and assignee events. Mass actions (batch status changes, inbox migrations, historical imports) are excluded.
 
-### Delivery
+Application webhooks support these documented event types (~14+): `inbound_received`, `outbound_sent`, `conversation_moved`, `message_delivery_failed`, `conversation_archived`, `conversation_reopened`, `conversation_deleted`, `conversation_restored`, `conversation_snoozed`, `conversation_snooze_expired`, `new_comment_added`, `assignee_changed`, `tag_added`, `tag_removed`, `link_added`, `link_removed`.
 
-Webhooks are POST requests with JSON event body. Implement idempotency using event IDs. Exact retry policy not publicly documented.
+### Signature verification (documented)
+
+**Application webhooks** — header `x-front-signature` carries a base64 HMAC-**SHA256** digest. Compute it by concatenating the `x-front-request-timestamp` header value + a colon (`:`) + the raw request body, then HMAC-SHA256 with your app's signing secret (provided during webhook configuration). Use a constant-time comparison.
+
+**Rule webhooks** — header `X-Front-Signature` carries a base64 HMAC-**SHA1** digest of just the raw request body, using your API secret as the key (Settings → Company → App store → Webhooks app). Note the different algorithm vs application webhooks.
+
+### Delivery & retries (documented)
+
+Webhooks are POST requests with a JSON event body; your endpoint must respond within a 5-second window.
+
+- **Application webhooks** retry up to 3 times when Front receives an error / 429 / 500 / 408 / timeout. If all retries fail, Front **disables the webhook** and stops sending events — an admin must re-enable it via the webhook settings (published apps get manual review first).
+- **Rule webhooks** do NOT retry on failure. Recover missed data by polling the List events API (`GET /events`).
+
+Implement idempotency using event IDs regardless.
 
 ## OpenAPI Specs
 
@@ -160,7 +178,7 @@ Available at `github.com/frontapp/front-api-specs`:
 
 ## Gaps
 
-- Webhook payload schemas not fully documented in public docs — use OpenAPI specs or test with rule webhooks to capture payloads
-- Webhook retry policy (count, backoff) not publicly specified
+- Webhook payload schemas vary by event type and aren't fully enumerated in public docs — use OpenAPI specs or test with rule webhooks to capture exact payloads
+- Webhook signing and retry behavior ARE documented (see Webhooks section above): app webhooks = HMAC-SHA256 with timestamp; rule webhooks = HMAC-SHA1, no retries
 - Connector configuration is UI-only — no API for managing connectors
 - Rule creation/modification is UI-only — rules are read-only via API (`GET /rules`)

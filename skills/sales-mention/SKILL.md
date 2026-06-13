@@ -27,11 +27,13 @@ Ask the user:
    - I) Something else — describe it
 
 2. **Which Mention plan are you on?**
-   - A) Solo ($41/mo — 2 alerts, 5K mentions, 1 user)
-   - B) Pro ($83/mo — 5 alerts, 10K mentions, 10 users)
-   - C) ProPlus ($149/mo — 7 alerts, 20K mentions, unlimited users)
-   - D) Company ($599+/mo — 10+ alerts, 100K+ mentions)
+   - A) Company ($599/mo, annual only — 5 alerts, 50K mentions, unlimited users; the ONLY plan new customers can buy as of July 2025)
+   - B) Legacy Solo (2 alerts, 5K mentions, 1 user — discontinued, existing customers only)
+   - C) Legacy Pro (5 alerts, 10K mentions, 10 users — discontinued)
+   - D) Legacy Pro Plus (7 alerts, 20K mentions, unlimited users — discontinued)
    - E) Not sure / evaluating
+
+   Note: legacy Solo/Pro/Pro Plus prices are no longer published by Mention and third-party trackers disagree — don't quote a hard legacy price.
 
 **If the user's request already provides most of this context, skip directly to Step 2.** Lead with your best-effort answer using reasonable assumptions (stated explicitly), then ask only the most critical 1-2 clarifying questions at the end.
 
@@ -68,12 +70,12 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Solo plan is very restrictive.** Only 2 alerts and 5K mentions/month. If your brand name is a common word, you can burn through mentions in days. Consider ProPlus if monitoring more than one brand.
-- **Sentiment analysis requires Pro or higher.** Solo plan has no sentiment filtering — you see all mentions regardless of tone.
-- **Competitive analysis is ProPlus+ only.** Share of Voice and competitive benchmarking are not available on Solo or Pro.
-- **API access has extra cost.** The API is not included in self-serve plans by default — contact Mention to enable it and expect an additional fee.
-- **Only 250 characters of mention content returned via API.** Due to IP/legal restrictions, the API truncates mention text. You get a URL to the original source for full content.
-- **Publishing was deprecated in January 2026.** Mention migrated publishing/scheduling to Agorapulse. Mention is now monitoring-only.
+- **Self-serve plans are gone — Company ($599/mo, annual only) is the only plan new customers can buy.** Solo/Pro/Pro Plus/Company Lite were discontinued in July 2025; existing customers may still be on them. The Company plan includes 5 alerts and 50K mentions/month (more are purchasable).
+- **API access is a paid add-on on EVERY plan, including Company.** It is NOT bundled into the $599 Company plan. Mention's pricing for it is unpublished — you have to go through your account manager. Historical Data is also a Company add-on, not bundled.
+- **On legacy plans, sentiment was Pro+ and competitive analysis / Share of Voice was Pro Plus+.** The current Company plan includes sentiment and competitive benchmarking by default.
+- **Only 250 characters of mention content returned via API.** Confirmed in Mention's API Access help article — for legal/IP reasons the API returns a snippet of up to 250 chars. Follow the original source URL for full content.
+- **No webhooks.** Egress is GET polling via `_links.pull` or the real-time streaming endpoint (`stream.mention.net`, one open stream per account, max 1000 mentions/alert). There is no push/HMAC callback.
+- **Publishing was deprecated January 30, 2026.** Mention retired its Publish and Respond features; Agorapulse is the official replacement. Mention is now monitoring-only.
 - **Common brand names generate massive noise.** If your brand name is a dictionary word, invest time in Boolean NOT exclusions before doing anything else.
 
 ## Related skills
@@ -108,7 +110,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 3: Set up competitor share of voice tracking
 **User says**: "I want to compare our brand mentions vs two competitors in Mention"
 **Skill does**:
-1. Notes that competitive analysis requires ProPlus ($149/mo) or higher
+1. Notes that competitive analysis / Share of Voice is included on the current Company plan ($599/mo); on legacy plans it required Pro Plus or higher (Solo/Pro had no competitive benchmarking)
 2. Designs three parallel alerts with identical source/language settings
 3. Explains how to use Mention's built-in competitive report
 4. Suggests tracking mention volume, sentiment split, and top sources weekly
@@ -119,7 +121,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Mention limits filling up too fast
 **Symptom**: You hit your monthly mention cap within the first week
 **Cause**: Queries too broad, monitoring common words without enough exclusions, or tracking too many sources
-**Solution**: Audit each alert's query — add NOT exclusions for the top false positive patterns. Narrow source types (e.g., drop forums if they're mostly spam). Consider splitting one broad alert into two focused ones so you can better control each. If you consistently need more, evaluate whether Pro ($83/mo) or ProPlus ($149/mo) makes sense.
+**Solution**: Audit each alert's query — add NOT exclusions for the top false positive patterns. Narrow source types (e.g., drop forums if they're mostly spam). Consider splitting one broad alert into two focused ones so you can better control each. If you consistently need more, note that the current Company plan ($599/mo) includes 50K mentions/month with additional quota purchasable; legacy Solo/Pro/Pro Plus are no longer sold to new customers.
 
 ### Boolean queries not matching expected mentions
 **Symptom**: You know a mention exists online but Mention didn't capture it

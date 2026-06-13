@@ -4,13 +4,13 @@
 
 ## Overview
 
-JSON-based RESTful API. Version 1.8+ (current: 1.19).
+JSON-based RESTful API. The live docs at dev.mention.com label **1.8 as "current"**; later versioned doc trees (1.9–1.19) also exist. Pin a version with the `Accept-Version` header (e.g. `Accept-Version: 1.8`). Omitting it uses the account default.
 
-**Base URL:** `https://api.mention.net/api`
+**Base URL:** `https://api.mention.net/api` (the real-time stream uses a separate host — see Streaming below).
 
-**Authentication:** Bearer token via `Authorization: Bearer {token}` header or `?access_token={token}` query parameter. Create an app at https://dev.mention.com/apps/create to get a token, or use OAuth2.
+**Authentication:** Bearer token via `Authorization: Bearer {token}` header or `?access_token={token}` query parameter. Create an app in the developer dashboard to get a token, or use OAuth2 for third-party accounts.
 
-**Important:** API access requires an additional fee on self-serve plans. Contact Mention to enable.
+**Important:** API access is a **paid add-on with an "extra cost" on every plan, including the Company plan** (Mention's API Access help article states "This service has an extra cost"; pricing is unpublished — contact your account manager). Re-verified 2026-06-13.
 
 ## Auth quick-start
 
@@ -51,7 +51,9 @@ Error shape:
 
 ## Rate limits
 
-| Resource | Limit |
+The live rate-limits appendix (re-checked 2026-06-13) only states "Limits vary based on resource types and methods" and returns `429` + `X-Rate-Limit-Reset` (unix timestamp) when exceeded — it does **not** publish per-endpoint numbers. The values below were captured from earlier docs and are **indicative, not currently re-confirmed**; always honor `X-Rate-Limit-Reset` rather than hard-coding these.
+
+| Resource | Limit (indicative) |
 |---|---|
 | Create alert | max(20, alertsQuota * 2) per 24 hours |
 | List mentions | 3,600 per alert per 24 hours |
@@ -147,6 +149,13 @@ Same body fields as create. Omitted fields remain unchanged.
 DELETE /accounts/{account_id}/alerts/{alert_id}
 ```
 
+#### Pause / unpause alert
+```
+POST /accounts/{account_id}/alerts/{alert_id}/pause
+POST /accounts/{account_id}/alerts/{alert_id}/unpause
+```
+Pause stops a running alert from consuming your mention quota; unpause resumes it. Verified in the live docs 2026-06-13.
+
 ### Mentions
 
 #### List mentions
@@ -169,7 +178,7 @@ GET /accounts/{account_id}/alerts/{alert_id}/mentions
 | `tone` | integer | Sentiment: -1, 0, 1 |
 | `countries` | array | Filter by country |
 | `languages` | array | Filter by language |
-| `sort` | string | Order by: published_at, author_influence.score |
+| `sort` | string | Order by: published_at, author_influence.score, direct_reach, cumulative_reach, or domain_reach |
 | `q` | string | Keyword search within results |
 | `include_children` | boolean | Include child mentions |
 | `timezone` | string | Timezone for date parsing |
@@ -228,11 +237,36 @@ PUT /accounts/{account_id}/alerts/{alert_id}/mentions/{mention_id}
 
 No minimum required fields — send only what you want to update.
 
+### Streaming mentions (real-time)
+
+Separate host: **`https://stream.mention.net/api`** (not `api.mention.net`).
+
+```
+GET https://stream.mention.net/api/accounts/{account_id}/mentions?alerts[]={alert_id}
+```
+
+Opens a long-lived HTTP connection and pushes each mention as soon as it's fetched. Verified in the live docs 2026-06-13.
+
+- **`alerts[]`** (array, required) — alert IDs to stream.
+- **`since_id`** (optional) — object keyed by alert ID → mention ID, to backfill recent history per alert.
+- Only **one open stream per `account_id`** at a time.
+- Sends a maximum of **1000 mentions per alert**, then emits a warning message.
+- The stream also emits `"mark"` keep-alive signals interleaved with mention objects — your client must tolerate them.
+
+Use streaming for real-time use cases; use the `_links.pull` polling pattern (below) for simpler incremental sync.
+
+### Statistics
+
+```
+GET /accounts/{account_id}/alerts/{alert_id}/stats
+```
+Returns aggregated alert statistics (mention volume, etc). Documented in the live docs (section "Fetch Statistics") 2026-06-13; full response schema not captured here — inspect a live response.
+
 ## Gaps
 
-- Streaming API endpoint not documented in detail (mentioned in overview but no endpoint spec found)
-- Statistics/analytics endpoints not found in public docs
-- Tag CRUD endpoints not documented
-- Webhook/callback support not found — polling or streaming only
-- Account management endpoints not fully documented
-- Full response schemas may have additional fields not captured here
+- **No webhooks/callbacks** — confirmed against live docs 2026-06-13. Egress is GET polling (`_links.pull`) or the real-time streaming endpoint only. There is no push/HMAC-signed callback surface.
+- Streaming endpoint host/path/limits now captured above, but the full streamed-object schema and reconnection/backoff semantics are not fully specified in public docs.
+- Statistics endpoint exists (`/alerts/{id}/stats`) but its response schema is not captured here — inspect a live response.
+- Per-endpoint rate-limit numbers are **not published** in the live docs (the appendix only says "Limits vary based on resource types and methods" and to read `X-Rate-Limit-Reset` on 429). The specific numbers in the Rate-limits table below were captured earlier from the docs and are NOT re-confirmed by the current appendix — treat as indicative.
+- Tag CRUD endpoints and full account-management endpoints not fully documented.
+- Full response schemas may have additional fields not captured here.

@@ -21,12 +21,19 @@ Kevel (formerly Adzerk) is an API-first ad server infrastructure platform that l
 
 ## Pricing, limits & plan gates
 
-- **Custom pricing only** — based on features needed + monthly request volume
-- **Free trial available** — test the API before committing
-- No published tiers, no self-serve signup for paid plans
-- No documented rate limits (likely negotiated per contract)
-- All APIs appear available on all plans (no feature gating documented)
-- SOC 1, SOC 2, GDPR, CCPA compliant
+- **Custom pricing only** — based on features needed + monthly request volume. No public price list, no self-serve signup for paid plans.
+- **Free trial available** — test the API before committing.
+- **Two named plans exist**: **Business** and **Enterprise** (per Kevel's SLA). They differ by resource limits rather than a published feature matrix:
+
+| Limit | Business | Enterprise |
+|---|---|---|
+| Total Active Resources (ads + sites) | 15,000 | 50,000 |
+| Max Flights per Campaign | 125 | 500 |
+| Max Ads per Flight | 125 | 500 |
+
+- **Rate limit**: Management + Reporting APIs are capped at **50 requests/second combined**.
+- **SLA**: Decision API <175 ms p95 / ≥99.99% uptime; Management API <500 ms p95 / ≥99.9% uptime.
+- SOC 1, SOC 2, GDPR, CCPA compliant.
 
 ## Integrations
 

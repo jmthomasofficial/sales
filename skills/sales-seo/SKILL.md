@@ -63,23 +63,23 @@ Answer the user's question using only the relevant section. Don't dump the full 
 **SEO priority framework (for solopreneurs with limited time):**
 
 1. **Week 1-2: Foundation** — Google Search Console setup, fix crawl errors, submit sitemap, install SEO plugin (Rank Math free or Yoast free), set up rank tracking for 10-20 target keywords
-2. **Week 3-4: Keyword research** — Find 20-30 low-competition keywords (KD < 20, volume > 100). Use free tools first (GSC, Ubersuggest free tier, AnswerThePublic). Upgrade to paid only if you need competitor data.
+2. **Week 3-4: Keyword research** — Find 20-30 low-competition keywords (KD < 20, volume > 100). Use free tools first (GSC, Ubersuggest free tier, Google autocomplete / "People also ask"). Upgrade to paid only if you need competitor data. (Note: AnswerThePublic dropped its free tier in 2026 — cheapest plan is now $20/mo or a $99 one-time lifetime.)
 3. **Month 2: Content** — Publish 4-8 pages targeting your keyword list. Focus on search intent match over keyword density. One well-researched 2000-word article beats five thin posts.
 4. **Month 3: Technical** — Run a site audit (Semrush, Ahrefs Webmaster Tools, or Screaming Frog free). Fix: broken links, redirect chains, missing meta descriptions, slow pages (Core Web Vitals).
 5. **Ongoing: Links** — Build links through directory submissions, guest posts, and HARO/Connectively responses. Quality over quantity — 5 relevant DA 40+ links beat 50 spammy ones.
 6. **Monthly: Monitor** — Check GSC for position changes, crawl errors, and index coverage. Adjust keyword targets based on what's moving.
 
 **WordPress plugin decision:**
-- **Rank Math Free** — best value: 5 focus keywords, redirects, schema, GSC integration, all free
+- **Rank Math Free** — best value: unlimited focus keywords, redirects, schema, GSC integration, all free
 - **Yoast Premium** — best for beginners who want guided setup and don't mind paying per site
 - **AIOSEO** — best for agencies: 100 sites on Elite plan ($299.50/yr)
-- **SEOPress** — developer favorite: clean code, no upsells, $49/yr unlimited sites
+- **SEOPress** — developer favorite: clean code, no upsells, $49/yr (1 site) up to $149/yr (unlimited sites)
 
 **Tool budget tiers:**
 - **$0/mo**: Google Search Console + Rank Math + Ubersuggest free + Ahrefs Webmaster Tools
-- **$30-50/mo**: Mangools ($29/mo) or Ubersuggest ($29/mo) — good for keyword research + rank tracking
-- **$50-100/mo**: SE Ranking ($55/mo) — best value all-in-one with AI features
-- **$130-200/mo**: Ahrefs ($129/mo) for backlinks or Semrush ($140/mo) for all-in-one + content + API
+- **$30-50/mo**: Mangools ($29/mo) or Ubersuggest ($29/mo) for keyword research + rank tracking, or Ahrefs Starter ($29/mo) if you mainly want backlink data
+- **$50-100/mo**: SE Ranking (entry tier ~$55-65/mo — confirm current price, plans were renamed Core/Growth/Enterprise in 2026) — best value all-in-one with AI features
+- **$130-200/mo**: Ahrefs Lite ($129/mo) for backlinks or Semrush Pro ($139.95/mo) for all-in-one + content + API
 
 If you discover something not covered, append to `references/learnings.md`.
 

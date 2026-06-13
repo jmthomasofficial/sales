@@ -52,7 +52,7 @@ Best-effort guidance from research and platform documentation on payout-side pay
 
 **Cons:** less UX customization than Custom; some country gaps; Stripe's terms apply to worker accounts.
 
-**Fees:** $2/active-account/month (active = received a payout). Buyer-side processing fees standard.
+**Fees:** $2/active-account/month (active = received a payout that month) + 0.25% + $0.25 per payout sent, when the platform manages pricing (verified against stripe.com/connect/pricing, 2026-06-13). Buyer-side processing fees standard.
 
 **Tax forms:** 1099-K and 1099-NEC issuance native.
 
@@ -84,7 +84,7 @@ Best-effort guidance from research and platform documentation on payout-side pay
 
 **Cons:** worker pays the instant-payout fee (or you absorb it).
 
-**Fees:** ~1.5% of payout amount, capped.
+**Fees:** 1.5% of the payout amount in the US (raised from 1% effective June 1, 2024; verified via Stripe support, 2026-06-13). Rates differ by country/payout method.
 
 ---
 

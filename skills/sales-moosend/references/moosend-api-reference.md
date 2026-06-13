@@ -1,9 +1,9 @@
-<!-- Source: https://moosendapp.docs.apiary.io/ and https://github.com/moosend/phpwrapper -->
+<!-- Source: https://docs.moosend.com/api-documentation?lang=en_US and https://github.com/moosend/api-wrappers-php (re-verified 2026-06-13) -->
 # Moosend API Reference
 
 ## Overview
 
-REST API v3 at `https://api.moosend.com/v3/`. Authentication via API key as query parameter (`?apikey=YOUR_KEY`). JSON request/response bodies. No webhook subscription endpoint — use automation workflows with HTTP POST actions instead.
+REST API v3 at `https://api.moosend.com/v3/`. Authentication via API key as query parameter (`?apikey=YOUR_KEY`). Response format is part of the path — append `.json` (or `.xml`) to every endpoint. Note: Moosend uses `POST` for create AND update operations (not `PUT`). No webhook subscription endpoint — use automation workflows with HTTP POST actions instead.
 
 ## Authentication
 
@@ -23,68 +23,81 @@ Find your API key: Moosend dashboard > Settings > API Key.
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/campaigns.json` | Get all campaigns (paginated) |
+| GET | `/v3/campaigns.json` | Get all campaigns |
+| GET | `/v3/campaigns/{Page}.json` | Get campaigns by page |
+| GET | `/v3/campaigns/{Page}/{PageSize}.json` | Get campaigns by page and page size |
 | GET | `/v3/campaigns/{id}/view.json` | Get campaign details |
+| GET | `/v3/campaigns/{id}/view_summary.json` | Get campaign summary |
+| GET | `/v3/campaigns/{id}/view_ab_summary.json` | Get A/B test summary |
 | POST | `/v3/campaigns/create.json` | Create a draft campaign |
-| PUT | `/v3/campaigns/{id}/update.json` | Update a draft campaign |
+| POST | `/v3/campaigns/{id}/update.json` | Update a draft campaign (POST, not PUT) |
 | DELETE | `/v3/campaigns/{id}/delete.json` | Delete a campaign |
 | POST | `/v3/campaigns/{id}/clone.json` | Clone a campaign |
 | POST | `/v3/campaigns/{id}/send.json` | Send a campaign |
 | POST | `/v3/campaigns/{id}/send_test.json` | Send a test email |
-| GET | `/v3/campaigns/{id}/stats.json` | Get campaign statistics |
-| GET | `/v3/campaigns/{id}/stats/{type}.json` | Get activity by type (Sent, Opened, Clicked, Bounced, etc.) |
+| POST | `/v3/campaigns/{id}/schedule.json` | Schedule a campaign |
+| POST | `/v3/campaigns/{id}/unschedule.json` | Unschedule a campaign |
+| GET | `/v3/campaigns/{id}/stats/{Type}.json` | Get activity by type (Sent, Opened, Clicked, Bounced, etc.) |
+| GET | `/v3/campaigns/{id}/stats/countries.json` | Get activity by location |
 | GET | `/v3/campaigns/{id}/stats/links.json` | Get link click activity |
 
 ### Mailing Lists API (~10 methods)
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/lists.json` | Get all mailing lists (paginated) |
+| GET | `/v3/lists.json` | Get all active mailing lists |
+| GET | `/v3/lists/{Page}/{PageSize}.json` | Get all lists with paging |
 | GET | `/v3/lists/{id}/details.json` | Get list details with statistics |
 | POST | `/v3/lists/create.json` | Create a mailing list |
-| PUT | `/v3/lists/{id}/update.json` | Update a mailing list |
+| POST | `/v3/lists/{id}/update.json` | Update a mailing list (POST, not PUT) |
 | DELETE | `/v3/lists/{id}/delete.json` | Delete a mailing list |
-| POST | `/v3/lists/{id}/custom_fields/create.json` | Add a custom field to a list |
-| PUT | `/v3/lists/{id}/custom_fields/{field_id}/update.json` | Update a custom field |
-| DELETE | `/v3/lists/{id}/custom_fields/{field_id}/delete.json` | Delete a custom field |
+| POST | `/v3/lists/{id}/customfields/create.json` | Add a custom field to a list |
+| POST | `/v3/lists/{id}/customfields/{field_id}/update.json` | Update a custom field (POST, not PUT) |
+| DELETE | `/v3/lists/{id}/customfields/{field_id}/delete.json` | Delete a custom field |
+
+**Note**: the custom-field path segment is `customfields` (one word), not `custom_fields`.
 
 ### Subscribers API (~12 methods)
 
 | Method | Path | Description |
 |---|---|---|
 | GET | `/v3/subscribers/{list_id}/view.json?Email={email}` | Get subscriber by email |
-| GET | `/v3/subscribers/{list_id}/{subscriber_id}/view.json` | Get subscriber by ID |
+| GET | `/v3/subscribers/{list_id}/find/{subscriber_id}.json` | Get subscriber by ID |
 | GET | `/v3/lists/{list_id}/subscribers/{status}.json` | Get subscribers by status (Subscribed, Unsubscribed, Bounced, Removed) |
-| POST | `/v3/subscribers/{list_id}/subscribe.json` | Add a subscriber |
+| POST | `/v3/subscribers/{list_id}/subscribe.json` | Add a subscriber (upserts — re-subscribing an existing email updates it) |
 | POST | `/v3/subscribers/{list_id}/subscribe_many.json` | Add multiple subscribers |
-| POST | `/v3/subscribers/{list_id}/unsubscribe.json` | Unsubscribe a member |
+| POST | `/v3/subscribers/{list_id}/unsubscribe.json` | Unsubscribe a member from the list |
+| POST | `/v3/subscribers/{list_id}/{campaign_id}/unsubscribe.json` | Unsubscribe a member from a list AND a specific campaign |
+| POST | `/v3/subscribers/unsubscribe.json` | Unsubscribe a member from the whole account |
 | POST | `/v3/subscribers/{list_id}/remove.json` | Remove a member |
 | POST | `/v3/subscribers/{list_id}/remove_many.json` | Remove multiple members |
-| PUT | `/v3/subscribers/{list_id}/update/{subscriber_id}.json` | Update subscriber |
+| POST | `/v3/subscribers/{list_id}/update/{subscriber_id}.json` | Update subscriber (POST, not PUT) |
 
 ### Segments API (~8 methods)
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v3/lists/{list_id}/segments.json` | Get all segments for a list |
-| GET | `/v3/lists/{list_id}/segments/{segment_id}.json` | Get segment details |
-| GET | `/v3/lists/{list_id}/segments/{segment_id}/subscribers.json` | Get subscribers in a segment |
+| GET | `/v3/lists/{list_id}/segments.json` | Get all segments (with criteria) for a list |
+| GET | `/v3/lists/{list_id}/segments/{segment_id}/details.json` | Get segment details |
+| GET | `/v3/lists/{list_id}/segments/{segment_id}/members.json` | Get subscribers in a segment |
 | POST | `/v3/lists/{list_id}/segments/create.json` | Create a segment |
-| PUT | `/v3/lists/{list_id}/segments/{segment_id}/update.json` | Update a segment |
+| POST | `/v3/lists/{list_id}/segments/{segment_id}/update.json` | Update a segment (POST, not PUT) |
 | DELETE | `/v3/lists/{list_id}/segments/{segment_id}/delete.json` | Delete a segment |
-| POST | `/v3/lists/{list_id}/segments/{segment_id}/criteria/add.json` | Add criteria to segment |
-| PUT | `/v3/lists/{list_id}/segments/{segment_id}/criteria/{criteria_id}/update.json` | Update criteria |
-| DELETE | `/v3/lists/{list_id}/segments/{segment_id}/criteria/{criteria_id}/delete.json` | Delete criteria |
+| POST | `/v3/lists/{list_id}/segments/{segment_id}/criteria/add.json` | Add a criterion (rule) to a segment |
+| POST | `/v3/lists/{list_id}/segments/{segment_id}/criteria/{criteria_id}/update.json` | Update criteria (POST, not PUT) |
+
+> The official PHP/Java/.NET wrappers expose no delete-criteria endpoint; criteria are managed via add/update only. Prior versions of this reference listed `DELETE …/criteria/{id}/delete.json` — it could not be re-verified against current docs (2026-06-13) and may not exist.
 
 ## Pagination
 
-Page-based pagination (1-indexed):
+Page-based pagination (1-indexed). For list-collection endpoints, `Page` and `PageSize` are **path segments**, not query parameters:
 
 ```
-GET /v3/lists.json?apikey=KEY&Page=1&PageSize=100
+GET /v3/lists/1/100.json?apikey=KEY
+GET /v3/campaigns/1/50.json?apikey=KEY
 ```
 
-Response includes:
+Subscriber-by-status reads accept `Page`/`PageSize` and other filters as query params. Response includes:
 ```json
 {
   "Code": 0,
@@ -122,22 +135,41 @@ HTTP status codes follow standard REST conventions (200, 400, 401, 404, 429, 500
 
 ## Rate limits
 
-Not publicly documented. If you receive 429 responses, implement exponential backoff starting at 1 second.
+Moosend now **publicly documents** per-resource rate limits (measured in calls per short window per API key). Examples from the official rate-limiting page:
+
+| Operation | Limit |
+|---|---|
+| Add a subscriber | 10 calls / 10s |
+| Add multiple subscribers (subscribe_many) | 2 calls / 10s |
+| Unsubscribe | 20 calls / 10s |
+| Remove (delete) a subscriber | 40 calls / 10s |
+| Send a transactional campaign | 6 calls / 1s |
+
+Limits are per endpoint/resource, not a single global cap. When exceeded, the API returns HTTP **429** with this envelope:
+
+```json
+{ "Code": 429, "Error": "RATE-LIMITING", "Context": null }
+```
+
+Implement exponential backoff (start at ~1s) and respect the per-resource limits above. Source: docs.moosend.com API rate-limiting page (re-verified 2026-06-13).
 
 ## SDKs
 
 | Language | Repository | Notes |
 |---|---|---|
-| PHP | github.com/moosend/phpwrapper | Most complete — covers all 4 API categories |
-| Java | github.com/moosend/javawrapper | Full API coverage |
-| .NET | github.com/moosend/dotnetwrapper | Full API coverage |
+| PHP | github.com/moosend/api-wrappers-php | Covers Campaigns, MailingLists, Subscribers, Segments |
+| Java | github.com/moosend/api-wrappers-java | Full API coverage |
+| .NET | github.com/moosend/api-wrappers-dotnet | Full API coverage |
+| JavaScript | github.com/moosend/api-wrappers-js | Official JS wrapper |
 | Python | No official SDK | Use `requests` library directly |
-| JavaScript | No official SDK | Use `fetch` or `axios` directly |
+
+> The official wrapper repos were renamed from the old `phpwrapper`/`javawrapper`/`dotnetwrapper` names to the `api-wrappers-{lang}` convention; an official JS wrapper now exists.
 
 ## Gaps
 
-- Full API documentation at apiary.io is JS-rendered — endpoint details captured from PHP SDK README
-- Webhook payload schemas not documented (Moosend uses automation HTTP POST actions instead of traditional webhooks)
-- Rate limit specifics (requests per minute/hour) not publicly documented
-- Transactional email SMTP settings documented in dashboard only, not in API docs
-- Automation API (create/manage automations programmatically) does not appear to exist — automations are UI-only
+- Official API reference now lives at docs.moosend.com (modern tri-pane docs); the legacy apiary.io URL still resolves but the docs.moosend.com pages and the `api-wrappers-*` repos are the authoritative source.
+- Webhook payload schemas not documented (Moosend uses automation HTTP POST actions instead of traditional webhooks — no signed webhook subscriptions).
+- Rate limits ARE now publicly documented per-resource (see Rate limits section) — older "not documented" guidance is superseded.
+- Transactional email SMTP settings documented in dashboard only, not in API docs.
+- Automation API (create/manage automations programmatically) does not appear to exist — automations are UI-only.
+- A delete-criteria segment endpoint could not be re-verified in current wrappers/docs (2026-06-13).

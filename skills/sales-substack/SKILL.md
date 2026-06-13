@@ -70,8 +70,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **10% fee compounds with Stripe** — total take is ~13-16% of gross revenue (10% Substack + 2.9% + $0.30 Stripe + 0.5% Stripe Billing). At $10K/yr revenue, that's ~$1,300-$1,600 in fees.
-2. **No official API for publishers** — you cannot programmatically manage posts, subscribers, or analytics. The "Developer API" only queries public profiles by LinkedIn handle.
+1. **10% fee compounds with Stripe** — total take is ~13-16% of gross revenue (10% Substack + 2.9% + $0.30 Stripe + 0.7% Stripe Billing, raised from 0.5% in July 2024). At $10K/yr revenue, that's ~$1,300-$1,600 in fees.
+2. **No official API for publishers** — you cannot programmatically manage posts, subscribers, or analytics. The "Developer API" only queries public profiles by LinkedIn handle via `GET substack.com/profile/search/linkedin/{handle}` (token generated in Settings > Developer API).
 3. **No native Zapier or Make integration** — automation requires Gmail-based workarounds (parse Substack notification emails).
 4. **SEO is structurally weak** — no meta description control, no schema markup, limited URL structure, no sitemap customization. Posts struggle to rank for competitive keywords.
 5. **SparkLoop doesn't support Substack** — you cannot use SparkLoop referral programs or paid recommendations.

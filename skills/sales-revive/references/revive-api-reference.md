@@ -9,7 +9,7 @@
 **Endpoint**: `https://{your-server}/api/v2/xmlrpc/`
 **Protocol**: XML-RPC
 **Auth**: Pass username and password as the first two parameters to `ox.logon`, receive a sessionId. Pass sessionId as the first parameter to all subsequent calls.
-**Compatibility**: Revive Adserver v4.x, v5.x, v6.x
+**Compatibility**: Revive Adserver v4.x, v5.x, v6.x (latest v6.0.6, March 2026). The 11 XML-RPC service files — Advertiser, Agency, Banner, Campaign, Channel, Logon, Publisher, Tracker, User, Variable, Zone — are still present and unchanged in v6.0; the v6.0 release did not modify the XML-RPC API.
 
 ### Authentication
 
@@ -183,10 +183,11 @@ Entity: adds entity fields (advertiserId, advertiserName, campaignId, etc.)
 ## Third-party REST API plugin
 
 **Source**: reviveadserverrestapi.com (paid plugin)
-**Latest version**: v5.2.0 (April 2024)
+**Latest version**: v5.2.0 (April 18, 2024)
+**Pricing**: US$249/year subscription or US$599 lifetime license
 **Auth**: Base64 `user:password` in Authorization header
 **Format**: JSON
-**Compatibility**: Revive v4.x, v5.x, v6.0
+**Compatibility**: Revive v4.x, v5.x, v6.x; all supported PHP 7 and PHP 8 versions
 
 Provides the same management and statistics functions as the XML-RPC API but via RESTful HTTP endpoints. Documentation at reviveadserverrestapi.com/api-documentation/ (JS-rendered).
 

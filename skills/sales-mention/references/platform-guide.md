@@ -2,7 +2,7 @@
 
 ## Overview
 
-Mention is a real-time media monitoring and brand listening tool that tracks mentions across 1B+ sources including social media, news, blogs, forums, and review sites. Acquired by Agorapulse in 2024, it's now focused purely on monitoring (publishing/scheduling was deprecated January 2026). Positioned as an affordable entry point for startups and small teams.
+Mention is a real-time media monitoring and brand listening tool that tracks mentions across 1B+ sources including social media, news, blogs, forums, and review sites. Acquired by Agorapulse in 2024, it's now focused purely on monitoring — the Publish and Respond (publishing/scheduling/engagement) features were deprecated **January 30, 2026**, and Agorapulse is the official replacement for publishing/responding. Mention has also moved to an enterprise-first model: the legacy Solo/Pro/Pro Plus self-serve tiers were discontinued for new customers in July 2025, leaving the Company plan ($599/mo) as the only purchasable plan.
 
 ## Capabilities & automation surface
 
@@ -16,30 +16,51 @@ Mention is a real-time media monitoring and brand listening tool that tracks men
 | **Boolean search** | AND/OR/NOT queries up to 2,000 chars for advanced filtering | API-accessible (via alert query object) |
 | **Historical data** | Access mention data up to 2 years back | UI-only (Company plan) |
 | **Reporting** | Custom dashboards and scheduled reports | UI-only |
-| **Publishing** | **Deprecated** (Jan 2026) — migrated to Agorapulse | N/A |
+| **Streaming** | Real-time HTTP stream of mentions as they're fetched | API-accessible (`stream.mention.net`, one open stream per account) |
+| **Publishing** | **Deprecated** (Jan 30, 2026) — migrated to Agorapulse | N/A |
 
 ## Pricing, limits & plan gates
 
-| Feature | Solo ($41/mo) | Pro ($83/mo) | ProPlus ($149/mo) | Company ($599+/mo) |
-|---|---|---|---|---|
-| Alerts | 2 | 5 | 7 | 10+ |
-| Mentions/month | 5,000 | 10,000 | 20,000 | 100,000+ |
-| Users | 1 | 10 | Unlimited | Unlimited |
-| Social accounts | 4 | 10 | 15 | Custom |
-| Sentiment analysis | No | Yes | Yes | Yes |
-| Competitive analysis | No | No | Yes | Yes |
-| Boolean search | Basic | Advanced | Advanced (2,000 chars) | Advanced |
-| Historical data | No | No | No | Up to 2 years |
-| API access | No (extra cost) | No (extra cost) | No (extra cost) | Included |
-| Review monitoring | Yes (75+ sites) | Yes | Yes | Yes |
-| Dedicated account manager | No | No | No | Yes |
+**Re-verified 2026-06-13 against mention.com/pricing and the Mention help center.** The self-serve Solo / Pro / Pro Plus / Company Lite tiers were **discontinued for new customers in July 2025**. The **Company plan ($599/mo, annual contract only) is now the only plan you can buy.**
+
+### Current plan (the only one new customers can buy)
+
+| Feature | Company ($599/mo, annual only) |
+|---|---|
+| Alerts | **5 included** (additional alerts purchasable) |
+| Mentions/month | **50,000** (additional quota purchasable) |
+| Users | Unlimited |
+| Sentiment analysis | Yes |
+| Competitive analysis / Share of Voice | Yes |
+| Boolean / Advanced search | Yes |
+| Review monitoring | Yes (75+ sites) |
+| Sources | Facebook, Instagram, Twitter/X, Reddit, TikTok, Pinterest, YouTube, Web, News, Blogs, Forums |
+| Historical data | **No — paid add-on** |
+| API access | **No — paid add-on** (unpublished pricing; contact account manager) |
+| Dedicated account manager | Yes |
+
+- Annual billing only (the live page advertises "saves $360/year" vs. an implied monthly equivalent).
+- "Start a free trial" is offered on the pricing page (duration not stated; legacy plans previously had a 14-day trial).
+- Even on the Company plan, **API access and Historical Data are paid add-ons, not bundled.**
+
+### Legacy plans (discontinued July 2025 — existing customers may still be on these)
+
+| Feature | Solo | Pro | Pro Plus |
+|---|---|---|---|
+| Alerts | 2 (basic) | 5 (basic) | 7 (basic + standard) |
+| Mentions/month | 5,000 | 10,000 | 20,000 |
+| Users | 1 | 10 | Unlimited |
+| Sentiment analysis | No | Yes | Yes |
+| Competitive analysis | No | No | Yes |
+| API access | No (extra-cost add-on) | No (extra-cost add-on) | No (extra-cost add-on) |
+| Historical data | No | No | No |
+
+Legacy monthly prices are **not published by Mention** and third-party trackers disagree (Solo ~$24–49, Pro ~$83–99, Pro Plus ~$149–179), so do not quote a hard legacy price. Steer new customers to the current Company plan.
 
 **Important notes:**
-- Annual billing saves ~2 months (pay yearly, get 2 months free)
-- Solo/Pro/ProPlus may not be available to new customers — Mention's website now pushes the Company plan at $599/mo. Check current availability.
-- API access requires contacting Mention and paying an additional fee on self-serve plans
-- No free plan — 14-day free trial available
-- No overage fees, but monitoring stops when you hit your mention limit
+- API access is an **extra-cost add-on on every plan, including Company.** It is gated behind a conversation with your account manager.
+- No free plan — a free trial is offered on the pricing page.
+- No overage fees, but monitoring stops when you hit your mention limit.
 
 ## Integrations
 

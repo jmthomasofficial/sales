@@ -17,11 +17,11 @@ Sender is a budget email marketing platform (est. 2012) offering email campaigns
 | SMS campaigns | UI + API | Text message campaigns integrated with email workflows |
 | Landing pages | UI-only | Drag-and-drop builder, templates |
 | Signup forms & popups | UI-only | Inline, popup, floating bar — embed on website |
-| Transactional email | API | Template-based or raw HTML, event-triggered delivery |
+| Transactional email | API | Template-based or raw HTML; one-off sends via `POST /v2/message/send` (from/to/subject/html). Requires a verified transactional sender identity/domain |
 | Statistics & reporting | API + UI | Opens, clicks, bounces, complaints, unsubscribes, group performance |
 | Workflows (automations) | API + UI | Create, manage, activate, deactivate, performance metrics |
 | Custom events | API | Fire custom events to trigger automations |
-| Webhooks | API (paid plans only) | Subscribe to subscriber events (new subscriber, unsubscribe) |
+| Webhooks | API (paid plans only) | 8 topics: subscribers/new, subscribers/updated, subscribers/unsubscribed, groups/new, groups/new-subscriber, groups/unsubscribed, campaigns/new, bounces/new. Payloads are HMAC-signed with a per-webhook Signing Secret |
 
 ## Pricing, limits & plan gates
 
@@ -58,7 +58,7 @@ Sender is a budget email marketing platform (est. 2012) offering email campaigns
 **iPaaS:**
 - **Zapier**: Triggers (New Subscriber, Subscriber Updated) + Actions (Create Subscriber, Update Subscriber, Delete Subscriber)
 - **API**: Full REST v2 for custom integrations
-- **Webhooks**: Account webhooks for subscriber events (paid plans)
+- **Webhooks**: Account webhooks (paid plans) with 8 topics across subscriber, group, campaign, and bounce events; payloads HMAC-signed via a per-webhook Signing Secret
 
 **Email clients**: Works with any ESP — Sender handles sending infrastructure.
 
@@ -275,12 +275,21 @@ curl -X POST https://api.sender.net/v2/account/webhooks \
 
 **Python webhook listener (Flask)**:
 ```python
+import hmac, hashlib
 from flask import Flask, request
 
 app = Flask(__name__)
+SIGNING_SECRET = "YOUR_WEBHOOK_SIGNING_SECRET"  # from Account settings > Webhooks
 
 @app.route("/webhooks/sender", methods=["POST"])
 def handle_sender_webhook():
+    # Verify the HMAC signature over the raw body. Sender provides a per-webhook
+    # Signing Secret; confirm the exact signature header name from the delivered
+    # request headers (not published verbatim in the help docs).
+    raw = request.get_data()
+    expected = hmac.new(SIGNING_SECRET.encode(), raw, hashlib.sha256).hexdigest()
+    # signature = request.headers.get("<signature-header>")
+    # if not hmac.compare_digest(expected, signature): abort(401)
     data = request.json
     email = data.get("email")
     source = data.get("source")
@@ -289,7 +298,7 @@ def handle_sender_webhook():
     return "", 200
 ```
 
-**Gotchas**: Webhooks require a paid plan (Standard+). Topics include `groups/new-subscriber` and `groups/unsubscribed` — `relation_id` (group ID) is required for group-scoped topics.
+**Gotchas**: Webhooks require a paid plan (Standard+). There are 8 topics: `subscribers/new`, `subscribers/updated`, `subscribers/unsubscribed`, `groups/new`, `groups/new-subscriber`, `groups/unsubscribed`, `campaigns/new`, `bounces/new`. Group-scoped topics (`groups/new-subscriber`, `groups/unsubscribed`) require `relation_id` (the group ID). Verify payloads with the per-webhook **Signing Secret** (HMAC); rotating the secret immediately invalidates the old one.
 
 ## Integration patterns
 

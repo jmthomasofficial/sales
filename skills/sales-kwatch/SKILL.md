@@ -28,8 +28,8 @@ Ask the user:
 2. **Which plan are you on?**
    - A) Free (2 Reddit/HN keywords, email only, no AI)
    - B) Essential ($19/mo — 20 Reddit/HN, 2 X/YouTube, 1 FB/LinkedIn, AI sentiment)
-   - C) Business ($79/mo — 100 Reddit/HN, API/webhooks/Slack, bulk import)
-   - D) Enterprise ($199/mo — 500 Reddit/HN, team management)
+   - C) Business ($79/mo — 100 Reddit/HN, API/webhooks/Slack, bulk import, team management)
+   - D) Enterprise ($199/mo — 500 Reddit/HN, advanced support)
    - E) Not sure / haven't signed up yet
 
 3. **What's your goal?**
@@ -73,7 +73,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **API and webhooks are Business-only ($79/mo).** Free and Essential users have no programmatic access. If you need API access at a lower price, F5Bot Ultra ($58.33/mo), Syften (EUR 39.95/mo), or RedShip ($19/mo) all offer REST APIs.
+- **API, webhooks, AND Slack are all Business-only ($79/mo).** They share one feature row on the pricing page and unlock together at Business — Free and Essential users have no programmatic access and no Slack. Essential ($19/mo) only adds AI sentiment analysis and filtering over Free. If you need API access at a lower price, F5Bot Ultra ($58.33/mo), Syften (EUR 39.95/mo), or RedShip ($19/mo) all offer REST APIs.
 - **No dashboard or feed view.** KWatch is alerts-only — there is no mention feed, timeline, or analytics dashboard. You see mentions only when they arrive via email, Slack, or webhook.
 - **LinkedIn monitors posts only, not comments.** You will miss conversations happening in comment threads under LinkedIn posts.
 - **Free plan is severely limited.** Only 2 Reddit/HN keywords with no AI analysis, no Slack, and no webhook support. Useful for testing, not production monitoring.
@@ -101,8 +101,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 2. Creates keyword alerts: product name on Reddit (uses 1 of 20 slots), X (1 of 2), LinkedIn (1 of 1)
 3. Adds competitor names on Reddit with remaining quota
 4. Sets `excluded_keywords` for common false positive words
-5. Configures Slack webhook for real-time team notifications
-**Result**: Multi-platform monitoring set up within Essential plan limits
+5. Notes that Slack and webhooks are Business-only — on Essential, alerts arrive by email; recommend upgrading to Business ($79/mo) if real-time Slack/team notifications are needed
+**Result**: Multi-platform monitoring set up within Essential plan limits (email alerts only)
 
 ### Example 2: Push KWatch alerts to a CRM via API webhook
 **User says**: "How do I automatically send KWatch mentions to my Notion database?"

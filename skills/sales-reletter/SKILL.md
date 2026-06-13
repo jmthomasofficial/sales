@@ -70,7 +70,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 2. **Light plan is very limited** — 100 searches/mo and 3 lists. If you're doing serious sponsorship prospecting, you'll hit the cap quickly.
 3. **No Zapier or Make integration** — automation requires the API. There's no iPaaS connector.
 4. **Subscriber numbers are estimates** — Reletter indexes public data. Actual subscriber counts may differ from what newsletters self-report or what Reletter calculates.
-5. **MCP server requires API key** — `mcp.reletter.com` needs authentication. Set `RELETTER_API_KEY` before connecting.
+5. **MCP server requires API key** — `https://mcp.reletter.com` needs authentication. Set `RELETTER_API_KEY` before connecting. REST API auth uses the `x-reletter-api-key` header (not `Authorization: Bearer`), base URL `https://api.reletter.com`, paths under `/api/...`.
 6. **Contact emails may be stale** — creator contact info is scraped/indexed, not always verified. Validate before bulk outreach.
 
 ## Related skills
@@ -114,5 +114,5 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### API returning 429 rate limit errors
 **Symptom**: Python SDK raises `RateLimitError` during bulk operations
-**Cause**: Exceeded the 5,000 requests/month API quota or hit per-minute rate limits
-**Solution**: The SDK has automatic retries with exponential backoff (default 2 retries). For bulk operations, use `iter_publications()` which handles pagination automatically. Monitor usage with `client.account.quota()`. If consistently hitting limits, contact Reletter about higher-volume API access.
+**Cause**: Exceeded the monthly API quota (5,000 req/mo on the $59 add-on, up to 50,000 on higher tiers) or hit the 2,000 requests/team/hour burst limit
+**Solution**: The SDK has automatic retries with exponential backoff (default 2 retries, configurable via `Reletter(max_retries=N)`). For bulk operations, use `iter_publications()` which handles pagination automatically. Monitor usage with `client.account.quota()` (this call doesn't count against quota). Quota errors return HTTP 400 with `code: api_quota_exceeded`. If consistently hitting limits, upgrade to a higher monthly request tier.

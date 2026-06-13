@@ -26,9 +26,9 @@ Ask the user:
    - H) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Starter ($19/mo — 1 website, 10 keywords, 30 DMs/day)
-   - B) Growth ($39/mo — 3 websites, 30 keywords, 100 DMs/day)
-   - C) Professional ($89/mo — 10 websites, 80 keywords, 300 DMs/day)
+   - A) Founder ($29/mo — 1 website, 10 keywords, 3 competitors, 30 DMs/day, 1 seat — Email & Slack alerts, no webhooks)
+   - B) Company ($79/mo — 3 websites, 30 keywords, 10 competitors, 100 DMs/day, 3 seats — adds Webhook notifications)
+   - C) 7-Day Pass ($15 one-time, no subscription — everything in Founder for 7 days)
 
 3. **What's your goal?**
    - A) Lead generation (find people asking for product recommendations)
@@ -71,7 +71,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 *Best-effort from research — review these, especially items about plan limits and auto DM behavior.*
 
 - **Auto DMs risk account bans.** Reddit aggressively flags unsolicited DMs as spam. Use sparingly and only for genuine conversations, not cold pitching. Your account can get suspended.
-- **Keyword limits are hard caps per plan.** Starter gets 10 keywords only. No overage option — upgrade or consolidate.
+- **Keyword limits are hard caps per plan.** Founder gets 10 keywords only (Company gets 30). No overage option — upgrade or consolidate.
+- **Webhooks require the Company plan ($79/mo).** The Founder plan ($29/mo) only has Email & Slack alerts. Webhook notifications unlock on Company. The API itself is documented separately from notification channels.
 - **SEO scan is weekly, not daily.** Posts ranking on Google are discovered on a weekly scan cycle. Don't expect same-day SEO results.
 - **AI replies are suggestions only.** RedShip intentionally doesn't auto-post — you must manually post replies on Reddit. This protects your account but requires daily action.
 - **Webhook payloads are undocumented.** Webhook support exists but the exact payload schema isn't publicly documented. Test with a request catcher first.
@@ -127,7 +128,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 ### Auto DMs hitting daily limit too fast
 **Symptom**: You run out of daily DM quota by midday
 **Cause**: Sending DMs to every match instead of high-relevance ones only
-**Solution**: Be selective — only DM users from posts scored 70+. Focus DMs on users who explicitly asked for recommendations. Upgrade to Growth ($39/mo, 100/day) if volume is justified. Consider that replies in threads are often more effective than DMs.
+**Solution**: Be selective — only DM users from posts scored 70+. Focus DMs on users who explicitly asked for recommendations. Upgrade to Company ($79/mo, 100/day) if volume is justified. Consider that replies in threads are often more effective than DMs.
 
 ### Webhook not firing
 **Symptom**: Configured webhook URL but not receiving any payloads

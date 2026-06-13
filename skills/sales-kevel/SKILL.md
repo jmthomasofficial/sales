@@ -72,7 +72,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 3. **Email ads are image-only**: No JavaScript, iFrames, or HTML creatives in email. Only static image tags with click-through links.
 4. **Reporting is basic out of the box**: G2 reviewers consistently note limited reporting customization. For deeper analytics, ingest raw event logs into your own data warehouse.
 5. **UI and API can be disconnected**: Some settings changed in the UI don't immediately reflect in API responses, and vice versa. Always GET the current object state before PUTting updates.
-6. **Custom pricing only**: No published pricing tiers. Pricing is based on features + monthly request volume. Contact sales for a quote.
+6. **Custom pricing, two named tiers**: Pricing is custom (features + monthly request volume), but Kevel's SLA names a **Business** and an **Enterprise** plan that differ by resource limits — Business caps at 15,000 active resources / 125 flights per campaign / 125 ads per flight; Enterprise at 50,000 / 500 / 500. Contact sales for a quote.
+7. **Management/Reporting API rate limit is 50 req/sec (combined)**: Per the published SLA. Batch and back off your control-plane calls (campaign sync, reporting pulls) — this cap is separate from ad-serving Decision traffic. Decision API carries a <175 ms p95 / 99.99% uptime SLA.
 
 ## Related skills
 

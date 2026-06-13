@@ -26,8 +26,8 @@ Ask the user:
    - H) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) 3-day trial pass ($12 one-time)
-   - B) Starter (~$19/mo — 1 seat)
+   - A) 3-day pass ($12 one-time)
+   - B) Startup (~$19/mo — 1 seat)
    - C) Growth (~$29/mo — 2 seats)
    - D) Professional (3 seats)
 

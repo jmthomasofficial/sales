@@ -8,17 +8,19 @@ Socialhose is a social listening and media monitoring platform that tracks brand
 
 | Module | What it does | Automation access |
 |--------|-------------|-------------------|
-| **Brand monitoring** | Track brand mentions, keywords, competitors across social platforms | Webhook-accessible (Pro+) |
-| **Sentiment analysis** | AI-enriched sentiment on every mention | Webhook-accessible (Pro+) |
+| **Brand monitoring** | Track brand mentions, keywords, competitors across social platforms | API + Webhook-accessible (Pro+) |
+| **Sentiment analysis** | AI-enriched sentiment, emotions, intent, named entities on every mention | API + Webhook-accessible (Pro+) |
 | **Smart alerts** | Threshold-based notifications on volume spikes | Webhook-accessible (Pro+) |
 | **High-frequency monitoring** | Faster polling for time-sensitive topics | UI-only (config), webhook for delivery |
 | **Crisis mode** | Real-time crisis detection and escalation monitoring | UI-only (Agency only) |
 | **Analytics dashboard** | Visual reporting on mention trends, sentiment, sources | UI-only (Pro+) |
+| **Campaigns & live searches** | Create and manage campaigns and live searches across all sources | API + UI (Pro+) |
+| **TikTok Live monitoring** | Monitor TikTok Live accounts and download stream recordings on demand | API + UI |
 | **Competitor analysis** | Compare mention volume and sentiment across brands | UI-only |
 | **Influencer discovery** | Identify relevant influencers in your space | UI-only |
 | **Campaign measurement** | Track ROI and impact of marketing campaigns | UI-only |
 | **Email digests** | Scheduled summary emails of mentions | UI-only (all plans) |
-| **Export** | Download mention data | UI-only (Agency only) |
+| **Export** | Download mention data | UI-only (Pro+) |
 
 ## Pricing, limits & plan gates
 
@@ -29,10 +31,11 @@ Socialhose is a social listening and media monitoring platform that tracks brand
 | Standard live searches | 7 | 15 | 40 |
 | High-frequency searches | 0 | 3 | 10 |
 | Seats | 1 | 2 | 3 |
-| Smart alerts | 1 | 3 | Unlimited |
+| Smart alerts | 1 | 3 | 10 |
+| Public API access | No | Yes | Yes |
 | Webhook integrations | 0 | 3 | 5 |
 | Analytics dashboard | No | Yes | Yes |
-| Export mentions | No | No | Yes |
+| Export mentions | No | Yes | Yes |
 | Crisis mode | No | No | Yes |
 | Campaigns | - | - | 5 |
 
@@ -45,6 +48,8 @@ Socialhose is a social listening and media monitoring platform that tracks brand
 - Crisis upgrade: $950/search/month
 - Mention overage: $29 per 1,000
 - Premium support: $299/month
+- Smart Lists: $29 per 10 lists/month
+- List members: $29 per 50 members/month
 
 **14-day free trial** — no credit card required. Setup ~5 minutes.
 
@@ -52,8 +57,18 @@ Socialhose is a social listening and media monitoring platform that tracks brand
 
 ## Integrations
 
+**Public API (Pro+ only):**
+- Socialhose now ships a **public REST API** (launched ~May 2026). API access is a plan-gated feature included on **Pro and Agency** (not Starter).
+- Documentation portal: `https://socialhose.net/api/public/v1/docs/` — published with an **OpenAPI 3.1 specification** (well-suited to AI coding tools / Claude Code).
+- **Auth:** organization-scoped API keys, generated under profile settings. Keys can be scoped — e.g. a **read-only** key for a reporting script and a separate **write-access** key for a tool that provisions searches.
+- **Capabilities (per official launch announcement):**
+  - **Read mentions** enriched by AI — including **sentiment, emotions, intent, and named entities** — with filtering by platform, date, keyword, and more.
+  - **Create and manage campaigns and live searches** across Facebook, Instagram, TikTok, X, LinkedIn, and Reddit.
+  - **Monitor TikTok Live** accounts and **download stream recordings on demand**.
+- The exact base-URL path, auth header name, individual endpoint paths/methods, pagination, and rate limits are published only inside the JS-rendered docs portal above and are not captured here — read the live OpenAPI spec for specifics.
+
 **Webhook integrations (Pro+ only):**
-- Outbound webhooks deliver mention data to your endpoints
+- Outbound webhooks deliver mention data to your endpoints ("Real-time alerts via email, custom webhooks, and smart mailing lists" — Pro feature copy)
 - 3 integrations on Pro, 5 on Agency
 - Supports any HTTPS endpoint (Slack, custom servers, Zapier Webhooks)
 - No native CRM connectors
@@ -68,7 +83,7 @@ Socialhose is a social listening and media monitoring platform that tracks brand
 
 ## Data model
 
-Socialhose does not have public API documentation. The webhook payload structure is not publicly documented. Based on the open-source PHP repository structure:
+Socialhose now publishes a public API with an OpenAPI 3.1 spec (see Integrations), but the **outbound webhook** payload structure is still not separately documented. The shape below is illustrative, constructed from the open-source PHP repository — verify against live webhook payloads and the OpenAPI spec:
 
 <!-- Constructed from open-source repo — verify against live webhook payloads -->
 ```json
@@ -234,4 +249,4 @@ Socialhose has an open-source PHP implementation on GitHub (BSD-3-Clause):
 - **Use case:** Full control over data, no mention limits, custom integrations
 - **Trade-off:** You manage infrastructure, no SaaS support, community is small (9 stars)
 
-This is an option for teams that need unlimited mentions or custom API access without paying for the Agency plan.
+This is an option for teams that need unlimited mentions or full data control. Note: the hosted SaaS now offers a public REST API on Pro+ (see Integrations), so self-hosting is no longer the only way to get programmatic access.

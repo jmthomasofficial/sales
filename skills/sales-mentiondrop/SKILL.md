@@ -1,6 +1,6 @@
 ---
 name: sales-mentiondrop
-description: "MentionDrop platform help — web and Reddit mention monitoring with AI summaries, sentiment analysis, relevance scoring, suggested actions, Slack/webhook alerts, read-only REST API. Use when MentionDrop alerts are returning too many irrelevant mentions and you need to tune keyword filtering, you're not sure how to set up keyword context to reduce noise for ambiguous brand names, AI summaries aren't capturing the sentiment or context you expected, webhook notifications aren't firing or the payload format is unclear, you want to pull MentionDrop mentions into your CRM or dashboard via the API, the free plan's 1-keyword limit feels too restrictive and you need to decide whether to upgrade, you want to compare MentionDrop vs F5Bot vs Syften vs Octolens for web and Reddit monitoring, or Slack notifications aren't arriving for new mentions. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
+description: "MentionDrop platform help — web and Reddit mention monitoring with AI summaries, sentiment analysis, relevance scoring, suggested actions, Slack/webhook alerts, reply drafts, and a REST API (mentions, keywords, digest, reply-drafts). Use when MentionDrop alerts return too many irrelevant mentions and you need to tune keyword filtering, you're not sure how to set up keyword context to reduce noise for ambiguous brand names, AI summaries aren't capturing the sentiment or context you expected, webhook notifications aren't firing or the payload format is unclear, you want to pull MentionDrop mentions into your CRM or dashboard via the API, you're deciding between the Monitor ($29/mo) and Radar ($59/mo) plans, you want to compare MentionDrop vs F5Bot vs Syften vs Octolens, or Slack notifications aren't arriving for new mentions. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in MentionDrop — e.g., 'too much noise in my alerts' or 'how do I use the API to pull mentions']"
 license: MIT
 version: 1.0.0
@@ -25,10 +25,9 @@ Ask the user:
    - G) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Free (1 keyword)
-   - B) Starter ($29/mo — 5 keywords)
-   - C) Pro ($59/mo — 20 keywords)
-   - D) Not sure / haven't signed up yet
+   - A) Monitor ($29/mo — 5 keywords, 30-day history)
+   - B) Radar ($59/mo — 20 keywords, 90-day history)
+   - C) Not sure / haven't signed up yet
 
 3. **What's your goal?**
    - A) Brand monitoring (track what people say about us)
@@ -62,8 +61,8 @@ Focus on the user's specific situation:
 1. **Noise reduction** — add keyword context to help MentionDrop distinguish your brand from common words, use sentiment filters to focus on negative or positive mentions, adjust relevance scoring thresholds
 2. **Keyword strategy** — use exact brand name, product names, and competitor names; add context descriptions so the AI understands what you mean by ambiguous terms
 3. **Alert routing** — use Slack for real-time team awareness, webhooks for CRM/automation pipelines, email digests for daily review
-4. **API integration** — the API is read-only; use it to pull processed mentions into dashboards or data pipelines; filter by keyword, sentiment, content_type, and date range
-5. **Plan selection** — Free is fine for testing; $29/mo covers most solo founders (5 keywords); $59/mo for teams monitoring multiple brands/competitors
+4. **API integration** — the API supports reads and writes: pull processed mentions (filter by keyword, source, sentiment, content_type, contact_found, date range), list/create/update keywords, save relevance feedback (`PATCH /mentions/{id}`), pull a grouped digest, and generate reply drafts
+5. **Plan selection** — Monitor ($29/mo, 5 keywords, 30-day history) covers most solo founders; Radar ($59/mo, 20 keywords, 90-day history) for teams monitoring multiple brands/competitors
 
 If you discover a gotcha or tip not covered in `references/learnings.md`, append it there.
 
@@ -71,8 +70,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **API is read-only.** You can pull mentions but can't create keywords or manage settings via API. Use the dashboard for configuration.
-- **Free plan is extremely limited.** Only 1 keyword — useful for testing but not for real monitoring. Upgrade to $29/mo for 5 keywords.
+- **API supports reads and writes.** You can pull mentions, list/create/update keywords (`/keywords`), save relevance feedback (`PATCH /mentions/{id}`), pull a grouped digest (`/digest`), and generate reply drafts (`/reply-drafts`). Notification channels (Slack/email/webhook) are still dashboard-only. The base URL is `https://www.mentiondrop.com/api/v1`.
+- **Paid tiers are Monitor ($29/mo, 5 keywords) and Radar ($59/mo, 20 keywords).** Monitor keeps 30 days of mention history, Radar 90 days. (The API `/me` plan codes are `free`/`starter`/`pro` and don't match the public tier names.)
 - **Keyword context is critical for noise reduction.** MentionDrop uses AI to filter relevance, but ambiguous brand names (e.g., "Mercury", "Notion") need explicit context like "Mercury is a banking app for startups" to avoid false positives.
 - **Web monitoring depends on Ahrefs Firehose.** Coverage is broad but not exhaustive — niche forums or gated communities may not appear. Reddit coverage is direct.
 - **Webhook payload format is not fully documented.** Test with webhook.site first to see the actual payload structure before building integrations.

@@ -4,11 +4,12 @@
 
 ## Status
 
-**No public API documentation found.** SponsorGap offers "Full API" access on the Business tier ($199/mo), but API documentation is not publicly available. It appears to be provided upon subscription or by contacting support.
+**No public API documentation found.** API documentation is not publicly published — it appears to be provided upon subscription or by contacting support. **Re-verified 2026-06-13 against sponsorgap.com/pricing:** API access is now tiered — **"Limited API access" starts on the Growth plan ($89/mo)** and **"Full API access" is on the Enterprise plan ($199/mo)**. (Previously the skill stated API was Business-tier-only; the tier was renamed Enterprise and a lower "Limited API" rung was added at Growth.)
 
 ## What is known
 
-- **Access**: Business tier only ($199/mo)
+- **Access**: Limited API access from **Growth ($89/mo)**; Full API access from **Enterprise ($199/mo)** (re-verified 2026-06-13)
+- **Limited vs Full**: The difference between "Limited" and "Full" API access is not documented publicly
 - **Auth**: Unknown — likely API key or token-based
 - **Base URL**: Unknown
 - **Rate limits**: Unknown

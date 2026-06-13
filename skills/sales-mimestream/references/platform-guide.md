@@ -2,7 +2,7 @@
 
 ## Overview
 
-Native macOS email client built exclusively for Gmail by Neil Jhaveri (former Apple Mail engineer, 7+ years at Apple). Uses the Gmail API directly — not IMAP — for native label, category, alias, and search support. Privacy-focused: tokens stored in macOS Keychain, no intermediary sync servers, tracking prevention blocks 75+ services. Mac-only, Gmail-only, no AI features.
+Native macOS email client built exclusively for Gmail by a former Apple Mail engineer. Uses the Gmail API directly — not IMAP — for native label, category, alias, and search support. Privacy-focused: tokens stored in macOS Keychain, no intermediary sync servers, built-in tracking prevention. Mac-only, Gmail-only, no AI features. Roadmap (per FAQ): Microsoft 365 / Outlook, IMAP, and JMAP; a native iOS app is in a TestFlight beta (see iOS app note below).
 
 ## Capabilities & automation surface
 
@@ -19,7 +19,7 @@ Native macOS email client built exclusively for Gmail by Neil Jhaveri (former Ap
 | Snooze | Schedule emails to reappear at a later time (Labs feature) | UI-only |
 | Undo Send | Recall sent email within configurable window (Cmd+Z) | UI-only |
 | Send and Archive | Single action to send reply and archive thread (Shift+Cmd+Return) | UI-only |
-| Tracking Prevention | Blocks tracking pixels from 75+ services | UI-only |
+| Tracking Prevention | Blocks common tracking pixels (best-effort, per official docs) + can block remote images from auto-loading | UI-only |
 | Calendar invitations | Respond to calendar invites (Google Calendar + Apple Calendar) | UI-only |
 | Vacation responder | Configure Gmail vacation auto-reply | UI-only |
 | Aliases | Compose and send from Gmail aliases | UI-only |
@@ -40,14 +40,18 @@ The only automation surface is macOS Accessibility API (for scripting tools like
 |---|---|---|
 | Free trial | 14 days, no credit card | Full functionality |
 | Individual | $49.99/yr or $4.99/mo | All features, family sharing (household), up to 5 devices |
-| Group | $49.99/seat/yr or $4.99/seat/mo | All Individual features + centralized billing, 2-50 seats |
-| Enterprise | Contact sales@mimestream.com | Quantities above 10,000 |
+| Group | $49.99/seat/yr or $4.99/seat/mo | All Individual features + centralized billing and seat management, up to 50 seats |
+| 50+ seats | Contact sales | "Need more than 50 seats? Contact sales" — no separate Enterprise tier or pricing published |
 
 - **No free tier** — trial only
 - **Not on the Mac App Store** — direct download only
 - **30-day refund** on annual plans; monthly plans non-refundable but cancellable anytime
 - **No education discount** documented
 - All features available on all paid plans — no plan-gated features beyond the Individual/Group split
+
+### iOS app status (as of 2026-06)
+
+There is still no public iPhone/iPad app on the App Store. A native iOS app is now in a **TestFlight beta** that **requires iOS 26 or later** and has **limited capacity**. Invites have so far gone to customers who have been **subscribers for at least 36 months**, with access expanding to the longest-tenured customers first. Eligible users see a "Join TestFlight" banner after logging into their Mimestream account. No public App Store release date has been announced. (Source: mimestream.com/ios-beta)
 
 ## Integrations
 
@@ -103,7 +107,7 @@ This is Mimestream's primary differentiator — worth understanding in detail:
 - **Push notifications**: Two options:
   - **IMAP IDLE**: Direct connection to Gmail, no intermediary. More immediate but uses more battery.
   - **Private Push** (Labs): Uses Google Cloud Pub/Sub. Mimestream receives only opaque history IDs — not email content. Does not require storing OAuth credentials on Mimestream servers.
-- **Tracking Prevention**: Blocks tracking pixels from 75+ known services. Proxies remote images to prevent IP/location leakage.
+- **Tracking Prevention**: "Prevent tracking when viewing messages" blocks common trackers that may notify the sender when you view their message. Official docs state this is best-effort and not a guarantee that all trackers are blocked. A separate "Prevent remote images from loading automatically" setting blocks remote images (including tracking pixels) in the viewing pane.
 - **Logging**: On-device only. Logs API method names, email address, server identifiers. Does NOT log subjects, senders, or body content.
 - **License activation**: Mimestream servers receive: email address, hashed account addresses, device info, OS/app versions. Nothing else.
 - **Compliance**: Google API Services User Data Policy, Apple App Sandbox

@@ -14,7 +14,7 @@ Trend Seeker analyzes 50,000+ Reddit posts and online community discussions to d
 |---|---|---|
 | **Idea browsing** | Browse categorized business ideas with evidence scores | UI + API |
 | **Idea Validator** | Test your own idea against 50K+ real user requests | UI (free) |
-| **Idea search** | Semantic search — finds ideas by meaning, not just keywords | UI + API |
+| **Idea search** | Full-text search by default; semantic (embedding) matching gated to Pro via `mode=semantic` | UI + API |
 | **Source posts** | View the original Reddit/community posts that support each idea | UI + API |
 | **Category filtering** | Filter by vertical: SaaS, mobile, e-commerce, AI/ML, fintech, EdTech, etc. | UI + API |
 | **Weekly newsletter** | Curated market intelligence updates with emerging signals | Email |
@@ -66,24 +66,19 @@ Unauthenticated requests are permitted but receive reduced rate limits and basic
 
 | Tier | Requests/Minute | Max Results/Page | Max Offset | Data Access |
 |------|-----------------|------------------|------------|-------------|
-| Anonymous | 10 | 20 | 100 | Basic fields |
+| Anonymous | 10 | 20 | N/A | Basic fields |
 | Free (with key) | 10 | 20 | 100 | Basic fields |
 | Pro | 120 | 100 | Unlimited | Full data |
 
 Limits reset on a 60-second rolling window. HTTP 429 returned when exceeded.
 
-Rate limit headers (expected):
-```
-X-RateLimit-Limit: 120
-X-RateLimit-Remaining: 119
-X-RateLimit-Reset: 1717200060
-```
+The current docs do not document `X-RateLimit-*` response headers, so rely on local rate-tracking and backoff rather than reading headers off the response.
 
 ### Endpoints
 
 #### GET /v1/ideas
 
-List business ideas with optional filters.
+List business ideas with optional filters, sorted by opportunity score by default.
 
 ```bash
 curl -H "Authorization: Bearer tskr_your_key" \
@@ -91,52 +86,75 @@ curl -H "Authorization: Bearer tskr_your_key" \
 ```
 
 **Parameters:**
-- `limit` — results per page (max 20 free, max 100 Pro)
+- `limit` — results per page (default 20; max 20 free, max 100 Pro)
 - `offset` — pagination offset (max 100 free, unlimited Pro)
-- `categories` — filter by category
+- `categories` — comma-separated category filter (e.g. `saas,fintech`)
+- `keywords` — comma-separated keyword filter
+- `min_validation_score` — minimum validation score, 0.0–1.0
+- `created_after` / `created_before` — date filters, `YYYY-MM-DD`
+- `sort` — `created_at`, `validation_score`, or default (opportunity score)
 
 **Response fields:**
-<!-- Constructed from docs — verify against live API -->
+<!-- Verified against https://trend-seeker.app/docs/api 2026-06-13 -->
 ```json
 {
   "ideas": [
     {
+      "id": "abc123",
       "business_idea_id": "abc123",
       "title": "AI-powered invoice reconciliation for freelancers",
-      "evidence_strength": 0.82,
+      "tagline": "Auto-match receipts to invoices for solo freelancers",
+      "evidence_strength": {
+        "volume": 0.85,
+        "urgency": 0.72,
+        "specificity": 0.91
+      },
       "market_metrics": {
-        "post_count": 47,
-        "recency_score": 0.9
+        "competition_level": "medium",
+        "monetization_potential": "high",
+        "opportunity_score": 0.88
       },
       "validation_score": 0.78,
       "confidence_tier": "premium",
+      "categories": ["fintech", "saas"],
+      "post_count": 47,
       "solution_approach": "SaaS tool that...",
       "why_now": "Growing freelance market...",
-      "category": "fintech",
-      "created_at": "2026-04-15T10:30:00Z"
+      "created_at": "2026-04-15T10:30:00Z",
+      "updated_at": "2026-04-20T08:00:00Z"
     }
   ],
-  "total": 1250,
-  "limit": 10,
-  "offset": 0
+  "meta": {
+    "total": 1250,
+    "limit": 10,
+    "offset": 0,
+    "has_more": true
+  }
 }
 ```
 
-**Note**: `solution_approach` and `why_now` are redacted for `confidence_tier: "premium"` ideas on the free plan.
+**Notes:**
+- `evidence_strength` is an object (`volume`/`urgency`/`specificity`), and `market_metrics` is an object (`competition_level`/`monetization_potential`/`opportunity_score`). `post_count` is a top-level integer. Pagination is in a `meta` object.
+- `solution_approach` and `why_now` are redacted for `confidence_tier: "premium"` ideas on the free plan.
 
 #### GET /v1/ideas/search
 
-Semantic search — finds ideas by meaning, not exact keyword match.
+Full-text search across titles, taglines, and problem descriptions. Semantic (embedding-based) matching is gated to Pro via `mode=semantic`.
 
 ```bash
 curl -H "Authorization: Bearer tskr_your_key" \
-  "https://api.trend-seeker.app/v1/ideas/search?q=invoice+freelancer&limit=10"
+  "https://api.trend-seeker.app/v1/ideas/search?q=invoice+freelancer&mode=semantic&limit=10"
 ```
 
 **Parameters:**
-- `q` — search query (semantic matching)
+- `q` — search query (required)
+- `mode` — `text` (default) or `semantic` (Pro only, embedding-based)
 - `limit` — results per page
 - `offset` — pagination offset
+- `categories` — comma-separated category filter
+- `min_validation_score` — text mode only
+
+Each result includes a `relevance` score.
 
 #### GET /v1/ideas/:id
 
@@ -151,32 +169,35 @@ curl -H "Authorization: Bearer tskr_your_key" \
 
 Retrieve the original community posts supporting an idea.
 
+**Parameters:**
+- `limit` — max posts to return (default 10; max 5 free, max 100 Pro)
+
 ```bash
 curl -H "Authorization: Bearer tskr_your_key" \
-  "https://api.trend-seeker.app/v1/ideas/abc123/posts"
+  "https://api.trend-seeker.app/v1/ideas/abc123/posts?limit=5"
 ```
 
-<!-- Constructed from docs — verify against live API -->
+<!-- Verified against https://trend-seeker.app/docs/api 2026-06-13 -->
 ```json
 {
   "posts": [
     {
-      "post_id": "xyz789",
-      "source": "reddit",
-      "subreddit": "r/freelance",
+      "id": "xyz789",
       "title": "I wish there was a tool that auto-reconciles invoices",
+      "content": "Spent 3 hours this weekend matching receipts to invoices...",
+      "platform": "reddit",
       "url": "https://reddit.com/r/freelance/...",
-      "score": 156,
-      "num_comments": 42,
       "created_at": "2026-03-20T15:00:00Z"
     }
   ]
 }
 ```
 
+Post objects expose `id`, `title`, `content`, `platform`, `url`, `created_at`.
+
 #### GET /v1/categories
 
-List all available idea categories.
+List all available idea categories with idea counts. Returns an array of `{ "category": "saas", "count": 342 }`.
 
 ```bash
 curl "https://api.trend-seeker.app/v1/categories"
@@ -271,16 +292,18 @@ resp = requests.get(
 )
 ideas = resp.json()["ideas"]
 
-# Filter for high evidence + high validation (underserved markets)
+# Filter for high validation + strong evidence volume (underserved markets)
+# evidence_strength is an object {volume, urgency, specificity}; post_count is top-level
 strong_ideas = [
     i for i in ideas
-    if i["validation_score"] > 0.7 and i["evidence_strength"] > 0.6
+    if i["validation_score"] > 0.7 and i["evidence_strength"]["volume"] > 0.6
 ]
 
 for idea in strong_ideas:
     print(f"{idea['title']} — score: {idea['validation_score']}, "
-          f"evidence: {idea['evidence_strength']}, "
-          f"posts: {idea['market_metrics']['post_count']}")
+          f"evidence volume: {idea['evidence_strength']['volume']}, "
+          f"opportunity: {idea['market_metrics']['opportunity_score']}, "
+          f"posts: {idea['post_count']}")
 ```
 
 **Gotcha:** Free tier returns basic fields only. `solution_approach` and `why_now` require Pro.
@@ -308,10 +331,11 @@ resp = requests.get(
 )
 posts = resp.json()["posts"]
 
+# Post objects expose: id, title, content, platform, url, created_at
 for post in posts:
-    print(f"[{post['score']} upvotes] {post['title']}")
+    print(f"[{post['platform']}] {post['title']}")
     print(f"  {post['url']}")
-    print(f"  r/{post['subreddit']} — {post['num_comments']} comments")
+    print(f"  {post['content'][:120]}...")
 ```
 
 **Gotcha:** Source posts link to real Reddit threads — read them to understand context beyond the score.
@@ -342,7 +366,8 @@ while True:
         break
     all_ideas.extend(ideas)
     offset += len(ideas)
-    if offset >= data["total"]:
+    # Pagination metadata lives in the meta object
+    if not data["meta"].get("has_more") or offset >= data["meta"]["total"]:
         break
 
 # Filter for ideas created in the last 7 days with strong signals

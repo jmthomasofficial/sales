@@ -177,21 +177,29 @@ Request an ad decision for a placement.
 
 ### UserDB API
 
+Base: `https://e-{networkId}.adzerk.net/udb/{networkId}/`. Note the mixed methods — several
+write operations are **GET pixel fires** (`/i.gif`), not POST.
+
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/udb/{networkId}/read` | Read user profile |
-| POST | `/udb/{networkId}/custom` | Set custom properties |
-| POST | `/udb/{networkId}/interest` | Add user interest |
-| POST | `/udb/{networkId}/optout` | Opt out user |
-| POST | `/udb/{networkId}/retarget` | Add retargeting segment |
-| POST | `/udb/{networkId}/consent` | Set GDPR consent |
+| GET | `/udb/{networkId}/read?userKey={userKey}` | Read user profile |
+| POST | `/udb/{networkId}/custom` | Set custom properties (≤8 KB per object) |
+| GET | `/udb/{networkId}/interest/i.gif?userKey={userKey}&interest={interest}` | Add user interest (pixel fire) |
+| POST | `/udb/{networkId}/segments` | Add segments / retargeting (requires `userKey`) |
+| GET | `/udb/{networkId}/optout/i.gif?userKey={userKey}` | Opt out user (pixel fire) |
+| POST | `/udb/{networkId}/consent` | Set GDPR consent (`userKey` in body) |
+| DELETE | `/udb/{networkId}/?userKey={userKey}` | Forget user — erase the UserDB record + unset azk cookie (GDPR right-to-be-forgotten) |
+
+> **Opt-out is terminal**: after `/optout`, the record is read-only until you DELETE (forget) and
+> recreate it. Make opt-out the last action when testing.
 
 ### Forecast API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/v1/forecast` | Generate forecast report |
-| GET | `/v1/forecast/{id}` | Get forecast results |
+| POST | `/v1/forecaster` | Request a forecast |
+| GET | `/v1/forecaster/{id}` | Get forecast results |
+| GET | `/v1/forecaster` | List forecasts |
 
 ## Request format
 
@@ -209,22 +217,39 @@ Request an ad decision for a placement.
 
 Not documented publicly. List endpoints return `items` arrays. For large datasets, use the Reporting API for bulk data access.
 
-## Rate limits
+## Rate limits & SLA
 
-Not documented publicly. Likely negotiated per contract. The platform handles 3B+ daily API requests globally.
+Per Kevel's published SLA (dev.kevel.com/docs/service-level-agreement):
+
+- **Management + Reporting APIs: 50 requests/second (combined).**
+- **Decision API**: response under 175 ms for ≥95% of requests/month; ≥99.99% monthly uptime.
+- **Management API**: response under 500 ms for ≥95% of requests/month; ≥99.9% monthly uptime.
+- **Resource limits by plan** (also from the SLA):
+
+| Limit | Business | Enterprise |
+|---|---|---|
+| Total Active Resources (ads + sites) | 15,000 | 50,000 |
+| Max Flights per Campaign | 125 | 500 |
+| Max Ads per Flight | 125 | 500 |
+
+The platform handles 3B+ daily Decision API requests globally; the 50 rps cap applies to the
+Management/Reporting control plane, not ad serving.
 
 ## SDKs
 
 | Language | Repository |
 |---|---|
 | JavaScript (Decision) | github.com/adzerk/adzerk-decision-sdk-js |
+| Python (Decision) | github.com/adzerk/adzerk-decision-sdk-python |
 | JavaScript (Management) | github.com/adzerk/adzerk-management-sdk-js |
 | Ruby (Management) | github.com/adzerk/adzerk-management-sdk-ruby |
 | OpenAPI Spec | github.com/adzerk/adzerk-api-specification |
 
+Kevel docs also list Decision SDKs for Java, Ruby, and Clojure plus iOS (Swift) and Android.
+
 ## Gaps
 
-- Rate limit details not publicly documented
-- Pagination mechanism for list endpoints not documented
+- Pagination mechanism for list endpoints not documented (the SLA confirms a 50 rps Management/Reporting cap but not page sizes)
+- Whether the Management API exposes DELETE for advertisers/campaigns/flights is ambiguous: the overview says "GET, POST, and PUT" yet the reference also lists Delete operations — not changed here pending a definitive statement
 - Webhook payload schemas for Kevel Audience not publicly available
 - Full Reporting API query parameters not captured

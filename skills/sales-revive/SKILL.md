@@ -53,7 +53,7 @@ Answer the user's question using only the relevant section. Don't dump the full 
 
 Focus on the user's specific situation:
 
-- **First-time setup**: Download from revive-adserver.com/download (not GitHub ZIP). Requires PHP 7.2.5+ (v5.x) or PHP 8+ (v6.x), MySQL/MariaDB/PostgreSQL, Apache/Nginx. Run the web installer, create your first advertiser, campaign, banner, and zone.
+- **First-time setup**: Download from revive-adserver.com/download (not GitHub ZIP). Latest is v6.0.6 (March 2026). Requires PHP 7.2.5+ (v5.x) or PHP 8.1+ (v6.0.x, tested through PHP 8.5), MySQL 4.1+/PostgreSQL 8.1+ (MariaDB works as MySQL-compatible), and any FastCGI web server (Apache, Nginx, IIS 7+, lighttpd, FrankenPHP) or Apache with mod_php. Run the web installer, create your first advertiser, campaign, banner, and zone.
 - **Email newsletter ads**: Create a zone with type "Email/Newsletter". Only one active banner can serve per email zone (no JavaScript, no cookies). For multiple ads, install the "Multiple Ads in an Email Zone" plugin. Only image banners work in email zones.
 - **API automation**: Built-in XML-RPC v2 API at `/api/v2/xmlrpc/`. Auth with base64 user:password. Manage advertisers, campaigns, banners, zones, and pull statistics programmatically. Third-party REST API plugin available for purchase.
 - **Choosing Revive vs alternatives**: Revive is best when you need full control, zero platform fees, and can manage your own server. For managed hosting with less ops burden, use AdButler ($179/mo) or Epom ($149/mo). For budget no-code, use AdPlugg (free-$79/mo).
@@ -65,7 +65,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about version compatibility and email zone limitations that may be outdated.*
 
 1. **Email zones support only one active banner** — without the paid "Multiple Ads in an Email Zone" plugin, only one banner can be active per email/newsletter zone at a time. No JavaScript or cookies in email.
-2. **PHP version compatibility is strict** — v5.x requires PHP 7.2.5+, v6.x requires PHP 8+. Versions before v5.3.0 don't work with PHP 8. Upgrading PHP can break your installation.
+2. **PHP version compatibility is strict** — v6.0.x requires PHP 8.1+ (tested through PHP 8.5); v5.4.0+ supports PHP 7.2.5 up to 8.1.x; v5.3.0+ supports PHP 7.2.5 up to 8.0.x; v4.2–v5.2.1 require PHP 7.0.8+ but do NOT support PHP 8. Upgrading PHP can break your installation.
 3. **Don't download from GitHub** — GitHub ZIP contains development files. Always download releases from revive-adserver.com/download.
 4. **Email zones only support image banners** — text banners and HTML banners don't work in email/newsletter zones. Use image creatives only.
 5. **Geo-targeting requires MaxMind GeoLite2** — you must download and configure the GeoLite2 database separately. Requires a free MaxMind account.
@@ -86,7 +86,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 1: Installing Revive Adserver for the first time
 **User says**: "I want to set up my own ad server on my VPS to manage newsletter ads. How do I install Revive?"
-**Skill does**: Walks through server requirements (PHP 8+, MySQL/MariaDB, Apache/Nginx), downloading from official site, running the web installer, creating the admin account, and setting up the first advertiser/campaign/zone
+**Skill does**: Walks through server requirements (PHP 8.1+ for v6.0.x, MySQL/MariaDB or PostgreSQL, a FastCGI web server like Apache/Nginx), downloading from official site, running the web installer, creating the admin account, and setting up the first advertiser/campaign/zone
 **Result**: User has a working Revive Adserver installation ready to serve ads
 
 ### Example 2: Setting up email newsletter ad zones
@@ -113,5 +113,5 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Installation fails after PHP upgrade
 **Symptom**: Revive dashboard shows errors or blank page after upgrading PHP
-**Cause**: PHP version incompatibility — v5.x doesn't support PHP 8, v6.x requires PHP 8+
-**Solution**: Check the compatibility matrix: Revive v5.3.0+ supports PHP 7.2.5-7.4, Revive v6.x requires PHP 8.0+. Either downgrade PHP or upgrade Revive to a compatible version.
+**Cause**: PHP version incompatibility — v6.0.x requires PHP 8.1+; v4.2–v5.2.1 don't support PHP 8 at all
+**Solution**: Check the compatibility matrix: Revive v5.3.0+ supports PHP 7.2.5–8.0.x, v5.4.0+ supports PHP 7.2.5–8.1.x, and v6.0.x requires PHP 8.1+ (tested through PHP 8.5). Either downgrade PHP or upgrade Revive to a compatible version.

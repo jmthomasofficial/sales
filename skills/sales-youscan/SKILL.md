@@ -77,7 +77,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Insights Copilot has a 10-question/mo limit on Starter.** Unlimited plans get unlimited questions. Phrase questions carefully to avoid wasting quota.
 - **Reddit and Twitter/X data are restricted.** Reddit API returns only mention URLs and YouScan metrics — no text, titles, or author info. Twitter/X removes mention text, URLs, and author details. You get Post ID and Profile ID only.
 - **Quora data is not available via API at all.** Even on Unlimited plans.
-- **No Zapier, Make, or MCP integration.** The only automation paths are REST API (Unlimited) and webhooks (all plans). For Starter plan users, webhooks are the sole integration option.
+- **No Zapier, Make, or MCP integration.** Automation paths are REST API (Unlimited), webhooks, and native no-code connectors. YouScan ships native connectors for HubSpot, Zendesk, Freshdesk, UseDesk, HelpDeskEddy, and Creatio (Zendesk/Freshdesk/UseDesk/HelpDeskEddy turn matching mentions into support tickets; Zendesk uses OAuth 2.0) — use these before hand-building an API/webhook pipeline when your destination is one of them. For other destinations, webhooks are the sole integration option on Starter (API is Unlimited-only).
 - **No mobile app.** YouScan is desktop/web only. No on-the-go monitoring.
 - **Starter plan has a hard 15K mention/mo cap.** No overage — mentions stop being collected once the limit is hit.
 

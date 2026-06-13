@@ -204,23 +204,28 @@ When a keyword match is found, KWatch sends a JSON POST to the configured `api_w
 ```json
 {
   "platform": "reddit",
-  "query": "saas recommendation",
-  "datetime": "2026-05-07T14:30:00Z",
-  "link": "https://www.reddit.com/r/SaaS/comments/abc123/post_title/",
-  "author": "reddit_user",
-  "content": "Full text of the post or comment",
+  "query": "Keywords: vllm",
+  "datetime": "19 Jan 24 05:52 UTC",
+  "link": "https://www.reddit.com/r/LocalLLaMA/comments/19934kd/sglang_new/kijvtk5/",
+  "author": "lmzoo",
+  "content": "sglang runtime has a different architecture on the higher-level part with vllm.",
   "sentiment": "neutral"
 }
 ```
 
+(Payload reproduced verbatim from the live docs notification-channels page, 2026-06-13.)
+
 **Fields:**
 - `platform`: `reddit`, `hacker_news`, `twitter`, `linkedin`, `youtube`, `facebook`
+- `query`: the matched keywords, prefixed with `Keywords: ` in the live payload (e.g. `"Keywords: vllm"`) — NOT the bare keyword string
+- `datetime`: human-readable timestamp string like `19 Jan 24 05:52 UTC` (NOT ISO-8601) — parse defensively
 - `sentiment`: `positive`, `negative`, `neutral` (requires Essential+ plan)
 
 **Webhook configuration:**
 - Global webhook URL (account-level) — applies to all alerts
 - Per-alert webhook URL — overrides global if both set
 - Payload is JSON-encoded POST request
+- No HMAC signature or request signing is documented on the notification-channels page (verify before relying on signature verification)
 
 ## Pagination
 

@@ -76,9 +76,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 2. **SES throttling kills campaigns** — New SES accounts have low sending limits (1-14 emails/sec). Listmonk's default throughput exceeds this. Configure `max_msg_retries` and sliding window rate limits in Settings > Performance to match your SES quota.
 3. **No outbound webhooks** — Listmonk does not push events (new subscriber, campaign sent) to external URLs. For real-time sync, poll the API or use database triggers.
 4. **No paid subscription support** — Listmonk has no Stripe integration or paywall features. For paid newsletters, pair with a payment processor and manage access via list membership through the API.
-5. **Bounce processing requires SMTP provider setup** — Configure SES SNS topics, SendGrid Event Webhooks, or Postmark webhooks to POST bounces to Listmonk's bounce endpoint. Without this, your sender reputation degrades silently.
+5. **Bounce processing requires SMTP provider setup** — Configure SES SNS topics, SendGrid/Twilio Event Webhooks, Postmark, Forward Email, or Lettermint (v6.1.0+) webhooks to POST bounces to Listmonk's `/webhooks/service/{provider}` endpoint, or post custom bounces to the generic `/webhooks/bounce`. Without this, your sender reputation degrades silently.
 6. **Go templates, not Handlebars** — If you're coming from Mailchimp or SendGrid, the templating syntax is completely different. Use `{{ .Subscriber.Name }}`, not `{{subscriber.name}}`.
 7. **Single binary = single point of failure** — No built-in HA or clustering. For production, run behind a reverse proxy with health checks and automated restarts.
+8. **`campaigns:send` is a separate API permission (v6.1.0+)** — A granular API token with `campaigns:manage`/`campaigns:manage_all` can create and edit campaigns but CANNOT start a send. Starting a campaign (`PUT /api/campaigns/{id}/status` → `running`) requires the distinct `campaigns:send` scope, otherwise you get a 403. Grant both scopes for an automated send pipeline.
 
 ## Related skills
 

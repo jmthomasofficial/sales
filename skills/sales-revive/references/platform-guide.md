@@ -4,6 +4,8 @@
 
 Revive Adserver is the world's most popular free, open-source ad serving system (GPL v2+). Originally forked from OpenX Source (itself from phpAdsNew), it enables publishers, ad networks, and advertisers to serve, manage, and track ads across websites, apps, and video players. Self-hosted on your own server with zero platform fees. Hosted edition available at revive-adserver.net starting at $10/mo.
 
+**Latest version**: v6.0.6 (released March 2026). The v6.0.0 line launched October 2025 and requires PHP 8.1+. Notable v6.0 additions: a new **Mailer plugin** (hands off outbound emails — admin/report notifications — to an SMTP service or 3rd-party mail provider), an optional banner upload file-size limit, a mixed-content warning when saving banners, and statistics-query optimizations (some reports ~100x faster). v6.0 did NOT add a REST API, webhooks, or change the XML-RPC API or email/newsletter zones.
+
 ## Capabilities & automation surface
 
 | Module | What it does | Automation |
@@ -32,7 +34,7 @@ Revive Adserver is the world's most popular free, open-source ad serving system 
 | **License** | GPL v2+ — free forever |
 | **Cost** | $0 (you pay for hosting) |
 | **Limits** | None — limited only by your server capacity |
-| **Requirements** | PHP 7.2.5+ (v5.x) or PHP 8+ (v6.x), MySQL/MariaDB/PostgreSQL, Apache/Nginx |
+| **Requirements** | PHP 8.1+ (v6.0.x, tested through PHP 8.5) or PHP 7.2.5+ (v5.x); MySQL 4.1+ or PostgreSQL 8.1+ (MariaDB works as MySQL-compatible); any FastCGI web server (Apache, Nginx, IIS 7+, lighttpd, FrankenPHP) or Apache with mod_php |
 | **Updates** | Manual — download new release and run upgrade wizard |
 
 ### Hosted edition (revive-adserver.net)
@@ -189,12 +191,12 @@ foreach ($stats as $day) {
 
 ### Third-party REST API plugin
 
-Available at reviveadserverrestapi.com (paid plugin, ~$49+). Compatible with Revive v4.x, v5.x, v6.0.
+Available at reviveadserverrestapi.com (paid plugin). Pricing: US$249/year subscription or US$599 lifetime license. Compatible with Revive v4.x, v5.x, v6.x and all supported PHP 7/8 versions.
 
 - **Auth**: Base64 `user:password` in Authorization header
 - **Format**: JSON request/response
 - **Coverage**: Same management + statistics functions as XML-RPC but via REST endpoints
-- **Latest version**: v5.2.0 (April 2024)
+- **Latest version**: v5.2.0 (April 18, 2024)
 
 ## Quick-start recipes
 
@@ -202,7 +204,7 @@ Available at reviveadserverrestapi.com (paid plugin, ~$49+). Compatible with Rev
 
 **Use case**: Set up your own ad server to manage ads across your websites.
 
-1. **Server requirements**: PHP 8.0+ (for v6.x), MySQL 5.7+ or MariaDB 10.2+, Apache or Nginx
+1. **Server requirements**: PHP 8.1+ (for v6.0.x; tested through PHP 8.5), MySQL 4.1+ or PostgreSQL 8.1+ (MariaDB works as a MySQL-compatible drop-in), and any FastCGI-capable web server (Apache, Nginx, IIS 7+, lighttpd, FrankenPHP) or Apache with mod_php
 2. Download the latest release from revive-adserver.com/download (NOT from GitHub)
 3. Extract to your web server document root (e.g., `/var/www/ads.example.com/`)
 4. Create a MySQL database and user for Revive

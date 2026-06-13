@@ -70,6 +70,15 @@ Email and messaging templates with language support. Automated reminders for uns
 - **Google Drive**: File attachment source
 - **Chargebee**: Subscription management
 
+### Native webhooks / subscriptions (Enterprise API)
+GetAccept exposes a native webhook API via the `/subscriptions` resource (REST hooks) —
+no Zapier/Make required. Subscribe a `target_url` to any of 15 document events
+(`document.created`, `.sent`, `.viewed`, `.reviewed`, `.signed`, `.approved`, `.expired`,
+`.rejected`, `.downloaded`, `.printed`, `.forwarded`, `.partially_signed`, `.commented`,
+`.hardbounced`, `.imported`). Payloads are NOT HMAC-signed; verify via IP whitelisting
+(fixed sending IPs) and/or custom request headers you configure on the subscription.
+See `getaccept-api-reference.md` for the full endpoint and event list.
+
 ### Zapier (Professional+)
 **Triggers**: Document Created, Document Sent, Document Viewed, Document Reviewed, Document Signed
 **Actions**: Create Contact, Create Document
@@ -238,10 +247,14 @@ Zapier setup:
 - **Conflict resolution**: GetAccept is source of truth for document status; CRM is source of truth for deal metadata
 - **Sync frequency**: Real-time via native integrations; event-driven via Zapier triggers
 
-### Zapier event-driven pattern
-- Use "Document Signed" trigger to update CRM deal stage
-- Use "Document Viewed" trigger to create follow-up tasks
-- Use "Document Created" trigger to log activity in CRM
+### Event-driven pattern
+- **Enterprise/API**: register a native subscription (`POST /subscriptions`) pointing a
+  `target_url` at your handler, e.g. subscribe to `document.signed` to update CRM deal
+  stage, `document.viewed` to create follow-up tasks, `document.created` to log activity.
+  Authenticate inbound calls via the fixed sending IPs or a custom header on the
+  subscription (no HMAC signature is sent). Test delivery with `POST /subscriptions/test`.
+- **Professional (no API)**: use Zapier/Make triggers (Document Signed / Viewed / Created)
+  for the same flows.
 - Chain with filters to only act on documents matching specific criteria (by name, value, or custom field)
 
 ## Comparison with alternatives

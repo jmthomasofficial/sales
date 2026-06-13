@@ -75,7 +75,7 @@ If you discover a gotcha or workaround not in `references/learnings.md`, append 
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Webhooks are paid-only.** Account webhooks require a Standard or Professional plan. Free plan users can only use Zapier for event-driven integrations.
+1. **Webhooks are paid-only and signed.** Account webhooks require a Standard or Professional plan; free plan users can only use Zapier for event-driven integrations. There are 8 topics (subscribers/new, subscribers/updated, subscribers/unsubscribed, groups/new, groups/new-subscriber, groups/unsubscribed, campaigns/new, bounces/new). Each webhook has a **Signing Secret** — verify the HMAC over the raw body before trusting a payload.
 2. **Free plan includes Sender branding.** All emails on the free plan show Sender branding in the footer. Standard+ removes it.
 3. **No built-in deliverability dashboard.** Sender doesn't provide inbox placement or sender reputation visibility. If open rates drop, you're debugging blind — use external tools like Mail Tester or GlockApps.
 4. **Segmentation is basic.** Filters support opened/clicked/subscribed-date conditions, but no advanced logic or real-time behavioral triggers like ActiveCampaign or Klaviyo.
@@ -127,6 +127,7 @@ If you discover a gotcha or workaround not in `references/learnings.md`, append 
 - Tokens are organization-wide (all groups/newsletters under the org)
 - Ensure you're using HTTPS — Sender API doesn't support unencrypted HTTP
 - If token was regenerated, old tokens stop working immediately
+- Rate limits are per-account per-minute — read `X-RateLimit-Limit/-Remaining/-Reset` on every response; on a `429` honor the `Retry-After` header (seconds to wait) before retrying
 
 ### "Subscribers not importing or groups not updating"
 - CSV imports require an email column — Sender auto-maps common headers

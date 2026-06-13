@@ -1,6 +1,6 @@
 ---
 name: sales-xpoz
-description: "Xpoz platform help — social data API and MCP server for AI agents, searching Twitter/X, Instagram, TikTok, Reddit via natural language queries, 1.5B+ indexed posts, OAuth 2.1, TypeScript/Python SDKs, CSV exports. Use when Xpoz MCP server isn't connecting or authenticating, search results are returning irrelevant posts and you need better queries, CSV exports are timing out or returning incomplete data, you want to build a brand monitoring pipeline using the Xpoz SDK, you're hitting the 100K free tier limit and need to understand upgrade options, or you need to compare Xpoz vs Octolens vs Brand24 for developer-first social listening. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
+description: "Xpoz platform help — social data API and MCP server for AI agents, searching Twitter/X, Instagram, TikTok, Reddit via natural language queries, 1.5B+ indexed posts, credit-based pricing, OAuth 2.1 or API-key (Bearer header) MCP auth, TypeScript/Python SDKs, CSV exports, tracked-item monitoring. Use when the Xpoz MCP server isn't connecting or authenticating (incl. Claude Code/Gemini CLI/n8n which need an API key), search results return irrelevant posts and you need better queries, CSV exports are timing out or incomplete, you want to build a brand monitoring pipeline using the Xpoz SDK, you're running out of credits or comparing Free/Pro/Max tiers, or you need to compare Xpoz vs Octolens vs Brand24 for developer-first social listening. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Xpoz — e.g., 'MCP server not connecting' or 'how to search Reddit posts by keyword']"
 license: MIT
 version: 1.0.0
@@ -32,9 +32,9 @@ Ask the user:
    - D) Haven't started yet
 
 3. **Which plan are you on?**
-   - A) Free (100K results/mo)
-   - B) Pro ($20/mo, 1M results)
-   - C) Max ($200/mo, 10M results)
+   - A) Free (5,000 credits, one-time)
+   - B) Pro ($20/mo or $16/mo annual, 30K credits/mo)
+   - C) Max ($200/mo or $160/mo annual, 600K credits/mo)
    - D) Not sure
 
 **If the user's request already provides most of this context, skip directly to Step 2.**
@@ -71,13 +71,16 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **TikTok tools are "coming soon."** Don't build pipelines relying on TikTok data from Xpoz yet — it's listed but not fully available.
-- **No webhooks or push notifications.** Xpoz is pull-only (MCP queries or SDK calls). You must poll for new data — there's no way to get notified when new mentions appear.
-- **Free tier is generous but has no tracked items.** The 100K results/month free tier gives 1 tracked item — you can search but can't set up persistent monitoring across multiple brands/keywords without upgrading.
-- **OAuth requires Google account.** MCP authentication uses Google OAuth 2.1 — there's no API key option for MCP connections. SDKs use API keys obtained from xpoz.ai/get-token.
+- **TikTok is now fully available (7 tools).** It is no longer "coming soon" — `searchTiktokUsers`, `getTiktokPostsByKeywords`, etc. are live. Note TikTok queries cost 5 credits each (vs 2 for Reddit/Twitter, 12 for Instagram).
+- **Billing is credit-based, per query, by platform.** Credits are charged per query — not per row returned. Reddit/Twitter = 2 credits/query, TikTok = 5, Instagram = 12. Cache and batch keywords to spend fewer credits.
+- **Free tier is a ONE-TIME 5,000-credit allocation** (does not refresh) with a hard stop when exhausted — you must upgrade to Pro/Max to continue. Pro/Max credits do refresh monthly (30K / 600K) with overage at $0.80 / $0.40 per extra 1K.
+- **Premium Tools and Usage Analytics are gated to Pro+.** Free gets Core MCP Tools only — feature gating is NOT just by volume.
+- **Tracked items are capped per tier** (Free 1, Pro 10, Max 30; extra at $5 / $2 each) — not unlimited. Registering tracked items (`addTrackedItems`) lets the server continuously collect new matching posts, the closest thing to push monitoring.
+- **No webhooks or push notifications.** Xpoz is pull-only — you read results by querying tools (or use tracked items for server-side collection), but there's no webhook to notify you when new mentions appear.
+- **MCP auth: OAuth OR API key.** OAuth 2.1 (Google) works for Claude Desktop, Cursor, Windsurf, ChatGPT. Agents that don't support OAuth — **Claude Code, Gemini CLI, n8n** — require an API key passed as an `Authorization: Bearer <key>` header. Get the key from your account settings at xpoz.ai/settings.
 - **No Boolean search.** Unlike Awario or Brand24, you can't construct complex Boolean queries. Natural language and keyword filters are the query method.
 - **Results are from indexed data, not real-time.** The 1.5B+ post database is continuously updated but there may be a lag between when content is posted and when it appears in Xpoz results. Use `forceLatest: true` for freshest data.
-- **CSV exports are async.** Large exports (up to 500K rows) run as background operations — you must poll `checkOperationStatus` until complete.
+- **CSV export row caps are per tier.** Async exports run as background operations (poll `checkOperationStatus`); caps are Free 10K (500/file), Pro 50K/mo, Max 250K/mo — extra rows bill at $1/1k on paid tiers.
 
 ## Related skills
 
@@ -93,8 +96,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 1: Set up MCP server in Claude Code
 **User says**: "How do I connect Xpoz to Claude Code so I can search Twitter mentions?"
 **Skill does**:
-1. Provides the MCP config JSON with streamable-http transport
-2. Explains OAuth flow — first query triggers Google login
+1. Notes Claude Code does NOT support OAuth, so it needs an API key from xpoz.ai/settings
+2. Provides the `claude mcp add --transport http ... --header "Authorization: Bearer <key>"` command (streamable-http transport, run from the system terminal)
 3. Shows example natural language query for Twitter mentions
 4. Lists available Twitter tools (searchTwitterUsers, getTwitterPostsByKeywords, etc.)
 **Result**: Working MCP connection with first successful query
@@ -122,7 +125,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### MCP server won't connect
 **Symptom**: Claude Desktop or Cursor shows "connection failed" for Xpoz MCP
 **Cause**: Usually incorrect config format, network issues, or OAuth not completed
-**Solution**: Verify config uses `"type": "streamable-http"` and URL is exactly `https://mcp.xpoz.ai/mcp`. On first connection, complete the Google OAuth popup. Check that your firewall/VPN allows outbound HTTPS to mcp.xpoz.ai.
+**Solution**: Verify config uses `"type": "streamable-http"` and URL is exactly `https://mcp.xpoz.ai/mcp`. For OAuth clients (Claude Desktop, Cursor, Windsurf, ChatGPT), complete the Google OAuth popup on first connection. For **Claude Code, Gemini CLI, or n8n** (no OAuth support) you MUST pass an API key — e.g. `claude mcp add --transport http --scope user xpoz https://mcp.xpoz.ai/mcp --header "Authorization: Bearer <your Xpoz API token>"` — get the key from xpoz.ai/settings. Check that your firewall/VPN allows outbound HTTPS to mcp.xpoz.ai.
 
 ### Search returns zero results for known content
 **Symptom**: You know a tweet/post exists but Xpoz returns nothing
@@ -132,4 +135,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### CSV export never completes
 **Symptom**: `checkOperationStatus` keeps returning "processing" indefinitely
 **Cause**: Export is too large or the operation timed out silently
-**Solution**: Reduce the result set (add date filters, narrow keywords). Exports support up to 500K rows — if your query matches more, add constraints. Try `cancelOperation` and re-submit with tighter filters. Check your plan's result limit hasn't been exhausted for the month.
+**Solution**: Reduce the result set (add date filters, narrow keywords). Export row caps are per tier — Free 10K (500/file), Pro 50K/mo, Max 250K/mo — so a large match may exceed your cap; add constraints or split the export. Try `cancelOperation` and re-submit with tighter filters. Check you still have credits left this period (Free is a one-time 5,000-credit allocation that does not refresh).

@@ -2,45 +2,52 @@
 
 ## Overview
 
-Xpoz is a social data API and MCP server that gives AI agents and developers access to 1.5B+ indexed posts across Twitter/X, Instagram, TikTok, and Reddit. Primary differentiator: natural language queries via MCP protocol — no platform API keys needed, just Google OAuth. Targets developers, researchers, and GTM teams who want programmatic social data without enterprise pricing.
+Xpoz is a social data API and MCP server that gives AI agents and developers access to 1.5B+ indexed posts across Twitter/X, Instagram, TikTok, and Reddit. Primary differentiator: natural language queries via MCP protocol — no per-platform (Twitter/Instagram/etc.) API keys needed. Connect via Google OAuth (Claude Desktop, Cursor, Windsurf, ChatGPT) or via an Xpoz API key + Bearer header for agents that don't support OAuth (Claude Code, Gemini CLI, n8n). Targets developers, researchers, and GTM teams who want programmatic social data without enterprise pricing. Billed by credits (per query, by platform).
 
 ## Capabilities & automation surface
 
 | Capability | Access method | Notes |
 |---|---|---|
 | Twitter/X search (posts, users, engagement) | MCP (14 tools) + SDK | Full coverage: keyword search, user profiles, comments, retweets, quotes |
-| Instagram search (posts, users, comments) | MCP (9 tools) + SDK | Posts, user profiles, connections, comments |
-| Reddit search (posts, comments, users) | MCP (6 tools) + SDK | Subreddit and thread context preserved |
-| TikTok search | MCP (coming soon) + SDK | Listed but not fully available yet |
-| CSV export (up to 500K rows) | MCP + SDK | Async operations with status polling |
+| Instagram search (posts, users, comments) | MCP (9 tools) + SDK | Posts, user profiles, connections, comments, interacting users |
+| Reddit search (posts, comments, users, subreddits) | MCP (9 tools) + SDK | Subreddit search + post/comment thread context preserved |
+| TikTok search (posts, users, comments) | MCP (7 tools) + SDK | Fully available — search by keyword/user, comment threads |
+| Tracked items (continuous monitoring) | MCP (3 tools) + SDK | `addTrackedItems`/`getTrackedItems`/`removeTrackedItems` — server auto-collects new posts matching tracked keywords/users |
+| CSV export (tiered row caps) | MCP + SDK | Async operations with status polling; row cap per tier (Free 10K @ 500/file, Pro 50K/mo, Max 250K/mo) |
 | Natural language queries | MCP only | AI optimizes queries automatically |
-| Persistent monitoring | SDK (polling) | No webhooks — must poll for new data |
+| Persistent monitoring | Tracked items + SDK (polling) | No webhooks — set up tracked items or poll for new data |
 | User intelligence | MCP + SDK | Followers, engagement, authenticity scores |
 
 ## Pricing, limits & plan gates
 
-| Plan | Price | Results/month | Tracked items | Notes |
-|---|---|---|---|---|
-| Free | $0 | 100,000 | 1 | No credit card required. Get token at xpoz.ai/get-token |
-| Pro | $20/mo | 1,000,000 | Unlimited | All tools and platforms included |
-| Max | $200/mo | 10,000,000 | Unlimited | For high-volume pipelines and research |
+Xpoz bills by **credits**, not result rows. Credits are charged **per query, by platform** — Reddit & Twitter cost **2 credits/query**, TikTok **5 credits/query**, Instagram **12 credits/query**. There is no charge for the number of rows a query returns (e.g. 100 Reddit queries = 200 credits regardless of rows).
 
-**All tools are available on all plans** — no feature gating by tier. The only difference is result volume.
+| Plan | Price (month-to-month) | Price (annual) | Credits/month | Tracked items | CSV export rows |
+|---|---|---|---|---|---|
+| Free | $0 | $0 | 5,000 (one-time, does not refresh) | 1 | 10,000 (500/file) |
+| Pro | $20/mo | $16/mo ($192/yr, 20% off) | 30,000 | 10 (+$5 each extra) | 50,000/mo (+$1/1k extra) |
+| Max | $200/mo | $160/mo ($1,920/yr, 20% off) | 600,000 | 30 (+$2 each extra) | 250,000/mo (+$1/1k extra) |
+| Enterprise | Custom | Custom | Custom | Unlimited | Custom |
+
+The pricing page defaults to showing the annual-billed effective rate ($16 / $160); the page title and month-to-month toggle show $20 / $200.
+
+**Feature gating:** Free includes **Core MCP Tools only**. **Premium Tools** and **Usage Analytics** (advanced analytics, sentiment, influence scoring) are gated to **Pro / Max / Enterprise**. Support response: Free = Community, Pro = 24h, Max = 12h, Enterprise = Dedicated SLA.
+
+**Overage:** Pro continues at **+$0.80 per extra 1K credits**; Max at **+$0.40 per extra 1K credits**; Enterprise custom. **Free tier has a hard stop** when its one-time 5,000 credits run out — you must upgrade to continue.
 
 **Rate limits:** Not publicly documented. The MCP server handles rate limiting server-side. SDK users should implement reasonable delays between requests.
-
-**Overage behavior:** Not documented — likely hard stops at plan limit. Monitor usage via result counts.
 
 ## Integrations
 
 | Integration | Direction | Notes |
 |---|---|---|
-| Claude Desktop/claude.ai | Read | MCP native — add as custom connector |
-| Claude Code | Read | MCP config in project settings |
-| Cursor / Windsurf / Cline | Read | MCP config |
+| Claude Desktop/claude.ai | Read | MCP native (OAuth) — add as custom connector |
+| Claude Code | Read | MCP via `claude mcp add --transport http` + `Authorization: Bearer <key>` header (no OAuth support) |
+| Cursor / Windsurf / Cline | Read | MCP config (OAuth) |
 | OpenAI Codex | Read | Via Xpoz MCP or SDK |
-| ChatGPT | Read | Via MCP |
-| n8n | Read | Via HTTP request nodes to SDK |
+| ChatGPT | Read | Via MCP (OAuth) |
+| Gemini CLI | Read | MCP via API key + Bearer header (no OAuth support) |
+| n8n | Read | MCP via API key + Bearer header, or HTTP request nodes to SDK |
 | Python pipelines | Read | `pip install xpoz` — typed client |
 | TypeScript/Node | Read | `npm install @xpoz/xpoz` — typed client |
 
@@ -113,11 +120,19 @@ Xpoz is a social data API and MCP server that gives AI agents and developers acc
 
 ### Instagram (9 tools)
 
-User search, profile retrieval, keyword-based user discovery, post search, connection retrieval, comment access, interaction analytics.
+`searchInstagramUsers`, `getInstagramUser`, `getInstagramUsersByKeywords`, `getInstagramUserConnections`, `getInstagramPostsByKeywords`, `getInstagramPostsByUser`, `getInstagramPostsByIds`, `getInstagramPostInteractingUsers`, `getInstagramCommentsByPostId`.
 
-### Reddit (6 tools)
+### Reddit (9 tools)
 
-User search, profile retrieval, keyword-based user discovery, post/comment searching with threaded context.
+`searchRedditUsers`, `getRedditUser`, `getRedditUsersByKeywords`, `getRedditPostsByKeywords`, `getRedditPostWithCommentsById`, `getRedditCommentsByKeywords`, `searchRedditSubreddits`, `getRedditSubredditWithPostsByName`, `getRedditSubredditsByKeywords`. Subreddit-level search/retrieval is supported.
+
+### TikTok (7 tools — fully available)
+
+`searchTiktokUsers`, `getTiktokUser`, `getTiktokUsersByKeywords`, `getTiktokPostsByKeywords`, `getTiktokPostsByUser`, `getTiktokPostsByIds`, `getTiktokCommentsByPostId`. TikTok is live, not "coming soon."
+
+### Tracking & monitoring (3 tools)
+
+`addTrackedItems`, `getTrackedItems`, `removeTrackedItems` — register keywords/users for continuous server-side collection of new matching posts (subject to your tier's tracked-item cap). This is the closest thing to push monitoring, but you still read results by querying the MCP tools (no webhooks).
 
 ## Quick-start recipes
 
@@ -152,7 +167,7 @@ for post in important:
 ```
 <!-- Constructed from docs — verify against live API -->
 
-**Gotchas:** No webhooks — you must poll. Use caching to avoid counting duplicate results against your monthly quota.
+**Gotchas:** No webhooks — you must poll (or register tracked items for server-side collection). Credits are charged **per query by platform** (Twitter = 2 credits/query), not per row, so cache locally and batch keywords to reduce the number of queries you spend credits on.
 
 ### Recipe 2: Export competitor mentions to CSV (MCP)
 
@@ -165,7 +180,7 @@ Prompt to Claude (with Xpoz MCP connected):
 last 30 days to CSV. Include author, text, likes, retweets, and date."
 ```
 
-Claude will use `getTwitterPostsByKeywords` with date filters, then trigger a CSV export via the async operation system. Poll `checkOperationStatus` until complete.
+Claude will use `getTwitterPostsByKeywords` with date filters, then trigger a CSV export via the async operation system. Poll `checkOperationStatus` until complete. Note CSV export row caps are per-tier (Free 10K @ 500/file, Pro 50K/mo, Max 250K/mo) — extra rows bill at $1/1k on paid tiers.
 
 ### Recipe 3: Reddit lead monitoring (TypeScript SDK)
 
@@ -200,6 +215,10 @@ async function findLeads() {
 
 ### MCP connection setup
 
+The remote MCP server is at `https://mcp.xpoz.ai/mcp` (Streamable HTTP transport). There are **two auth paths**:
+
+**OAuth 2.1 (sign in with Google)** — for clients that support OAuth (Claude Desktop, Cursor, Windsurf, ChatGPT). Auth happens via a Google login popup on first connection; no API key to manage.
+
 ```json
 {
   "mcpServers": {
@@ -211,12 +230,19 @@ async function findLeads() {
 }
 ```
 
-Authentication happens automatically via Google OAuth on first connection. No API key needed for MCP.
+**API key (Bearer header)** — **required** for agents that don't support OAuth, such as **Claude Code, Gemini CLI, and n8n**. Get your key from your account settings at `xpoz.ai/settings`, then:
+
+```bash
+# Run from your system terminal, NOT inside the agent CLI
+claude mcp add --transport http --scope user xpoz \
+  https://mcp.xpoz.ai/mcp \
+  --header "Authorization: Bearer <your Xpoz API token>"
+```
 
 ### SDK authentication
 
 ```bash
-# Get your API key at xpoz.ai/get-token (free, no CC)
+# Get your API key in your account settings at xpoz.ai/settings (free, no CC)
 export XPOZ_API_KEY=your-api-key
 
 # Python
@@ -246,7 +272,7 @@ operation = client.export.create(
     platform="twitter",
     keywords="brand",
     format="csv",
-    limit=500000
+    limit=250000  # cap is per-tier: Free 10K, Pro 50K/mo, Max 250K/mo
 )
 
 # Poll for completion
@@ -266,4 +292,4 @@ Xpoz has smart caching built in. To bypass cache for fresh data:
 - MCP: include "get the latest data" or "force refresh" in your prompt
 - SDK: pass `forceLatest: true` parameter
 
-Cache results locally between polling intervals to avoid counting the same results multiple times against your monthly quota.
+Cache results locally between polling intervals — Xpoz bills per query (by platform), so fewer repeated queries means fewer credits spent.

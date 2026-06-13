@@ -30,7 +30,7 @@ API keys are prefixed with `tskr_`.
 
 | Tier | Requests/Minute | Max Results/Page | Max Offset | Data Access |
 |------|-----------------|------------------|------------|-------------|
-| Anonymous | 10 | 20 | 100 | Basic fields |
+| Anonymous | 10 | 20 | N/A | Basic fields |
 | Free (with API key) | 10 | 20 | 100 | Basic fields |
 | Pro | 120 | 100 | Unlimited | Full data with scores/metrics |
 
@@ -40,12 +40,17 @@ Limits reset on a 60-second rolling window. HTTP 429 is returned when exceeded.
 
 ### GET /v1/ideas
 
-Retrieve a list of business ideas.
+Retrieve a list of business ideas, sorted by opportunity score by default.
 
 **Parameters:**
-- `limit` (integer) — results per page. Max 20 (free), max 100 (Pro).
+- `limit` (integer) — results per page. Default 20, max 20 (free), max 100 (Pro).
 - `offset` (integer) — pagination offset. Max 100 (free), unlimited (Pro).
-- `categories` (string) — filter by category name.
+- `categories` (string) — comma-separated category filter (e.g. `saas,fintech`).
+- `keywords` (string) — comma-separated keyword filter.
+- `min_validation_score` (float) — minimum validation score, 0.0–1.0.
+- `created_after` (string) — filter by date, `YYYY-MM-DD`.
+- `created_before` (string) — filter by date, `YYYY-MM-DD`.
+- `sort` (string) — `created_at`, `validation_score`, or default (opportunity score).
 
 **Example:**
 ```bash
@@ -54,31 +59,49 @@ curl -H "Authorization: Bearer tskr_your_key" \
 ```
 
 **Response:**
-<!-- Constructed from docs — verify against live API -->
+<!-- Verified against https://trend-seeker.app/docs/api 2026-06-13 -->
 ```json
 {
   "ideas": [
     {
+      "id": "abc123",
       "business_idea_id": "abc123",
       "title": "AI-powered invoice reconciliation for freelancers",
-      "evidence_strength": 0.82,
+      "tagline": "Auto-match receipts to invoices for solo freelancers",
+      "evidence_strength": {
+        "volume": 0.85,
+        "urgency": 0.72,
+        "specificity": 0.91
+      },
       "market_metrics": {
-        "post_count": 47,
-        "recency_score": 0.9
+        "competition_level": "medium",
+        "monetization_potential": "high",
+        "opportunity_score": 0.88
       },
       "validation_score": 0.78,
       "confidence_tier": "premium",
+      "categories": ["fintech", "saas"],
+      "post_count": 47,
       "solution_approach": "SaaS tool that...",
       "why_now": "Growing freelance market...",
-      "category": "fintech",
-      "created_at": "2026-04-15T10:30:00Z"
+      "created_at": "2026-04-15T10:30:00Z",
+      "updated_at": "2026-04-20T08:00:00Z"
     }
   ],
-  "total": 1250,
-  "limit": 10,
-  "offset": 0
+  "meta": {
+    "total": 1250,
+    "limit": 10,
+    "offset": 0,
+    "has_more": true
+  }
 }
 ```
+
+**Field notes:**
+- `evidence_strength` is an object: `{volume, urgency, specificity}` (each 0.0–1.0).
+- `market_metrics` is an object: `{competition_level, monetization_potential, opportunity_score}`. `competition_level` and `monetization_potential` are string buckets (e.g. `low`/`medium`/`high`); `opportunity_score` is a float.
+- `categories` is an array; `post_count` is a top-level integer.
+- Pagination lives in a `meta` object: `{total, limit, offset, has_more}`.
 
 **Access notes:**
 - Free users: `solution_approach` and `why_now` are redacted for `confidence_tier: "premium"` ideas
@@ -86,17 +109,22 @@ curl -H "Authorization: Bearer tskr_your_key" \
 
 ### GET /v1/ideas/search
 
-Search business ideas with semantic capabilities — finds results by meaning, not just exact keywords.
+Full-text search across idea titles, taglines, and problem descriptions. Semantic (embedding-based) matching is Pro-only.
 
 **Parameters:**
-- `q` (string) — search query
+- `q` (string, required) — search query
+- `mode` (string) — `text` (default) or `semantic` (Pro only, embedding-based)
 - `limit` (integer) — results per page
 - `offset` (integer) — pagination offset
+- `categories` (string) — comma-separated category filter
+- `min_validation_score` (float) — text mode only
+
+**Response:** Same idea structure as `/v1/ideas`, plus a `relevance` score on each result.
 
 **Example:**
 ```bash
 curl -H "Authorization: Bearer tskr_your_key" \
-  "https://api.trend-seeker.app/v1/ideas/search?q=invoice+automation&limit=10"
+  "https://api.trend-seeker.app/v1/ideas/search?q=invoice+automation&mode=semantic&limit=10"
 ```
 
 ### GET /v1/ideas/:id
@@ -113,38 +141,43 @@ curl -H "Authorization: Bearer tskr_your_key" \
 
 Retrieve the original source posts from Reddit/communities that support a specific idea.
 
+**Parameters:**
+- `limit` (integer) — max posts to return. Default 10, max 5 (free), max 100 (Pro).
+
 **Example:**
 ```bash
 curl -H "Authorization: Bearer tskr_your_key" \
-  "https://api.trend-seeker.app/v1/ideas/abc123/posts"
+  "https://api.trend-seeker.app/v1/ideas/abc123/posts?limit=5"
 ```
 
-<!-- Constructed from docs — verify against live API -->
+<!-- Verified against https://trend-seeker.app/docs/api 2026-06-13 -->
 ```json
 {
   "posts": [
     {
-      "post_id": "xyz789",
-      "source": "reddit",
-      "subreddit": "r/freelance",
+      "id": "xyz789",
       "title": "I wish there was a tool that auto-reconciles invoices",
+      "content": "Spent 3 hours this weekend matching receipts to invoices...",
+      "platform": "reddit",
       "url": "https://reddit.com/r/freelance/...",
-      "score": 156,
-      "num_comments": 42,
       "created_at": "2026-03-20T15:00:00Z"
     }
   ]
 }
 ```
 
+**Field notes:** Post objects expose `id`, `title`, `content`, `platform`, `url`, `created_at`. (Earlier captures listed `post_id`/`source`/`subreddit`/`score`/`num_comments` — those field names are not in the current docs.)
+
 ### GET /v1/categories
 
-List all available idea categories.
+List all available idea categories with idea counts.
 
 **Example:**
 ```bash
 curl "https://api.trend-seeker.app/v1/categories"
 ```
+
+**Response:** Array of `{ "category": "saas", "count": 342 }` objects.
 
 No authentication required.
 
@@ -161,9 +194,23 @@ Free tier: offset capped at 100 (effectively 5 pages of 20 results). Pro: unlimi
 
 ## Error Handling
 
+Errors return a consistent JSON shape:
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Invalid API key"
+  }
+}
+```
+
+**Status codes:**
 - `200` — Success
-- `401` — Invalid or missing API key
+- `401` — `UNAUTHORIZED` (invalid or expired API key)
+- `404` — `NOT_FOUND`
 - `429` — Rate limit exceeded (60-second rolling window)
+- `500` — `INTERNAL_ERROR`
 
 ### Rate Limit Retry Strategy
 
@@ -187,7 +234,6 @@ def fetch_with_retry(url, headers, params, max_retries=3):
 
 - Webhook support: None documented
 - Write endpoints (POST/PUT/DELETE): None documented — API is read-only
-- Detailed error response schema: Not documented
-- Rate limit response headers: Not confirmed (expected X-RateLimit-* headers based on common patterns)
+- Rate limit response headers: Not documented (no `X-RateLimit-*` headers specified in the current docs — do not rely on them)
 - MCP server: None
 - SDK: None (REST-only)

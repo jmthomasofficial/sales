@@ -69,7 +69,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 - **Mentions are consumed on match, not on view.** Even irrelevant matches count against your quota. Tight keyword context and filtered views reduce waste but don't prevent consumption.
 - **Hourly vs real-time refresh.** Pro plan refreshes hourly. Scale refreshes in real-time. If you need instant alerts for crisis detection, you need Scale.
 - **No LinkedIn engagement intelligence.** Octolens tracks LinkedIn mentions (keyword matches in posts) but doesn't provide engagement analytics, profile changes, or competitor content interaction data.
-- **MCP key is different from API key.** Generate MCP keys at Settings > MCP, not Settings > API. Using the wrong key type causes silent auth failures.
+- **MCP v2 uses OAuth, not a pasted key.** The current MCP server is HTTP transport at `https://app.octolens.com/api/mcp/v2` and authenticates via browser OAuth — there's no token to paste. The legacy v1 server (SSE, `?token=` in the URL) still works for existing connections but gets no new features. Don't paste an API key into a v2 config.
 - **Links in content trigger false positives.** If your keyword appears inside a URL in a post, it may match even though the post isn't about your brand.
 
 ## Related skills
@@ -96,8 +96,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 **User says**: "How do I connect Octolens to Claude Code so I can query mentions from my terminal?"
 **Skill does**:
 1. Reads platform guide MCP setup section
-2. Provides the `claude mcp add` command with SSE transport
-3. Explains team key vs personal key choice
+2. Provides the v2 `claude mcp add --transport http` command (OAuth — no token to paste)
+3. Notes v1 SSE/token URL is legacy and only for existing connections
 4. Suggests test query to verify connection
 **Result**: Working MCP connection with example queries
 
@@ -119,10 +119,10 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 ### MCP server not responding in Claude Code
 **Symptom**: `@octolens list my keywords` returns no results or connection error
-**Cause**: Wrong key type, expired key, or firewall blocking app.octolens.com
-**Solution**: Verify you're using an MCP key (Settings > MCP), not an API key. Check key expiration date. Ensure outbound connections to app.octolens.com are allowed. Restart Claude Code completely after adding the MCP config.
+**Cause**: Using the legacy v1 URL/token, OAuth not completed, or firewall blocking app.octolens.com
+**Solution**: Prefer MCP v2 — `claude mcp add --transport http octolens "https://app.octolens.com/api/mcp/v2"` and complete the browser OAuth sign-in on first use (no token to paste). If on legacy v1 (SSE `?token=`), confirm the token isn't expired. Ensure outbound connections to app.octolens.com are allowed. Restart Claude Code completely after adding the MCP config.
 
 ### Webhook not delivering mentions
 **Symptom**: Configured webhook endpoint but no POST requests arriving
-**Cause**: Endpoint not publicly reachable, wrong URL, or plan refresh interval
-**Solution**: Test endpoint reachability from outside your network. Verify URL in Octolens webhook settings (must be HTTPS). Note that Pro plan refreshes hourly — mentions won't push until the next refresh cycle. Check Octolens webhook delivery logs if available.
+**Cause**: Webhook not attached to a feed, frequency set to Daily/Weekly, endpoint not reachable, or wrong URL
+**Solution**: Webhooks are configured **per feed** (open feed → Set up alert → Webhook), not globally — confirm it's enabled on the right feed. Check the delivery **frequency** (Instantly / Hourly / Daily / Weekly) — a Daily/Weekly setting batches sends. Test endpoint reachability from outside your network and verify the URL is HTTPS. Payload arrives as `{ "action": "mention_created", "data": {...} }`.

@@ -8,15 +8,15 @@ Developer-first social listening platform that monitors brand mentions across 13
 
 | Module | What it does | Access |
 |---|---|---|
-| Keyword monitoring | Tracks mentions across all platforms with configurable refresh | UI + API (GET /keywords) |
-| AI relevance scoring | Auto-tags mentions: Own Brand, Competitors, Buy Intent, Product Question | API-accessible (in mention response) |
+| Keyword monitoring | Tracks mentions across all platforms with configurable refresh | UI + API (GET /keywords; full CRUD in v2) |
+| AI relevance scoring | Auto-tags mentions (own_brand / competitor / industry_term tags + relevance) | API-accessible (in mention response) |
 | Sentiment analysis | Classifies positive/negative/neutral | API-accessible (in mention response) |
-| Filtered views | Saved filter combinations for segmented monitoring | API-accessible (GET /views) |
-| Alerts | Email, Slack, webhook push on new mentions | Webhook-accessible |
+| Feeds (filtered views) | Saved filter combinations for segmented monitoring | API-accessible (GET /feeds; CRUD in v2). Pass feed id as `view` on /mentions |
+| Alerts | Email, Slack, webhook push on new mentions (per-feed) | Webhook-accessible |
 | Weekly AI summaries | AI-generated intelligence digest | UI-only (Scale+ plans) |
 | Conversation Rank | Reddit-specific thread ranking | UI-only |
-| Analytics & trends | Volume, sentiment, source breakdown over time | UI-only (export via CSV or API) |
-| MCP server | Natural language queries from AI tools | MCP (SSE transport) |
+| Analytics & trends | Volume, sentiment, source breakdown over time | API (GET /analytics/*) or CSV export |
+| MCP server | Natural language queries from AI tools | MCP v2 (HTTP transport, OAuth); v1 legacy (SSE, token) |
 
 ## Pricing, limits & plan gates
 
@@ -57,61 +57,62 @@ No native CRM connectors — use webhooks or Zapier/Make to push to HubSpot, Sal
 
 ## Data model
 
-### Mention object
+### Mention object (v2)
+
+camelCase fields; `id` and `keywordId` are integers.
 
 ```json
 {
-  "id": "mention_abc123",
-  "keyword_id": "kw_xyz",
-  "source": "reddit",
-  "author": {
-    "name": "username",
-    "url": "https://reddit.com/u/username",
-    "followers": 1250
-  },
-  "content": "Has anyone tried Octolens for tracking GitHub mentions? Way better than...",
+  "id": 123,
+  "sourceId": "111111111",
   "url": "https://reddit.com/r/SaaS/comments/abc123",
-  "published_at": "2026-05-04T14:32:00Z",
+  "title": "...",
+  "body": "Has anyone tried Octolens for tracking GitHub mentions? Way better than...",
+  "source": "reddit",
+  "timestamp": "2026-05-04T14:32:00.000Z",
+  "author": "username",
+  "authorName": "Display Name",
+  "authorAvatar": "https://...",
+  "authorUrl": "https://reddit.com/u/username",
+  "authorFollowers": 1250,
+  "relevance": "high",
+  "relevanceComment": "...",
   "sentiment": "positive",
-  "relevance_tags": ["own_brand_mention", "product_question"],
-  "engagement": {
-    "likes": 12,
-    "comments": 5,
-    "shares": 2
-  }
+  "language": "en",
+  "tags": ["Own Brand Mention"],
+  "keywords": ["octolens"],
+  "engaged": false,
+  "relevanceScore": "high",
+  "imageUrl": null,
+  "keywordId": 42
 }
 ```
-<!-- Constructed from docs — verify against live API -->
 
-### Keyword object
+### Keyword object (v2)
 
 ```json
 {
-  "id": "kw_xyz",
-  "name": "octolens",
+  "id": 42,
+  "keyword": "octolens",
+  "context": "social listening tool for developers",
+  "additionalTerms": null,
+  "additionalTermsAndOr": false,
+  "caseSensitive": false,
+  "symbolSensitive": false,
   "platforms": ["reddit", "twitter", "github", "hackernews", "linkedin"],
-  "color": "#4A90D9",
-  "paused": false,
-  "context": "social listening tool for developers"
+  "excludeWords": null,
+  "excludeAuthors": null,
+  "tag": "own_brand",
+  "paused": false
 }
 ```
-<!-- Constructed from docs — verify against live API -->
 
-### View object
+`tag` enum: `own_brand`, `competitor`, `industry_term`, or null.
 
-```json
-{
-  "id": "view_123",
-  "name": "High Intent Mentions",
-  "filters": {
-    "sources": ["reddit", "twitter"],
-    "sentiment": ["positive"],
-    "tags": ["buy_intent"],
-    "min_followers": 100
-  }
-}
-```
-<!-- Constructed from docs — verify against live API -->
+### Feed (saved view) object
+
+Feeds are the v2 replacement for "views". Manage via `GET/POST/PUT/DELETE /feeds`; reference a
+feed in mention queries by passing its integer id as the `view` parameter.
 
 ## Quick-start recipes
 
@@ -120,7 +121,7 @@ No native CRM connectors — use webhooks or Zapier/Make to push to HubSpot, Sal
 **Use case:** Pull recent mentions into a custom dashboard or spreadsheet.
 
 ```bash
-curl -X POST https://app.octolens.com/api/v1/mentions \
+curl -X POST https://app.octolens.com/api/v2/mentions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"limit": 50}'
@@ -130,14 +131,14 @@ curl -X POST https://app.octolens.com/api/v1/mentions \
 import requests
 
 API_KEY = "your_api_key"
-BASE_URL = "https://app.octolens.com/api/v1"
+BASE_URL = "https://app.octolens.com/api/v2"
 
 def get_mentions(limit=50, cursor=None, view_id=None):
     payload = {"limit": limit}
     if cursor:
         payload["cursor"] = cursor
     if view_id:
-        payload["view"] = view_id
+        payload["view"] = view_id  # integer feed/view id
 
     resp = requests.post(
         f"{BASE_URL}/mentions",
@@ -149,28 +150,31 @@ def get_mentions(limit=50, cursor=None, view_id=None):
 
 # Get first page
 data = get_mentions(limit=100)
-mentions = data["mentions"]
-next_cursor = data.get("cursor")
+mentions = data["data"]
+next_cursor = data["pagination"]["nextCursor"]
 
 # Paginate
 while next_cursor:
     data = get_mentions(limit=100, cursor=next_cursor)
-    mentions.extend(data["mentions"])
-    next_cursor = data.get("cursor")
+    mentions.extend(data["data"])
+    next_cursor = data["pagination"]["nextCursor"]
 ```
 
-**Gotchas:** POST not GET for mentions endpoint. Max 100 per page. Cursor is opaque — don't construct it manually.
+**Gotchas:** POST not GET for mentions endpoint. Response is `{data, pagination.nextCursor}` (not
+`{mentions, cursor}`). Max 100 per page. Cursor is opaque — don't construct it manually. To dump
+a large date range in one call, use `POST /mentions/export` (up to 50K, JSON or CSV) instead of
+paginating.
 
 ### Recipe 2: Set up MCP for Claude Code
 
 **Use case:** Query Octolens mentions directly from your terminal via Claude Code.
 
+**MCP v2 (current — OAuth, HTTP transport):**
+
 ```bash
-# Generate an MCP key at Settings > MCP > "Generate New Key"
-# Then add the server:
-claude mcp add octolens \
-  --transport sse \
-  "https://app.octolens.com/api/mcp?token=YOUR_MCP_KEY"
+# No token to paste — v2 signs in via OAuth in the browser on first use.
+claude mcp add --transport http octolens \
+  "https://app.octolens.com/api/mcp/v2"
 
 # Restart Claude Code, then test:
 # @octolens list my keywords
@@ -178,20 +182,25 @@ claude mcp add octolens \
 # @octolens find buy-intent mentions this week
 ```
 
-**For team sharing via `.mcp.json`:**
+**For team sharing via `.mcp.json` (v2):**
 
 ```json
 {
   "mcpServers": {
     "octolens": {
-      "type": "sse",
-      "url": "https://app.octolens.com/api/mcp?token=TEAM_MCP_KEY"
+      "type": "http",
+      "url": "https://app.octolens.com/api/mcp/v2"
     }
   }
 }
 ```
 
-**Gotchas:** Use MCP key (Settings > MCP), not API key (Settings > API). Team keys are shareable; personal keys are not. Commit `.mcp.json` to git for team access. Restart tool completely after config change.
+**MCP v1 (legacy — token in URL, SSE):** still works for existing connections but receives no new
+features. `claude mcp add octolens --transport sse "https://app.octolens.com/api/mcp?token=YOUR_API_KEY"`.
+
+**Gotchas:** Prefer v2 (OAuth + feeds/analytics/management tools). v2 needs no pasted key — each
+user authenticates via OAuth, so there's no shared token to commit. Generate setup snippets under
+Settings → MCP. Restart the tool completely after a config change.
 
 ### Recipe 3: Webhook to Slack (high-intent mentions only)
 
@@ -206,18 +215,23 @@ SLACK_WEBHOOK = "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
 
 @app.route("/octolens-webhook", methods=["POST"])
 def handle_mention():
-    mention = request.json
+    payload = request.json
+    # Webhook wraps the mention in {action, data}; one mention per request.
+    if payload.get("action") != "mention_created":
+        return jsonify({"status": "ignored"}), 200
+    mention = payload["data"]
 
-    # Filter: only forward high-intent mentions
-    tags = mention.get("relevance_tags", [])
-    if "buy_intent" not in tags and "product_question" not in tags:
+    # Filter: only forward high-relevance, brand/competitor tagged mentions
+    tags = mention.get("tags", [])
+    if mention.get("relevanceScore") != "high":
         return jsonify({"status": "skipped"}), 200
 
+    src = (mention.get("source") or "").title()
     # Format Slack message
     slack_msg = {
-        "text": f"*{mention['source'].title()}* mention ({', '.join(tags)}):\n"
-                f">{mention['content'][:200]}\n"
-                f"<{mention['url']}|View on {mention['source'].title()}>"
+        "text": f"*{src}* mention ({', '.join(tags)}):\n"
+                f">{mention.get('body', '')[:200]}\n"
+                f"<{mention['url']}|View on {src}>"
     }
 
     requests.post(SLACK_WEBHOOK, json=slack_msg)
@@ -227,29 +241,35 @@ if __name__ == "__main__":
     app.run(port=5000)
 ```
 
-**Gotchas:** Endpoint must be HTTPS and publicly reachable. Pro plan sends webhooks hourly (batch), Scale sends near-real-time. Test with ngrok during development.
+**Gotchas:** Webhooks are configured **per feed** with a frequency (Instantly / Hourly / Daily /
+Weekly), not globally. Payload is `{ "action": "mention_created", "data": {...} }` — read fields
+off `data` (camelCase: `body`, `relevanceScore`, `authorName`). No signing — protect with a secret
+URL. Endpoint must be HTTPS and publicly reachable. Test with ngrok during development.
 
 ## Integration patterns
 
 ### Webhook listener pattern
 
 1. Deploy HTTPS endpoint (Cloudflare Worker, Railway, or similar)
-2. Configure webhook URL in Octolens settings
-3. Mentions arrive as POST with JSON body containing the mention object
-4. Return 200 quickly — process asynchronously if doing heavy work
-5. No signature verification documented — validate by checking source IP or including a secret in the URL path
+2. Set up the webhook on a **feed** (Set up alert → Webhook → URL → frequency)
+3. Mentions arrive as POST with JSON body `{ "action": "mention_created", "data": {...} }` — one mention per request
+4. Return any 2xx quickly — process asynchronously if doing heavy work
+5. No signature verification — validate via a secret/unguessable URL path or query param
 
 ### CRM sync via Zapier/Make
 
 1. Trigger: "New Mention" in Octolens
-2. Filter: relevance_tags contains "buy_intent"
-3. Action: Create contact/note in HubSpot/Attio/Pipedrive
-4. Map: author.name → contact name, content → note body, url → source link
+2. Filter: `tags` contains "Own Brand Mention"/"Competitor"/etc., or `relevanceScore` == "high"
+3. Action: Create contact/note in HubSpot/Attio/Pipedrive (native Attio integration also exists)
+4. Map: `data.authorName` → contact name, `data.body` → note body, `data.url` → source link
 
 ### Batch export pattern
 
+For one-shot date-range dumps, prefer `POST /mentions/export` (up to 50K, JSON or CSV) over
+paginating `POST /mentions`. To paginate manually:
+
 ```python
-# Export all mentions for a date range
+# Paginate all mentions (date filters go inside the v2 `filters` object)
 import time
 
 all_mentions = []
@@ -258,25 +278,24 @@ cursor = None
 while True:
     payload = {
         "limit": 100,
-        "since": "2026-05-01T00:00:00Z",
-        "until": "2026-05-05T00:00:00Z"
+        # Date/source/sentiment filters live under `filters` in v2.
+        # Generate a filter object from natural language via POST /ai/filter-wizard.
     }
     if cursor:
         payload["cursor"] = cursor
 
-    resp = requests.post(f"{BASE_URL}/mentions",
+    resp = requests.post(f"{BASE_URL}/mentions",   # BASE_URL ends in /api/v2
                          headers={"Authorization": f"Bearer {API_KEY}"},
                          json=payload)
 
     if resp.status_code == 429:
-        # Rate limited — wait and retry
-        reset = int(resp.headers.get("X-RateLimit-Reset", 60))
-        time.sleep(reset)
+        # Rate limited — honor Retry-After (seconds)
+        time.sleep(int(resp.headers.get("Retry-After", 60)))
         continue
 
     data = resp.json()
-    all_mentions.extend(data["mentions"])
-    cursor = data.get("cursor")
+    all_mentions.extend(data["data"])
+    cursor = data["pagination"]["nextCursor"]
 
     if not cursor:
         break
@@ -286,7 +305,7 @@ print(f"Exported {len(all_mentions)} mentions")
 
 ### Rate limit handling
 
-- 500 requests/hour across all endpoints
-- Check `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers
-- On 429: back off until reset time
-- For batch operations: add 200ms delay between requests to stay well under limit
+- 500 requests/hour per organization (counted across all keys)
+- Check `X-RateLimit-Remaining`; `X-RateLimit-Reset` is a Unix timestamp for the window reset
+- On 429: a `Retry-After` header tells you how long to back off
+- For batch operations: add a small delay between requests to stay well under the limit

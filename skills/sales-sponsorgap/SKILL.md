@@ -49,9 +49,9 @@ Answer the user's question using only the relevant section. Don't dump the full 
 
 Focus on the user's specific situation:
 
-- **Small list (<5K subs)**: Use SponsorGap's free search to research which brands sponsor similar-sized newsletters. Focus on niche-specific sponsors where your audience alignment matters more than list size.
-- **Mid-size (5K-25K subs)**: Use Pro tier for verified contacts and competitor monitoring. Build a target list of 20-30 brands, then cold email decision-makers using the verified contacts.
-- **Larger (25K+ subs)**: Business tier's API and bulk export let you systematize sponsor prospecting. Combine with Paved marketplace for inbound deals.
+- **Small list (<5K subs)**: Use SponsorGap's free search (5 hand-picked sponsors, no card) to research which brands sponsor similar-sized newsletters. Focus on niche-specific sponsors where your audience alignment matters more than list size.
+- **Mid-size (5K-25K subs)**: Use the **Growth tier ($89/mo, formerly "Pro")** for verified contacts and competitor monitoring. Build a target list of 20-30 brands, then cold email decision-makers using the verified contacts. Growth also includes limited API access and up to 5 seats.
+- **Larger (25K+ subs)**: The **Enterprise tier ($199/mo)** adds Full API access, AI-powered recommendations, and unlimited seats to systematize sponsor prospecting. Combine with Paved marketplace for inbound deals. For done-for-you prospecting, Managed Services ($999 / $2,999/mo) builds a custom Airtable CRM and runs outreach.
 - **Timing outreach**: Use spend trend data to contact brands when their sponsorship spending is increasing, not declining.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
@@ -60,9 +60,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Verified contacts require Pro ($89/mo)** — Starter plan gives you brand data but not decision-maker emails or LinkedIn profiles. You'll need to find contacts elsewhere on the free/Starter tier.
-2. **API is Business-only ($199/mo)** — no programmatic access on Starter or Pro. If you need to automate sponsor research, budget for the Business tier.
-3. **No Zapier/Make integration** — you can't connect SponsorGap to your CRM or outreach tool via iPaaS. Use CSV export (Pro+) or API (Business) to move data.
+1. **Verified contacts require a paid plan (the $89 Growth tier, formerly "Pro")** — the Starter ($39) plan only browses ~1,000 sponsors with basic contact info, not full verified decision-maker emails/LinkedIn. The free tier gives just 5 hand-picked sponsors. (Tiers were renamed Starter / Growth / Enterprise; prices unchanged $39 / $89 / $199.)
+2. **API access is now tiered, not Enterprise-only** — "Limited API access" starts on **Growth ($89/mo)**; "Full API access" is on **Enterprise ($199/mo)**. There is no public API documentation; request docs/credentials from support after subscribing. (Re-verified 2026-06-13 — older copy said API was $199-only.)
+3. **No Zapier/Make integration** — you can't connect SponsorGap to your CRM or outreach tool via iPaaS. Use CSV export (paid tiers) or the API (Growth+) to move data. For done-for-you outreach with a custom CRM built in Airtable, SponsorGap offers Managed Services ($999 / $2,999/mo).
 4. **Contact data accuracy varies** — verified contacts are best-effort. Always cross-reference with LinkedIn before outreach. Decision-makers change roles.
 5. **Spend trends ≠ budget availability** — a brand increasing sponsorship spend may already be fully booked. Use trends to identify momentum, then verify availability directly.
 

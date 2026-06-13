@@ -2,13 +2,13 @@
 
 ## Overview
 
-SponsorGap is a newsletter sponsorship intelligence platform with a database of 38,000+ brands. It helps newsletter creators find, research, and contact brands that actively sponsor newsletters. Founded by Tobi Hikari, launched February 2021. Primary differentiator: GPT-powered sponsor matching with verified decision-maker contacts and real-time spend trend data.
+SponsorGap is a newsletter sponsorship intelligence platform with a database of 45,000+ brands (a live counter on the site; ~45,851 companies / "46k+" as of 2026-06-13, tracking 25k+ sponsorship deals across 3,300+ monitored newsletters). It helps newsletter creators find, research, and contact brands that actively sponsor newsletters. Launched 2021. Primary differentiator: GPT-powered sponsor matching with verified decision-maker contacts and real-time spend trend data.
 
 ## Capabilities & automation surface
 
 | Capability | Description | Access |
 |---|---|---|
-| **Sponsor search** | Search 38K+ brands by niche, industry, company name | UI — free tier |
+| **Sponsor search** | Search 45K+ brands by niche, industry, company name | UI — free tier (5 hand-picked sponsors free, no card) |
 | **GPT-powered matching** | AI recommends sponsors based on your newsletter niche | UI — Starter+ |
 | **Niche filters** | Filter sponsors by industry (finance, tech, marketing, health, etc.) | UI — Starter+ |
 | **Activity feed** | Real-time feed of sponsorship deals happening across newsletters | UI — Starter+ |
@@ -29,38 +29,53 @@ SponsorGap is a newsletter sponsorship intelligence platform with a database of 
 
 ## Pricing, limits & plan gates
 
-| Feature | Starter ($39/mo) | Pro ($89/mo) | Business ($199/mo) |
-|---|---|---|---|
-| Brand database access | Yes | Yes | Yes |
-| Niche filters & search | Yes | Yes | Yes |
-| Activity feed | Yes | Yes | Yes |
-| Sponsor calendar | Yes | Yes | Yes |
-| Watchlist | Yes | Yes | Yes |
-| Weekly digest | Yes | Yes | Yes |
-| **Verified contacts** | No | **Yes** | **Yes** |
-| **Competitor monitoring** | No | **Yes** | **Yes** |
-| **Spend trends** | No | **Yes** | **Yes** |
-| **Ad copy library** | No | **Yes** | **Yes** |
-| **Funding radar** | No | **Yes** | **Yes** |
-| **CSV export** | No | **Yes** | **Yes** |
-| **Team members** | 1 | 1 | **5** |
-| **Outreach pipeline** | No | No | **Yes** |
-| **Bulk export** | No | No | **Yes** |
-| **Full API** | No | No | **Yes** |
-| **Custom reports** | No | No | **Yes** |
-| **Priority support** | No | No | **Yes** |
-| Free trial | 7-day | 7-day | 7-day |
+> **Re-verified 2026-06-13 against sponsorgap.com/pricing.** The three publisher tiers were **renamed**: the former Starter / Pro / Business are now **Starter / Growth / Enterprise** (prices unchanged at $39 / $89 / $199). **API access tiering changed**: "Limited API access" now starts at **Growth ($89)**, and **"Full API access"** is at **Enterprise ($199)** — the API is no longer Enterprise-only for all access. Team-member caps changed too (Growth now up to 5; Enterprise unlimited). A new **Managed Services** line was added (see below).
 
-**Key gate**: The jump from Starter to Pro unlocks the most critical features for active prospecting (verified contacts, competitor monitoring, spend trends). The jump from Pro to Business is mainly for automation (API, pipeline, bulk export).
+Publisher self-serve plans, as listed verbatim on the current pricing page:
+
+| Plan | Price | Listed features (verbatim) |
+|---|---|---|
+| **Starter** | $39/mo | Browse 1,000+ sponsors; Add 1 team member; Basic contact information; Email support |
+| **Growth** (Most Popular) | $89/mo | Everything in Starter, plus: Add up to 5 team members; Limited API access; Funding round intelligence; Priority support |
+| **Enterprise** | $199/mo | Everything in Growth, plus: Unlimited team members; Full API access; AI-powered recommendations; Dedicated account manager; 24/7 phone support |
+
+**Free entry point**: "Start free — no card needed." The free search engine surfaces "5 hand-picked sponsors with contact info — completely free" and lets you search 25k+ sponsor deals; full access to verified contact info, spend trends, competitor data and the full 45K+ sponsor database requires a paid plan.
+
+**Managed Services** (done-for-you, separate from self-serve):
+
+| Plan | Price | What's included (verbatim) |
+|---|---|---|
+| **Enterprise (Managed)** | $999/mo | Fixed price + 10% success fee; custom CRM building in Airtable; strategic outreach execution; weekly briefing & progress updates |
+| **Enterprise Gold** | $2,999/mo | Same managed services as the $999 tier; no success fee — fixed price only |
+
+**Feature gating note (partially unverified):** The current pricing page does NOT enumerate verified contacts, competitor monitoring, spend trends, the ad-copy library, or CSV/bulk export against specific named tiers. SponsorGap's own marketing confirms these are **paid** features (the free tier explicitly excludes them), and they have historically been associated with the $89 (now Growth) tier, but the exact tier each is gated to could not be confirmed line-by-line on the live pricing page as of 2026-06-13 — treat the per-tier rows below as best-effort until reconfirmed in-product.
+
+| Feature | Starter ($39/mo) | Growth ($89/mo) | Enterprise ($199/mo) |
+|---|---|---|---|
+| Brand database access | 1,000+ sponsors | Full database | Full database |
+| Niche filters & search | Yes | Yes | Yes |
+| Basic contact information | Yes | Yes | Yes |
+| **Verified contacts** (best-effort gate) | No | **Yes** | **Yes** |
+| **Competitor monitoring** (best-effort gate) | No | **Yes** | **Yes** |
+| **Spend trends** (best-effort gate) | No | **Yes** | **Yes** |
+| **Funding round intelligence** | No | **Yes** | **Yes** |
+| **CSV export** (best-effort gate) | No | **Yes** | **Yes** |
+| **Team members** | 1 | **up to 5** | **Unlimited** |
+| **API access** | No | **Limited** | **Full** |
+| **AI-powered recommendations** | No | No | **Yes** |
+| **Priority support** | No | **Yes** | Yes |
+| **Dedicated account manager / 24-7 phone** | No | No | **Yes** |
+
+**Key gate**: The jump from Starter to **Growth** unlocks the most critical features for active prospecting (verified contacts, competitor monitoring, spend trends) **plus limited API access and up to 5 seats**. **Enterprise** ($199) adds Full API access, AI-powered recommendations, unlimited seats, and white-glove support. For done-for-you prospecting, the Managed Services tiers ($999 / $2,999) build a custom Airtable CRM and run outreach for you.
 
 ## Integrations
 
-- **API** (Business tier): Programmatic access to the sponsor database. No public documentation found — contact SponsorGap support for API docs.
-- **CSV export** (Pro+): Export sponsor lists for import into CRM, outreach tools, or spreadsheets.
+- **API** — **Limited API access starts on Growth ($89/mo); Full API access on Enterprise ($199/mo)** (re-verified 2026-06-13 on the pricing page). No public API documentation is published — credentials/docs are provided on subscription or via support. The exact difference between "Limited" and "Full" API access is not documented publicly.
+- **CSV export** (paid tiers): Export sponsor lists for import into CRM, outreach tools, or spreadsheets. (Specific gating tier not enumerated on the current pricing page.)
+- **Airtable** — **Confirmed** as the CRM substrate for SponsorGap's **Managed Services** ($999 / $2,999/mo), where SponsorGap builds a custom CRM in Airtable for you. This is a done-for-you service, not a self-serve connector.
 - **No Zapier/Make integration**: Data movement requires manual CSV export or API.
-- **No webhooks**: No event-driven notifications available.
+- **No webhooks**: No event-driven notifications available (not advertised on the site as of 2026-06-13).
 - **No MCP server**: No Claude Code / LLM integration available.
-- **Possible Airtable integration**: Referenced in some sources but not confirmed on the platform.
 
 ## Data model
 
@@ -136,18 +151,18 @@ SponsorGap's core objects based on the platform's features:
 
 **Gotcha**: Don't copy competitor pricing blindly — your audience demographics and engagement rates determine your rate, not theirs.
 
-### Recipe 3: API-based sponsor pipeline (Business tier)
+### Recipe 3: API-based sponsor pipeline (Growth tier for limited API, Enterprise for full)
 
 **Trigger**: You want to automate sponsor discovery and feed data into your CRM.
 
 **Steps**:
-1. Contact SponsorGap support for API documentation and credentials
+1. Subscribe to **Growth ($89/mo)** for **Limited API access**, or **Enterprise ($199/mo)** for **Full API access**; contact SponsorGap support for API documentation and credentials
 2. Query the API for brands in your niche with "increasing" spend trends
 3. Filter for brands with recent funding (higher budget likelihood)
 4. Push brand + contact data to your CRM (HubSpot, Attio, etc.)
-5. Use outreach pipeline to track deal stages
+5. Track deal stages in your CRM (SponsorGap has no self-serve outreach-pipeline feature on the current pricing page; for done-for-you outreach + a custom Airtable CRM, see Managed Services at $999/$2,999)
 
-**Note**: API documentation is not publicly available. Request access at Business tier signup or via support.
+**Note**: API documentation is not publicly available. Limited API access is included from the Growth tier; full API access is at Enterprise. Request docs/credentials via support after subscribing.
 
 ## Integration patterns
 

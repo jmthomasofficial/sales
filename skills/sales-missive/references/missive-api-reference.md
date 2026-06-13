@@ -1,4 +1,6 @@
+<!-- Source: https://missiveapp.com/docs/developers/rest-api -->
 <!-- Source: https://missiveapp.com/docs/developers/rest-api/endpoints -->
+<!-- Source: https://missiveapp.com/docs/developers/rest-api/rate-limits -->
 <!-- Source: https://missiveapp.com/docs/developers/webhooks -->
 
 # Missive API Reference
@@ -7,26 +9,40 @@
 
 Bearer token via `Authorization: Bearer YOUR_API_TOKEN` header.
 
-API tokens are generated in Missive Settings. **Requires Productive plan ($24/user/mo) or above.**
+API tokens are generated in Missive Settings → API (Connect). Tokens are prefixed `missive_pat-` (personal access token). **Requires Productive plan ($24/user/mo) or above** — the docs state: "You need to be part of an organization subscribed to the Productive plan in order to generate API tokens."
 
 ```bash
-curl https://mail.missiveapp.com/v1/organizations \
-  -H "Authorization: Bearer YOUR_API_TOKEN"
+curl https://public.missiveapp.com/v1/organizations \
+  -H "Authorization: Bearer missive_pat-YOUR_API_TOKEN"
 ```
 
 ## Base URL
 
-`https://mail.missiveapp.com/v1/`
+`https://public.missiveapp.com/v1/`
+
+> The web app lives at `mail.missiveapp.com`, but REST API requests must go to `public.missiveapp.com`. Calling `mail.missiveapp.com` will not work for the API.
 
 ## Rate Limits
 
-Not officially documented. Implement exponential backoff on HTTP 429 responses.
+Officially documented (`/docs/developers/rest-api/rate-limits`):
+- **5 concurrent requests** at any time
+- **300 requests per minute** (5 req/sec)
+- **900 requests per 15 minutes** (1 req/sec sustained)
+
+Exceeding any limit returns `429 Too Many Requests` with headers:
+- `Retry-After` — seconds to wait before retrying
+- `X-RateLimit-Limit` — the applicable ceiling
+- `X-RateLimit-Remaining` — requests left in the current window
+- `X-RateLimit-Reset` — UTC epoch (seconds) when the window resets
+
+Missive recommends sustained 1 req/sec for continuous querying, or bursts up to 5 req/sec spread over time. Honor `Retry-After`; fall back to exponential backoff on 429.
 
 ## Pagination
 
-Uses `limit` and `offset` parameters:
-- Default `limit`: 50
-- Max `limit`: 200
+Uses `limit` and `offset` parameters. Defaults and maximums differ per endpoint:
+- Conversations: default `limit` 25, max 50
+- Contacts / contact books: default `limit` 50, max 200
+- Messages: default `limit` 10, max 10
 - Some endpoints use `until` (Unix timestamp) for cursor-based pagination
 
 ## Endpoints
@@ -63,13 +79,18 @@ Uses `limit` and `offset` parameters:
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/v1/conversations` | List conversations (requires `mailbox` filter) |
+| GET | `/v1/conversations` | List conversations (requires at least one mailbox filter) |
 | GET | `/v1/conversations/:id` | Get a single conversation |
+| PATCH | `/v1/conversations/:id` | Update conversation(s) silently — close, reopen, move, assign, label, recolor, rename without creating a post |
 | GET | `/v1/conversations/:id/messages` | List messages in a conversation |
 | GET | `/v1/conversations/:id/comments` | List internal comments on a conversation |
 | GET | `/v1/conversations/:id/drafts` | List drafts in a conversation |
 | GET | `/v1/conversations/:id/posts` | List posts in a conversation |
 | POST | `/v1/conversations/:id/merge` | Merge two or more conversations |
+
+**Mailbox filter (required on list):** pass exactly one of `inbox`, `all`, `assigned`, `closed`, `snoozed`, `flagged`, `trashed`, `junked`, `drafts`, `shared_label`, `team_inbox`, `team_closed`, or `team_all`.
+
+**`PATCH /v1/conversations/:id` parameters:** `subject`, `color`, `conversation_color`, `organization`, `team`, `force_team`, `add_users`, `add_assignees`, `remove_assignees`, `add_shared_labels`, `remove_shared_labels`, `add_to_inbox`, `add_to_team_inbox`, `close`, `reopen`. This is the dedicated silent-update path — no post/message is created.
 
 ### Drafts
 
@@ -161,20 +182,27 @@ def verify_signature(payload_bytes, signature_header, secret):
 
 See platform-guide.md for full webhook payload JSON schema.
 
-## Conversation Actions via Drafts
+### Teams
 
-There is no direct "update conversation" endpoint. Instead, use the drafts endpoint with action parameters:
+| Method | Path | Description |
+|---|---|---|
+| GET | `/v1/teams` | List teams |
+| POST | `/v1/teams` | Create team(s) |
+| PATCH | `/v1/teams/:id` | Update team(s) |
 
-- `close: true` — close the conversation
+## Conversation Actions
+
+Use `PATCH /v1/conversations/:id` for silent state changes (close/reopen/assign/label/move) — see the Conversations section above for the full parameter list. This is the preferred path when you do NOT want a post or message created.
+
+Alternatively, the drafts endpoint accepts action parameters that take effect when the draft is created/sent (these DO create a message/post):
+
+- `close: true` — close the conversation after sending
 - `add_to_inbox: true` — move to inbox
 - `add_assignees: [user_ids]` — assign to users
-- `add_labels: [label_ids]` — apply labels
-- `remove_labels: [label_ids]` — remove labels
+- `add_labels: [label_ids]` / `remove_labels: [label_ids]` — apply/remove labels
 
 ## Gaps
 
-- Rate limit details not documented — implement exponential backoff
 - No bulk export endpoint — must paginate through conversations
-- No direct conversation update endpoint — use draft actions
-- Webhook event types not enumerated separately — tied to Rule trigger conditions
-- Teams endpoint exists (`GET /v1/teams`) but not fully documented in public docs
+- Webhook event types not enumerated as a separate list — tied to Rule trigger conditions
+- Webhook payload schema documented only via the rule/conversation/latest_message example shape

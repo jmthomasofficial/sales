@@ -34,7 +34,7 @@ Replymer is a managed reply marketing service that monitors Reddit and X (Twitte
 - Free trial available, no credit card required
 - 7-day refund guarantee
 - No annual contracts — month-to-month billing
-- Yearly billing available (discount amount not published)
+- Yearly billing available — annual plans are billed as "6 months free" vs monthly (per replymer.com/pricing toggle, 2026-06-13)
 - Unused replies do NOT roll over
 
 ## Integrations
@@ -219,7 +219,8 @@ Since Replymer has no webhooks, use a polling pattern:
 1. Poll `GET /projects/:id/mentions?status=pending` every 15-60 minutes
 2. Process new mentions (log, alert, or route to internal tools)
 3. Track `mention_id` to avoid reprocessing
-4. Respect rate limits — add exponential backoff on 429 responses
+4. Respect rate limits — read the `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` response headers and add exponential backoff on 429 responses
+5. Page through results with `page`/`limit` (default 20, max 100); read `meta.pages` to know when to stop
 
 ### Multi-project analytics aggregation
 

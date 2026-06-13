@@ -278,4 +278,5 @@ Rate limits are enforced but specific numbers are not publicly documented. The `
 - Sample code (Python, JS, Perl, Lua): https://github.com/fastmail/JMAP-Samples
 - RFC 8620 (JMAP core): https://www.rfc-editor.org/rfc/rfc8620
 - RFC 8621 (JMAP mail): https://www.rfc-editor.org/rfc/rfc8621
-- Community MCP server: https://github.com/jmhron/FastMailMCP
+- Community MCP server (email-focused, 7 tools): https://github.com/jmhron/FastMailMCP
+- Community MCP server (email + contacts + calendar, ~38 tools, ships a Claude Desktop DXT desktop extension): https://github.com/MadLlama25/fastmail-mcp — calendar tools fall back to CalDAV when JMAP calendar is unavailable. Auth via `FASTMAIL_API_TOKEN` env var (`fmu1-` bearer token).

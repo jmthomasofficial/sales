@@ -37,12 +37,24 @@ curl -X GET https://api.sender.net/v2/subscribers \
 | POST | `/subscribers` | Create new subscriber |
 | GET | `/subscribers` | List all subscribers |
 | GET | `/subscribers/{id}` | Get subscriber data |
-| PATCH | `/subscribers/{id}` | Update subscriber |
+| PUT | `/subscribers/{id}` | Update subscriber |
 | DELETE | `/subscribers/{id}` | Delete subscriber |
-| POST | `/subscribers/{id}/groups/{group_id}` | Add subscriber to a group |
-| DELETE | `/subscribers/{id}/groups/{group_id}` | Remove subscriber from a group |
+| POST | `/subscribers/{id}/groups` | Add subscriber to a group (group ID in request body) |
+| DELETE | `/subscribers/{id}/groups` | Remove subscriber from a group (group ID in request body) |
 | DELETE | `/subscribers/{id}/phone` | Remove phone from subscriber |
 | GET | `/subscribers/{id}/events` | Get subscriber's events |
+
+<!-- 2026-06-13: Method corrected to PUT (not PATCH) and group add/remove paths corrected to /subscribers/{id}/groups with group ID in the body, per the live api.sender.net portal. -->
+
+#### Add subscriber to a group — request
+
+```json
+POST /v2/subscribers/{id}/groups
+
+{
+  "groups": ["GROUP_ID"]
+}
+```
 
 #### Create subscriber — request
 
@@ -84,7 +96,7 @@ POST /v2/subscribers
 | POST | `/groups` | Create group |
 | GET | `/groups` | List all groups |
 | GET | `/groups/{id}` | Get group details |
-| PATCH | `/groups/{id}` | Update group |
+| PUT | `/groups/{id}` | Update / rename group |
 | DELETE | `/groups/{id}` | Delete group |
 | GET | `/groups/{id}/subscribers` | List subscribers in group |
 
@@ -174,6 +186,23 @@ POST /v2/campaigns
 | DELETE | `/transactional-campaigns/{id}` | Delete transactional campaign |
 | POST | `/transactional-campaigns/{id}/send` | Send using template |
 | POST | `/transactional-campaigns/send-raw` | Send raw HTML transactional email |
+| POST | `/message/send` | Send a single transactional email directly (from/to/subject/html) |
+
+#### Send transactional email — request
+
+```json
+POST /v2/message/send
+
+{
+  "from": { "email": "you@yourdomain.com", "name": "Your Name" },
+  "to": { "email": "recipient@example.com", "name": "Recipient Name" },
+  "subject": "Your Subject Line",
+  "html": "<p>Your email content</p>"
+}
+```
+
+Headers: `Authorization: Bearer YOUR_TOKEN`, `Content-Type: application/json`, `Accept: application/json`. The `from` address must use a verified transactional sender identity / domain.
+<!-- 2026-06-13: Added — POST /v2/message/send is the documented REST endpoint for one-off transactional sends. -->
 
 ### Statistics (8 endpoints)
 
@@ -243,11 +272,23 @@ POST /v2/account/webhooks
 }
 ```
 
-**Known webhook topics:**
-- `groups/new-subscriber` — fires when a subscriber is added to a group
-- `groups/unsubscribed` — fires when a subscriber leaves a group
+**Webhook topics (8 total):**
+- `subscribers/new` — a new subscriber is added to the account
+- `subscribers/updated` — subscriber data is updated
+- `subscribers/unsubscribed` — a subscriber unsubscribes (account-wide)
+- `groups/new` — a new group is created
+- `groups/new-subscriber` — a subscriber is added to a specific group
+- `groups/unsubscribed` — a subscriber unsubscribes from a specific group
+- `campaigns/new` — a new campaign is created
+- `bounces/new` — new bounces are recorded after a campaign send
 
-Both require `relation_id` (the group ID to track).
+Group-scoped topics (`groups/new-subscriber`, `groups/unsubscribed`) require `relation_id` (the group ID to track).
+<!-- 2026-06-13: Expanded from 2 to the full 8 documented topics per the live webhooks help docs. -->
+
+**Payload signing.** Each webhook configuration provides a **Signing Secret** (shown/rotatable in the Webhooks section of Account settings). Use it to compute an HMAC of the raw request body and compare it against the signature sent in the request headers to verify authenticity. The exact signature header name and HMAC algorithm are not stated verbatim in the public help docs — inspect the delivered request headers to confirm before deploying verification. Rotating the secret immediately invalidates the previous one.
+<!-- 2026-06-13: Added — webhook payload signing via a per-webhook Signing Secret + HMAC is now documented; header name/algorithm not published. -->
+
+Webhooks require a paid plan (Standard or Professional).
 
 ## Pagination
 
@@ -257,7 +298,14 @@ Page-based pagination is used on list endpoints. Specific pagination parameters 
 
 ## Rate limits
 
-Rate limits are not publicly documented. If you encounter HTTP 429 responses, implement exponential backoff starting with a 1-second delay.
+Rate limits are enforced **per account** (shared across all API tokens on the account) on a per-minute window. Every API response includes rate-limit headers:
+
+- `X-RateLimit-Limit` — the maximum requests allowed per minute for your account
+- `X-RateLimit-Remaining` — requests left in the current window
+- `X-RateLimit-Reset` — when the current window resets
+
+Exceeding the limit returns `429 Too Many Requests` with a `Retry-After` header giving the number of seconds to wait before retrying. Read `Retry-After` and back off accordingly; the exact numeric per-minute limit is account-specific and returned in `X-RateLimit-Limit` rather than published as a fixed number.
+<!-- 2026-06-13: Updated — Sender now documents per-account rate limits with X-RateLimit-* headers and a Retry-After header on 429. -->
 
 ## Error handling
 
@@ -271,9 +319,10 @@ The API returns standard HTTP status codes:
 
 ## Gaps
 
-- Rate limits not publicly documented
 - Pagination parameters not fully documented
-- Full list of webhook topics not confirmed (only `groups/new-subscriber` and `groups/unsubscribed` verified)
+- Webhook signature header name and HMAC algorithm not stated verbatim in public docs (signing secret + HMAC verification confirmed; inspect delivered headers)
 - Custom event payload schema not documented
 - Workflow creation parameters not documented
 - No official SDKs (use any HTTP library)
+
+<!-- 2026-06-13: Resolved prior gaps — rate limits ARE now documented (per-account, X-RateLimit-* headers, 429 + Retry-After), and all 8 webhook topics are now confirmed. -->

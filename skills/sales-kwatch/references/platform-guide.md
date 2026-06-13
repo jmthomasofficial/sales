@@ -12,11 +12,11 @@ KWatch.io is a budget-friendly multi-platform keyword monitoring tool that sends
 | **Conversation tracking** | Monitor specific Reddit/HN threads for new comments | UI + API (Business+) |
 | **AI sentiment analysis** | Automatic positive/negative/neutral classification per mention | Essential+ (UI + webhook payload) |
 | **Email alerts** | Alerts to configured email address (auto-truncates large content) | All plans |
-| **Slack integration** | Global or per-alert Slack incoming webhooks | Essential+ |
+| **Slack integration** | Global or per-alert Slack incoming webhooks | Business+ |
 | **API webhooks** | JSON POST to custom URL on each match | Business+ |
 | **REST API** | CRUD for keyword alerts and conversation trackers | Business+ |
-| **Bulk keyword import** | Import keywords in bulk | Business+ |
-| **Team management** | Multi-user team features | Enterprise |
+| **Bulk keyword import** | Import keywords in bulk (dashboard Bulk Import page; no bulk API endpoint) | Business+ |
+| **Team management** | Multi-user team features | Business+ |
 
 ## Pricing, limits & plan gates
 
@@ -26,20 +26,22 @@ KWatch.io is a budget-friendly multi-platform keyword monitoring tool that sends
 | X/YouTube keywords | 0 | 2 | 10 | 50 |
 | Facebook keywords | 0 | 1 | 5 | 25 |
 | LinkedIn keywords | 0 | 1 | 5 | 25 |
+| Reddit/HN conversation trackers | 0 | 2 | 10 | 50 |
+| Filtering & saved results | No | Yes | Yes | Yes |
 | AI sentiment | No | Yes | Yes | Yes |
-| Slack | No | Yes | Yes | Yes |
+| Slack | No | No | Yes | Yes |
 | API webhooks | No | No | Yes | Yes |
 | REST API | No | No | Yes | Yes |
 | Bulk import | No | No | Yes | Yes |
-| Team management | No | No | No | Yes |
+| Team management | No | No | Yes | Yes |
 
 Agency plan available at custom pricing for multi-client management.
 
-**Plan gate warning:** If you need programmatic access (API or webhooks), you must be on Business ($79/mo) or higher. Essential ($19/mo) gives Slack but no API/webhooks.
+**Plan gate warning:** API, webhooks, and Slack are all bundled into a single feature row on the pricing page and ALL unlock together at Business ($79/mo). Essential ($19/mo) has NO Slack, NO API, and NO webhooks — its only differentiators over Free are AI sentiment analysis and filtering. Team management also starts at Business, not Enterprise.
 
 ## Integrations
 
-- **Slack**: Incoming webhook integration (global or per-alert). Essential+.
+- **Slack**: Incoming webhook integration (global or per-alert). Business+.
 - **API webhooks**: JSON POST to your endpoint on each match. Business+. Per-alert URL overrides global URL.
 - **REST API**: Full CRUD for alerts and trackers. Business+.
 - **No Zapier/Make/n8n native connectors.** Use webhooks to trigger Zapier/Make/n8n workflows.
@@ -80,14 +82,16 @@ Data flow: KWatch pushes data out (alerts → your endpoint). No inbound data in
 ```json
 {
   "platform": "reddit",
-  "query": "example keyword",
-  "datetime": "2026-05-07T14:30:00Z",
-  "link": "https://www.reddit.com/r/SaaS/comments/abc123/post_title/",
-  "author": "reddit_user",
-  "content": "Full text of the post or comment mentioning the keyword",
+  "query": "Keywords: vllm",
+  "datetime": "19 Jan 24 05:52 UTC",
+  "link": "https://www.reddit.com/r/LocalLLaMA/comments/19934kd/sglang_new/kijvtk5/",
+  "author": "lmzoo",
+  "content": "sglang runtime has a different architecture on the higher-level part with vllm.",
   "sentiment": "neutral"
 }
 ```
+
+Note: the live docs payload prefixes the matched keywords with `Keywords: ` in the `query` field, and `datetime` is a human-readable string like `19 Jan 24 05:52 UTC` (NOT ISO-8601). Parse defensively.
 
 Platform values: `reddit`, `hacker_news`, `twitter`, `linkedin`, `youtube`, `facebook`.
 Sentiment values: `positive`, `negative`, `neutral`.

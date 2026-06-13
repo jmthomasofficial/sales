@@ -41,10 +41,12 @@ Vista Social is an all-in-one social media management platform supporting 15+ ne
 | Dedicated account manager | No | No | No | Yes |
 
 **Add-ons (all plans):**
-- Social listening: $75/mo per listener
-- Employee advocacy: $199/mo (25 employees; 3 advocates free)
-- X/Twitter integration: extra cost (due to X API pricing)
-- API: paid add-on (pricing not public)
+- Social listening: $75/mo for broader social/web/news monitoring (own-profile listening is free)
+- Employee advocacy: $199/mo for 25 employees (3 advocates free)
+- X (Twitter) integration: $29/mo (due to X API pricing)
+- API: paid add-on (public pricing not listed). Required for direct API + n8n; NOT required for Zapier/Make on Advanced+ unless making custom API calls.
+
+**AI credits (monthly):** Professional 2,500 · Advanced 10,000 · Scale & Enterprise unlimited.
 
 **Annual billing**: 20% discount on all plans.
 
@@ -52,15 +54,20 @@ Vista Social is an all-in-one social media management platform supporting 15+ ne
 
 | Integration | Direction | Plan required |
 |---|---|---|
-| Zapier | Bidirectional (7 triggers, 11 actions) | Advanced+ |
-| Make | Bidirectional (1 trigger, 11 actions) | Advanced+ |
-| n8n | Bidirectional (custom nodes) | Advanced+ |
+| Zapier | Bidirectional (7 triggers, 11 actions) | Advanced+ (no API add-on needed unless custom API calls) |
+| Make | Bidirectional (1 trigger, 11 actions) | Advanced+ (no API add-on needed unless custom API calls) |
+| n8n | Bidirectional (direct API calls) | Advanced+ **and** API add-on (always required) |
+| MCP Server | AI assistants (Claude/ChatGPT) act on your account via 47 tools | API add-on / MCP-enabled account |
 | Canva | Import designs into posts | All |
 | Google Business | Publishing + review management | All |
 | Looker Studio | Export analytics data | All (via connector) |
-| Vista Social API | Read profiles/posts/comments, schedule posts | API add-on |
+| Vista Social API | Read profiles/posts/comments + write (schedule posts, create ideas/notes, upload media) | API add-on; provisioned by account rep |
 
 **No native CRM connectors.** CRM sync requires Zapier/Make middleware.
+
+**MCP Server**: official remote MCP server exposes 47 tools (publishing & scheduling, reports & analytics, inbox & community, tasks & workflows, accounts/profiles/teams, Vista Pages, help, utilities). Copy the Remote MCP Server URL from integrations settings and add it as a connector in Claude/ChatGPT with "No authentication" (the API key is embedded in the URL). 60 req/min limit. See `vistasocial-api-reference.md`.
+
+**Auth (direct API)**: pass an **`api-key`** header (not `Authorization: Bearer`), or use OAuth 2.0 (Authorization Code + PKCE S256) via `vistasocial.com/api/oauth/{authorize,token,me}`. Opaque tokens prefixed `tk_`/`rt_`. Direct-API rate limit 60/min with `x-vs-rate-limit-remaining` header.
 
 ### Zapier triggers
 1. Post Failed to Publish

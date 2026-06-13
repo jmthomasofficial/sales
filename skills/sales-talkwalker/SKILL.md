@@ -74,7 +74,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **No self-serve API access.** You must contact Talkwalker sales to get an API token. The `demo` token only works with `cats`, `dogs`, and `cats AND dogs` queries on blogs/forums/news. Plan for sales call delays when scoping API integrations.
-- **Data export restrictions are strict.** Facebook/Instagram content is aggregated-only via Histogram API. Twitter exports limited to tweet ID, author ID, and sentiment. Full news article content is truncated. Many source types cannot be exported at all (LinkedIn, Reddit raw data, Chinese sources).
+- **Data export restrictions are strict.** Facebook/Instagram content is not exportable (aggregated-only via Histogram API). X (Twitter) exports are limited to tweet ID, author ID, and sentiment, capped at ~1.5M docs/month/account. Full news article and TV Eyes content is truncated. Many source types cannot be exported at all (LinkedIn, raw Reddit, raw TikTok, Chinese sources).
 - **Steep learning curve.** The platform is not plug-and-play. Users consistently report needing onboarding and training before getting value. Budget time for ramp-up.
 - **Credit consumption adds up fast.** Every API result costs 1 credit (minimum 10 per call). AI summaries cost 20 credits each. Monitor credit usage carefully and optimize `hpp` and query scope to avoid overages.
 - **Pricing is non-transparent.** No public pricing — you must go through sales for a quote. Annual contracts required. Expect $9K-26K+/year depending on tier and usage.

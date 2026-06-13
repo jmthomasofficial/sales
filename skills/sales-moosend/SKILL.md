@@ -97,7 +97,7 @@ If you discover a gotcha or workaround not in `references/learnings.md`, append 
 ### Example 2: Bulk subscriber import via API
 **User**: "How do I use the Moosend API to import 50,000 subscribers from a CSV into a new mailing list?"
 
-**What the skill does**: Reads `references/platform-guide.md` for the API recipes. Shows how to create a mailing list via `POST /v3/lists/create.json`, then use `POST /v3/subscribers/{list_id}/subscribe.json` for individual adds or the bulk import endpoint. Includes Python code with rate limiting and error handling.
+**What the skill does**: Reads `references/platform-guide.md` for the API recipes. Shows how to create a mailing list via `POST /v3/lists/create.json`, then use `POST /v3/subscribers/{list_id}/subscribe.json` for individual adds or `POST /v3/subscribers/{list_id}/subscribe_many.json` for bulk. Includes Python code that respects the per-resource rate limits (subscribe_many is capped at 2 calls / 10s) with error handling.
 
 ### Example 3: Comparing Moosend to MailerLite
 **User**: "Should I use Moosend or MailerLite for my 5,000-subscriber newsletter?"
@@ -117,7 +117,7 @@ If you discover a gotcha or workaround not in `references/learnings.md`, append 
 - API key must be a query parameter: `?apikey=YOUR_KEY`, not in the Authorization header
 - Check that the API key hasn't been regenerated (old keys stop working immediately)
 - For campaign endpoints, the mailing list ID must be valid — use `GET /v3/lists.json?apikey=KEY` to list all mailing lists first
-- Rate limits aren't publicly documented — if you're hitting 429s, add a 1-second delay between calls
+- Rate limits ARE published per-resource (e.g. add subscriber 10/10s, subscribe_many 2/10s, unsubscribe 20/10s, transactional send 6/1s); a 429 returns `{"Code":429,"Error":"RATE-LIMITING"}` — back off and respect the per-endpoint cap rather than hammering
 
 ### "Subscribers not importing or segments not updating"
 - CSV imports require at minimum an email column — Moosend auto-maps if the header is "Email"

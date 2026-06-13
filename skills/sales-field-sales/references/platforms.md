@@ -36,7 +36,7 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 **Vertical fit:** home services, alarms, solar, roofing, pest control.
 
-**Rough pricing:** entry tier ~$25-35/user/mo, full feature set $75-150/user/mo. Verify.
+**Pricing (verified 2026-06-13, salesrabbit.com/pricing):** Lite — free, single user, limited features. Team — $59/user/mo (billed monthly). Pro — $75/user/mo monthly or $49/user/mo billed annually (adds API & integrations, custom fields, gamification). Enterprise — contact for quote. RoofLink Pro (separate roofing CRM) — $120/user/mo. Add-ons (DataGrid AI, Digital Contracts, Mover Leads, Weather) priced separately at $13-31/user/mo each. Note: there is no $25-35 entry tier — the cheapest paid plan is Team at $59.
 
 ---
 
@@ -59,7 +59,7 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 **Vertical fit:** B2B SMB (restaurants, gas stations, salons), distribution reps, multi-state expansion.
 
-**Rough pricing:** $50-130/user/mo depending on tier. Verify.
+**Pricing (verified 2026-06-13, spotio.com/pricing):** Spotio no longer publishes per-user prices. The pricing page now lists three quote-based plans — B2B, B2C, and Custom — with a 5+ field-sales-rep minimum and no free trial (pilot programs for qualified prospects). Pricing is tailored per team; contact sales for a quote. (Third-party trackers still cite ~$39-129/user/mo tiers, but these are unverified against the live page.)
 
 ---
 
@@ -82,7 +82,7 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 **Vertical fit:** distribution, wholesale reps, contractors, B2B SMB outside sales.
 
-**Rough pricing:** $40-80/user/mo. Verify.
+**Pricing (verified 2026-06-13, mapmycustomers.com/pricing):** Road Warrior (1 user) — $55/user/mo billed annually, $65/mo month-to-month. Mid-Market Sales (up to 25 users) — $79/user/mo annually. Industry Leader — $99/user/mo annually. Enterprise — $129/user/mo annually. Team plans (Mid-Market and above) require booking a demo; Road Warrior is self-serve via Stripe. Effective floor is $55, not $40.
 
 ---
 
@@ -128,7 +128,7 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 **Vertical fit:** retail merchandising, beverage / FMCG reps, any canvassing motion needing photo proof.
 
-**Rough pricing:** $39-79/user/mo. Verify.
+**Pricing:** As of 2026-06-13 the official pricing page (outfieldapp.com/pricing) no longer publishes dollar amounts — it lists tiers (Upstart, Champion, Dynasty, Base) plus a performance-based "Success Commission" plan, with a 30-day free trial and "contact sales" for actual rates. Third-party trackers cite ~$20-49/user/mo entry; treat as unverified and confirm with the vendor.
 
 ---
 
@@ -178,6 +178,8 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 ## Geopointe
 
+> **2026-06-13 update:** Geopointe is now part of **Ascent Cloud** — geopointe.com 301-redirects to ascentcloud.io, where Geopointe is the "Execute" layer of a Plan-Execute-Grow suite (alongside Territory Planner and LevelEleven). Pricing is no longer published per-user; the Ascent Cloud pricing page is a quote form ("Pay for what you use") segmented by team size (1-24, 25-99, 100-199, 200+) and product selection. Contact sales for a quote.
+
 **Best at:** Salesforce-native geolocation, mapping, and route planning. Lives inside Salesforce.
 
 **Strengths:**
@@ -195,7 +197,7 @@ Best-effort guidance from research and field experience. Pricing and feature gat
 
 **Vertical fit:** any vertical where the org is already Salesforce-standardized.
 
-**Rough pricing:** ~$55/user/mo Standard. Verify.
+**Pricing (verified 2026-06-13, ascentcloud.io/pricing):** Quote-based — no published per-user rate. Pricing is requested via a form keyed to team-size band and product mix. The previously cited ~$55/user/mo Standard rate is no longer shown on the official page; confirm with sales.
 
 ---
 
