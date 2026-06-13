@@ -213,7 +213,7 @@ Query params: `force=true` to override disabled destination.
 Verify events for all destinations connected to a source. Same body structure, returns array for all connected destinations.
 
 ### Unsupported destinations
-Kafka, Kinesis, Azure Event Hubs, Google Pub/Sub, Google Sheets, Redis, BigQuery Stream, S3, Azure Blob Storage, all warehouse destinations.
+Amazon Kinesis, Apache Kafka, Azure Event Hub, Amazon Kinesis Firehose, Amazon EventBridge, Amazon Personalize, Confluent Cloud, Google Pub/Sub, Google Sheets, Redis, BigQuery Stream, Amazon S3, Azure Blob Storage, DigitalOcean Spaces, Google Cloud Storage, MinIO, and all data warehouse destinations.
 
 ---
 

@@ -1,4 +1,4 @@
-<!-- Source: https://docs.omi.me/doc/developer/api/overview -->
+<!-- Source: https://docs.omi.me/doc/developer/api (re-verified 2026-06-13) -->
 
 # Omi Developer API Reference
 
@@ -10,13 +10,18 @@ https://api.omi.me/v1/dev
 
 ## Authentication
 
-All requests require a Bearer token in the Authorization header:
+All REST requests require a Bearer token in the Authorization header:
 
 ```
 Authorization: Bearer omi_dev_your_api_key_here
 ```
 
-Obtain keys via the Omi app: Settings → Developer → Create Key
+Obtain keys via the Omi app: Settings → Developer → Create Key. Copy the key
+immediately — you won't be able to see it again.
+
+**Two key types (do not mix them):**
+- **Developer API keys** (`omi_dev_...`) — authenticate REST Developer API calls (the endpoints below).
+- **MCP keys** (`omi_mcp_...`) — authenticate MCP clients against `/v1/mcp/sse` ONLY. They do **not** authenticate REST Developer API calls. (See "MCP Server" below.)
 
 ## Rate Limits
 
@@ -55,6 +60,10 @@ Raw transcripts with speaker diarization.
 - `GET /v1/dev/user/conversations` — Retrieve conversations (paginated)
 - `POST /v1/dev/user/conversations` — Create conversation from text
 - `POST /v1/dev/user/conversations/from-segments` — Create conversation from transcript segments (speaker-labeled)
+
+### Folders
+
+- `GET /v1/dev/user/folders` — List all folders
 
 ### API Keys
 
@@ -114,13 +123,38 @@ Apps can be published to the Omi app store. Community-built integrations include
 - RingCentral, Google Calendar, Microsoft OneNote
 - ImportX (data hub for Notion/Slack/Twitter)
 
+## MCP Server
+
+Omi provides an official hosted MCP (Model Context Protocol) server so AI
+assistants can read and write Omi data directly.
+
+- **Hosted server URL**: `https://api.omi.me/v1/mcp/sse` (SSE transport)
+- **Auth**: an MCP key with the `omi_mcp_...` prefix — generate it in the Omi app at Settings → Developer → MCP. MCP keys authenticate ONLY against `/v1/mcp/sse`; they do not work for REST Developer API calls (use `omi_dev_...` for those).
+- **Supported clients**: Claude Desktop, Cursor, Poke, or any MCP-compatible tool.
+- **Available MCP tools**: `get_memories`, `create_memory`, `edit_memory`, `delete_memory`, `get_conversations`, `get_conversation_by_id`.
+
+Example client config:
+```json
+{
+  "mcpServers": {
+    "omi": {
+      "url": "https://api.omi.me/v1/mcp/sse",
+      "apiKey": "omi_mcp_your_key_here"
+    }
+  }
+}
+```
+
+Docs: https://docs.omi.me/doc/developer/MCP
+
 ## SDKs
 
 Documentation references React Native, Swift, and Python SDK support. Full source code available at github.com/BasedHardware/omi.
 
 ## Additional Resources
 
-- API docs: https://docs.omi.me/doc/developer/api/overview
+- API docs: https://docs.omi.me/doc/developer/api
+- MCP docs: https://docs.omi.me/doc/developer/MCP
 - App development: https://docs.omi.me/doc/developer/apps/Introduction
 - GitHub: https://github.com/BasedHardware/omi
 - Blog API guides: https://www.omi.me/blogs/api-guides

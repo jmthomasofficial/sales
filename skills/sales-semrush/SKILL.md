@@ -85,7 +85,7 @@ Based on the user's situation, provide specific Semrush workflows:
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may be outdated.*
 
-- **API is Business plan only.** At $499.95/mo, API access is gated to the highest tier. The Zapier Site Audit connector works on all plans and doesn't require API keys — use it for basic automations.
+- **Standard SEO/Projects API is a Business add-on.** The core SEO + Projects API is "available as an add-on to a Business subscription" ($499.95/mo) and you buy API units separately. But not every API is gated this way: the **Listing Management API** is available on Local Pro + Business, and the **Map Rank Tracker API** is free for all Semrush users (no API units, no special subscription). The Zapier Site Audit connector also works on all plans without API keys — use it for basic automations.
 - **Traffic estimates are estimates.** Semrush traffic numbers for competitor domains are modeled, not measured. They can be significantly off for niche sites or sites with unusual traffic patterns. Use them for directional comparison, not absolute numbers.
 - **Keyword difficulty (KD%) is relative.** A KD of 30 means different things depending on your domain's authority. New sites should target KD < 20; established sites can go higher.
 - **Content Marketing Toolkit requires Guru ($249.95/mo).** If you're on Pro and need content features, consider whether the upgrade is worth it vs using a dedicated content tool.

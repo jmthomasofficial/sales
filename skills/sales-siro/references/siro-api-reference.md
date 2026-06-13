@@ -32,7 +32,7 @@ https://api.siro.ai
 - `startTime` (ISO 8601)
 - `endTime` (ISO 8601)
 - `subject` (string)
-- `engagementType.activityType` (MEETING, CALL, APPOINTMENT, EMAIL, TEXT, EVENT)
+- `engagementType.activityType` (MEETING, CALL, APPOINTMENT, EMAIL, TEXT, EVENT — note: only MEETING, APPOINTMENT, and EVENT surface in the in-app Appointment List feature)
 - `engagementUsers` (array)
 
 **Optional Fields:**
@@ -104,6 +104,19 @@ https://api.siro.ai
 
 ---
 
+### 7. List Mobile Events
+**Method:** `GET`
+**Endpoint:** `/v1/core/mobile-events`
+**Base URL:** `https://functions.siro.ai/api-externalApi/v1`
+**Authentication:** Organization API Token (Bearer)
+
+**Query Parameters:**
+- `pageSize` (e.g. `pageSize=100`)
+
+Returns mobile app events. Documented in the official quickstart as the canonical example call for verifying organization API token auth. Response schema and full pagination mechanics beyond `pageSize` are not specified in the official docs.
+
+---
+
 ## OAuth Endpoints
 
 ### Create OAuth App
@@ -130,21 +143,25 @@ https://api.siro.ai
 {
   "recordingId": "rec-abc-def",
   "siroUserId": "siro-user-123",
-  "recordingProcessed": boolean,
-  "recordingLinked": boolean,
-  "eventType": "string",
+  "recordingProcessed": true,
+  "recordingLinked": true,
+  "eventType": "integrations.recordingProcessed",
   "crm": {
-    "engagement": { "externalId": "string" },
-    "opportunity": { "externalId": "string" },
-    "account": { "externalId": "string" }
+    "integrationConnectionId": "conn-123",
+    "users": [{ "id": "user-uuid", "externalId": "crm-user-123" }],
+    "engagement": { "id": "eng-uuid", "externalId": "appt-456" },
+    "opportunity": { "id": "opp-uuid", "externalId": "opp-101" },
+    "account": { "id": "acct-uuid", "externalId": "account-789" }
   }
 }
 ```
 
-**Webhook Headers for Verification:**
+Each `crm` object carries both Siro's internal `id` (UUID) and the native CRM `externalId`. Pair `externalId` with `integrationConnectionId` when targeting a specific CRM connection. The `crm.users[]` array maps Siro users to CRM user external IDs. **Process the event only when both `recordingProcessed` and `recordingLinked` are `true`.**
+
+**Webhook Headers for Verification (Svix):**
 - `svix-id` — unique message identifier
 - `svix-timestamp` — epoch seconds
-- `svix-signature` — base64-encoded signature
+- `svix-signature` — base64 signature(s) in the format `v1,<signature>`
 
 ---
 

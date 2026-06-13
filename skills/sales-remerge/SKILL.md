@@ -91,7 +91,7 @@ Based on the user's specific question, provide step-by-step guidance. Adapt the 
 
 6. **Managed service means less direct control** — Remerge emphasizes managed service. If you need full self-serve control (bid adjustments, real-time creative changes), clarify this during onboarding.
 
-7. **Help center is client-restricted** — full API docs and setup guides at help.remerge.io require an active account. Public documentation is limited to partner integration pages (Braze, AppsFlyer, Branch).
+7. **API docs are public, but credentials are not** — the Reporting API and Event Tracking / Event Data Forwarding articles at help.remerge.io are publicly readable (no login to view the docs). However, obtaining a Reporting API Key + Customer ID, or an Event Tracking partner `key`, still requires an active Remerge account — ask your Remerge Account Manager. The Reporting API base is `api.remerge.io` (sign in to get an auth token), retains data for 6 months, and must be queried one day at a time.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 

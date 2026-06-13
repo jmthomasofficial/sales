@@ -18,10 +18,11 @@ RB2B's core differentiator — identifies the **individual person** visiting you
 3. **RB2B matches to identity** — resolves to a real person with name, work email, LinkedIn URL, job title, company
 4. **Data pushed to integrations** — visitor data sent to Slack, CRM, webhook, etc. in real-time
 
-**Coverage**:
-- Pro+ plan: 35-45% of US website visitors identified at person level
-- Pro plan: lower match rate (volume-dependent)
-- Free/Starter: company-level only
+**Coverage** (US person-level, per RB2B pricing page 2026):
+- Pro+ plan: 35-45% of US website visitors identified at person level (premium resolution)
+- Starter / Pro plans: 15-20% US person-level coverage
+- Starter: LinkedIn URLs only (no email addresses); Pro/Pro+: includes business email addresses
+- Free plan: company-level only (no person-level contact data as of Jan 2026)
 
 **US-only limitation**: Person-level ID only works for US-based visitors. This is a compliance decision (GDPR prohibits this in EU). Non-US traffic gets company-level ID only.
 
@@ -59,41 +60,48 @@ Dashboard analytics on your website visitors:
 - Top companies visiting
 - Geographic breakdown
 
-## Identity Resolution API
+## Identity Resolution API (APIs V2)
 
-RB2B offers a **separate API product** at api.rb2b.com with credit-based pricing:
+RB2B offers a **separate API product** ("APIs V2" / API Partner Program). Base URL `https://api.rb2b.com/api/v1`; manage the account and keys at `https://ui.api.rb2b.com`. All calls are **POST with a JSON body** and an `Api-Key` header. Credit cost is **per endpoint** (1–4), not a flat 1. See `rb2b-api-reference.md` for full paths and input fields.
 
 | Endpoint | Input | Output | Credits |
 |----------|-------|--------|---------|
-| IP → HEM | IP address | Hashed email (SHA256) | 1 |
-| IP → Company | IP address | Company firmographics | 1 |
-| IP → LinkedIn | IP address | LinkedIn profile URL | 1 |
-| HEM → LinkedIn | Hashed email | LinkedIn profile URL | 1 |
-| LinkedIn → Email | LinkedIn URL | Work email address | 1 |
-| Email → LinkedIn | Email address | LinkedIn profile URL | 1 |
-| Company → Firmographics | Company domain | Full firmographic data | 1 |
-| MAID → HEM | Mobile ad ID | Hashed email | Coming soon |
-| MAID → LinkedIn | Mobile ad ID | LinkedIn profile URL | Coming soon |
+| IP → Company | IP address | Company domain / firmographics | 1 |
+| IP → HEM | IP address | Hashed emails (MD5 + SHA256) | 1 |
+| IP → MAID | IP address | Mobile Advertising IDs | 1 |
+| Email → LinkedIn (slug / best) | Email | LinkedIn slug or best URL | 1 |
+| Email → Business Profile | Email | Employer, title | 2 |
+| Email → MAID | Email | Mobile Advertising IDs | 1 |
+| HEM → LinkedIn (slug / best) | MD5 hashed email | LinkedIn slug or best URL | 1 |
+| HEM → Business Profile | MD5 hashed email | Employer, title | 2 |
+| HEM → MAID | MD5 hashed email | Mobile Advertising IDs | 1 |
+| LinkedIn → Hashed Emails | LinkedIn slug | All HEMs | 1 |
+| LinkedIn → Personal Email (best / all) | LinkedIn slug | Personal email(s) | 1 |
+| LinkedIn → Mobile Phone | LinkedIn slug | Mobile phone | 3 |
+| LinkedIn → Business Profile | LinkedIn slug | Employer, role | 4 |
+| MAID → HEM (reverse) | Mobile ad ID | Hashed email | Coming soon |
 
-**API auth**: API key (passed as header)
+**API auth**: API key in the `Api-Key` header. **Rate limit**: 50 requests/second per endpoint. **Official MCP server**: `@rb2b/rb2b-apis-mcp` (`npx -y @rb2b/rb2b-apis-mcp init`).
 
-**API pricing** (separate from pixel product):
+**API pricing** (separate from pixel product; prepaid credits never expire, unified balance, per-endpoint cost 1–4):
 | Credits | Price |
 |---------|-------|
 | 100 | $9 |
-| 1,000 | $49 |
-| 10,000 | $299 |
-| 100,000 | $1,999 |
-| 1,000,000 | $9,999 |
+| 3,000 | $149 |
+| 50,000 | $999 |
+| 500,000 | $4,999 |
+| 5,250,000 | $49,999 |
 
 ## Pricing (Pixel Product)
 
 | Plan | Price/mo | Resolutions | Person-Level | Key features |
 |------|----------|-------------|--------------|--------------|
-| Free | $0 | 150 company | No | Company-level ID, Slack integration |
-| Starter | $79 | 300 | Limited | Person-level ID, basic integrations |
-| Pro | $149 | 600-2,500 | Yes | Hot Pages, Hot Leads, all integrations |
-| Pro+ | $199 | 5,000+ | Yes (35-45%) | Highest match rate, priority support |
+| Free | $0 | 150 | No (company only) | Company-level ID (global), Slack/Teams alerts. **As of Jan 2026 the Free plan no longer includes any person-level contact data (no names/emails/LinkedIn).** |
+| Starter | $79 | 300 | LinkedIn URLs only (15-20% US) | Person-level LinkedIn URLs to Slack, no email addresses, Slack/Teams only. Overage ~$0.45/resolution |
+| Pro | $149 | 600 (expandable to 1,250 / 2,500) | Yes — 15-20% US, business emails | Hot Pages, Hot Leads, all integrations, business email addresses. Overage ~$0.25/resolution. Extra domains ~$99/mo (up to 5) |
+| Pro+ | $199 | 600–250,000 (tiered) | Yes — 35-45% US, premium resolution | Highest match rate, premium resolution, business emails, all integrations. Overage ~$0.25/resolution |
+
+**Credit-per-visitor model**: As of the Jan 14, 2026 billing restructure, each **unique visitor identified within a 30-day period consumes one credit**, regardless of how many times they return in that cycle. Credits refresh each billing cycle and do not roll over. The restructure doubled monthly limits on paid plans at no extra cost and defaulted subscriptions to month-to-month.
 
 ## Integrations
 

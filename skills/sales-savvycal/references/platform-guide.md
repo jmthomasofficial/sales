@@ -24,8 +24,8 @@ SavvyCal is a scheduling platform focused on personalized, recipient-friendly bo
 
 | Plan | Price | Key gates |
 |---|---|---|
-| **Basic** | $12/user/mo | Unlimited links/calendars/teams, collective/round-robin/group, workflows, reminders, CRM integrations (HubSpot, Close), Zapier, API, webhooks, website embedding, Chrome extension, conferencing integrations |
-| **Premium** | $20/user/mo | All Basic + custom domains, delegated access, paid bookings (Stripe), remove branding |
+| **Basic** | $10/user/mo | Unlimited links/calendars/teams, collective/round-robin/group, workflows, reminders, CRM integrations (HubSpot, Close), Zapier, API, webhooks, website embedding, Chrome extension, conferencing integrations |
+| **Premium** | $17/user/mo | All Basic + ranked availability, custom domains, custom sending domains, delegated access, paid bookings (Stripe), remove branding |
 
 **Annual billing**: 2 months free (pay for 10, get 12).
 
@@ -154,7 +154,8 @@ WEBHOOK_SECRET = "your_webhook_secret"
 
 @app.route("/webhook/savvycal", methods=["POST"])
 def handle_webhook():
-    signature = request.headers.get("x-savvycal-signature", "")
+    # Header is formatted "sha256=<hex>" — strip the prefix before comparing.
+    signature = request.headers.get("x-savvycal-signature", "").split("=", 1)[-1]
     expected = hmac.new(
         WEBHOOK_SECRET.encode(), request.data, hashlib.sha256
     ).hexdigest()
@@ -198,7 +199,7 @@ def handle_webhook():
 | Feature | SavvyCal | Calendly | Cal.com |
 |---|---|---|---|
 | **Calendar overlay** | Yes (signature feature) | No | No |
-| **Ranked availability** | Yes — preferred times shown first | No | No |
+| **Ranked availability** | Yes — preferred times shown first (Premium) | No | No |
 | **Free plan** | No | Yes (1 event type) | Yes (unlimited) |
 | **Self-hosting** | No | No | Yes (AGPL-3.0) |
 | **API** | REST, OAuth + personal tokens | REST v2, OAuth + PAT | REST v2, Bearer token |

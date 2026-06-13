@@ -1,6 +1,6 @@
 ---
 name: sales-salesforce
-description: "Salesforce platform help — Sales Cloud, Service Cloud, Marketing Cloud, Commerce Cloud, Data Cloud, Agentforce AI, Platform (Lightning/Apex/Flow), AppExchange, and REST API (v66.0, OAuth 2.0, SOQL, Bulk API 2.0). Use when Salesforce workflows or Flows aren't firing, reports don't show the right numbers, lead assignment rules aren't working, Apex triggers are failing, AppExchange app won't install, need help with SOQL queries, implementation is stalling, data migration to or from Salesforce, or not sure which Salesforce edition you need. Do NOT use for CRM comparison and selection (use /sales-crm-selection) or CRM data cleanup strategy (use /sales-data-hygiene)."
+description: "Salesforce platform help — Sales Cloud, Service Cloud, Marketing Cloud, Commerce Cloud, Data Cloud, Agentforce AI, Platform (Lightning/Apex/Flow), AppExchange, and REST API (v67.0, OAuth 2.0, SOQL, Bulk API 2.0). Use when Salesforce workflows or Flows aren't firing, reports don't show the right numbers, lead assignment rules aren't working, Apex triggers are failing, AppExchange app won't install, need help with SOQL queries, implementation is stalling, data migration to or from Salesforce, or not sure which Salesforce edition you need. Do NOT use for CRM comparison and selection (use /sales-crm-selection) or CRM data cleanup strategy (use /sales-data-hygiene)."
 argument-hint: "[describe what you need help with in Salesforce]"
 license: MIT
 version: 1.0.0
@@ -34,8 +34,8 @@ Ask the user:
    - A) Starter Suite ($25/user/mo)
    - B) Pro Suite ($100/user/mo)
    - C) Enterprise ($175/user/mo)
-   - D) Unlimited ($330/user/mo)
-   - E) Einstein 1 / Agentforce ($500+/user/mo)
+   - D) Unlimited ($350/user/mo)
+   - E) Agentforce 1 / Einstein 1 ($550+/user/mo)
    - F) Not sure / evaluating
 
 3. **Team size?**

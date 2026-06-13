@@ -131,7 +131,7 @@ Annual billing prices shown. Monthly: Starter $12, Business $18. Enterprise annu
 }
 ```
 
-Webhook headers: `x-reclaim-webhook-type`, `x-reclaim-api-version`, `x-reclaim-signature-256` (HMAC-SHA256).
+Webhook headers: `x-reclaim-webhook-type`, `x-reclaim-api-version` (one of `v2024-10-02`, `v2025-01-15`, `v2025-09-26`), `x-reclaim-signature-256` (HMAC-SHA256). Webhook subscriptions are managed via the API at `/api/team/current/webhooks` (see api-reference).
 
 ## Quick-start recipes
 
@@ -222,7 +222,7 @@ def handle_webhook():
     return jsonify({"ok": True}), 200
 ```
 
-**Gotcha**: Webhooks require Business plan ($15/seat/mo). Delivery is "at most once" with exponential backoff retries. Endpoints suspended after 24hr of failures.
+**Gotcha**: Webhooks require Business plan ($15/seat/mo). Delivery is "at most once" with exponential backoff retries (return a `Retry-After` header to override the backoff). Endpoints suspended after more than 24hr of continuous failures.
 
 ### Recipe 3: List all tasks and sync to a spreadsheet
 
@@ -266,9 +266,9 @@ Since HubSpot and Salesforce integrations are "coming soon," bridge with:
 
 ### Webhook listener setup
 
-1. Admin creates webhook configuration in Team Settings → Webhook Settings
+1. Admin creates webhook configuration in Team Settings → Webhook Settings (or via the API: `POST /api/team/current/webhooks`; generate a secret with `GET /api/team/webhook/generate-secret`)
 2. Specify: Name, HTTPS endpoint URL, auto-generated Secret
-3. Attach webhook config to specific Scheduling Links
+3. Attach webhook config to specific Scheduling Links (API: `GET /api/team/current/webhooks/{id}/associations` to inspect)
 4. Events: `SchedulingLink.Meeting.Created`, `SchedulingLink.Meeting.Updated`, `SchedulingLink.Meeting.Cancelled`
 5. Verify signatures using HMAC-SHA256 (see Recipe 2)
 6. Respond with 2xx within 10 seconds

@@ -62,16 +62,17 @@ Campaign (objective + budget + schedule)
 
 **Reddit Pixel** (client-side):
 - JavaScript tag installed on your website
-- Tracks PageView, ViewContent, Search, AddToCart, AddToWishlist, Purchase, Lead, SignUp, Custom events
+- Tracks Page Visit, View Content, Search, Add to Cart, Add to Wishlist, Purchase, Lead, Sign Up, Custom events (these are Reddit's exact event names — note `Page Visit`, not `PageView`)
 - Install via Google Tag Manager, Shopify app, or manual code
 - Verify with Reddit Pixel Helper browser extension
 - Limited by ad blockers and iOS ATT — Safari ITP can erase 30-40% of pixel data
 
 **Conversions API (CAPI)** (server-side):
-- Sends events from your server directly to Reddit's servers
+- Sends events from your server directly to Reddit's servers — endpoint `POST https://ads-api.reddit.com/api/v2.0/conversions/events/{PIXEL_ID}` with a Bearer conversion access token
 - Not affected by ad blockers, cookie restrictions, or browser limitations
 - Setup: Events Manager → Conversions API → Generate Token
 - Match keys: email, IP, user agent, click ID — more keys = better attribution
+- Deduplicate Pixel vs CAPI by passing a unique Conversion ID + event name (Reddit matches on both)
 - Reddit recommends hybrid Pixel + CAPI for complete tracking
 
 **Attribution model**:

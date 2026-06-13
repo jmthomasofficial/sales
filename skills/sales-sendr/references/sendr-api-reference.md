@@ -1,19 +1,19 @@
-<!-- Source: https://docs.sendr.io/ (OpenAPI 3.1.0 spec at https://api.sendr.io/openapi) -->
+<!-- Source: https://docs.sendr.io/ (OpenAPI 3.1.0 spec at https://api.sendr.io/openapi) — re-verified 2026-06-13 -->
 
 # Sendr API Reference
 
 **Base URL:** `https://api.sendr.io`
-**Spec version:** OpenAPI 3.1.0
+**Spec version:** OpenAPI 3.1.0 (`info.version`: 1.0.0)
 
 ## Authentication
 
-Three methods supported:
+Three methods supported (re-verified 2026-06-13 against live `api.sendr.io/openapi`):
 
 1. **API Key** (recommended) — `X-API-Key` header. Generate from Sendr API Key settings.
 2. **Bearer Token (JWT)** — `Authorization: Bearer <token>` header
 3. **Session Cookie** — `sb-auth-auth-token.0` cookie
 
-**Note:** API access requires Pro plan ($249/mo).
+**Note on plan-gating:** Earlier docs gated API/webhooks to a "Pro" tier. As of 2026-06-13 the official pricing page (sendr.ai/pricing) shows a restructured Free Trial / Monthly ($119/mo) / Annual ($1,499/yr) lineup and no longer lists a separate "Pro" plan or an explicit API tier gate. Confirm current API access in your workspace settings — the OpenAPI spec itself declares no plan-based restriction.
 
 ## Endpoints
 
@@ -76,15 +76,24 @@ Get template variables.
 #### POST `/api/v1/enrichment/sendr-page`
 Generate a personalized page.
 
-**Body:**
-- `templateId` — page template to use
-- Variable values — key-value pairs matching template variables
-- `screenshot` — URL for prospect's website screenshot (used as background)
-- `gif` — boolean, whether to render a GIF preview
-- `attributes` — additional metadata
-- `webhook` — URL to receive completion notification
+**Body (verbatim from live OpenAPI, 2026-06-13):**
+- `templateId` (number, required) — page template to use
+- `variablesValues` (object) — key-value pairs matching template variables
+- `videoBackgroundUrl` (string, nullable) — prospect website / video background source
+- `videoBackgroundType` (enum: `static` | `cursor` | `scroll`) — how the background renders
+- `gifSource` (enum: `landing-page` | `video-thumbnail` | `dynamic-website`) — what the GIF preview is generated from
+- `gifHyperlinkText` (string, nullable)
+- `gifWebsiteUrl` (string, nullable)
+- `attributes` (object, nullable) — additional metadata
+- `webhookUrl` (string, nullable) — URL to receive completion notification
 
-**Returns:** page URL, GIF URL (if requested), engagement tracking webhook URL.
+**Returns:** `pageId` (number), `pageUrl` (URI), `pagePreviewUrl` (URI), `availableTemplateKeys` (string[]), `variablesUsed` (object), `warnings` (string[]).
+
+#### POST `/api/v1/enrichment/sendr-page-webhook`
+Webhook endpoint Sendr calls to report page generation / engagement events.
+
+**Event types (from OpenAPI):** `page_render:created`, `page_render:updated`, `contact_page_engagement:created`, `contact_page_engagement:updated`.
+**Payload fields:** `attributes` (object), `eventStatus` (enum: `pending` | `done`).
 
 ---
 
@@ -93,11 +102,13 @@ Generate a personalized page.
 #### POST `/api/v1/enrichment/dynamic-audio`
 Queue audio generation with word replacement.
 
-**Body:**
-- Target words and replacement words
-- Optional ElevenLabs voice ID
-- Language code
-- Webhook URL for completion notification
+**Body (verbatim from live OpenAPI, 2026-06-13):**
+- `audioUrl` (URI, required) — base audio to splice
+- `elevenlabsId` (string, nullable) — optional ElevenLabs voice ID
+- `targetWord` (string, required) — word to replace
+- `replacementWord` (string, required) — personalized value
+- `languageCode` (string, nullable)
+- `webhookUrl` (URI, nullable) — completion notification
 
 ---
 
@@ -106,10 +117,16 @@ Queue audio generation with word replacement.
 #### POST `/api/v1/enrichment/generate-video`
 Queue video generation.
 
-**Body:**
-- Audio URL and video URL
-- Word replacements
-- Mode: `merge` (audio overlay) or `lipsync` (full generation)
+**Body (verbatim from live OpenAPI, 2026-06-13):**
+- `audioUrl` (URI, required)
+- `videoUrl` (URI, required)
+- `muxAssetId` (string)
+- `elevenlabsId` (string, nullable)
+- `targetWord` (string, required) / `replacementWord` (string, required)
+- `languageCode` (string, nullable)
+- `pageSlug` (string, nullable)
+- `mode` (enum: `merge` audio overlay | `lipsync` full generation | `video_only`)
+- `webhookUrl` (URI, nullable)
 
 ---
 
@@ -121,7 +138,9 @@ List workspace webhooks.
 #### POST `/api/v1/webhook`
 Create a webhook subscription.
 
-**Body:** name, URL, events, attributes.
+**Body:** `name`, `url`, `events` (string array, nullable — no fixed enum in the spec), `attributes`.
+
+**Signing:** Sendr signs deliveries with an `X-Webhook-Secret` header, generated when you register a webhook in Sendr Webhook settings. Validate inbound webhooks against this secret.
 
 #### PATCH `/api/v1/webhook`
 Update an existing webhook.
@@ -130,7 +149,7 @@ Update an existing webhook.
 Delete a webhook.
 
 #### POST `/api/v1/webhook/reveal-secret`
-Retrieve the webhook signing secret.
+Retrieve the webhook signing secret. **Returns:** `{ "secret": "<string>" }` — the value sent in the `X-Webhook-Secret` header on deliveries.
 
 #### POST `/api/v1/webhook/enabling`
 Toggle webhook active/inactive status.

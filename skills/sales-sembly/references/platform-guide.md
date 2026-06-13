@@ -12,7 +12,7 @@ Sembly AI is an "agentic augmentation platform" for professional services — go
 - In-person microphone recording (mobile app or desktop)
 - 48-language transcription with speaker identification
 - Custom vocabulary for transcription accuracy (Pro+)
-- Media upload: up to 5 hours on Basic
+- Media upload: 5 hours/user on Basic, 10 hours/user on Pro, 15 hours/user on MAX (per-user monthly limit, not unlimited)
 
 ### AI Meeting Notes & Summaries
 - AI-generated summaries with key decisions, risk items, highlights
@@ -25,7 +25,7 @@ Sembly AI is an "agentic augmentation platform" for professional services — go
 - Multi-meeting AI chat (Pro+) — query across meeting history
 - AI-generated client deliverables: proposals, project briefs, pitch decks, client reports, investment memos, consulting documents
 - AI Insights for pattern recognition across meetings
-- Credit-based: Pro gets 5 AI documents + 5 AI insights/mo, MAX gets 40 each
+- Credit-based, per user/month: Pro gets 5 AI documents + 5 AI insights, MAX gets 40 each
 
 ### Conversation Analytics (Pro+)
 - Sentiment analysis per speaker
@@ -35,26 +35,30 @@ Sembly AI is an "agentic augmentation platform" for professional services — go
 - Analytics dashboard
 
 ### MCP Access (Pro+)
-- Connects Sembly data to Claude, ChatGPT, Cursor, and other MCP-compatible tools
-- Query meetings and generate insights via AI workflows
+- **Sembly MCP** is a hosted MCP server that lets MCP clients read meeting data accessible in your Sembly account
+- Authenticated with an MCP token; access is **read-only** across all meetings recorded in or shared with your account
+- **Disabled by default** in workspace settings — a workspace admin must enable it before it can be set up
+- Supported clients: Claude, Cursor, n8n, and other MCP-compatible tools (ChatGPT and other MCP-capable apps)
+- Query meetings, extracted tasks, and meeting history programmatically to power AI workflows
+- Manage/rotate the MCP token in account settings
 
 ### Consent Tracking (Pro+)
 - Recording consent management for compliance
 
 ## Pricing and limits
 
-*Best-effort as of March 2026 — verify on sembly.ai/pricing*
+*Re-verified 2026-06-13 against sembly.ai/pricing (current plan structure effective March 1, 2026).*
 
 | Feature | Basic ($17/mo · $10 annual) | Pro ($29/mo · $20 annual) | MAX ($39/mo · $30 annual) | Enterprise |
 |---|---|---|---|---|
 | Users per workspace | 1 | Up to 40 | 3-500 | Custom |
 | Meetings | Unlimited | Unlimited | Unlimited | Unlimited |
-| AI documents/month | — | 5 | 40 | Custom |
-| AI insights/month | — | 5 | 40 | Custom |
+| AI documents/month (per user) | — | 5 | 40 | Custom |
+| AI insights/month (per user) | — | 5 | 40 | Custom |
 | Semblian AI chat | Single-meeting | Multi-meeting | Multi-meeting | Multi-meeting |
 | MCP access | No | Yes | Yes | Yes |
-| Video recording | Unlimited (limited) | Unlimited | Unlimited HD | Unlimited HD |
-| Media upload | 5 hours | Unlimited | Unlimited | Unlimited |
+| Video recording | Standard (mic-only by default) | Standard (unlimited) | HD (unlimited) | HD (unlimited) |
+| Media upload | 5 hours/user | 10 hours/user | 15 hours/user | Custom |
 | Agent customization | Limited | Full | Full | Full |
 | Automations | Limited (personal) | Workspace-wide | Workspace-wide | Custom |
 | Meeting history | 1 year | 2 years | Unlimited | Unlimited |
@@ -99,13 +103,15 @@ Google Sheets
 
 ### Automation platforms
 - **Zapier** (official): Triggers — New Meeting Notes, New Tasks, New Transcription. Connect to thousands of apps.
-- **n8n** (official): Sembly AI node available.
+- **n8n**: No dedicated Sembly node. Connect via the **Sembly MCP** server (n8n is a supported MCP client) or via n8n's generic HTTP Request / Webhook nodes pointed at a Sembly custom automation.
+- **MCP** (Pro+): the Sembly MCP hosted server gives any MCP-compatible client (Claude, Cursor, n8n) read-only programmatic access to meeting data.
 
 ### Custom integrations (webhook-first)
 - Outbound Automations via HTTPS POST to configurable endpoint
 - Configure in My Automations → Custom tab → New Automation
 - Data types: Transcription, Meeting Notes, Tasks
-- Filtering: by team, keywords, conversation types, or sync all
+- Filtering rules: apply to all meetings, meetings with keywords in the title, meetings of a specific type, meetings with a specific owner, or meetings of a specific team
+- A **Test** button simulates a POST so you can confirm your endpoint parses the payload
 - Transcripts organized by speaker, timestamp, and metadata (team, meeting title, organizer)
 
 ### Video conferencing
@@ -117,8 +123,9 @@ Zoom, Google Meet, Microsoft Teams, Webex
 1. Go to My Automations page in Sembly account
 2. Open Custom tab, click New Automation
 3. Select data type (Transcription, Meeting Notes, or Tasks)
-4. Configure filters (by team, keywords, conversation type) and destination URL
-5. Sembly automatically pushes data via HTTPS POST
+4. Configure filters (all meetings, title keywords, conversation type, meeting owner, or team) and destination URL
+5. Use the **Test** button to simulate a POST and confirm your endpoint parses it
+6. Sembly automatically pushes data via HTTPS POST
 
 ### Zapier
 1. Search for "Sembly AI" in Zapier
@@ -127,9 +134,9 @@ Zoom, Google Meet, Microsoft Teams, Webex
 4. Popular workflows: meeting notes → Slack channel, tasks → Asana/Jira, transcripts → Google Sheets
 
 ### n8n
-1. Add Sembly AI node (official integration)
-2. Configure authentication and triggers
-3. Build workflow with downstream nodes
+There is no dedicated Sembly node. Two supported paths:
+1. **MCP path** — connect n8n to the Sembly MCP server (read-only meeting access; admin must enable MCP in workspace settings first).
+2. **Webhook/HTTP path** — point a Sembly custom automation at an n8n Webhook node, or use n8n's generic HTTP Request node to process pushed data and fan out to downstream nodes.
 
 ## Security & compliance
 
@@ -151,4 +158,4 @@ Zoom, Google Meet, Microsoft Teams, Webex
 - **AI credit consumption**: Semblian chat and document generation consume limited monthly credits (5 on Pro, 40 on MAX).
 - **Search limitations**: Finding specific meetings or content across history can be frustrating.
 - **App crashes**: Occasional reports of the app shutting down mid-meeting, causing recording loss.
-- **No inbound API**: No REST/GraphQL API for querying meetings programmatically — outbound webhooks only.
+- **No public REST/GraphQL API**: There is no documented inbound REST/GraphQL API for querying meetings. For programmatic *read* access use the **Sembly MCP** server (Pro+, admin-enabled, token-based, read-only); for *push* use outbound webhook automations.

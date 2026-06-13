@@ -70,7 +70,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 - **Apple ecosystem only.** iOS 15.1+, macOS 12.0+ (Apple Silicon only), visionOS. No Android, no Windows, no web app. If your team has mixed devices, NoteWave won't work.
 - **Apple Sign-in required.** No email/password registration. Every user needs an Apple ID.
-- **No API, no webhooks, no CRM.** Zero integration surface. You cannot programmatically access transcripts, export to a CRM, or automate workflows. Export is manual only.
+- **No API, no webhooks, no CRM.** Zero integration surface. You cannot programmatically access transcripts, export to a CRM, or automate workflows. The only export is manual: PDF export and the iOS share sheet, one note at a time.
 - **Free tier is extremely limited — 3 notes total.** Not 3 per month; 3 ever. You're essentially forced to evaluate quickly and decide on Premium.
 - **Audio is deleted immediately after processing.** Privacy benefit, but means you cannot re-process or re-transcribe with better settings later.
 - **Pricing tiers are confusing.** There are 4 Premium options ($9.99/wk, $12.99/mo, $44.99/yr, $79.99/yr) with unclear feature differences between the two annual tiers.

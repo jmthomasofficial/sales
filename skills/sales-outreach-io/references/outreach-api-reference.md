@@ -97,6 +97,12 @@ curl https://api.outreach.io/api/v2/prospects \
 ### Special rate limits
 - Kaia recordings/transcripts: 3 calls/second, 6,000 calls/day (org-level)
 
+### Pagination
+- Default collection size: up to **50** resource objects when no limit is given.
+- `page[limit]` must not be larger than **1000**.
+- Offset-based pagination enforces a **maximum offset of 10,000**; large offsets on large collections cause a significant performance hit.
+- For large datasets the docs recommend **cursor-based pagination** over offset pagination.
+
 ## API Resources
 
 ### Account management
@@ -235,8 +241,54 @@ Custom fields available on: Account, Opportunity, OpportunityLineItem, Opportuni
 
 - Event-driven notifications to your endpoint
 - Configure via API (`POST /webhooks`) or Outreach admin UI
-- Events include: prospect created/updated, mailing sent/bounced/replied, sequence state changed, call completed
 - Payload format: JSON:API structure matching the resource type
+
+### Creating a webhook
+
+```bash
+POST https://api.outreach.io/api/v2/webhooks
+```
+```json
+{
+  "data": {
+    "type": "webhook",
+    "attributes": {
+      "action": "completed",
+      "resource": "task",
+      "url": "https://foo.bar/webhooks"
+    }
+  }
+}
+```
+
+### Supported resources
+
+`account`, `call`, `emailAddress`, `import`, `kaiaRecording`, `mailing`, `opportunity`, `opportunityProspectRole`, `prospect`, `sequence`, `sequenceState`, `task`, `user`
+
+### Supported actions
+
+`created`, `updated`, `destroyed`, `bounced`, `delivered`, `opened`, `replied`, `finished`, `advanced`, `completed` (valid actions depend on the resource)
+
+### Payload versions
+
+- **Version 1** (default): payload includes only the changed attributes.
+- **Version 2**: adds a `beforeUpdate` object with attribute values prior to the change. Enable by setting `"payloadVersion": 2` in the webhook attributes at creation time.
+
+### Signature verification (HMAC)
+
+If a `secret` is set on the webhook, Outreach signs each delivery. It sends an `Outreach-Webhook-Signature` header that is the HMAC-SHA256 hexdigest of the secret over the raw request body. Verify it before trusting the payload.
+
+```ruby
+# Ruby example from the official docs
+expected = OpenSSL::HMAC.hexdigest(OpenSSL::Digest.new("sha256"), SECRET, body)
+# compare expected with the Outreach-Webhook-Signature header
+```
+
+### Delivery & retries
+
+- Your endpoint must respond `200 OK`.
+- Timeout is **5 seconds** per delivery.
+- Outreach retries up to **4 attempts** on network failures, but does **not** retry on HTTP error status codes (4xx/5xx).
 
 ## Error handling
 
@@ -251,8 +303,13 @@ Custom fields available on: Account, Opportunity, OpportunityLineItem, Opportuni
 
 ## S2S (Server-to-Server) auth
 
-Alternative to OAuth for backend integrations:
-- S2S auth token issued directly
-- No user interaction required
-- Suitable for service-to-service data sync
-- Configure in Outreach Developer Portal
+Alternative to OAuth for backend integrations where the interactive login/consent flow is impractical:
+
+1. Add the **"API Access (S2S)"** feature to your app in the Outreach Developer Portal and select one or more API scopes.
+2. Generate an **app token** — a JWT signed with your RSA private key (PEM) and your `S2S_GUID` identifier.
+3. Call the **setupToken** endpoint with the app token to obtain an installation ID (the token is issued for a specific org that has installed your app via an org admin).
+4. Exchange the app token + installation ID at the **accessToken** endpoint for the S2S access token.
+
+Notes:
+- The S2S token carries the identity of your **application**, not any user — so some write operations may not work, and available scopes are more restricted than OAuth.
+- No user interaction required; suitable for service-to-service data sync. Keep the RSA private key secret.

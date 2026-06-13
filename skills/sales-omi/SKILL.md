@@ -1,6 +1,6 @@
 ---
 name: sales-omi
-description: "Omi AI wearable platform help — open-source AI necklace for all-day conversation capture (in-person + online meetings), Developer API (`api.omi.me/v1/dev`, Bearer token, 100 req/min), app marketplace with webhook integrations, memories/conversations/action-items endpoints. Use when setting up an Omi wearable for meeting capture, building a custom Omi app or integration, troubleshooting Bluetooth disconnects or transcription accuracy, connecting Omi to Slack or CRM via webhooks, comparing Omi to Plaud or Limitless for in-person recording, or accessing Omi's API to export conversations and action items. Do NOT use for choosing between software-only note-takers without wearable needs (use /sales-note-taker)."
+description: "Omi AI wearable platform help — open-source AI necklace for all-day conversation capture (in-person + online meetings), Developer API (`api.omi.me/v1/dev`, Bearer `omi_dev_` token, 100 req/min), MCP server (`api.omi.me/v1/mcp/sse`, `omi_mcp_` keys for Claude/Cursor), app marketplace with webhook integrations, memories/conversations/action-items/folders endpoints. Use when setting up an Omi wearable for meeting capture, building a custom Omi app or integration, configuring the Omi MCP server, troubleshooting Bluetooth disconnects or transcription accuracy, connecting Omi to Slack or CRM via webhooks, comparing Omi to Plaud or Limitless for in-person recording, or accessing Omi's API to export conversations and action items. Do NOT use for choosing between software-only note-takers without wearable needs (use /sales-note-taker)."
 argument-hint: "[describe what you need help with in Omi]"
 license: MIT
 version: 1.0.0
@@ -58,7 +58,9 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **For app development**: Guide through the app framework (prompt-based vs integration apps), webhook setup, and testing with webhook.site.
 
-**For API integration**: Map endpoints to the user's goal. Memories for AI-generated insights, Conversations for raw transcripts, Action Items for to-dos.
+**For API integration**: Map endpoints to the user's goal. Memories for AI-generated insights, Conversations for raw transcripts, Action Items for to-dos, Folders for organization. Use `omi_dev_` keys for REST; `omi_mcp_` keys are for the MCP server only.
+
+**For MCP / Claude or Cursor access**: Point to the hosted MCP server at `https://api.omi.me/v1/mcp/sse` (SSE) authed with an `omi_mcp_` key from Settings → Developer → MCP. Tools: get_memories, create_memory, edit_memory, delete_memory, get_conversations, get_conversation_by_id.
 
 **For comparison**: Omi's differentiators are price ($89 vs $159 Plaud), open-source (full hardware + software), and developer extensibility. Trade-offs are transcription accuracy and connectivity reliability vs more polished competitors.
 

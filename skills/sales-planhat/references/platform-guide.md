@@ -190,6 +190,9 @@ Pricing factors: customer account volume, automation executions, transactional e
 - **Enduser**: individual user within a company. Fields: name, email, externalId, activity data
 - **License**: recurring revenue/subscription record. Synced from CRM opportunities or created via API
 - **Opportunity**: pipeline/deal record synced from CRM
+- **Deal**: sales opportunity or contract tied to a customer (distinct API model from Opportunity; drives the revenue pipeline)
+- **Product**: catalog of sellable products/services (referenced by Line Items and Licenses)
+- **Line Item**: individual product line on a Deal/License (quantity, price, product reference)
 - **Invoice**: billing record
 - **Sale**: closed-won revenue record
 - **Asset**: product/service the customer uses
@@ -208,8 +211,9 @@ Pricing factors: customer account volume, automation executions, transactional e
 - **Metrics**: calculated time-series data
 
 ### ID system
-- Every object has a Planhat internal ID and an optional `externalId` (your system's ID, typically CRM record ID)
-- "Keyables" determine uniqueness — if external ID matches, update; if not, create new
+- Every object has a Planhat internal `_id`, plus optional `sourceId` (a connector/CRM-assigned ID) and `externalId` (your own system's ID)
+- "Keyables" determine uniqueness with match priority **`_id` > `sourceId` > `externalId`** (Enduser also accepts `email`) — if a keyable matches, update; if not, create new
+- Get a record by external identifier using URL prefixes: `extid-{externalId}` or `srcid-{sourceId}`
 - This is why CRM sync creates duplicates when keyables aren't mapped correctly
 
 ### Open endpoints (no auth required)

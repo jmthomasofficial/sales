@@ -6,8 +6,10 @@ Product Hunt uses a GraphQL API (v2). All queries go through a single endpoint.
 
 - **Endpoint**: `https://api.producthunt.com/v2/api/graphql`
 - **Auth**: OAuth 2.0 or Developer Token
-- **Rate limit**: 6,250 complexity points per 15 minutes
-- **Explorer**: `https://api.producthunt.com/v2/docs` (interactive GraphQL explorer)
+- **Rate limit (GraphQL)**: 6,250 complexity points per 15 minutes
+- **Rate limit (other `/v2/*` endpoints)**: 450 requests per 15 minutes
+- **Docs**: `https://api.producthunt.com/v2/docs`
+- **Explorer**: `https://ph-graph-api-explorer.herokuapp.com/` (interactive GraphiQL explorer)
 
 ## Authentication
 
@@ -23,14 +25,19 @@ Product Hunt uses a GraphQL API (v2). All queries go through a single endpoint.
 For user-context operations (posting, voting):
 
 1. Register an OAuth application
-2. Redirect user to: `https://api.producthunt.com/v2/oauth/authorize?client_id={id}&redirect_uri={uri}&response_type=code&scope=public+private`
+2. Redirect user to: `https://api.producthunt.com/v2/oauth/authorize?client_id={id}&redirect_uri={uri}&response_type=code&scope=public+private` (add `+write` only if your app has been granted write access)
 3. Exchange code for token at: `POST https://api.producthunt.com/v2/oauth/token`
 
-**Scopes**: `public` (read-only), `private` (read + write)
+**Scopes** (three types per the official docs):
+- `public` — access public information on Product Hunt (granted to all apps by default)
+- `private` — access Product Hunt on behalf of the authenticated user
+- `write` — take actions (post, vote, comment) on behalf of the user; **requires special approval from Product Hunt**
 
 ## Key Queries
 
 ### Get posts (launches)
+
+The `posts` query accepts `order: PostsOrder` (enum values: `FEATURED_AT`, `NEWEST`, `RANKING`, `VOTES`), plus `first`/`last`/`after`/`before` (Relay pagination), `topic: String`, `featured: Boolean`, `postedAfter`/`postedBefore: DateTime`, and `twitterUrl: String`.
 
 ```graphql
 query {
@@ -145,8 +152,6 @@ query {
     username
     headline
     profileImage
-    followersCount
-    followingCount
     madePosts(first: 10) {
       edges {
         node {
@@ -160,13 +165,21 @@ query {
 }
 ```
 
+> **Note**: The `User` type does **not** expose scalar `followersCount` / `followingCount` fields. Follower data is available via the `followers(...)` and `following(...)` connections (Relay-style — page through `edges`/`pageInfo` and count or `totalCount` if needed). Don't request `followersCount`/`followingCount` directly or the query will fail schema validation.
+
 ## Rate Limiting
 
-- Each query has a complexity cost based on fields requested and pagination depth
-- Budget: 6,250 points per 15-minute window
-- Response headers include remaining budget: `X-Rate-Limit-Remaining`
+- Each GraphQL query has a complexity cost based on fields requested and pagination depth
+- Budget (GraphQL `/v2/api/graphql`): 6,250 complexity points per 15-minute window
+- Budget (all other `/v2/*` endpoints): 450 requests per 15-minute window
+- Exceeding the limit returns HTTP `429`
+- Every response includes three rate-limit headers:
+  - `X-Rate-Limit-Limit` — your application's quota for the 15-minute window
+  - `X-Rate-Limit-Remaining` — remaining quota for the current reset period
+  - `X-Rate-Limit-Reset` — seconds until the rate limit resets
 - Simple queries (single post lookup) cost ~5-10 points
 - List queries with nested fields cost more (e.g., 20 posts with comments + makers ~ 100-200 points)
+- Product Hunt reserves the right to throttle apps it deems outside fair use; contact them for higher limits
 
 ## Pagination
 

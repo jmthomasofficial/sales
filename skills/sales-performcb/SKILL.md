@@ -67,6 +67,7 @@ Perform[cb] is the #1-ranked CPA network worldwide (six consecutive years per mT
 - **CPC** (Cost Per Click) — pay per click
 - **CPI** (Cost Per Install) — pay per app install
 - **CPE** (Cost Per Engagement) — pay per defined engagement event
+- **Pay Per Call (PPC)** — pay per qualified inbound call (Ringba call-tracking integration)
 
 ### Outcome Engine
 
@@ -113,11 +114,11 @@ Proprietary fraud-fighting technology processing 3,500+ audits monthly:
 
 ### Partner Payout Structure
 
-- **Commission split**: Affiliates typically retain 70-80% depending on offer terms and traffic volume
-- **Minimum payout**: $50
-- **Payment methods**: Check, ACH, wire transfer, PayPal
-- **Payment schedule**: Net-30 standard; weekly available for qualifying partners
-- **Referral program**: Earn 5% additional commission on referred partner revenue; marketers earn 3% on referred advertiser spend for one year
+- **Minimum payout**: $50 (verified in the partner quick-start guide)
+- **Payment methods**: ACH, PayPal, Check, Wire, **Payoneer**, **Capitalist** (W9/W8 tax forms required; contact your Account Manager for alternatives)
+- **Payment schedule**: Net-30 standard; weekly available for qualifying partners *(not confirmed on a current official page — verify with your Account Manager)*
+- **Commission split**: Affiliates typically retain 70-80% depending on offer terms and traffic volume *(not confirmed on a current official page — verify with your Account Manager)*
+- **Referral program**: Partners earn **up to an additional 5%** in commissions once a referred partner starts generating revenue; marketers earn **up to an additional 3%** on referred advertiser spend for an entire year
 
 ### MMP Integrations
 
@@ -127,6 +128,8 @@ Perform[cb] integrates with industry-leading Mobile Measurement Partners:
 - **AppsFlyer** — mobile attribution and analytics
 - **Kochava** — real-time data solutions
 - **Singular** — unified analytics platform
+
+Also integrates with **Forensiq** (fraud), **Optizmo** (suppression/compliance), and **Ringba** (call tracking / Pay Per Call).
 
 ### Key Terminology
 
@@ -163,12 +166,12 @@ Based on the user's role and question, provide step-by-step guidance.
 6. Scale winners; use the API to automate campaign discovery and link generation
 
 **For developers integrating the API:**
-1. Get your API Key and Account ID from the platform settings
-2. Use the `FindMyApprovedCampaigns` endpoint to discover available offers
-3. Filter campaigns by status, type, traffic type, and geography
-4. Generate tracking links programmatically
-5. Pull reports via the Reporting API for automated analytics
-6. Set up postback URLs for real-time conversion notifications
+1. Get your API Key and Account ID from the platform — click the three vertical dots next to your name (top-right)
+2. Call the single base endpoint `https://login.performcb.com/api/v7/performcb_api` with `get=findMyApprovedCampaigns` to discover available offers. Auth params are `api_key` and **`user_id`** (the `user_id` param carries your Account ID value — NOT a param literally named `account_id`)
+3. Filter campaigns with `status`, `campaign_type` (e.g. `cpi,cpe`), `trackinglink_traffic_type`, and shape the response with `contain[]`
+4. Generate tracking links programmatically; append sub-IDs (`subid1`–`subid5`, `creative_id`) or app params (`source_id`, `google_aid`, `ios_ifa`)
+5. Pull reports and suppression lists via the same API; the API can also pause campaigns and change rates
+6. Set up postback URLs for real-time conversion notifications and whitelist Perform[cb]'s postback IP `52.4.177.89`
 
 ## Gotchas
 
@@ -180,6 +183,8 @@ Based on the user's role and question, provide step-by-step guidance.
 4. **API docs require login** — the full API reference at login.performcb.com is behind authentication. You must have an active account to access complete endpoint documentation.
 5. **Lead rating affects your effective payout** — if a marketer uses value-based payouts, your actual earnings per lead depend on the quality score your leads receive, not just the listed payout rate.
 6. **$50 minimum payout** — earnings below $50 roll over to the next payment cycle. Factor this into your testing budget.
+7. **API auth param is `user_id`, not `account_id`** — the v7 Partner API passes credentials as query params `api_key` and `user_id`, where `user_id` carries your Account ID value. Sending it as `account_id` will fail auth. The endpoint is a single base URL (`/api/v7/performcb_api`) with the operation chosen via `get=` (e.g. `get=findMyApprovedCampaigns`).
+8. **Whitelist the postback IP `52.4.177.89`** — Perform[cb] postbacks come from this IP; whitelist it in your tracking platform or conversions can be silently dropped.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -200,7 +205,7 @@ Based on the user's role and question, provide step-by-step guidance.
 ### Example 2: Affiliate integrating the Partner API
 **User**: "I want to automatically pull my approved campaigns and generate tracking links via the API."
 
-**Approach**: Walk through the API setup: get API Key and Account ID from settings, call `FindMyApprovedCampaigns` with pagination, parse campaign data (click URL, payout, restrictions), and store locally. Show how to filter by status, traffic type, and pricing model. Note that the API supports both JSON and XML — recommend JSON for modern integrations. Suggest caching campaign data and refreshing daily rather than on every request.
+**Approach**: Walk through the API setup: get API Key and Account ID (three-dots menu by your name), call the base endpoint with `get=findMyApprovedCampaigns&api_key=...&user_id=...` (the `user_id` param carries the Account ID — not a literal `account_id` param) plus `page`/`paginate_by` pagination, parse campaign data (click URL, payout, restrictions), and store locally. Show how to filter by `status`, `trackinglink_traffic_type`, and `campaign_type`, and use `contain[]` to shape fields. Note that the API supports both JSON and XML — recommend JSON for modern integrations. Suggest caching campaign data and refreshing daily rather than on every request.
 
 ### Example 3: Evaluating Perform[cb] vs other CPA networks
 **User**: "Should I join Perform[cb] or MaxBounty as my first CPA network?"

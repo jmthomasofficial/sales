@@ -123,5 +123,5 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### API returning unexpected errors
 
 - **Check authentication.** Use `Authorization: Bearer {access_token}` header. Generate tokens via Settings → Service Accounts (Private Apps).
-- **Check rate limits.** 200 calls/min soft limit. If you hit `429`, implement exponential backoff. Use bulk upsert (up to 5,000 items) to reduce call volume.
-- **Check object limits.** Most endpoints return max 2,000 objects per request (5,000 for companies). Use pagination for larger datasets.
+- **Check rate limits.** 200 calls/min soft limit. If you hit `429`, implement exponential backoff. Use bulk upsert (`PUT /{model}` with an array body, up to 5,000 items) to reduce call volume.
+- **Check object limits.** GET list `limit` defaults to 100; max is 5,000 for companies, 2,000 for most other models. Use `limit`/`offset` pagination for larger datasets.

@@ -1,6 +1,6 @@
 ---
 name: sales-sendr
-description: "Sendr platform help — AI-powered personalized outreach with lipsync video, dynamic landing pages, lead finder (479M+ contacts), and campaign sequencing. Use when setting up Sendr campaigns, lipsync video audio is out of sync, Sendr credits burning too fast, Lead Finder or Data Studio buttons are greyed out, dynamic pages not rendering for prospects, Sendr API or webhook integration not working, or Sendr Zapier automations failing. Do NOT use for general outbound strategy without a platform (use /sales-cadence), or general deliverability without Sendr (use /sales-deliverability)."
+description: "Sendr (sendr.ai) platform help — AI-powered personalized outreach with lipsync video, dynamic landing pages, lead finder (520M+ contacts), and multi-channel sequencing across email, LinkedIn, and WhatsApp. Use when setting up Sendr campaigns, lipsync video audio is out of sync, Sendr credits burning too fast, Lead Finder or Data Studio buttons are greyed out, dynamic pages not rendering for prospects, Sendr API or webhook integration not working, or Sendr Zapier automations failing. Do NOT use for general outbound strategy without a platform (use /sales-cadence), or general deliverability without Sendr (use /sales-deliverability)."
 argument-hint: "[describe what you need help with in Sendr]"
 license: MIT
 version: 1.0.0
@@ -18,7 +18,7 @@ Which area of Sendr do you need help with?
 1. **Campaigns & sequences** — email campaigns, multi-step sequences, automation triggers
 2. **Lipsync video** — recording, personalization, dynamic audio, video generation
 3. **Dynamic pages** — personalized landing pages, GIFs, Chrome extension
-4. **Lead Finder** — searching the 479M+ contact database, filters, ICP targeting
+4. **Lead Finder** — searching the 520M+ contact database, filters, ICP targeting
 5. **Data Studio** — enrichment, email verification, personality analysis
 6. **Automations** — Zapier flows, Make scenarios, webhook triggers, automation builder
 7. **API & webhooks** — REST API, page generation, dynamic audio, video endpoints
@@ -55,7 +55,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 - Start with the simplest solution before suggesting complex workflows
 - Reference specific Sendr UI paths or API endpoints
-- If a feature is plan-gated (e.g., API access requires Pro), mention which plan
+- If a feature is plan-gated (e.g., automation builder is an annual-bundle bonus), mention which plan. Note the published pricing no longer states an explicit API/webhook tier gate — advise confirming API access in workspace settings
 - If you discover a gotcha or workaround not in `references/learnings.md`, append it there
 
 ## Gotchas
@@ -63,13 +63,13 @@ You no longer need the platform guide — focus on the user's specific situation
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Credits don't roll over** — unused monthly credits expire at reset. Plan usage carefully
-- **Each contact costs ~3 credits** — dynamic audio + website background + landing page each consume a credit. At Growth plan (2,500 credits), that's ~833 personalized contacts/month
+- **Each contact costs ~3 credits** — dynamic audio + website background + landing page each consume a credit. On the Monthly plan (2,500 credits), that's ~833 personalized contacts/month. Lead Finder lookups are far cheaper (~0.25 credit each)
 - **Lipsync video is not true lip-sync** — the video zooms into a circular bubble over the prospect's website background during personalized audio. This masks the lack of mouth animation. Don't promise full deepfake-style lip-sync to prospects
 - **No built-in email warmup** — Sendr relies on external sending tools (Apollo, Instantly, Smartlead) for actual email delivery and warmup. Sendr creates the personalized content; you send it through your existing stack
-- **API requires Pro plan ($249/mo)** — Growth plan users can't access API or webhooks. The automation builder is also Pro-only
-- **Lead Finder data is 479M+ contacts, refreshed monthly** — accuracy varies by region (US data stronger than international)
+- **Pricing restructured (2026-06-13)** — current published plans are Free Trial ($0, 300 credits), Monthly ($119/mo, 2,500 credits, 250 lipsync videos), and an Annual bundle ($1,499/yr). The old separate "Pro $249" tier is gone, and the live pricing page no longer states an explicit API/webhook tier gate — confirm API access in workspace settings rather than assuming a plan lock. Lipsync add-ons run $69-$999/mo
+- **Lead Finder data is 520M+ contacts (was 479M+), refreshed monthly** — accuracy varies by region (US data stronger than international)
 - **Support is chatbot-first** — human support may be slow for pre-seed startup (1-10 employees). Community at community.sendr.io exists but is small
-- **AppSumo lifetime deal sold out Jan 2026** — new users are on monthly plans only ($97-$249/mo)
+- **AppSumo lifetime deal sold out Jan 2026** — new users are on the published monthly/annual plans only
 
 ## Related skills
 

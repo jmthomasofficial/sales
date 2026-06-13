@@ -70,8 +70,9 @@ Outdoo has two product lines with separate pricing:
 | Feature | Free | Premium | Enterprise |
 |---|---|---|---|
 | Price | Free | Custom | Custom |
-| Unlimited roleplay bots | ✓ (Cold, Discovery + 11 more) | ✓ | ✓ |
+| Unlimited roleplay bots | ✓ (Cold, Discovery + 11 more; 12 defined AI roleplay agents) | ✓ | ✓ |
 | AI Bot builder + 1-click variations | ✓ | ✓ | ✓ |
+| Unlimited call time + full transcription | ✓ | ✓ | ✓ |
 | Rubrics & AI Call Feedback | ✓ | ✓ | ✓ |
 | Objection & Question Detection | ✓ | ✓ |✓ |
 | Performance Monitoring | ✓ | ✓ | ✓ |
@@ -79,10 +80,14 @@ Outdoo has two product lines with separate pricing:
 | Courses & Micro-Learning | — | ✓ | ✓ |
 | Gatekeeper Simulation | — | ✓ | ✓ |
 | Gamified Learning | — | ✓ | ✓ |
-| Chat, Video Roleplay Modes | — | ✓ | ✓ |
+| Chat, Video, In-Person Roleplay Modes | — | ✓ | ✓ |
+| Build AI agents from calls/prompts/templates | — | ✓ | ✓ |
+| Software / Workflow Simulation | — | ✓ | ✓ |
 | Background Environments | — | ✓ | ✓ |
-| 15+ Call Recording Integrations | — | ✓ | ✓ |
+| 55+ Call Recording Integrations | — | ✓ | ✓ |
 | Multi-Persona Roleplays | — | ✓ | ✓ |
+| Custom AI Scorecards & Call Scenarios | — | ✓ | ✓ |
+| Course Certifications & Call Drills | — | ✓ | ✓ |
 | Video AI Avatars | — | ✓ | ✓ |
 | POC Available | — | — | ✓ |
 | Professional Services | — | — | ✓ |
@@ -112,7 +117,9 @@ Outdoo has two product lines with separate pricing:
 | Private Cloud Storage | — | — | ✓ |
 | MCP Server for AI Agents | — | — | ✓ |
 
-**Billing model**: Pricing based on active recording users only. Unlimited viewer seats included. No platform fee, no support fee.
+**Billing model**: Per-seat pricing based on active users (reps, managers, enablement staff). No exact prices published — all paid tiers are custom-quoted; contact sales. Annual contracts standard, multi-year available for enterprise. Integrations (150+ systems) included at no additional fee. No platform fee, no support fee.
+
+**Trial / sandbox**: Free, unrestricted 14-day trial on Premium and Enterprise plans. Free evaluation sandbox at `playground.outdoo.ai/sales-roleplay` — no signup required to try roleplays before committing.
 
 **Budget estimate** (from comparison data): ~$660-1,200/user/year. Verify directly — all tiers are custom-quoted.
 
@@ -130,8 +137,11 @@ Aircall, Dialpad, Close.io, CallRail, Outplay, RingCentral, HubSpot Dialer, Sale
 ### Conversation intelligence
 Gong, Clari, Chorus (ZoomInfo), Fireflies, Avoma
 
-### LMS (6 platforms)
-TalentLMS, Docebo, Cornerstone OnDemand, DigitalChalk, Absorb LMS, Moodle
+### LMS (15+ platforms)
+TalentLMS, Docebo, Cornerstone OnDemand, Absorb LMS, Totara Learn, Oracle Learning, SAP Litmos, Workday Learning, D2L Brightspace, Skillsoft Percipio, CYPHER Learning, Paradiso LMS, iSpring Learn, Thinkific Plus, Degreed (plus more). SCORM and xAPI standards supported.
+
+### LMS authoring (7 platforms)
+Articulate, Adobe Captivate, iSpring Suite, Elucidat, Lectora, Camtasia, Easygenerator
 
 ### Collaboration
 Slack, Zapier
@@ -145,7 +155,7 @@ Google Calendar, Outlook Calendar
 ### Other
 FollowUpBoss
 
-**Total**: 120+ integrations across categories.
+**Total**: 150+ integrations across categories (per outdoo.ai/pricing).
 
 ### Salesforce integration details
 - Managed package from AppExchange with read+write access
@@ -234,8 +244,12 @@ FollowUpBoss
 ### Compliance & security
 - SOC 2 Type II certified
 - HIPAA compliant
-- ISO 27001 certified
-- Enterprise: private cloud storage, SSO, custom branding
+- ISO certified
+- GDPR and CCPA compliant
+- Customer/user data never used for AI training
+- SSO via Google, Microsoft OAuth, SAML 2.0, OIDC (Enterprise)
+- Role-based access controls, full audit logging
+- Enterprise: private cloud deployment, SSO, custom branding
 
 ### Partner program
 - 15% recurring commission on referred clients (forever)

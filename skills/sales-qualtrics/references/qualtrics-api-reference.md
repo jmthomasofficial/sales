@@ -12,11 +12,12 @@
 - Each user must generate their own token
 - Requires "Access API" permission on the account
 
-### OAuth 2.0 Client Credentials (recommended for production)
-- Grant type: Client Credentials
-- Create in: Account Settings → Qualtrics IDs → OAuth Client Manager → Create Client
-- **Client Secret is shown only once** — irretrievable after closing the dialog
-- Returns Bearer token for API requests
+### OAuth 2.0 (recommended for production)
+Qualtrics supports **two OAuth 2.0 grant types** for the public APIs (verified 2026-06-13):
+- **Client Credentials** — for backend automations; makes calls as the user account that created the credentials. Set this up in: Account Settings → Qualtrics IDs → OAuth Client Manager → Create Client → Grant Type "Client Credentials".
+- **Authorization Code (AuthCode)** — for apps acting on behalf of a signed-in user.
+- **Client Secret is shown only once** — irretrievable after closing the dialog. Store the Client ID and Client Secret immediately.
+- Returns a Bearer token for API requests.
 
 ## Base URL
 
@@ -85,10 +86,12 @@ Find yours in: Account Settings → Qualtrics IDs
 
 ## Rate Limits
 
-Rate limits are not publicly documented in detail. Known constraints:
-- API calls are rate-limited per organization
-- High-volume operations (bulk imports, response exports) should use batch endpoints
-- Implement exponential backoff for 429 responses
+Documented in the public API docs (verified 2026-06-13):
+- **Brand-level default: up to 3000 API requests per minute**, enforced across all users in the brand/organization.
+- When the limit is exceeded the API returns **HTTP 400 with error value `rate_limit_reached`** (note: not 429). Implement backoff and retry on this error.
+- **Per-user limits** (released Feb 5, 2025): Brand Admins can cap how many requests an individual user may call per minute. By default there is no per-user cap, only the brand-level limit.
+- Rate-limit increases are not granted by default — Qualtrics recommends optimizing/throttling requests instead.
+- High-volume operations (bulk imports, response exports) should use the batch/async endpoints.
 
 ## SDKs & Developer Tools
 

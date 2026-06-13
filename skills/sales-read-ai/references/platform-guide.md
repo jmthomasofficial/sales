@@ -45,7 +45,7 @@ Best-effort as of 2026-04 — verify at https://www.read.ai/plans-pricing.
 | Free | $0 | $0 | 5/month | 1 hour | — | Basic integrations only, Search Copilot, Topic Readouts |
 | Pro | $19.75/user | $15/user | Unlimited | 4 hours | 100/mo | Premium integrations (Salesforce, HubSpot, Zapier, webhooks), priority report processing |
 | Enterprise | $29.75/user | $22.50/user | Unlimited | 4 hours | 200/mo | Audio + video playback, video highlights, premium support |
-| Enterprise+ | $39.75/user | $29.75/user | Unlimited | 8 hours | 300/mo | HIPAA, SSO/SAML, domain capture, custom data retention, workspace onboarding. 10+ seat minimum |
+| Enterprise+ | $39.75/user | $29.75/user | Unlimited | 8 hours | 300/mo | HIPAA, SSO/SAML/SCIM, domain capture, custom data retention, workspace onboarding. Requires 5+ licenses |
 
 **Volume discounts** (annual licenses): 10% off 100+, 15% off 500+, 20% off 1,000+.
 
@@ -104,11 +104,13 @@ Best-effort as of 2026-04 — verify at https://www.read.ai/plans-pricing.
 ## API (Open Beta)
 
 **REST API**
-- Base URL: `https://api.read.ai/`
-- Status: Open beta — GA planned with additional endpoints, static API keys, refresh token improvements
-- Auth: OAuth 2.0 (username/password at launch, full OAuth coming)
-- Capabilities: List sessions, retrieve transcripts by session
-- Planned: Additional endpoints, tools, webhook/event support, expanded documentation
+- Base URL: `https://api.read.ai/` (versioned under `/v1/`)
+- Status: Open beta
+- Auth: Bearer token in the `Authorization` header (`Authorization: Bearer ACCESS_TOKEN`); tokens issued via OAuth 2.1 with dynamic client registration (Authorization Code + refresh tokens)
+- Rate limit: 100 requests/minute per user → HTTP `429` when exceeded
+- Pagination: cursor-based (`cursor` = `id` of the last meeting in the previous page), newest-first
+- Endpoints: List Meetings (`GET /v1/meetings`, filters `limit`/`cursor`/`start_time_ms.gte`, `expand=summary,metrics`), Retrieve a Meeting (`GET /v1/meetings/{meeting_id}`), Retrieve a Live Meeting (real-time transcript + chapter summaries for `live_enabled` meetings)
+- Planned: Additional endpoints/tools, webhook/event support, expanded docs
 
 **MCP Server**
 - URL: `https://api.read.ai/mcp/`
@@ -131,7 +133,7 @@ The MCP server operates as a full FastAPI server — both protocol-based (MCP) a
 - **Plan requirement**: Pro+ (premium integration)
 - **Trigger events**: `meeting_end`, `manual`
 - **Delivery**: HTTP POST with raw JSON body
-- **Security**: HMAC cryptographic signature in `X-Read-Signature` header. Use the signing key from your webhook configuration to verify authenticity.
+- **Security**: HMAC SHA-256 signature in the `X-Read-Signature` header. Compute HMAC SHA-256 over the raw request body with your webhook signing key and compare (timing-safe) to the header; reject if missing/invalid.
 
 **Payload fields:**
 - `session_id` — unique meeting identifier

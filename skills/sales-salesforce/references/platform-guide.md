@@ -69,7 +69,7 @@ Salesforce is the #1 enterprise CRM platform — the default choice for mid-mark
 
 ## Pricing and limits
 
-All prices per user/month, billed annually. Best-effort — verify at salesforce.com/pricing. A 6% price increase was applied across editions as of August 2025.
+All prices per user/month, billed annually (Starter Suite is billed monthly or annually). Verified 2026-06-13 against salesforce.com/sales/pricing. A ~6% list-price increase was applied to Enterprise and Unlimited editions as of August 2025.
 
 ### Sales Cloud / Service Cloud editions
 
@@ -78,8 +78,8 @@ All prices per user/month, billed annually. Best-effort — verify at salesforce
 | **Starter Suite** | $25/user/mo | Basic CRM, email integration, guided setup, case management | No API access, no custom objects (beyond basic), 1 app, no Flows, no Apex |
 | **Pro Suite** | $100/user/mo | Pipeline management, forecasting, quoting, basic automation | Limited API (lower daily limits), basic Flows, no Apex triggers, 1 sandbox (dev) |
 | **Enterprise** | $175/user/mo | Advanced customization, full API, Flow Builder, Apex, multiple record types, territory management | 100K API calls/24hr (adjustable), 1 partial sandbox + multiple dev sandboxes |
-| **Unlimited** | $330/user/mo | Premier support, full sandbox, 24/7 support, unlimited custom apps | Higher API limits, full copy sandbox |
-| **Einstein 1 Sales** | $500/user/mo | Everything in Unlimited + Data Cloud, Agentforce, Slack, Revenue Intelligence | Highest limits |
+| **Unlimited** | $350/user/mo | Premier support, full sandbox, 24/7 support, unlimited custom apps | Higher API limits, full copy sandbox |
+| **Agentforce 1 Sales** (formerly Einstein 1 Sales) | $550/user/mo | Everything in Unlimited + Data Cloud, Agentforce, Slack, Revenue Intelligence | Highest limits |
 
 ### Add-on pricing (approximate)
 
@@ -138,7 +138,7 @@ All prices per user/month, billed annually. Best-effort — verify at salesforce
 - **Metadata API**: Deploy and retrieve customizations (objects, fields, layouts, Flows, Apex).
 - **Tooling API**: IDE integration, Apex compilation, debug logs, code coverage.
 - **Connect API (Chatter REST)**: Social features, feeds, groups, files.
-- **GraphQL API**: Newer API for flexible querying (generally available since Winter '23).
+- **GraphQL API**: Newer API for flexible querying (query GA since Winter '23 / v56.0; mutation GA since v66.0).
 
 ## Data model
 

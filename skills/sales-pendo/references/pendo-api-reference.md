@@ -1,5 +1,5 @@
-<!-- Source: https://app.pendo.io/api/v1 — compiled from https://www.stitchflow.com/user-management/pendo/api, https://github.com/pendo-io/pendo-ETL-API-calls, https://github.com/singer-io/tap-pendo -->
-<!-- API docs at engageapi.pendo.io and feedbackapi.pendo.io are JS-rendered; this reference is compiled from third-party sources and GitHub repos -->
+<!-- Source: https://app.pendo.io/api/v1 — Engage API docs at engageapi.pendo.io, Feedback API docs at feedbackapi.pendo.io -->
+<!-- Re-verified 2026-06-13 against official Pendo Help Center pages (developer documentation, Webhooks, MCP server, Feedback API Key, host name list) plus engageapi.pendo.io / feedbackapi.pendo.io; corroborated by https://www.stitchflow.com/user-management/pendo/api -->
 
 # Pendo API Reference
 
@@ -15,10 +15,17 @@ Generate keys in: Settings > Integrations > Integration Keys (admin only). Keys 
 
 ## Base URLs
 
-| Region | Base URL |
+The base URL corresponds to the region/web address you use to log into the Pendo UI.
+
+| Region (data environment) | Base URL |
 |---|---|
-| US | `https://app.pendo.io/api/v1` |
+| US (default) | `https://app.pendo.io/api/v1` |
+| US1 | `https://us1.app.pendo.io/api/v1` |
 | EU | `https://app.eu.pendo.io/api/v1` |
+| Japan | `https://app.jpn.pendo.io/api/v1` |
+| Australia | `https://app.au.pendo.io/api/v1` |
+
+Alternatively, the dedicated `https://engageapi.pendo.io/api/v1` host can be used for Engage API calls (e.g. `https://engageapi.pendo.io/api/v1/pageViews`).
 
 ## Core Endpoints
 
@@ -225,12 +232,20 @@ For automated user provisioning (SSO environments).
 
 ## Feedback API
 
-Separate API for Pendo Feedback (Listen module).
+Separate API for Pendo Feedback (Listen module). Lets you retrieve and manage feedback requests and access product areas and classic roadmap data.
 
-**Base URL**: `https://feedbackapi.pendo.io/`
-**Docs**: https://feedbackapi.pendo.io/
+**Base URL (region-specific)**:
 
-*Note: Feedback API docs are JS-rendered and could not be fully captured. Consult the docs URL directly for endpoint details.*
+| Region | Base URL |
+|---|---|
+| US | `https://api.feedback.us.pendo.io` |
+| EU | `https://api.feedback.eu.pendo.io` |
+
+**Docs / OpenAPI spec**: https://feedbackapi.pendo.io/
+
+**Auth**: Separate Feedback API key (generate in Feedback > vendor Settings > Integrate). Pass it on every request as the request header `auth-token` (preferred), or as a query parameter named `auth-token`. This is NOT the same key as the Engage `X-Pendo-Integration-Key`.
+
+*Note: Pendo adds Feedback API endpoints to the docs as customers need them; consult the docs URL or contact support for endpoints not yet listed.*
 
 ## Rate limits
 
@@ -241,11 +256,35 @@ Separate API for Pendo Feedback (Listen module).
 
 ## Webhooks
 
-Webhooks are available for real-time event notifications. Configure in the Pendo UI under Settings > Integrations > Webhooks.
+Webhooks push event data to other systems in real time. Configure them in the Pendo UI (Integrations > Webhooks). Common destinations include Twilio Segment, AWS Lambda, and Zapier.
+
+**Events that can trigger a webhook**:
+- Page loaded (select specific pages)
+- Feature clicked (select specific features)
+- Guide displayed (select specific guides)
+- Track Event received (select specific Track Events)
+- NPS survey displayed / submitted (select specific surveys)
+- Poll displayed / submitted (select specific polls)
+- Visitor first seen in-app (all visitors — "Visitors created")
+- Account first seen in-app (all accounts — "Accounts created")
+- Visitor unsubscribes from Orchestrate emails (all — "Emails")
+
+For Pages, Features, Track Events, Guides, NPS Surveys, and Polls you choose specific items to fire on; the Accounts-created, Visitors-created, and Emails categories fire for all events.
+
+Example payload fields (from the Pendo "Example Webhook Responses" tech note) include the event type and the associated visitor/account/Track Event data. No webhook payload signing scheme is documented — validate by source/IP or a shared secret in the URL if needed.
+
+## MCP Server (official)
+
+Pendo ships an official, hosted **MCP server** (beta) for connecting Pendo data to AI tools. It is listed in Claude's official Connectors Directory.
+
+- **Endpoint** (regional, same pattern as the API host): `https://app.pendo.io/mcp/v0/shttp` (EU: `https://app.eu.pendo.io/mcp/v0/shttp`). A single connection covers all Pendo subscriptions you belong to within the same region; configure a separate connection per region.
+- **Auth**: OAuth sign-in (respects your existing Pendo permissions — you can only access data you can already see in Pendo). For headless/automation, use a **service account** with the OAuth client-credentials grant: `POST https://app.pendo.io/oauth/v1/token` (EU: `https://app.eu.pendo.io/oauth/v1/token`) with `grant_type=client_credentials`, `client_id`, `client_secret`; then send the returned access token as a bearer token in the `Authorization` header on MCP requests.
+- **Clients**: Claude (web/desktop), Claude Code, Cursor, VS Code with GitHub Copilot, ChatGPT (developer mode), and more.
+- **Claude Code setup**: `claude mcp add --transport http pendo https://app.pendo.io/mcp/v0/shttp`
+- **Capabilities**: visitor/account metadata, application analytics and user behavior, Pages/Features/Track Events lookups, and event-level aggregation queries on recent usage.
 
 ## SDKs and tools
 
 - **Singer tap**: `tap-pendo` (open-source ETL connector)
-- **ETL examples**: `pendo-io/pendo-ETL-API-calls` on GitHub (65 commits, 7 example folders)
+- **ETL examples**: `pendo-io/pendo-ETL-API-calls` on GitHub (example folders for common aggregation queries)
 - **Mobile SDKs**: iOS, Android, React Native, Flutter, Xamarin, MAUI — see `pendo-io/pendo-mobile-sdk` on GitHub
-- **MCP plugins**: `pendo-io/claude-pendo-plugin`, `pendo-io/cursor-pendo-plugin` for AI tool integration

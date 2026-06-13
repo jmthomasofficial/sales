@@ -8,7 +8,7 @@ NeoReach is an enterprise influencer marketing platform combining SaaS tools, da
 
 ### Influencer discovery
 
-- **Database**: 3M+ indexed influencer profiles across Instagram, TikTok, YouTube, and other platforms
+- **Database**: 3M+ indexed influencer profiles across Instagram, TikTok, YouTube, and other platforms (NeoReach surfaces data for YouTube, Twitter, Instagram, Facebook, Twitch, and TikTok)
 - **Search filters**: 40+ filters including keywords, social platform, audience demographics (age, gender, location, interests, income, occupation, marital/parental status), brand affinities, engagement metrics, and follower ranges
 - **AI recommendation engine**: Learns from your selections and improves suggestions over time — the more you use it, the better it gets at matching creators to your brand
 - **Lookalike search**: Find creators similar to ones already performing well
@@ -39,7 +39,7 @@ NeoReach is an enterprise influencer marketing platform combining SaaS tools, da
 
 ### API
 
-NeoReach offers a REST API returning JSON data. Key capabilities:
+NeoReach offers a "standard REST API which accepts standard parameters to return JSON data" (official wording, neoreach.com/api/). Supported platforms for API insights: YouTube, Twitter, Instagram, Facebook, Twitch, and TikTok. The API surface is grouped into four endpoint categories — Social Profile Information, Social Profile Analytics, Social Post, and Social Audience. Key capabilities:
 
 - **Sponsorship pricing data** — historical and current influencer rates
 - **Audience matching** — find creators whose audience matches your target demographics
@@ -64,16 +64,17 @@ For brands that want NeoReach's team to run campaigns end-to-end:
 
 ## Pricing and limits
 
-*Best-effort from research — verify current pricing directly with NeoReach.*
+*Verified 2026-06-13 against neoreach.com/pricing/ — NeoReach no longer publishes any list prices. The pricing page now shows three custom-quote offerings, each with a "Let's Chat!" CTA (no dollar figures):*
 
-| Tier | Price | Best for |
+| Offering | Price | What's included (per official pricing page) |
 |---|---|---|
-| Small team SaaS | ~$399/mo | Small teams needing basic discovery and campaign management |
-| Full platform SaaS | ~$1,500/mo | Larger teams needing full analytics, API preview, and advanced features |
-| Enterprise annual | $50K-$500K/yr | Large brands or agencies with custom requirements and API access |
-| Managed campaigns | $25K+ per campaign | Brands wanting full-service campaign execution |
+| **Influencer Campaigns** (full service) | Custom — "Let's Chat!" | Campaign strategy & direction, creative brief development, influencer sourcing & scheduling, contracts & negotiation, content licensing & compliance, influencer payments, detailed reporting & insights |
+| **Platform & API** | Custom — "Let's Chat!" | Unlimited searches, unlimited lists, unlimited "In Network" influencers, unlimited campaigns, unlimited post tracking links, dedicated account manager & support, API Access* (conditional) |
+| **Enterprise** | Custom — contact a product specialist | Fully customizable enterprise platform |
 
-Plan-gated features (enterprise pricing required):
+> **Note on historical figures:** Older third-party listings (GetApp, ITQlick, Techjockey) and prior research cited tiers around ~$399/mo to ~$1,500/mo for SaaS, $50K-$500K/yr enterprise annual, and $25K+ per managed campaign. These are NOT confirmed on the current official pricing page (which is now custom-quote only) and should be treated as indicative/dated. Verify any number directly with NeoReach (team@neoreach.com).
+
+Plan-gated features (custom enterprise quote required):
 - Full API access with 400+ data points
 - Competitor spend analysis
 - Advanced audience matching
@@ -127,8 +128,8 @@ Key objects available via API (enterprise only):
 |---|---|---|---|---|
 | Database size | 3M+ | ~20M | 350M+ | 223.6M+ |
 | Target market | Fortune 500 / enterprise | Global enterprise | SMB-enterprise | SMB-enterprise |
-| Pricing | $399/mo - $500K/yr | ~$30K/yr | $199/mo | $299/mo |
-| Public API docs | No | Yes (ExchangeIQ) | Yes | Yes (Enterprise) |
+| Pricing | Custom quote (no list price) | ~$30K/yr | $199/mo | $299/mo |
+| Public API docs | No (capabilities page only) | Yes (ExchangeIQ) | Yes | Yes (Enterprise) |
 | Managed services | Yes ($25K+/campaign) | No | No | No |
 | Shopify integration | No | Yes | Deep | Yes |
 | Fraud detection | Yes (always-on) | Yes (SafeIQ) | Yes | Yes (53 patterns, 95%+ accuracy) |

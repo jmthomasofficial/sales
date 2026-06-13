@@ -74,14 +74,20 @@ Payhip is an all-in-one creator commerce platform for selling digital downloads,
 - Built-in mailing list management
 - Send updates/broadcasts to customers
 - GDPR consent handling for EU subscribers
-- **Native ESP integrations** (subscribers pushed every 10 minutes):
+- **Native ESP integrations** (subscribers pushed every 10 minutes). Per Payhip's official email-marketing features page and Help Center, the native list is:
   - ActiveCampaign
   - AWeber
   - Campaign Monitor
-  - Kit (ConvertKit)
+  - ConvertKit (Kit)
   - Drip
+  - Elastic Email
+  - Email Octopus
+  - GetResponse
+  - Mad Mimi
+  - Mailchimp
+  - MailerLite
+  - SendFox
 - Other ESPs via Zapier
-- Elastic Email integration available
 
 ### Bundles
 - Group multiple products into bundles at a discount
@@ -121,7 +127,7 @@ Payhip is an all-in-one creator commerce platform for selling digital downloads,
 - No other payment processors supported
 
 ### Native ESP integrations
-ActiveCampaign, AWeber, Campaign Monitor, Kit (ConvertKit), Drip — subscriber sync every 10 minutes
+ActiveCampaign, AWeber, Campaign Monitor, ConvertKit (Kit), Drip, Elastic Email, Email Octopus, GetResponse, Mad Mimi, Mailchimp, MailerLite, SendFox — subscriber sync every 10 minutes. All other ESPs via Zapier.
 
 ### Zapier
 - Triggers: New Sale, Sale Refund, New Membership Subscription
@@ -135,9 +141,9 @@ ActiveCampaign, AWeber, Campaign Monitor, Kit (ConvertKit), Drip — subscriber 
 - Custom domain connection
 
 ### Other
-- Elastic Email integration
 - Google Analytics
 - Facebook Pixel
+- (Elastic Email is a native ESP integration — see Native ESP integrations above)
 
 ## Data model (API)
 

@@ -87,7 +87,7 @@ This is the #1 challenge with Retention.com. Identified contacts didn't opt in, 
 
 Calculate whether Retention.com pays for itself:
 
-1. **Monthly cost**: $500-$2,500/mo depending on traffic
+1. **Monthly cost**: usage-based at ~$0.15/identified email (verified 2026-06-13; no annual contract, 14-day free trial). Estimate as identified emails × $0.15.
 2. **Expected identifications**: Monthly visitors × 15-25% realistic match rate
 3. **Reclaim revenue**: Identified abandoners × abandonment flow conversion rate × AOV
 4. **Grow revenue**: New list subscribers × email revenue per subscriber per month
@@ -98,13 +98,13 @@ Calculate whether Retention.com pays for itself:
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Annual contracts with no free trial.** You're committing $6,000-$30,000/year before seeing results. Push hard for a pilot period or ask about the a la carte option ($300/mo) to test one product first.
+- **Pricing is now usage-based, not annual tiers (verified 2026-06-13).** The official page (retention.com/pricing) shows "$0.15/email", "No annual contracts", "Pay monthly, cancel anytime", and a "14-day free trial · No credit card required". This replaces the older $500–$2,500/mo annual-contract tiers + $300/mo a la carte that most third-party sites still cite. Forecast cost as (identified emails × $0.15) and confirm the live rate at signup.
 - **Match rates are likely lower than claimed.** Retention.com claims ~35% identification, but independent reports show 16-25%. Budget and forecast using the conservative number.
 - **Deliverability risk is real.** Identified contacts generate 2-3x higher spam complaint rates than organic subscribers. One case study reported 0.18% — nearly double the 0.1% safe threshold for Google. Use a separate sending domain.
 - **Grow contacts engage poorly.** "Grow" contacts (general list building) have ~3% CTR vs ~12% for opted-in subscribers. Reclaim (abandonment) contacts perform much better — start there.
 - **Implicit consent model is legally gray.** CAN-SPAM allows unsolicited commercial email with opt-out, but consumer perception differs from legal permission. Expect some brand reputation risk.
 - **Not usable for EU/UK traffic.** GDPR requires explicit consent. Retention.com's identity resolution only works for US visitors and is only legally safe under US law.
-- **API is extremely limited.** 5 requests/day, primarily for suppression uploads. All real operations happen through integrations or the dashboard.
+- **API is extremely limited (upload-only).** Base URL `https://api.retention.com/api/v1/`, auth via `api-id`/`api-key` headers (or `api_id`/`api_key` body/query). Only two POST endpoints: `/suppression` and `/custom_optouts`, both taking a `multipart/form-data` CSV (`file` + optional `is_md5`). Limit: 5 requests/day, ~40K emails each, rolling 24h. No read/query endpoints — all real operations happen through integrations or the dashboard. Grow webhooks (Integrations > Webhook) POST identified-contact JSON but offer no automatic suppression.
 - **Same founder as RB2B.** Adam Robinson runs both. If you're B2B, RB2B is the right product. Retention.com is specifically for B2C ecommerce/DTC.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

@@ -80,10 +80,30 @@ grant_type=refresh_token&refresh_token=<token>&client_id=<id>&client_secret=<sec
 | Method | Path | Description |
 |---|---|---|
 | GET | `/v1/events` | List events (paginated) |
+| GET | `/v1/events/:event_id` | Get a single event |
+| POST | `/v1/links/:link_id/events` | Create an event for a given scheduling link |
+| POST | `/v1/events/:event_id/cancel` | Cancel an event |
+
+### Current User
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/v1/me` | Get the currently authenticated user's profile |
+
+### Time Zones & Workflows
+
+The REST API also exposes Time Zones (3 endpoints) and Workflows (3 endpoints) resource groups. See developers.savvycal.com/category/rest-api for the per-endpoint detail.
 
 ### Webhooks (managed via API or Settings > Integrations)
 
 Webhook subscriptions can be created and managed through the Settings UI or via API.
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/v1/webhooks` | List webhooks (paginated) |
+| POST | `/v1/webhooks` | Create a webhook subscription |
+| GET | `/v1/webhooks/:webhook_id` | Get a webhook |
+| DELETE | `/v1/webhooks/:webhook_id` | Delete a webhook |
 
 ## Webhook Events (16 types)
 
@@ -127,29 +147,33 @@ Webhook subscriptions can be created and managed through the Settings UI or via 
 
 - HTTP POST to your registered URL
 - JSON-encoded body
-- Headers: `x-savvycal-signature` (HMAC-SHA256), `x-savvycal-webhook-id`, `Content-Type: application/json`
+- Headers: `x-savvycal-signature`, `x-savvycal-webhook-id` (`wh_XXXX`), `Content-Type: application/json`, `User-Agent: SavvyCal Webhooks (https://savvycal.com)`
 - Respond with `200 OK` quickly; process asynchronously
-- Non-2xx responses trigger exponential backoff retries
+- HTTPS only; non-2xx responses trigger exponential backoff retries
 
 ### Signature Verification
 
-The secret key is unique per webhook subscription. Compute HMAC-SHA256 of the raw request body using your secret, then compare to `x-savvycal-signature` using constant-time comparison.
+The `x-savvycal-signature` header value is formatted as `sha256=<HEX_ENCODED_SIGNATURE>` — for example `x-savvycal-signature: sha256=6CAA4DEF5C3463B785E885FF19B8987B348E19399D2C5FB291274EDFA7128105`. SavvyCal signs the raw request body with a SHA-256 HMAC. The secret key is unique per webhook subscription. Compute HMAC-SHA256 of the raw request body using your secret, then compare to the header value (after the `sha256=` prefix) using constant-time comparison.
 
 ```python
 import hmac
 import hashlib
 
-def verify_signature(payload_bytes, signature, secret):
+def verify_signature(payload_bytes, signature_header, secret):
+    # Header looks like "sha256=<hex>" — strip the prefix before comparing.
+    received = signature_header.split("=", 1)[-1]
     expected = hmac.new(secret.encode(), payload_bytes, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(signature, expected)
+    return hmac.compare_digest(received, expected)
 ```
 
 ```javascript
 const crypto = require('crypto');
 
-function verifySignature(body, signature, secret) {
+function verifySignature(body, signatureHeader, secret) {
+  // Header looks like "sha256=<hex>" — strip the prefix before comparing.
+  const received = signatureHeader.split('=').pop();
   const expected = crypto.createHmac('sha256', secret).update(body).digest('hex');
-  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+  return crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected));
 }
 ```
 

@@ -52,8 +52,9 @@ Qualtrics XM is an enterprise experience management platform used by thousands o
 
 | Tier | Price | Includes |
 |---|---|---|
-| **Free Account** | $0 | 1 active survey, 100 responses per survey, limited question types |
-| **Strategic Research** | $420/mo (billed annually) | Advanced survey features, analysis, unlimited questions |
+| **Free Account** | $0 | 3 active surveys, 500 total responses (lifetime), 8 question types, single user, 50+ templates |
+| **Strategic Research (online)** | $420/mo ($5,040 billed annually) | 1,000 responses shared across all users, unlimited users/surveys/questions, 23 question types incl. video/audio |
+| **Strategic Research (enterprise)** | Custom quote | 5,000+ responses, 23 question types incl. video/audio |
 | **CX Suite** | Custom (sales call required) | CX dashboards, closed-loop, Text iQ, digital feedback |
 | **EX Suite** | Custom (sales call required) | Engagement, lifecycle, 360, manager dashboards |
 | **Full XM Platform** | Custom (sales call required) | All modules, Experience Agents, advanced analytics |
@@ -139,7 +140,7 @@ Qualtrics XM is an enterprise experience management platform used by thousands o
 
 1. **Generate API token**: Click user icon (top-right) → Account Settings → Qualtrics IDs → Generate Token. **Critical**: Token can only be generated once — regenerating invalidates the previous token and breaks existing integrations.
 2. **Find datacenter ID**: Same page shows your datacenter ID (e.g., `iad1`). Base URL is `https://{datacenterid}.qualtrics.com/API/v3/`.
-3. **For OAuth**: Account Settings → Qualtrics IDs → OAuth Client Manager → Create Client → Choose "Client Credentials" grant type. **Critical**: Client Secret is shown only once — copy it immediately.
+3. **For OAuth**: Account Settings → Qualtrics IDs → OAuth Client Manager → Create Client. Two grant types are supported — **Client Credentials** (backend automations, acts as the creating user) and **Authorization Code** (acts on behalf of a signed-in user). **Critical**: Client Secret is shown only once — copy it immediately.
 4. **Test**: Make a GET request to `/API/v3/whoami` with `X-API-TOKEN: {your-token}` header to verify.
 
 ## Deep dives

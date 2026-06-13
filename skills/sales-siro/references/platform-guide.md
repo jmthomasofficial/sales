@@ -107,6 +107,7 @@ Siro does not have connectors in Zapier, Make, or n8n. For custom integrations, 
 | GET | `/v1/core/recordings/{recordingId}` | api.siro.ai | OAuth | Get recording details (summary, extractions) |
 | GET | `/v1/core/entities/extractions/{recordingId}` | api.siro.ai | OAuth | Get AI-extracted CRM field data |
 | GET | `/v1/core/recordings/{recordingId}/summaries` | functions.siro.ai | Bearer | Get recording summaries |
+| GET | `/v1/core/mobile-events?pageSize=100` | functions.siro.ai | Bearer | List mobile app events (paginated via `pageSize`) |
 | POST | `/v1/core/oauth/apps` | api.siro.ai | — | Create OAuth app |
 | POST | `/v1/core/oauth/apps/{clientId}/access-token` | api.siro.ai | — | Generate OAuth token (16hr lifespan) |
 
@@ -115,12 +116,12 @@ Two event types:
 - `integrations.recordingProcessed` — fired when recording processing completes
 - `integrations.recordingLinked` — fired when recording links to a CRM record
 
-Payload includes `recordingId`, `siroUserId`, CRM context (`engagement.externalId`, `opportunity.externalId`, `account.externalId`).
+Payload includes `recordingId`, `siroUserId`, boolean `recordingProcessed` / `recordingLinked` flags, and a `crm` block with `integrationConnectionId`, a `users[]` array, and `engagement` / `opportunity` / `account` objects that each carry both Siro's internal `id` (UUID) and the native CRM `externalId`. Only act on the event when both `recordingProcessed` and `recordingLinked` are `true`.
 
 Webhook verification uses Svix headers:
 - `svix-id` — unique message identifier
 - `svix-timestamp` — epoch seconds
-- `svix-signature` — base64-encoded signature
+- `svix-signature` — base64 signature(s) in the format `v1,<signature>`
 
 ### Deep linking
 Open the Siro app directly to a recording session:

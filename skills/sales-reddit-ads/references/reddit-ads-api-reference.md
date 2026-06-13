@@ -4,12 +4,19 @@
 
 The Reddit Ads API allows programmatic management of campaigns, ad groups, ads, and reporting. It is **not self-serve** — access requires whitelisting by a Reddit sales representative.
 
+> Note (access model): live third-party docs disagree on this — some say v3 removed whitelisting and the API is now open to all developers who register an app, while others say campaign-management writes still require allow-list approval from Reddit's ads/partner team. The official help article could not be fetched directly to settle it, so the "not self-serve" claim above is left as-is and flagged as unverified. The Conversions API (CAPI) is separately granted to most advertisers regardless of full Ads API allow-listing.
+
+- **Base URL**: `https://ads-api.reddit.com/api/v3` (verified against live docs 2026-06-13)
+- **Documentation**: `https://ads-api.reddit.com/docs/v3/`
+- **Official help article**: `https://business.reddithelp.com/s/article/Reddit-Ads-API`
+
 ## Authentication
 
 - **Method**: OAuth 2.0
-- **Flow**: Client Credentials (Client ID + Client Secret → access token)
-- **Scopes**: Campaign management, reporting, audience management
-- **Token endpoint**: Standard Reddit OAuth endpoint
+- **Flow**: `authorization_code` and `client_credentials` grants are both supported (Client ID + Client Secret → access token)
+- **Token endpoint**: `https://www.reddit.com/api/v1/access_token` (standard Reddit OAuth endpoint)
+- **Bearer header**: send `Authorization: Bearer <access_token>` on every Ads API request
+- **Scopes**: `adsread` (read account/campaign data), `adsedit` (campaign management writes), `adsconversions` (Conversions API). Add `duration=permanent` at authorization to receive a refresh token.
 
 ## Access requirements
 
@@ -68,7 +75,7 @@ The API covers these domains (specific endpoint paths require whitelisted access
 
 ## Rate limits
 
-Not publicly documented. Likely enforced per-account. Contact your Reddit sales representative for specifics.
+Exact thresholds are not publicly documented and are enforced per-account. On limit, the API returns **HTTP 429** with `X-RateLimit-Remaining` and `X-RateLimit-Reset` response headers — but **no `Retry-After` header** — so implement exponential backoff (with jitter) off those headers. Contact your Reddit sales representative for specifics. (verified against live docs 2026-06-13)
 
 ## Webhook support
 
@@ -76,13 +83,13 @@ Not documented in the Ads API. Use Zapier integration for event-driven workflows
 
 ## Conversions API (CAPI)
 
-Separate from the Ads API. Server-side event tracking:
+Server-side event tracking on the same `ads-api.reddit.com` host:
 
-- **Endpoint**: Events Manager → Conversions API in Reddit Ads Manager
-- **Auth**: API token generated in Events Manager
-- **Events**: PageView, ViewContent, Search, AddToCart, Purchase, Lead, SignUp, Custom
+- **Endpoint**: `POST https://ads-api.reddit.com/api/v2.0/conversions/events/{PIXEL_ID}` (the Conversions API path is on the `v2.0` base; the pixel/conversion-events ID goes in the path). Configure / find the token under Events Manager → Conversions API in Reddit Ads Manager. (verified 2026-06-13)
+- **Auth**: a non-expiring **conversion access token** sent as `Authorization: Bearer <token>` (generated in Events Manager)
+- **Events** (Reddit's standard event names): `Page Visit`, `View Content`, `Search`, `Add to Cart`, `Add to Wishlist`, `Purchase`, `Lead`, `Sign Up`, `Custom` (verified 2026-06-13 — note Reddit uses `Page Visit`, not `PageView`)
 - **Match keys**: email (hashed), IP address, user agent, Reddit click ID
-- **Deduplication**: Use event_id to prevent double-counting between Pixel and CAPI
+- **Deduplication**: pass a **Conversion ID** (unique per event) and the conversion event name; Reddit dedupes Pixel vs CAPI by matching conversion ID + event name
 
 ## Third-party tools
 

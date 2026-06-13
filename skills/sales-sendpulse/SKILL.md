@@ -116,11 +116,11 @@ If the question is SendPulse-specific, answer directly using the reference below
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Free plan limitations are strict** — 500 contacts, 15K emails/mo, 3 chatbots, basic automation only. Users hitting these limits need to upgrade. Don't recommend advanced automation or large-scale sending on the free plan.
+1. **Free plan limitations are strict** — 500 subscribers, 15K emails/mo, 3 chatbots, and Automation 360 capped at 5 flows / 50 elements / 1 event. Users hitting these limits need to upgrade. Don't recommend large-scale sending or complex multichannel flows on the free plan.
 
 2. **WhatsApp requires Business API approval** — connecting WhatsApp to SendPulse chatbots requires WhatsApp Business API access (Meta verification). This can take days/weeks. Users asking about WhatsApp chatbots should start the approval process early.
 
-3. **Automation 360 flow limits are plan-dependent** — Standard: 5 flows, 50 elements per flow. Pro and Enterprise have higher/unlimited limits. Complex multichannel workflows may require Pro+.
+3. **Automation 360 flow limits are plan-dependent** — Free: 5 flows / 50 elements / 1 event; Standard: 10 flows / 70 elements / 10 events; Pro: 50 flows / 150 elements / 50 events; Enterprise: unlimited. Complex multichannel workflows may require Pro+.
 
 4. **SMS pricing is per-message, not included in plan** — email plans don't include SMS credits. SMS is billed separately per message, with rates varying by country. Budget separately for SMS campaigns.
 

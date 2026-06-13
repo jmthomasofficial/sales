@@ -81,7 +81,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Non-English transcription has accuracy issues.** Portuguese specifically reported as problematic. Verify accuracy for your team's language before committing.
 - **Speaker identification can misattribute.** You can reassign speakers after the fact, and accuracy has improved, but spot-check important calls.
 - **Onboarding the CRM integration is not self-service.** Multiple reviewers report needing their CSM to help configure CRM sync — plan for this during rollout.
-- **Pricing is custom/opaque.** No public per-seat pricing — budget ~$660-1,200/user/year based on comparison data. No platform fee (vs Gong's $10K).
+- **Pricing is custom/opaque.** No public per-seat pricing — budget ~$660-1,200/user/year based on comparison data. No platform fee (vs Gong's $10K). To evaluate before committing: 14-day free trial on Premium/Enterprise, plus a free sandbox at `playground.outdoo.ai/sales-roleplay`.
 
 ## Related skills
 

@@ -1,6 +1,6 @@
 ---
 name: sales-plaud
-description: "Plaud platform help — hardware AI voice recorder (Note, NotePin, NotePin S, Note Pro) with cloud transcription, AI summaries, and Developer API. Use when choosing between Plaud devices, setting up phone call recording with the vibration sensor, troubleshooting recording activation or sync failures, integrating Plaud transcripts into CRM or data pipelines via the Developer API, comparing Plaud pricing tiers (Starter/Pro/Unlimited), or debugging Bluetooth connectivity and charging issues. Do NOT use for choosing between note-taker platforms (use /sales-note-taker) or reviewing a call for coaching (use /sales-call-review)."
+description: "Plaud platform help — hardware AI voice recorder (Note, NotePin, NotePin S, Note Pro) with cloud transcription, AI summaries, an official Embedded REST API (platform-us.plaud.ai/developer/api, OAuth + X-Client-Id/X-Client-Api-Key), an MCP server (mcp.plaud.ai), and Zapier. Use when choosing between Plaud devices, setting up phone call recording with the vibration sensor, troubleshooting recording activation or sync failures, integrating Plaud transcripts into CRM or data pipelines via the API/MCP/Zapier, comparing Plaud pricing tiers (Starter/Pro/Unlimited/Team), or debugging Bluetooth connectivity and charging issues. Do NOT use for choosing between note-taker platforms (use /sales-note-taker) or reviewing a call for coaching (use /sales-call-review)."
 argument-hint: "[describe what you need help with in Plaud]"
 license: MIT
 version: 1.0.0
@@ -62,7 +62,7 @@ You no longer need the platform guide — focus on the user's specific situation
 - **Note** ($159) — portable credit-card size, good for desk/table placement
 - **Note Pro** ($189) — best for large rooms (4 mics, 16ft range, double battery)
 
-**Plan selection:** Start on free Starter (300 min/mo). Upgrade to Pro ($99.99/yr) when you exceed 300 min/mo or need full AI templates. Unlimited ($239.99/yr) only if you record 4+ hours daily.
+**Plan selection:** Start on free Starter (300 min/mo, transcription + 10,000+ summary templates only). Upgrade to Pro ($99.99/yr) when you exceed 300 min/mo or need Ask Plaud, Zapier, Google Calendar, custom vocabulary, or auto speaker labeling (all Pro+, NOT in Starter). Unlimited ($239.99/yr) adds AutoFlow and removes the minute cap — only if you record 4+ hours daily. Team ($35/user/mo, $28 launch through 2026-08-31) adds centralized billing + seat/device management.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -73,7 +73,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Touch controls on NotePin are unreliable.** The most common complaint — accidental recordings, failure to trigger, "near impossible" activation. NotePin S adds a physical button that fixes this. If buying new, get the S.
 - **Proprietary charging dock required.** No USB-C direct charging. If you lose the dock, you can't charge. Order a spare.
 - **"Unlimited" plan caps at 24 hours/day.** Not truly unlimited — it's capped at 24hr of transcription per day, which only matters for heavy batch uploaders.
-- **Official Developer API is in private beta.** Contact Plaud for access. The unofficial `plaud-api` Python package exists but is reverse-engineered and unsupported.
+- **Official Developer API is live (Beta v1.0.0, launched 2026-05-12) but access is gated.** The Embedded REST API is publicly documented at docs.plaud.ai/documentation (base `platform-us.plaud.ai/developer/api`, two-step OAuth, `X-Client-Id`/`X-Client-Api-Key` headers, `/open/partner/ai/transcriptions/`). You must request credentials via the contact form at dev.plaud.ai — not yet fully self-serve. For no-code use the Zapier app (Pro+) or the MCP server (`mcp.plaud.ai/mcp`). The unofficial `plaud-api` Python package still exists but is reverse-engineered and unsupported; there is no official Python SDK (iOS/Swift + Android/Kotlin only).
 - **Online meetings require a separate workflow.** Plaud devices record ambient audio — they don't join Zoom/Meet/Teams as a bot. For online-only teams, use a software note-taker instead.
 - **Each user needs their own physical device.** Multiple devices can pair to one subscription account, but you still need a device per person.
 - **Syncing requires internet after recording.** Recordings are stored locally on the 64GB device but transcription/summaries happen in the cloud after syncing via the app.
@@ -110,18 +110,18 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 3: Building a transcript pipeline
 **User says**: "I want to automatically push Plaud transcripts into Salesforce after each meeting."
 **Skill does**:
-1. Notes the official Developer API is in private beta — recommends contacting Plaud for access
-2. As interim solution, suggests the unofficial `plaud-api` Python package for polling transcripts
-3. Sketches architecture: poll recordings.list → fetch transcript → map to Salesforce Activity via REST API
-4. Warns about unofficial API instability and recommends migrating to official API when available
-**Result**: Pragmatic integration path with official API waitlist + unofficial interim.
+1. Recommends the official Embedded REST API (live, Beta v1.0.0) — request credentials at dev.plaud.ai, then mint a partner token + per-user JWT and call `POST /open/partner/ai/transcriptions/` / `GET .../{id}` (poll to SUCCESS, no webhooks)
+2. Offers the no-code path: Zapier app (Pro+) "transcript & summary ready" trigger → Salesforce, or the MCP server (`mcp.plaud.ai/mcp`)
+3. Sketches architecture: submit/poll transcription → normalize JSON → map to Salesforce Activity via REST API
+4. Notes the unofficial `plaud-api` Python package as a fallback if API access isn't yet granted, with caveats that it's reverse-engineered and unsupported
+**Result**: Pragmatic integration path led by the official API, with Zapier/MCP and an unofficial fallback.
 
 ## Troubleshooting
 
 ### Recording appears empty after a meeting
 **Symptom**: Device showed it was recording (LED on), but the transcript is blank or nearly empty after sync
 **Cause**: Touch controls may have stopped recording prematurely, or the microphone was obstructed (clothing, case). On NotePin, accidental double-tap stops recording.
-**Solution**: Upgrade to NotePin S (physical button). Place the device microphone-side out (not against clothing). Check recording duration in app — if it's only a few seconds, the recording was stopped accidentally. Use the AutoFlow feature to get email confirmation when a recording completes.
+**Solution**: Upgrade to NotePin S (physical button). Place the device microphone-side out (not against clothing). Check recording duration in app — if it's only a few seconds, the recording was stopped accidentally. Use the AutoFlow feature (Unlimited plan+) to get email confirmation when a recording completes.
 
 ### Bluetooth connection drops during sync
 **Symptom**: "Plaud disconnected" notification, recordings stuck on device, app shows no new recordings

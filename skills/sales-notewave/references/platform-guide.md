@@ -16,6 +16,7 @@ NoteWave (notewave.ai) by DOTFORGE LIMITED is an iOS AI note-taking app that rec
 | YouTube import | Paste a YouTube URL → structured notes | UI-only |
 | Document import | Upload PDFs, Word docs, presentations → structured notes | UI-only |
 | Full-text search | Millisecond search across all transcripts and summaries | UI-only |
+| Export & share | Export notes to PDF; share via the iOS share sheet | UI-only (manual) |
 
 **No public API, no webhooks, no Zapier/Make integration, no MCP server.** All features are UI-only — there is no programmatic access to any NoteWave data.
 
@@ -42,13 +43,15 @@ All subscriptions managed through Apple App Store. No team/enterprise pricing. N
 - No Zapier/Make/n8n triggers or actions
 - No Slack/Teams/email integrations
 - No calendar sync (no auto-join for meetings)
-- No export API — notes exist only within the app
+- No export API and no programmatic access — manual PDF export and the iOS share sheet are the only ways to get a note out
 - Apple Sign-in is the only authentication method
 
 **Workarounds for getting data out:**
+- Built-in PDF export: the App Store listing states "Export notes to PDF, share with teams, or save for personal study" (verified 2026-06-13)
+- iOS share sheet: share an individual note out to other apps manually
 - Manual copy-paste of transcripts/summaries from the app
 - Screenshot/screen recording of flashcards
-- No bulk export option documented
+- No bulk/programmatic export — export is one note at a time, UI-only (no API)
 
 ## Data model
 

@@ -7,9 +7,9 @@ The Payhip API follows RESTful principles with consistent resource-based URLs, f
 ## Authentication
 
 **Method:** API key in header
-- Header: `payhip-api-key: YOUR_API_KEY_HERE`
+- Header: `payhip-api-key: YOUR_API_KEY_HERE` (used for the Coupon endpoints)
 - Obtain from: https://payhip.com/settings/developer
-- For license operations: `product-secret-key: YOUR_PRODUCT_SECRET_KEY_HERE`
+- For license operations: `product-secret-key: YOUR_PRODUCT_SECRET_KEY_HERE` — found on the product's edit page in the section where license keys are enabled (not the developer settings page)
 
 ## Coupons
 
@@ -119,7 +119,7 @@ Settings > Developer tab > input webhook endpoint URLs (comma-separated for mult
 #### paid
 Triggered when a customer is charged.
 
-Payload includes: transaction_id, email, currency, price (in cents), items array, payment_type, fees, timestamp.
+Payload includes: transaction_id, email, currency, price (in cents), items array (with product details), payment_type, VAT status, customer IP address, fees, timestamp.
 
 #### refunded
 Triggered when a payment is refunded.
@@ -144,6 +144,10 @@ All payloads include a `signature` field. Verify authenticity by comparing again
 - Failed requests retry hourly for up to 3 hours
 - All prices in cents (e.g., $10 = 1000)
 
+## Rate limits
+
+The official API reference documents no rate limits, request throttling, or quotas (re-verified 2026-06-13). Don't assume an unlimited budget — implement backoff/retry defensively.
+
 ## API Limitations
 
-The current API only supports coupons and license keys. Payhip plans to expand the API to support more resource types in the future. For other automation, use Zapier triggers (New Sale, Sale Refund, New Membership Subscription) or webhooks.
+The current API only supports coupons and license keys ("At the moment we only have support for interacting with the Coupon and License Key resources, but more will be added in future"). No endpoints exist for products, sales/transactions, or customers. For other automation, use Zapier triggers (New Sale, Sale Refund, New Membership Subscription) or webhooks.

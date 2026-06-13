@@ -8,16 +8,25 @@
 
 ## Authentication
 
-Two authentication methods supported:
+Two authentication methods supported. **Both pass credentials in the `Authorization` header** (re-verified 2026-06-13 — the older `X-API-KEY` header is no longer the documented scheme):
 
 | Method | Header | Use case |
 |---|---|---|
-| API Key | `X-API-KEY: your-api-key` | Direct integrations, server-to-server |
-| OAuth 2.0 | `Authorization: Bearer {token}` | Third-party apps, marketplace integrations |
+| API Key | `Authorization: Omnisend-API-Key YOUR-API-KEY` | Direct integrations, server-to-server |
+| OAuth 2.0 | `Authorization: Bearer {access-token}` | Third-party apps, marketplace integrations |
 
-**API Key generation**: Store Settings → API Keys → Create API Key. Select permissions (read/write per resource).
+**API Key generation**: app.omnisend.com → Integrations → API keys → create key (`https://app.omnisend.com/integrations/api-keys`). OAuth supports per-scope authorization (e.g. `contacts.read`, `campaigns.write`, `automations.read`).
 
-**OAuth 2.0 flow**: Authorization Code Grant. Submit an integration form to Omnisend to receive OAuth credentials (1-3 business days). Redirect users to Omnisend's authorization endpoint, exchange code for token.
+**OAuth 2.0 flow**: Authorization Code Grant. Submit an integration form to Omnisend to receive OAuth credentials. Redirect users to Omnisend's authorization endpoint, exchange code for token.
+
+**Canonical example request** (current docs):
+
+```shell
+curl --request GET \
+  --url 'https://api.omnisend.com/api/segments' \
+  --header 'Authorization: Omnisend-API-Key YOUR-API-KEY' \
+  --header 'Omnisend-Version: 2026-03-15'
+```
 
 ---
 
@@ -29,7 +38,7 @@ Omnisend uses **header-based versioning**. Include the version header with every
 Omnisend-Version: 2026-03-15
 ```
 
-Available versions: v3, v4.0, v5, 2026-03-15 (current stable). If omitted, the API defaults to the latest stable version.
+Current stable version is **`2026-03-15`** (the prior version was **`v5`**; docs provide a "Migrate from v5 to 2026-03-15" guide). A `2026-preview` version exists for beta features. The base host is `https://api.omnisend.com` and resource paths are prefixed with `/api/` (e.g. `/api/contacts`). If the version header is omitted, the API defaults to the latest stable version.
 
 ---
 
@@ -50,10 +59,13 @@ List endpoints return:
     "cursors": {
       "after": "opaque_cursor_string",
       "before": "opaque_cursor_string"
-    }
+    },
+    "hasMore": true
   }
 }
 ```
+
+`paging.hasMore` indicates whether more results are available (re-verified 2026-06-13).
 
 Single-record endpoints return:
 ```json
@@ -64,11 +76,22 @@ Single-record endpoints return:
 
 ### Error Responses
 
-Errors follow **RFC 9457 Problem Details**:
+Errors follow **RFC 9457 Problem Details**. The `type` field is a `https://problems.omnisend.com/...` URI (re-verified 2026-06-13). Rate-limit (429) errors may include a `retryAfter` field (seconds to wait before retrying):
 
 ```json
 {
-  "type": "https://api-docs.omnisend.com/errors/validation",
+  "type": "https://problems.omnisend.com/rate-limit-exceeded",
+  "title": "Rate limit exceeded",
+  "status": 429,
+  "retryAfter": 30
+}
+```
+
+Validation errors carry a structured `errors` array:
+
+```json
+{
+  "type": "https://problems.omnisend.com/validation",
   "title": "Validation Error",
   "status": 422,
   "detail": "Email address is required",
@@ -80,6 +103,8 @@ Errors follow **RFC 9457 Problem Details**:
   ]
 }
 ```
+
+API errors are also logged in the Omnisend app under the API Issues section for troubleshooting.
 
 ---
 
@@ -102,9 +127,15 @@ Errors follow **RFC 9457 Problem Details**:
 
 ## Rate Limits
 
-Rate limit details are not comprehensively documented. The API returns standard HTTP 429 responses when limits are exceeded. Implement exponential backoff on 429 responses.
+Rate limits are applied **per endpoint type** (re-verified 2026-06-13 against the official rate-limit page):
 
-*Flag: Rate limit specifics (requests per minute/second) were not found in public documentation — verify with Omnisend support for production integrations.*
+| Endpoint type | Limit |
+|---|---|
+| List / GET collection | 100 requests / minute |
+| Create / Update / Delete (POST, PATCH, PUT, DELETE) | 15 requests / minute |
+| Analytics | 10 requests / minute, 55 requests / day |
+
+When a limit is exceeded the API returns **HTTP 429** with an RFC 9457 body whose `type` is `https://problems.omnisend.com/rate-limit-exceeded`; some endpoints include a `retryAfter` field (seconds). Use the **`/batches`** endpoint (up to 100 operations per batch) for bulk contact/product work to stay under the 15/min write limit. Implement exponential backoff on 429 responses.
 
 ---
 
@@ -120,11 +151,13 @@ All paths are relative to `https://api.omnisend.com/api/`.
 |---|---|---|
 | GET | `/contacts` | List all contacts with optional filters |
 | GET | `/contacts/{contactID}` | Get a single contact by ID |
-| POST | `/contacts` | Create a new contact |
-| PATCH | `/contacts/{contactID}` | Update a contact |
-| DELETE | `/contacts/{contactID}` | Delete a contact |
-| POST | `/contacts/{contactID}/tags` | Add tags to a contact |
-| DELETE | `/contacts/{contactID}/tags/{tag}` | Remove a tag from a contact |
+| POST | `/contacts` | Create a contact — **upsert**: if a contact with the same email already exists it is updated instead (201 for new, 200 for update) |
+| PATCH | `/contacts/{contactID}` | Update a contact by ID |
+| PATCH | `/contacts` | Update a contact by email identifier (no ID needed) |
+| POST | `/contacts/tags` | Batch add tags to contacts |
+| DELETE | `/contacts/tags` | Batch remove tags from contacts |
+
+> **Re-verified 2026-06-13**: There is **no documented `DELETE /contacts/{contactID}`** endpoint — individual contacts cannot be deleted via the public API (suppress/unsubscribe by PATCHing `status` instead, or remove in-app). Tag operations are **batch endpoints** (`/contacts/tags`), not the per-contact `/contacts/{id}/tags/{tag}` paths shown in older docs.
 
 **Contact object fields**:
 
@@ -144,7 +177,7 @@ All paths are relative to `https://api.omnisend.com/api/`.
 **Example — Create a contact**:
 ```bash
 curl -X POST https://api.omnisend.com/api/contacts \
-  -H "X-API-KEY: your-api-key" \
+  -H "Authorization: Omnisend-API-Key YOUR-API-KEY" \
   -H "Omnisend-Version: 2026-03-15" \
   -H "Content-Type: application/json" \
   -d '{
@@ -165,8 +198,10 @@ curl -X POST https://api.omnisend.com/api/contacts \
 | GET | `/products` | List all products |
 | GET | `/products/{productID}` | Get a single product |
 | POST | `/products` | Create/sync a product |
-| PATCH | `/products/{productID}` | Update a product |
+| PUT | `/products/{productID}` | Update/replace a product (re-verified 2026-06-13 — update uses **PUT**, not PATCH) |
 | DELETE | `/products/{productID}` | Delete a product |
+
+> For bulk product create/update, submit a `/batches` operation (up to 100 actions, each with its own `method` of POST or PUT).
 
 **Product object fields**:
 
@@ -186,13 +221,15 @@ curl -X POST https://api.omnisend.com/api/contacts \
 
 ### Product Categories
 
+Re-verified 2026-06-13 — the resource path is **`/product-categories`** (not `/categories`).
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/categories` | List all product categories |
-| GET | `/categories/{categoryID}` | Get a single category |
-| POST | `/categories` | Create a category |
-| PATCH | `/categories/{categoryID}` | Update a category |
-| DELETE | `/categories/{categoryID}` | Delete a category |
+| GET | `/product-categories` | List all product categories |
+| GET | `/product-categories/{categoryID}` | Get a single category |
+| POST | `/product-categories` | Create a category |
+| PATCH | `/product-categories/{categoryID}` | Update a category |
+| DELETE | `/product-categories/{categoryID}` | Delete a category |
 
 ---
 
@@ -223,15 +260,20 @@ curl -X POST https://api.omnisend.com/api/contacts \
 - Order events (placed order, order fulfilled, order cancelled)
 - Custom events (any action relevant to your automations)
 
-**Example — Track a cart event**:
+**Payload shape (re-verified 2026-06-13)**: the contact is identified by a nested `contact` object and an **`origin`** field is required. Recommended (predefined ecommerce) events additionally require an `eventVersion`; custom events do not.
+
+**Example — Track a custom cart event**:
 ```bash
 curl -X POST https://api.omnisend.com/api/events \
-  -H "X-API-KEY: your-api-key" \
+  -H "Authorization: Omnisend-API-Key YOUR-API-KEY" \
   -H "Omnisend-Version: 2026-03-15" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "jane@example.com",
     "eventName": "added to cart",
+    "origin": "api",
+    "contact": {
+      "email": "jane@example.com"
+    },
     "properties": {
       "productID": "prod_123",
       "productTitle": "Blue T-Shirt",
@@ -249,9 +291,11 @@ curl -X POST https://api.omnisend.com/api/events \
 |---|---|---|
 | GET | `/segments` | List all segments |
 | GET | `/segments/{segmentID}` | Get a segment with contact count |
-| GET | `/segments/{segmentID}/contacts` | List contacts in a segment |
+| POST | `/segments` | Create a new segment |
+| PATCH | `/segments/{segmentID}` | Update a segment |
+| DELETE | `/segments/{segmentID}` | Delete a segment |
 
-*Note: Segments are created and managed via the Omnisend UI. The API provides read access for syncing segment data to external systems.*
+*Re-verified 2026-06-13: the Segments API now supports full CRUD (create/list/retrieve/update/delete) plus segment statistics — it is no longer read-only.*
 
 ---
 
@@ -305,9 +349,13 @@ Use batches for bulk operations (importing thousands of contacts). Submit an arr
 
 ## Webhooks
 
-Omnisend supports webhooks for real-time event notifications. Configure in Store Settings → Webhooks or via the API.
+Re-verified 2026-06-13: Omnisend webhooks are **outbound action blocks inside automation workflows**, not a separate webhook-subscription API. You add a **"Webhook" block** at the point in an automation flow where you want to push data to an external endpoint, then configure the destination URL, HTTP method/headers, and a custom JSON payload built from automation variables (e.g. `{{contact.email}}`, order fields).
 
-*Flag: Webhook event types and payload formats were not fully documented in the public API reference reviewed. The API docs reference page indicated webhooks exist but details were limited. Verify webhook capabilities and setup with Omnisend support or the latest API documentation.*
+- **Plan gate**: Webhooks in Automations are available on **paid plans only** — free-plan accounts must upgrade.
+- **Trigger model**: the webhook fires when a contact reaches that step of the automation (any automation trigger — signup, abandoned cart, order events, custom events, etc.), so the "events" are defined by where you place the block, not a fixed event catalog.
+- **Payload**: fully user-defined in the block; insert merge variables for contact/order/event data.
+
+*Signature verification: third-party integration guides report Omnisend signs webhook deliveries with SHA-256 HMAC in an `x-omnisend-signature` header. This was NOT confirmed on an official Omnisend page during the 2026-06-13 re-verification — treat HMAC signing as unverified and confirm in your account before relying on it.*
 
 ---
 
@@ -330,14 +378,20 @@ The JavaScript snippet enables browse abandonment and product recommendation fea
 
 ---
 
+## MCP Server (NEW — added 2026-06-13)
+
+Omnisend ships an **MCP (Model Context Protocol) Server v2** at `https://mcp.omnisend.com/v2/mcp`, letting MCP clients (Claude, Cursor, etc.) call the Omnisend API directly. The docs also publish a machine-readable index at `https://api-docs.omnisend.com/llms.txt` (all pages as Markdown + endpoints as OpenAPI) for AI agents.
+
+---
+
 ## Key Differences from Other Marketing APIs
 
 | Feature | Omnisend Behavior |
 |---|---|
-| Versioning | **Header-based** (`Omnisend-Version`), not URL-based |
-| Pagination | **Cursor-based** (opaque tokens), not page-number-based |
-| Authentication | API key as **header** (`X-API-KEY`), not query param |
-| Error format | **RFC 9457 Problem Details** with structured `errors` array |
+| Versioning | **Header-based** (`Omnisend-Version: 2026-03-15`), not URL-based |
+| Pagination | **Cursor-based** (opaque tokens + `paging.hasMore`), not page-number-based |
+| Authentication | API key in **`Authorization: Omnisend-API-Key …`** header, not a query param (and not the legacy `X-API-KEY`) |
+| Error format | **RFC 9457 Problem Details** (`type` = `https://problems.omnisend.com/…`) with structured `errors` array |
 | Contacts | Single entity for email + SMS + push — not separate lists |
 | Events | Generic event tracking API — send any event name with properties |
 | Batches | Async bulk operations with polling for completion |
@@ -362,5 +416,9 @@ The JavaScript snippet enables browse abandonment and product recommendation fea
 
 - API Documentation: https://api-docs.omnisend.com/
 - API Authentication: https://api-docs.omnisend.com/reference/authentication
+- Rate limits / timeouts / errors: https://api-docs.omnisend.com/reference/rate-limit-timeouts-errors
+- Machine-readable index (AI agents): https://api-docs.omnisend.com/llms.txt
+- MCP Server: https://mcp.omnisend.com/v2/mcp
+- Webhooks in Automations: https://support.omnisend.com/en/articles/9924457-webhooks-in-automations
 - Help Center: https://support.omnisend.com/
-- Integrations: https://support.omnisend.com/en/articles/2888766-integrations-with-omnisend
+- Pricing plans 2026: https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans-2026

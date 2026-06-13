@@ -76,7 +76,7 @@ Based on the user's specific question:
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Don't confuse "campaign" with "automation."** In Omnisend, a campaign is a one-time broadcast. An automation (workflow) is a trigger-based sequence. Claude often generates automation advice when the user asks about campaigns and vice versa.
-- **Don't assume SMS is included on all plans.** The Free plan has only 60 SMS credits. Standard plan requires SMS credits as a paid add-on. Pro plan includes SMS credits but they're country-dependent and limited. Always check the user's plan before recommending SMS workflows.
+- **Don't assume SMS is included on all plans.** The Free plan has only 60 trial SMS. As of **May 4, 2026** SMS is a volume-based add-on (from ~$0.007/SMS) on both Standard and Pro — Pro **no longer** bundles SMS credits equal to the subscription price (that legacy benefit was retired). Per-message cost is destination-country-dependent. Legacy/grandfathered accounts may still see the old model. Always check the user's plan and SMS billing before recommending SMS workflows.
 - **Don't skip SMS consent.** Omnisend requires separate SMS opt-in consent. Email opt-in does NOT grant SMS permission. Multi-step popups (email first, then SMS) are the recommended approach.
 - **Don't recommend features without checking the plan.** Campaign Booster, advanced reporting, and higher SMS allowances are plan-gated. A/B testing for automations requires Standard+.
 - **Don't overlook the ecommerce platform connection.** Most Omnisend features depend on an active ecommerce integration. Product recommendations, cart abandonment, browse abandonment, and order-based segments all require product/order data syncing from Shopify/WooCommerce/BigCommerce.
@@ -124,7 +124,7 @@ Based on the user's specific question:
 **Skill does**:
 1. Points to `references/omnisend-api-reference.md` for full API docs
 2. Explains Product and Order endpoints — POST to sync catalog, POST events for order tracking
-3. Covers authentication (X-API-KEY header) and versioning (Omnisend-Version header)
+3. Covers authentication (`Authorization: Omnisend-API-Key YOUR-API-KEY` header) and versioning (`Omnisend-Version: 2026-03-15` header)
 4. Shows how to send custom events for cart/browse tracking without a native integration
 **Result**: User has an API integration plan for product sync, order tracking, and event-based automation
 

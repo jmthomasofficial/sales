@@ -25,15 +25,15 @@ Syncs data from your warehouse back to business tools — turn warehouse tables,
 - **Audience builder**: Visual audience builder for non-SQL users (cloud only)
 
 ### Transformations
-En-route transformations using JavaScript or Python functions. Applied before events reach destinations.
+En-route transformations using JavaScript or Python functions. Applied before events reach destinations. JavaScript Transformations are available on all plans (including Free); **Python Transformations are Enterprise-only** (verified 2026-06-13).
 
 - **Use cases**: PII masking, event filtering, data enrichment, format conversion, deduplication
 - **Libraries**: Shared transformation libraries for reusable logic
 - **Testing**: Built-in test mode with sample events
 - **Versioning**: Version control with rollback capability
 
-### Profiles (Cloud only)
-Identity resolution and customer 360 built on your warehouse.
+### Profiles (Enterprise plan, cloud only)
+Identity resolution and customer 360 built on your warehouse. Profiles & Data Apps is gated to the **Enterprise** plan (verified 2026-06-13).
 
 - **Identity graph**: Merges anonymous and known user profiles using deterministic matching (email, customer ID, phone)
 - **Feature computation**: SQL-based trait computation (LTV, purchase frequency, engagement score) stored in warehouse
@@ -48,13 +48,15 @@ Pulls data from cloud applications (Salesforce, Zendesk, Stripe, etc.) into your
 
 | Plan | Price | Events/month | Features |
 |---|---|---|---|
-| **Free (Cloud)** | $0 | 10,000 | Event Streams, 3 destinations, community support |
+| **Free (Cloud)** | $0 | 250,000 | Event Streams (16+ SDK sources), 200+ cloud destinations, warehouse destinations, Reverse ETL, JavaScript Transformations, community support |
 | **Free (Open-source)** | $0 | Unlimited | Event Streams, Reverse ETL core, self-hosted |
-| **Starter** | From $220/mo | 1M | Event Streams, Reverse ETL, Transformations, email support |
-| **Growth** | Custom | 5M-50M+ | Everything in Starter + Profiles, SSO, dedicated support |
-| **Enterprise** | Custom | Custom | Everything in Growth + SLA, dedicated CSM, custom connectors |
+| **Starter** | $220/mo | 1M | Everything in Free + unlimited tracking plans, email support, 99.95% uptime SLA |
+| **Growth** | Custom | Custom | Everything in Starter + unlimited team members, unlimited Transformations, unlimited Reverse ETL connections, dedicated support |
+| **Enterprise** | Custom | Enterprise-grade | Everything in Growth + Python Transformations, Profiles & Data Apps, HIPAA, SSO |
 
-**Starter pricing by volume**: 1M events = $220/mo, 5M = $750/mo, 10M = $1,250/mo, 50M = $4,500/mo.
+**Self-serve (Pro)**: You can purchase up to 100M events/month with a credit card; above that, contact sales. Third-party listings cite indicative Starter volume steps (e.g. ~$750/mo at 5M, ~$1,250/mo at 10M, ~$4,500/mo at 50M) but these are not published on the official pricing page — verify in the billing UI.
+
+> **Plan gating (verified 2026-06-13):** Profiles & Data Apps and Python Transformations are **Enterprise-only** (not Growth). JavaScript Transformations and Reverse ETL are available on every plan including Free.
 
 **Key limits**:
 - HTTP API: 32 KB max per call, 4 MB max per batch call

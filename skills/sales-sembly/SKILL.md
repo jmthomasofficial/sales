@@ -59,9 +59,9 @@ Answer using only the relevant section. Don't dump the entire reference.
 
 Once you have the relevant reference content:
 
-1. **For automation/webhook questions** — Sembly uses outbound automations (HTTPS POST to your endpoint). Configure in My Automations → Custom tab. Supports transcripts, meeting notes, and tasks. Filter by team, keywords, or conversation type. Zapier triggers: New Meeting Notes, New Tasks, New Transcription.
+1. **For automation/webhook questions** — Sembly uses outbound automations (HTTPS POST to your endpoint). Configure in My Automations → Custom tab. Supports transcripts, meeting notes, and tasks. Filter by all meetings, title keywords, conversation type, meeting owner, or team. Use the Test button to confirm your endpoint parses the payload. Zapier triggers: New Meeting Notes, New Tasks, New Transcription.
 2. **For CRM sync** — Sembly has 10 native CRM connectors. HubSpot integration adds meeting notes as Meeting Activities under corresponding contacts/companies. Configure in Sembly account settings, no third-party app needed.
-3. **For AI features** — Semblian AI chat (multi-meeting on Pro+) uses AI credits. AI-generated documents (proposals, briefs, decks) capped at 5/mo on Pro, 40/mo on MAX. MCP access requires Pro+.
+3. **For AI features** — Semblian AI chat (multi-meeting on Pro+) uses AI credits. AI-generated documents (proposals, briefs, decks) capped at 5/mo per user on Pro, 40/mo per user on MAX (AI insights same). MCP access requires Pro+ and a workspace admin to enable Sembly MCP.
 4. **For plan selection** — Basic is solo users, Pro unlocks team features + MCP + workspace automations, MAX adds HIPAA + SSO + audit logs. Annual billing saves 30%.
 5. **For bot/calendar issues** — Sembly bot auto-joins via calendar integration. Calendar disconnects are a known issue — reconnect in settings, check OAuth permissions.
 
@@ -77,8 +77,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Speaker recognition degrades with 5+ participants.** Large meetings produce misattributed speaker labels. Smaller breakout groups improve accuracy.
 - **Calendar disconnection is a recurring issue.** Sembly can silently disconnect from Google Calendar or Outlook, causing the bot to miss meetings. Check connection status regularly in settings.
 - **Custom vocabulary not available on all plans.** Pro+ supports custom vocabulary for transcription accuracy — Basic does not.
-- **MCP access requires Pro plan.** Basic plan cannot use MCP integrations with Claude or other AI tools.
-- **No traditional REST/GraphQL API.** Sembly's integration model is webhook-first (outbound automations). No inbound API for querying meetings programmatically — use Zapier/n8n for pull-based workflows.
+- **MCP access requires Pro plan + admin enable.** Basic cannot use MCP. On Pro+, Sembly MCP is **disabled by default** in workspace settings — a workspace admin must enable it first. The MCP token grants read-only access to all your meetings.
+- **No public REST/GraphQL API.** Sembly's integration model is webhook-first (outbound automations) for push. For programmatic *read* access, use the **Sembly MCP** server (Pro+, admin-enabled in workspace settings, token-based, read-only) — supported by Claude, Cursor, and n8n. No dedicated n8n node exists; n8n connects via MCP or generic HTTP/Webhook nodes.
 
 ## Related skills
 

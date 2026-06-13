@@ -20,7 +20,7 @@ Won Red Dot Design Award (2025) and Tom's Guide "best wearable" (2025).
 - **VCS**: Yes — phone call recording via vibration conduction sensor
 
 ### NotePin (original)
-- **Price**: $127-159 (sales pricing varies)
+- **Price**: $159 (sales/promo pricing varies)
 - **Form factor**: Wearable pin
 - **Microphones**: 2 MEMS
 - **Recording**: Standard battery life
@@ -51,7 +51,7 @@ Won Red Dot Design Award (2025) and Tom's Guide "best wearable" (2025).
 
 | Feature | NotePin | NotePin S | Note | Note Pro |
 |---|---|---|---|---|
-| Price | $127-159 | $179 | $159 | $189 |
+| Price | $159 | $179 | $159 | $189 |
 | Wearable | Yes | Yes | No (portable) | No (portable) |
 | Microphones | 2 | 2 | 2 | 4 |
 | Capture range | 9.8 ft | 9.8 ft | 9.8 ft | 16+ ft |
@@ -62,15 +62,16 @@ Won Red Dot Design Award (2025) and Tom's Guide "best wearable" (2025).
 
 ## Pricing and subscriptions
 
-All devices include 64GB local storage. Transcription/AI features require a subscription (or free Starter tier).
+All devices include 64GB local storage. Transcription/AI features require a subscription (or free Starter tier). Verified against plaud.ai/pages/plaud-ai-plan-pricing on 2026-06-13.
 
-| Plan | Price | Transcription minutes | Key features |
+| Plan | Price | Transcription minutes | First unlocks |
 |---|---|---|---|
-| Starter | Free | 300/month | Speaker ID, custom vocabulary, AI summaries, AskPlaud chatbot, AutoFlow |
-| Pro | $99.99/yr ($17.99/mo) | 1,200/month | Everything in Starter + full template library |
-| Unlimited | $239.99/yr ($29.99/mo) | Unlimited (24hr/day cap) | Everything in Pro + no minute cap |
+| Starter | Free | 300/month | 112-language transcription, 10,000+ AI summary templates, multidimensional summaries (Beta) |
+| Pro | $99.99/yr ($17.99/mo) | 1,200/month | Everything in Starter + **Ask Plaud**, **Zapier**, **Google Calendar**, **custom vocabulary**, **auto speaker labeling** |
+| Unlimited | $239.99/yr ($29.99/mo) | Unlimited (24hr/day cap) | Everything in Pro + **AutoFlow** (auto-summarize + email summaries), no minute cap |
+| Team | $35/user/mo ($28 launch offer through 2026-08-31); annual $25/user/mo ($20 launch) | Unlimited (24hr/day cap) | Everything in Unlimited + centralized billing, seat/device management, workspace data residency, priority support, secure offboarding |
 
-**All plans include**: Speaker identification, custom vocabulary, AI summaries with 10,000+ templates, AskPlaud chatbot, AutoFlow (auto-summarize and email summaries).
+**Plan-gate notes** (corrected 2026-06-13): Ask Plaud, Zapier, Google Calendar, custom vocabulary, and auto speaker labeling are **NOT** in the free Starter tier — they start at **Pro**. AutoFlow starts at **Unlimited**. Starter is essentially capped GPT-class transcription + summary templates only.
 
 **Note**: Device purchase does not include bundled transcription minutes — subscription is separate.
 
@@ -102,32 +103,34 @@ Plaud's key hardware differentiator. The VCS detects mechanical vibrations from 
 
 ## AI features
 
-- **Transcription**: 112 languages, speaker diarization, custom vocabulary
-- **Summaries**: 10,000+ professional templates (meeting notes, action items, key decisions, etc.)
-- **AskPlaud**: Chatbot to query your recording history
-- **AutoFlow**: Automatically summarize recordings and email summaries to specified recipients
+- **Transcription**: 112 languages, speaker diarization (auto speaker labeling is Pro+)
+- **Summaries**: 10,000+ professional templates (meeting notes, action items, key decisions, etc.) — available on Starter
+- **Ask Plaud**: Chatbot to query your recording history — **Pro plan+**
+- **AutoFlow**: Automatically summarize recordings and email summaries to specified recipients — **Unlimited plan+**
 - **Mind maps**: Visual summary generation
-- **Custom vocabulary**: Add industry-specific terms for better accuracy
+- **Custom vocabulary**: Add industry-specific terms for better accuracy — **Pro plan+**
 
 ## Integrations
 
+- **Zapier**: Native Plaud Zapier app (Pro plan+). Trigger fires when a transcript & summary are ready; route to Google Calendar, CRMs, Slack, etc. (triggers — actions limited).
+- **Google Calendar**: Native integration (Pro plan+).
+- **MCP server**: `https://mcp.plaud.ai/mcp` — exposes files/transcripts/summaries to Claude, Cursor, ChatGPT, etc.
 - **Cloud sync**: Recordings accessible across devices after upload
-- **Task managers**: Integration with task management tools (details vary)
-- **CRM**: Mentioned in marketing but specifics not documented publicly
-- **Email**: AutoFlow sends summaries via email
+- **Email**: AutoFlow sends summaries via email (Unlimited plan+)
 - **Export**: Transcript and summary export/sharing
 
-No documented Zapier, Make, or n8n connectors.
+No documented native Make or n8n connectors (use Zapier or the MCP server). The official Embedded REST API (see Developer API section) is the path for direct CRM/data-warehouse pipelines.
 
-## Developer API (private beta)
+## Developer API (public docs, Beta v1.0.0 — launched 2026-05-12)
 
-The Plaud Developer Platform (docs.plaud.ai) is currently in private beta. It offers:
+The Plaud Developer Platform is publicly documented at docs.plaud.ai/documentation. The Embedded SDK + REST API launched as Developer Platform Beta v1.0.0 on 2026-05-12; core SDK and transcription services are described as GA. Credential access is **gated**: request access via the contact form in the developer console at **dev.plaud.ai**, then create an app to get a Client ID + Secret Key. See `references/plaud-api-reference.md` for the full endpoint/auth reference.
 
-- **Capabilities**: Transcription, file management, AI summary, AI workflow, device operation
-- **SDKs**: Android and iOS SDKs for building apps with Plaud devices
-- **Auth**: OAuth integration for accessing user Plaud accounts (waitlisted)
-- **OpenAPI spec**: Available in JSON format
-- **Contact**: Reach out via the developer platform page to request access
+- **Base URL**: `https://platform-<region>.plaud.ai/developer/api` (US and Japan live; EU and Singapore coming soon)
+- **Auth**: two-step OAuth — Basic Auth `client_id:secret_key` → partner token (`POST /oauth/partner/access-token`); then `POST /open/partner/users/access-token` → per-user JWT. Transcription calls use `X-Client-Id` + `X-Client-Api-Key` headers.
+- **Endpoints**: `POST /open/partner/ai/transcriptions/` (submit `file_url` + diarization/language params) and `GET /open/partner/ai/transcriptions/{id}` (poll status, returns transcript/summary JSON). No documented webhooks — detect completion by polling.
+- **Capabilities**: transcription (112 languages, diarization), AI summary, file management, device management (start/stop/monitor recordings, BLE/WiFi transfer)
+- **SDKs**: official iOS (Swift, SPM, iOS 13+) and Android (Kotlin, Maven, API 21+); Swift SDK public at github.com/Plaud-AI/plaud-sdk-public. No official Python SDK.
+- **MCP + CLI** (Plaud App account data, separate from Embedded API): remote MCP at `https://mcp.plaud.ai/mcp`, local install `npx -y @plaud-ai/mcp@latest install`, plus official CLI `@plaud-ai/cli` (`npm i -g`, Node ≥20, OAuth).
 
 ### Unofficial Python client
 
@@ -179,10 +182,17 @@ pip install plaud-api  # Requires Python 3.10+
 4. VCS captures both sides of the conversation
 5. After call: sync via app for transcription
 
-### Building a transcript pipeline (interim — unofficial API)
+### Building a transcript pipeline
+**Preferred — official Embedded REST API** (request access at dev.plaud.ai):
+1. Create an app in the dev.plaud.ai console → get Client ID + Secret Key
+2. Mint a partner token (`POST /oauth/partner/access-token`, Basic Auth) and a per-user JWT (`POST /open/partner/users/access-token`)
+3. Submit audio: `POST /open/partner/ai/transcriptions/` with `file_url` + diarization params (`X-Client-Id`/`X-Client-Api-Key` headers)
+4. Poll `GET /open/partner/ai/transcriptions/{id}` until `status: SUCCESS` → normalize JSON → push to CRM/warehouse
+5. No webhooks documented — use polling.
+
+**No-code alternative**: Zapier (Pro+) trigger "transcript & summary ready" → CRM/Slack, or the MCP server (`https://mcp.plaud.ai/mcp`) for agent access.
+
+**Interim / unofficial (consumer backend)**:
 1. Install: `pip install plaud-api`
-2. Get auth token from web.plaud.ai DevTools
-3. Run `plaud auth setup` with the token
-4. Poll `client.recordings.list()` on a schedule (e.g., every 15 min)
-5. For new recordings: `client.transcriptions.get(file_id)` → normalize → push to CRM/warehouse
-6. Monitor for official API access to migrate when available
+2. Get auth token from web.plaud.ai DevTools → `plaud auth setup`
+3. Poll `client.recordings.list()` on a schedule, then `client.transcriptions.get(file_id)` → push to CRM/warehouse. Reverse-engineered and unsupported.

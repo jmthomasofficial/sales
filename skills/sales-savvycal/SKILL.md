@@ -29,8 +29,8 @@ Ask the user:
    - J) Something else
 
 2. **What plan are you on?**
-   - A) Basic ($12/user/mo)
-   - B) Premium ($20/user/mo)
+   - A) Basic ($10/user/mo)
+   - B) Premium ($17/user/mo)
    - C) Not sure yet / evaluating
 
 **If the user's request already provides most of this context, skip directly to Step 2.** Lead with your best-effort answer using reasonable assumptions (stated explicitly), then ask only the most critical 1-2 clarifying questions at the end.
@@ -64,7 +64,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ## Gotchas
 
 - **No mobile app.** SavvyCal is web-only — no iOS or Android app for managing scheduling on the go. This is the #1 complaint on G2/Capterra. Manage via mobile browser or use calendar app notifications.
-- **Custom domains and paid bookings require Premium ($20/mo).** Don't recommend Stripe payment collection or custom scheduling domains to Basic plan users without noting the upgrade.
+- **Ranked availability, custom domains, and paid bookings require Premium ($17/mo).** Ranked availability (showing preferred times first) is a Premium feature, not Basic. Don't recommend Stripe payment collection, custom scheduling domains, or ranked availability to Basic plan users without noting the upgrade.
 - **Calendar overlay requires the recipient to connect their calendar.** The signature feature (seeing your own calendar alongside available times) only works if the booker clicks "overlay my calendar" — it's not automatic. Some recipients skip this step.
 - **API docs are partially JS-rendered.** Full endpoint response schemas may not load in all fetching tools. Point developers to developers.savvycal.com for interactive docs.
 - **Zapier integration has 8 triggers but no actions.** You can trigger Zaps when events are created/cancelled/rescheduled, but you can't create SavvyCal events from Zapier. Use the REST API for programmatic event creation.

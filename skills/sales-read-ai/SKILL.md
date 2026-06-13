@@ -64,7 +64,7 @@ You no longer need the platform guide — focus on the user's specific situation
 - Need webhook automation? → Pro+ required. Set up via Read dashboard → Integrations → Webhooks
 - Need CRM sync (Salesforce/HubSpot)? → Pro+ required (premium integration)
 - Need video playback? → Enterprise required ($29.75/mo)
-- Need HIPAA/SSO? → Enterprise+ required ($39.75/mo, 10+ seats)
+- Need HIPAA/SSO? → Enterprise+ required ($39.75/mo, 5+ licenses)
 - Need MCP for Claude/Cursor? → Connect to `https://api.read.ai/mcp/`, OAuth auth
 - Need Zapier automation? → Pro+ required, triggers: meeting report ready
 
@@ -78,7 +78,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Video playback is Enterprise-only.** Pro plan ($19.75/mo) gets unlimited transcripts but no video playback or highlights. That's a 50% price jump to Enterprise ($29.75/mo) for video.
 - **Removing Read.ai is difficult.** Deleting your account may not stop it from joining meetings. You may need to revoke OAuth permissions in Google/Microsoft and remove the app from your calendar integrations manually.
 - **Sentiment analysis lacks cultural nuance.** The engagement/sentiment scoring can misread cultural communication styles and flag benign language. Don't rely on it for performance decisions.
-- **API is in open beta.** Planned GA enhancements include static API keys, more endpoints, and expanded docs. Expect breaking changes.
+- **API is in open beta.** Auth is now Bearer token (`Authorization: Bearer …`, OAuth 2.1 dynamic client registration); endpoints are `GET /v1/meetings` (List), `GET /v1/meetings/{meeting_id}` (Retrieve), and Retrieve a Live Meeting. Rate limit 100 req/min/user → HTTP 429; cursor-based pagination. Still beta — expect breaking changes and watch for added endpoints/webhook-event support.
 - **Webhook events are limited.** Only `meeting_end` and `manual` triggers — no real-time or mid-meeting events.
 - **Free plan exhausts quickly.** 5 meetings/month with 1-hour max per meeting. Regular users hit the cap in 1-2 weeks.
 - **Recordings may become inaccessible after cancellation.** Users report losing access to historical recordings when subscriptions end.
@@ -120,4 +120,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Webhook payloads missing transcript or action items
 **Symptom**: Webhook fires on `meeting_end` but payload is incomplete
 **Cause**: AI processing (summary, action items, key questions) may not be complete when the `meeting_end` event fires
-**Solution**: Add a delay or re-fetch via the REST API after receiving the webhook. Use the `session_id` from the payload to poll for the complete report.
+**Solution**: Add a delay or re-fetch via the REST API after receiving the webhook. Use the `session_id` from the payload to poll for the complete report — call `GET /v1/meetings/{meeting_id}` with `expand=summary,metrics` (Bearer auth), respecting the 100 req/min/user limit.

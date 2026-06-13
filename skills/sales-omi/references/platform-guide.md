@@ -74,6 +74,8 @@ Authorization: Bearer omi_dev_your_api_key_here
 ```
 Obtain via: Omi app → Settings → Developer → Create Key
 
+Two key types: **Developer API keys** (`omi_dev_...`) authenticate REST calls; **MCP keys** (`omi_mcp_...`) authenticate MCP clients against `/v1/mcp/sse` only and do NOT work for REST.
+
 ### Rate Limits
 - 100 requests per minute per API key
 - 10,000 requests per day per user
@@ -96,6 +98,9 @@ Obtain via: Omi app → Settings → Developer → Create Key
 - `POST /v1/dev/user/conversations` — create from text
 - `POST /v1/dev/user/conversations/from-segments` — create from transcript segments (speaker-labeled)
 
+**Folders**:
+- `GET /v1/dev/user/folders` — list all folders
+
 **API Keys**:
 - `GET /v1/dev/keys` — list all keys
 - `POST /v1/dev/keys` — create new key
@@ -116,6 +121,14 @@ Obtain via: Omi app → Settings → Developer → Create Key
 - **Real-time transcript** — process live audio streams during active conversations
 - **Chat tools** — user invokes custom functions within Omi conversations
 - **Audio streaming** — access raw audio bytes for custom processing
+
+### MCP Server
+Omi ships an official hosted MCP (Model Context Protocol) server so AI assistants can read/write Omi data directly:
+- **URL**: `https://api.omi.me/v1/mcp/sse` (SSE transport)
+- **Auth**: `omi_mcp_...` key from Omi app → Settings → Developer → MCP (MCP keys do NOT work for REST calls — those need `omi_dev_...`)
+- **Clients**: Claude Desktop, Cursor, Poke, or any MCP-compatible tool
+- **Tools**: `get_memories`, `create_memory`, `edit_memory`, `delete_memory`, `get_conversations`, `get_conversation_by_id`
+- Docs: https://docs.omi.me/doc/developer/MCP
 
 ### Code Examples
 cURL, Python (requests), JavaScript (fetch) examples in docs.

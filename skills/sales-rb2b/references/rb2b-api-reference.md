@@ -4,157 +4,76 @@
 
 | Property | Value |
 |----------|-------|
-| Product | RB2B Identity Resolution API (separate from pixel product) |
-| Base URL | `https://api.rb2b.com` |
-| Auth | API key (header) |
-| Pricing | Credit-based ($9/100 to $9,999/1M credits) |
+| Product | RB2B Identity Resolution API ("APIs V2", separate from pixel product) |
+| Base URL | `https://api.rb2b.com/api/v1` |
+| API account / docs / key portal | `https://ui.api.rb2b.com` |
+| Auth | API key in `Api-Key` request header |
+| HTTP method | **POST** with JSON body (not GET with query params) |
+| Pricing | Credit-based, prepaid, credits never expire; per-endpoint credit cost varies (1–4) |
+| Rate limit | **50 requests/second per endpoint** |
 | Response format | JSON |
+| MCP server | Official `@rb2b/rb2b-apis-mcp` (npm) — `npx -y @rb2b/rb2b-apis-mcp init` |
 
-**Important**: The RB2B API is a **separate product** from the pixel-based visitor identification. It has its own credit-based pricing and is designed for programmatic identity resolution. Several endpoints are marked "coming soon" as of early 2025.
+**Important**: The RB2B API is a **separate product** from the pixel-based visitor identification. It is the "APIs V2" / API Partner Program with its own account, unified credit balance, and per-endpoint credit costs. Sign up and manage keys at `https://ui.api.rb2b.com`.
 
 ## Authentication
 
-All requests require an API key passed as a header:
+All requests are **POST** with a JSON body and require an API key passed in the `Api-Key` header:
 
 ```bash
-curl https://api.rb2b.com/v1/ip/hem \
-  -H "x-api-key: your_api_key"
+curl -X POST https://api.rb2b.com/api/v1/ip_to_company \
+  -H "Api-Key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{"ip_address": "203.0.113.42"}'
 ```
 
-Obtain your API key from your RB2B API dashboard at api.rb2b.com.
+Obtain your API key from your RB2B API account at `https://ui.api.rb2b.com`. An invalid key returns `401`.
 
-## Endpoints by Category
+## Endpoints (APIs V2)
 
-### IP Resolution
+All endpoints are **POST** to `https://api.rb2b.com/api/v1/{endpoint}` with a JSON body and the `Api-Key` header. The input field name is shown per endpoint. Endpoint names and credit costs below are taken from RB2B's official `@rb2b/rb2b-apis-mcp` package (v1.1.7) and the `rb2b.com/apis` product page.
 
-#### IP → Hashed Email (HEM)
+| Endpoint (path) | JSON input field | Output | Credits |
+|-----------------|------------------|--------|---------|
+| `/ip_to_company` | `ip_address` | Company domain / firmographics behind the IP | 1 |
+| `/ip_to_hem` | `ip_address` | Hashed emails (MD5 + SHA256) for the IP | 1 |
+| `/ip_to_maid` | `ip_address` | Mobile Advertising IDs (MAIDs) for the IP | 1 |
+| `/email_to_linkedin_slug`* | `email` | LinkedIn slug / vanity URL for a plain-text email | 1 |
+| `/email_to_best_linkedin`* | `email` | Best-matching LinkedIn URL for an email | 1 |
+| `/email_to_business_profile`* | `email` | Business/company profile (employer, title) for an email | 2 |
+| `/email_to_maid`* | `email` | MAIDs for an email | 1 |
+| `/hem_to_linkedin` (slug) | `md5` | LinkedIn slug for a hashed email (MD5) | 1 |
+| `/hem_to_best_linkedin` | `md5` | Best-matching LinkedIn URL for a hashed email | 1 |
+| `/hem_to_business_profile` | `md5` | Business/company profile for a hashed email | 2 |
+| `/hem_to_maid` | `md5` | MAIDs for a hashed email | 1 |
+| `/linkedin_to_hashed_emails` | `linkedin_slug` | All hashed emails (HEMs) for a LinkedIn profile | 1 |
+| `/linkedin_to_best_personal_email` | `linkedin_slug` | Best personal email for a LinkedIn profile | 1 |
+| `/linkedin_to_personal_email` | `linkedin_slug` | All personal emails for a LinkedIn profile | 1 |
+| `/linkedin_to_mobile_phone` | `linkedin_slug` | Mobile phone number for a LinkedIn profile | 3 |
+| `/linkedin_to_business_profile` | `linkedin_slug` | Business/company profile for a LinkedIn profile | 4 |
+| `/credits` | (none) | Remaining credit balance | 0 |
 
-```
-GET https://api.rb2b.com/v1/ip/hem?ip={ip_address}
-```
+\* The official MCP client routes the `email_to_*` tools through the corresponding `/hem_to_*` paths, passing the plain-text address as `email`; treat `email_to_*` as the logical operation and `hem_to_*` as the underlying path.
 
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `ip` | Yes | IPv4 address to resolve |
+**Key shape notes** (verified from the official MCP client):
+- Inputs use snake_case: `ip_address`, `email`, `md5` (MD5-hashed email), and `linkedin_slug` (the vanity slug, e.g. `john-doe-123`, not a full URL).
+- Hashed-email endpoints take the **MD5** hash as `md5`. `ip_to_hem` returns both MD5 and SHA256.
+- Credit cost is **per endpoint** (1–4), not a flat 1 per lookup.
 
-Resolves an IP address to a hashed email (SHA256). Use this as the first step in an identity resolution chain — follow up with HEM → LinkedIn or decrypt the hash if you have a matching database.
+### Mobile Ad ID status
 
-**Credits**: 1 per lookup
+- `IP → MAID` (`/ip_to_maid`) and `HEM → MAID` (`/hem_to_maid`) are **live**.
+- `MAID → HEM` (reverse) is still marked **Coming Soon** on the `rb2b.com/apis` page and is **not** exposed by the official MCP client.
 
-#### IP → Company
+### Credits check
 
-```
-GET https://api.rb2b.com/v1/ip/company?ip={ip_address}
-```
-
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `ip` | Yes | IPv4 address to resolve |
-
-Returns company firmographic data for the IP address. Similar to Clearbit Reveal — identifies the company behind a business IP.
-
-**Credits**: 1 per lookup
-
-#### IP → LinkedIn
-
-```
-GET https://api.rb2b.com/v1/ip/linkedin?ip={ip_address}
-```
-
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `ip` | Yes | IPv4 address to resolve |
-
-Resolves an IP address directly to a LinkedIn profile URL. Combines IP → identity → LinkedIn in a single call.
-
-**Credits**: 1 per lookup
-
-### Email / HEM Resolution
-
-#### HEM → LinkedIn
-
-```
-GET https://api.rb2b.com/v1/hem/linkedin?hem={hashed_email}
+```bash
+curl -X POST https://api.rb2b.com/api/v1/credits \
+  -H "Api-Key: your_api_key" \
+  -H "Content-Type: application/json"
 ```
 
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `hem` | Yes | SHA256-hashed email address |
-
-Resolves a hashed email to a LinkedIn profile URL.
-
-**Credits**: 1 per lookup
-
-#### Email → LinkedIn
-
-```
-GET https://api.rb2b.com/v1/email/linkedin?email={email}
-```
-
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `email` | Yes | Email address |
-
-Resolves a plain-text email to a LinkedIn profile URL.
-
-**Credits**: 1 per lookup
-
-### LinkedIn Resolution
-
-#### LinkedIn → Email
-
-```
-GET https://api.rb2b.com/v1/linkedin/email?url={linkedin_url}
-```
-
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `url` | Yes | LinkedIn profile URL |
-
-Resolves a LinkedIn profile URL to a work email address.
-
-**Credits**: 1 per lookup
-
-### Company Data
-
-#### Company → Firmographics
-
-```
-GET https://api.rb2b.com/v1/company/firmographics?domain={domain}
-```
-
-**Parameters:**
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `domain` | Yes | Company website domain |
-
-Returns full firmographic data for a company: name, industry, employee count, revenue range, location, tech stack, etc.
-
-**Credits**: 1 per lookup
-
-### Mobile Ad ID (Coming Soon)
-
-#### MAID → HEM
-
-```
-GET https://api.rb2b.com/v1/maid/hem?maid={mobile_ad_id}
-```
-
-Resolves a mobile advertising ID to a hashed email. **Status: Coming soon.**
-
-#### MAID → LinkedIn
-
-```
-GET https://api.rb2b.com/v1/maid/linkedin?maid={mobile_ad_id}
-```
-
-Resolves a mobile advertising ID to a LinkedIn profile URL. **Status: Coming soon.**
+Returns the remaining credit balance (`credits_remaining`). Costs 0 credits.
 
 ## Pixel Webhooks
 
@@ -193,15 +112,17 @@ Configure webhook URL in RB2B dashboard under Settings → Integrations → Webh
 
 ## Credit Pricing
 
+Credit batches are prepaid and **never expire**. Larger batches lower the per-credit cost. Tiers shown on the `rb2b.com/apis` page (illustrative — see the live page for the full ladder):
+
 | Credits | Price | Per-credit cost |
 |---------|-------|-----------------|
 | 100 | $9 | $0.090 |
-| 1,000 | $49 | $0.049 |
-| 10,000 | $299 | $0.030 |
-| 100,000 | $1,999 | $0.020 |
-| 1,000,000 | $9,999 | $0.010 |
+| 3,000 | $149 | ~$0.050 |
+| 50,000 | $999 | ~$0.020 |
+| 500,000 | $4,999 | ~$0.010 |
+| 5,250,000 | $49,999 | ~$0.0095 |
 
-All endpoints cost 1 credit per lookup. Credits are prepaid and do not expire (verify current terms).
+**Per-endpoint cost varies** (1–4 credits) — see the endpoints table above. Business-profile lookups cost 2, `linkedin_to_mobile_phone` costs 3, and `linkedin_to_business_profile` costs 4. The credit balance is **unified across all API endpoints**.
 
 ## Error Handling
 
@@ -217,9 +138,9 @@ All endpoints cost 1 credit per lookup. Credits are prepaid and do not expire (v
 
 ## Gaps & Limitations
 
-- **API documentation is sparse**: Full response schemas are not publicly documented. The endpoint list and parameters above are based on the api.rb2b.com product page — actual response fields may differ.
-- **MAID endpoints not yet available**: Mobile Ad ID resolution is listed as "coming soon" and may not be functional.
-- **Rate limits not documented**: No public documentation on rate limits for the API product.
-- **US-focused**: Like the pixel product, the API's person-level resolution likely has higher match rates for US-based data.
-- **No SDK**: No official client libraries — use direct HTTP requests.
-- **Webhook schema is estimated**: The webhook payload structure above is inferred from integration descriptions and may not exactly match the actual payload format.
+- **API documentation is sparse**: Full response schemas are not publicly documented. The endpoint list, paths, input fields, and credit costs above are taken from RB2B's official `@rb2b/rb2b-apis-mcp` package (v1.1.7) and the `rb2b.com/apis` product page — actual response fields may differ.
+- **MAID partially live**: `ip_to_maid` and `hem_to_maid` are live; the reverse `MAID → HEM` is still marked "Coming Soon" and is not in the official MCP client.
+- **Rate limit**: 50 requests/second per endpoint (per RB2B's MCP client and `/apis` help text). A `429` indicates the limit was exceeded — back off and retry.
+- **US-focused**: Like the pixel product, the API's person-level resolution has higher match rates for US-based data.
+- **Official MCP server**: `@rb2b/rb2b-apis-mcp` (npm) exposes the endpoints above as MCP tools for Claude Code / Claude Desktop. Run `npx -y @rb2b/rb2b-apis-mcp init`; the key is stored in `~/.rb2b/config.json`. There is no documented language SDK; otherwise use direct HTTP requests.
+- **Webhook schema is estimated**: The pixel-product webhook payload structure below is inferred from integration descriptions and may not exactly match the actual payload format. RB2B added webhook error reporting (timeouts/connection errors/bad response codes, Mar 2026) and redirect handling (Oct 2025) but does not publicly document the payload or signing.

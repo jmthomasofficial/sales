@@ -1,6 +1,6 @@
 ---
 name: sales-resourcefyi
-description: "Resource.fyi platform help — curated tools and resources directory for developers, designers, and marketers with 2,500+ listings across 25+ categories (AI, API, Design, Dev Tools, Marketing, No-Code, Web3). Covers free submission process (editorial review, social auth via Google/GitHub), community features (upvoting, bookmarking, trending), listing optimization for developer/designer audience, and category selection. Use when your dev tool needs more visibility with developers and designers, your Resource.fyi listing isn't getting traction, or you want to reach a technical audience through a curated directory. Do NOT use for multi-directory launch strategy (use /sales-launch-directory). Do NOT use for Product Hunt launches (use /sales-producthunt)."
+description: "Resource.fyi platform help — curated tools and resources directory for developers, designers, and marketers with hundreds of listings (officially '500+') across 27 categories (AI, API, Design, Dev Tools, Marketing, No-Code, Web3). Covers free submission process (editorial review, social auth via Google/GitHub), community features (upvoting, bookmarking, trending), listing optimization for developer/designer audience, and category selection. Use when your dev tool needs more visibility with developers and designers, your Resource.fyi listing isn't getting traction, or you want to reach a technical audience through a curated directory. Do NOT use for multi-directory launch strategy (use /sales-launch-directory). Do NOT use for Product Hunt launches (use /sales-producthunt)."
 argument-hint: "[describe what you need help with on Resource.fyi]"
 license: MIT
 version: 1.0.0
@@ -65,8 +65,8 @@ Otherwise, answer directly from the Resource.fyi reference below.
 | Free submission | Yes — editorial review |
 | DR | Unconfirmed |
 | Backlink type | Likely dofollow (unconfirmed) |
-| Total listings | 2,519+ |
-| Categories | 25+ (AI, API, Chrome Extensions, Cloud Storage, Colors/Gradients, Design Inspiration, Design Resources, Design Tools, Developer Tools, Fonts, Hosting, Icons, Illustrations, Logos, Marketing, Newsletters, No-Code, Open Source, Payment Gateways, Productivity, Serverless, Skill Development, Stock Photos, UI Libraries, Web Development, Web Templates, Web3) |
+| Total listings | Officially "500+" (resource.fyi/products page title, 2026-06-13). Prior "2,519+" figure not confirmed on current site |
+| Categories | 27 (AI, API, Chrome Extensions, Cloud Storage, Colors/Gradients, Design Inspiration, Design Resources, Design Tools, Developer Tools, Fonts, Hosting, Icons, Illustrations, Logos, Marketing, Newsletters, No-Code, Open Source, Payment Gateways, Productivity, Serverless, Skill Development, Stock Photos, UI Libraries, Web Development, Web Templates, Web3) |
 | Authentication | Google or GitHub social login |
 | Parent company | Pimjo (Dhaka, Bangladesh / Sheridan, WY) |
 | Founder | Musharof Chowdhury (@musharofchy) |
@@ -94,7 +94,7 @@ Otherwise, answer directly from the Resource.fyi reference below.
 | Featured section | Editorially selected tools get featured visibility |
 | User profiles | Privacy-first — no public activity sharing |
 
-### Categories (25+)
+### Categories (27)
 
 Resource.fyi has very specific categories for developer/designer tools. Pick the most precise category:
 
@@ -127,14 +127,14 @@ Resource.fyi has very specific categories for developer/designer tools. Pick the
 | Community | Upvotes + bookmarks | GitHub-auth voting | Upvotes + comments | No voting |
 | Cost | Free | Free / $49 featured | Free / $100-300 Pro | Free |
 | Queue | Editorial review | None — instant | None — 24h window | Selective curation |
-| Listings | 2,519+ | Smaller (dev-only) | Massive (5M+ visits/mo) | 10K+ tools |
+| Listings | "500+" (official) | Smaller (dev-only) | Massive (5M+ visits/mo) | 10K+ tools |
 
 ### When Resource.fyi makes sense
 
 **Good fit:**
 - Your product targets developers, designers, or technical marketers
 - You want visibility in a curated, spam-free directory
-- Your tool fits one of their 25+ specific categories (especially dev tools, design, AI, no-code)
+- Your tool fits one of their 27 specific categories (especially dev tools, design, AI, no-code)
 - You want community engagement signals (upvotes) for social proof
 
 **Not ideal:**
@@ -148,7 +148,7 @@ Resource.fyi has very specific categories for developer/designer tools. Pick the
 ### For users submitting
 
 1. **Create an account** via Google or GitHub at resource.fyi
-2. **Pick the right category** — with 25+ options, precision matters. Don't submit a UI library under "Developer Tools" when "UI Libraries" exists. The more specific the category, the more relevant the audience browsing it.
+2. **Pick the right category** — with 27 options, precision matters. Don't submit a UI library under "Developer Tools" when "UI Libraries" exists. The more specific the category, the more relevant the audience browsing it.
 3. **Write a clear, tool-focused description** — this audience is technical. Lead with what the tool does, not marketing language. "Headless component library for React with 50+ accessible primitives" beats "Revolutionary solution that empowers teams."
 4. **Prepare a working product URL** — editorial review means someone visits your site. Make sure it's functional, loads fast, and clearly explains the tool.
 5. **Submit and wait** — review is "ASAP" but no SLA. Don't expect same-day approval.
@@ -181,6 +181,7 @@ Pair with:
 - **Social login required.** You must sign in via Google or GitHub — no email/password option.
 - **Gamification is limited.** Despite "gamified platform" branding, the community features are upvoting and bookmarking — there's no leaderboard, points system, or competition mechanic.
 - **Pimjo runs multiple products.** Resource.fyi is one of 14+ products from Pimjo (TailGrids, TailAdmin, Lineicons, etc.). The editorial team splits attention across products.
+- **Listing-count claims are vague.** The site markets "500+" tools (resource.fyi/products), the same figure from its 2022 launch; the homepage hero no longer cites a number. An earlier "2,519+" total is not confirmed on the current site — treat any precise count as approximate. (Verified 2026-06-13.)
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -213,7 +214,7 @@ Pair with:
 **Skill does**:
 1. Shows comparison table: audience, backlink value, community features
 2. Notes Resource.fyi's DR is unconfirmed — can't guarantee backlink value
-3. Highlights the unique value: curated dev/designer audience, 25+ specific categories
+3. Highlights the unique value: curated dev/designer audience, 27 specific categories
 4. Recommends submitting (free, low effort) but not prioritizing over known-DR directories
 5. Places it in Phase 3 of a multi-directory strategy
 **Result**: Clear comparison with actionable recommendation
@@ -237,7 +238,7 @@ Pair with:
 
 ### Not sure which category to pick
 **Symptom**: Product fits multiple categories (e.g., an AI-powered design tool)
-**Cause**: Resource.fyi has 25+ specific categories and submissions go into one.
+**Cause**: Resource.fyi has 27 specific categories and submissions go into one.
 **Solution**: Pick the category that matches your primary audience, not your technology. An AI-powered design tool → "Design Tools" (audience: designers). An AI API service → "AI" (audience: developers building with AI). If unclear, pick the category where your product adds the most unique value relative to existing listings.
 
 ### Low upvotes despite quality product

@@ -22,14 +22,17 @@ Retention.com identifies anonymous website visitors using a tracking pixel and t
 
 ## Pricing
 
-| Tier | Price | Traffic range | Includes |
-|---|---|---|---|
-| Starter | ~$500/mo | Lower traffic sites | Grow + Reclaim |
-| Mid-market | ~$1,000-$1,500/mo | Medium traffic | Grow + Reclaim + advanced features |
-| Enterprise | ~$2,500/mo+ | High traffic | Custom pricing, dedicated support |
-| A la carte | From $300/mo | Any | Grow OR Reclaim separately |
+As of 2026-06-13, the official pricing page (retention.com/pricing) shows a **usage-based model**, not the older annual-contract tiers:
 
-*Annual contracts required. No free trial. Prices based on monthly unique visitors. Custom pricing for 300K+ monthly visitors.*
+| Detail | Value |
+|---|---|
+| Model | Simple, usage-based — "$0.15/email" (per identified/delivered email) |
+| Contract | "No annual contracts" — "Pay monthly, cancel anytime" / "No locked-in contracts" |
+| Free trial | "14-day free trial · No credit card required" |
+| Flexibility | "Seasonal flexibility built in" |
+| Add-on | Abandoner identification upsell: "Get 70% more flow revenue by identifying your abandoners" |
+
+*The per-email rate replaces the previous traffic-based monthly tiers ($500/$1,000–$1,500/$2,500/mo + $300/mo a la carte) and the annual-contract / no-trial terms. Many third-party aggregators (Capterra, etc.) still cite the old annual model — the official page is authoritative. Verify current rate at signup, as usage-based pricing can change.*
 
 ## Integrations
 
@@ -62,15 +65,47 @@ Retention.com operates on an **implicit consent model** — visitors are identif
 
 ## API quick reference
 
+Official docs: docs.retention.com (getting-started, authentication, reference). API keys are created in-dashboard at app.retention.com/api_details (My Account > API Details).
+
 | Detail | Value |
 |---|---|
-| Auth | API Key + API ID (header, body, or query param) |
-| Rate limit | 5 requests/day, ~40K emails per request |
-| Primary use | Suppression file uploads, opt-out file management |
-| Webhooks | Available for real-time data delivery |
-| Dashboard | Use for initial suppression uploads, list management |
+| Base URL | `https://api.retention.com/api/v1/` |
+| Auth | API Key + API ID. Headers `api-id` / `api-key`, OR body/query params `api_id` / `api_key`. Both required. |
+| Rate limit | Up to 5 requests/day, ~40,000 emails per request (≈200K/day), rolling 24-hour window. Not for high-frequency querying (do not fetch more often than ~every 10 min). |
+| Response | JSON. Status codes: 200 success, 400 bad request, 401 unauthorized. |
+| Primary use | Suppression file uploads + account custom opt-out file uploads |
 
-*The API is intentionally limited — use the dashboard or native integrations for most operations.*
+### Endpoints
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/v1/suppression` | POST | Upload new emails to suppress (so R! does not pass you contacts you already have) |
+| `/api/v1/custom_optouts` | POST | Upload emails of individuals you do NOT want resolved |
+
+**Request body (both endpoints, `multipart/form-data`):**
+- `file` — CSV with a single column headed `email` (or `md5`); first row may be an ignored header
+- `is_md5` — boolean, default `false`; set `true` if the file contains MD5-hashed emails
+
+### Webhooks (Grow)
+
+Set up under Integrations > Webhook. Delivers identified Grow contacts as JSON via **POST** to your URL. Auth is via your own custom headers OR body params (no built-in HMAC signing documented). **Webhooks do NOT offer automatic suppression** — you must suppress via the API or by uploading a CSV manually.
+
+Default Grow payload fields (legacy plans may also include name/address):
+```json
+{
+  "email": "test@retention.com",
+  "email_domain": "@retention.com",
+  "first_name": "First Name",
+  "last_name": "Last Name",
+  "clicked_at": "Mon, 28 Nov 2022 19:47:42 UTC +00:00",
+  "landing_page_url": "https://yourwebsite.com",
+  "landing_page_domain": "yourwebsite.com",
+  "referrer": "https://some.referralurl.com",
+  "page_title": "Page Title Here"
+}
+```
+
+*The API is intentionally limited (upload-only — no read/query endpoints documented) — use the dashboard or native integrations for most operations.*
 
 ## Comparison with alternatives
 
