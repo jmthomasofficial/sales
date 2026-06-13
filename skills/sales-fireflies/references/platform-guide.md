@@ -60,7 +60,8 @@ Pricing as of 2026-04 — verify at fireflies.ai/pricing before quoting a custom
 
 | Plan | Standard GraphQL limit |
 |---|---|
-| Free / Pro | **50 requests per day** |
+| Free | **50 requests per day** |
+| Pro | **500 requests per day** (raised from 50 in API v2.24.1) |
 | Business / Enterprise | **60 requests per minute** |
 
 Special endpoint limits (all plans):

@@ -58,7 +58,7 @@ Answer the user's question using only the relevant section. Don't dump the full 
 - For workflows: use the visual Workflow Studio — start with a pre-built template, then customize
 - For MCP: PRO+ plan required; use Composio.dev for managed MCP or bring your own HTTP-streamable/SSE server
 - For plan selection: Free is too limited for daily use (20 msgs/day, 1 integration); GO is the sweet spot; PRO only if you need webhooks or premium AI models; MAX for heavy agent/workflow usage
-- For WhatsApp: ensure v3.8+ — WhatsApp was added October 2025
+- For WhatsApp: requires Web v2.4+ — WhatsApp was added Oct 31 2025 (v2.4), with voice/video/location/contact messages following in v2.6 (Nov 2025)
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -70,7 +70,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Free plan is effectively a trial.** 20 messages/day and 1 integration make it impractical for any real workflow. Budget for GO ($8/mo) minimum.
 - **Webhook triggers require PRO plan.** Workflow trigger nodes using webhooks, schedules, or integration events are gated to PRO ($15-18/mo) and above.
 - **MCP integration consumes external servers, doesn't expose one.** Dume connects TO MCP servers for data — it does not act as an MCP server itself. You cannot use Claude Code or ChatGPT to control Dume via MCP.
-- **Still actively evolving.** Major releases every 2-4 weeks (v4.2 as of March 2026). Expect feature changes, new integrations, and occasional bugs with newer capabilities.
+- **Still actively evolving.** Frequent releases on separate Web/Desktop/Chrome version tracks — latest is v3.0 (June 2026), which added AI Phone Calls and Autonomous Routines (plain-language automation, no builder). Expect feature changes, new integrations, and occasional bugs with newer capabilities.
 
 ## Related skills
 

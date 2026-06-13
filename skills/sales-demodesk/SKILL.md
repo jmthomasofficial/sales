@@ -66,7 +66,7 @@ Focus on the user's specific situation:
 - **CRM sync issues**: Check which CRM is connected, verify field mapping in Settings > Integrations, confirm the meeting was recorded (not just scheduled). AI CRM Concierge detects fields automatically but needs human approval before first sync.
 - **Transcription problems**: Verify the meeting had audio (not screen-share only). Language detection is automatic but can fail with code-switching or strong accents — check if manual language override is available.
 - **Scorecard setup**: Start with built-in templates (BANT, MEDDIC, SPIN), then customize. Scores are 1-5 per question. Export via API `/recordings/{token}/scorecards`.
-- **AI Crew pricing**: Tiered by events (€299/5K events, €999/25K events). Start with Standard plan to gauge event volume before committing to higher tier.
+- **AI Crew pricing**: Usage-based by runs (each agent execution = 1 run). Starter (1,000 runs/mo) is free and included with every plan; Growth (5,000 runs) €299/mo; Scale (25,000 runs) €999/mo; Enterprise unlimited custom. Start on the free Starter tier to gauge run volume before upgrading.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -76,11 +76,12 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **Full Google account access required** — Demodesk requests broad Google permissions for calendar/recording. No granular scope options.
 - **No bot announcement by default** — Demodesk records silently (no bot joins call). Users must handle consent/disclosure themselves. Check local recording laws.
-- **AI Crew is a separate add-on** — €299-999/mo on top of per-user pricing. Not included in Standard or Enterprise base plans.
+- **AI Crew has a free Starter tier** — 1,000 runs/mo are included free with every plan. Higher capacity is usage-based by runs: Growth 5,000 runs €299/mo, Scale 25,000 runs €999/mo, Enterprise unlimited custom (priced in "runs," not "events").
 - **Webhook setup requires emailing support** — you can't self-serve webhook endpoints. Email support@demodesk.com with your endpoint URLs.
 - **V1 API is legacy** — use V2 (`/api/v2/`) for recordings, transcripts, summaries, scorecards. V1 still works for meetings/users but isn't getting new features.
-- **Rate limits are per API key, not per user** — 120 req/min global, 60 req/min per endpoint. Batch transcript endpoint handles up to 100 tokens per request.
-- **Pricing is in EUR** — €49/user/mo annual, €59 monthly. Free viewer seats for non-sales team members.
+- **Rate limits are per API key, not per user** — 120 req/min global, 60 req/min on the recordings endpoint, 20 req/min on listing endpoints. Batch transcript endpoint handles up to 100 tokens per request.
+- **Auth uses Bearer tokens** — current V2 scheme is `Authorization: Bearer YOUR_API_KEY`; the legacy `api-key:` header is deprecated but still accepted.
+- **Pricing is in EUR** — Coaching & AI plan is €49/user/mo monthly, €39.20/user/mo annual (20% off); API access included. Free viewer seats; meeting invitees don't need a seat.
 
 ## Related skills
 

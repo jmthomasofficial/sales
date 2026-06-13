@@ -21,10 +21,11 @@ If `references/learnings.md` exists, read it first for accumulated platform know
 - b) Alfred AI Agent — intent scoring and profile suppression
 - c) Inboxer — email deliverability optimization
 - d) Ad Retargeting — recover audiences for Meta, Google, TikTok
-- e) Consumer Data Enrichment API — enrich contacts programmatically
-- f) Klaviyo integration setup
-- g) Evaluating — comparing Customers.ai vs Retention.com vs others
-- h) Something else
+- e) Super CAPI — server-side Meta conversions tracking
+- f) Consumer Data Enrichment API — enrich contacts programmatically
+- g) Klaviyo (or SendGrid/Sendlane/HighLevel/Salesforce) integration setup
+- h) Evaluating — comparing Customers.ai vs Retention.com vs others
+- i) Something else
 
 **What's your current situation?**
 - a) Setting up Customers.ai for the first time
@@ -77,9 +78,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Klaviyo-only.** Customers.ai does not support Omnisend, Mailchimp, ActiveCampaign, or other ESPs. If you're not on Klaviyo, this tool won't work for you.
-- **Shopify-only.** Built specifically for Shopify stores. No native integration with WooCommerce, BigCommerce, or custom ecommerce platforms.
-- **$600/mo minimum.** Starter plan costs $600/month with 3,000 resolutions. At $0.20/overage, costs can escalate quickly for high-traffic stores. Economics don't work until meaningful traffic volume ($500K+ GMV).
+- **Klaviyo-led, but not Klaviyo-only (updated 2026-06-13).** Klaviyo is the lead integration and the basis for pricing, but Customers.ai now publishes native integrations for SendGrid, Sendlane, HighLevel, Salesforce, and Mailchimp. Omnisend/ActiveCampaign/Drip were not confirmed. If you're on Klaviyo it's the smoothest path; other supported ESPs work but pricing still keys off your Klaviyo profile count.
+- **Shopify-primary.** Built primarily for Shopify stores. Confirm WooCommerce, BigCommerce, or custom-platform support directly — no native non-Shopify commerce integration was confirmed at verification.
+- **Pricing is now profile-based, quoted by sales (updated 2026-06-13).** The live pricing page is a custom calculator keyed to your *total Klaviyo profile count* (including suppressed/unsubscribed) plus product selection (X-Ray / Alfred / Super CAPI) and contract terms — not the old fixed $600/$900/$1,500 Starter/Grow/Scale tiers. Get a calculator quote; economics still need meaningful traffic ($500K+ GMV).
 - **Data accuracy is 65-85%, not 100%.** Industry average is 5-30% — Customers.ai is better but still means 15-35% of identified contacts may be wrong. Monitor bounce rates closely.
 - **Legacy MobileMonkey API.** The public API still uses `api.mobilemonkey.com` endpoints. Documentation is sparse and endpoints are limited (Update Contact, Send JSON Message, Lookup Users). Don't expect a robust developer API.
 - **Data Detox may be needed.** If switching from a competitor (especially one with low accuracy), your Klaviyo lists may contain bad data. Customers.ai offers a Data Detox service but it adds cost and time to migration.

@@ -10,10 +10,12 @@ Two API versions:
 
 ## Authentication
 
-API key passed via HTTP header:
+API key passed as a Bearer token in the `Authorization` HTTP header (current scheme per the V2 OpenAPI spec):
 ```
-api-key: YOUR_API_KEY
+Authorization: Bearer YOUR_API_KEY
 ```
+
+The legacy `api-key: YOUR_API_KEY` custom header is **deprecated but still accepted** for backward compatibility. The help-center API Reference article still documents only the `api-key` header; new integrations should use `Authorization: Bearer`.
 
 Generate keys at: Settings > Integrations > Other > Demodesk API
 
@@ -27,11 +29,23 @@ API key inherits permissions of the creating user. Admin users should be members
 ## Rate Limits
 
 - Global: 120 requests/minute per API key
-- Per-endpoint: 60 requests/minute per API key
+- Recordings endpoint: 60 requests/minute per API key
 - Listing endpoints: 20 requests/minute
 - Returns HTTP 429 with optional `Retry-After` header
 
 ## V2 Endpoints (Recommended)
+
+### Current User
+```
+GET /api/v2/me
+```
+Returns the user that owns the API key (the authenticated user).
+
+### List Users
+```
+GET /api/v2/users
+```
+Lists active users. Supports `search`, `cursor`, and `limit` query parameters.
 
 ### List Recordings
 ```
@@ -123,7 +137,7 @@ Returns non-deleted scorecards: template info, score (1-5), questions with crite
 
 ## Webhooks
 
-13 events available:
+10 events per the V2 OpenAPI spec:
 - `demo.scheduled`
 - `demo.rescheduled`
 - `demo.handovered`
@@ -134,6 +148,8 @@ Returns non-deleted scorecards: template info, score (1-5), questions with crite
 - `demo.event_response_updated`
 - `recording.uploaded`
 - `recording.transcription_postprocessed`
+
+> Note: the help-center API Reference article currently lists only the 8 core events (it omits `demo.call_note_updated` and `demo.event_response_updated`). The two extra events appear in the V2 OpenAPI spec. Confirm event availability with support when setting up.
 
 **Setup**: Email support@demodesk.com with endpoint URLs and desired events. Self-service webhook configuration is not available.
 

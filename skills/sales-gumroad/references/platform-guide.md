@@ -107,7 +107,7 @@ Payment processing fees (~2.9% + $0.30) are additional on top of these.
 Configure at Settings → Advanced → Ping endpoint. Gumroad POSTs to your URL on sale, refund, dispute, and subscription events. Data format: `x-www-form-urlencoded` (not JSON). Retries up to 3 times over 15–20 minutes. Signature verification via `x-gumroad-signature` header (HMAC-SHA256).
 
 ### API
-REST API v2 at `https://api.gumroad.com/v2/`. OAuth 2.0 authentication. Full CRUD for products, sales, subscribers, licenses, offer codes, custom fields, variants, and resource subscriptions. See `references/gumroad-api-reference.md` for complete endpoint documentation.
+REST API v2 at `https://api.gumroad.com/v2/`. OAuth 2.0 authentication. Full CRUD for products, sales, subscribers, licenses, offer codes, custom fields, variants, and resource subscriptions, plus read-only Payouts (`GET /payouts`, `/payouts/upcoming`; needs the `view_payouts` scope) and an account-wide Refund Policy (`GET`/`PUT /refund_policy`). Note: create a resource subscription with **PUT** (not POST), and the Sales `mark_as_shipped`/`refund` and Products `enable`/`disable` member actions are **PUT**. See `references/gumroad-api-reference.md` for complete endpoint documentation.
 
 ### Zapier triggers/actions
 - **Triggers**: New sale, sale refunded, subscription cancelled, new product added
@@ -147,7 +147,7 @@ REST API v2 at `https://api.gumroad.com/v2/`. OAuth 2.0 authentication. Full CRU
 2. After sale, buyer receives a license key in their receipt email
 3. In your software, call `POST https://api.gumroad.com/v2/licenses/verify` with `product_id` and `license_key`
 4. Check `success`, `uses`, and `purchase.test` in the response
-5. Optionally set `increment_uses_count: true` to track activations
+5. Pass `increment_uses_count: false` to verify WITHOUT bumping the counter — it **increments by default** when the param is omitted
 6. Use `PUT /licenses/disable` to revoke and `PUT /licenses/enable` to restore
 
 ### Setting up webhooks

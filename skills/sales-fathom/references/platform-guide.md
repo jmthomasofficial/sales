@@ -35,8 +35,8 @@ Natural-language search across your meeting library. E.g., "what did the acme te
 ### Bot-Free Capture
 Records without a bot joining the call. Useful for privacy-sensitive environments or when Google Meet flags Fathom's default bot mode as a security risk (see Gotchas).
 
-### AI Scorecards (Team/Business)
-Methodology-based scorecards (MEDDPICC, BANT, custom criteria) applied to recorded calls. Team/Business plan feature.
+### AI Scorecards (Business)
+Methodology-based scorecards (MEDDPICC, BANT, custom criteria) applied to recorded calls. Business-only plan feature (coaching metrics + AI scorecards) as of 2026-06-13 — see Pricing.
 
 ### Alerts
 Configurable alerts that fire when specific keywords or topics come up (competitor mentions, pricing pushback, etc.).
@@ -53,13 +53,13 @@ Business-tier feature that matches meeting participants to CRM records (contacts
 | Tier | Monthly | Annual | Min seats | CRM sync | AI Scorecards | Notes |
 |------|---------|--------|-----------|----------|---------------|-------|
 | Free | $0 | $0 | 1 | No | No | Unlimited recordings, summaries, action items |
-| Premium | $20/mo | $16/mo | 1 | No | Limited | For individual power users |
-| Team | $19/user/mo | $15/user/mo | 2 | No | Yes | Shared meeting library |
-| Business | $34/user/mo | $25/user/mo | 2 | Yes | Yes | Salesforce + HubSpot sync |
+| Premium | $20/mo | $16/mo | 1 | No | No | For individual power users |
+| Team | $19/user/mo | $15/user/mo | 2 | No | No | Shared meeting library |
+| Business | $34/user/mo | $25/user/mo | 2 | Yes | Yes | Salesforce + HubSpot sync, coaching metrics + AI scorecards |
 
 **Plan-gated features:**
 - **CRM sync (Salesforce, HubSpot)**: Business only
-- **AI Scorecards**: Team and Business
+- **AI Scorecards / coaching metrics**: Business only (verified 2026-06-13 against the official pricing page — "Coaching metrics and AI scorecards" is listed under Business; the Team plan does NOT include them)
 - **Team-wide shared libraries**: Team and Business
 - **API access**: All paid plans; Free tier has limited API access
 - **CRM user cap**: Team and Business cap at a max of 3 CRM users per domain
@@ -109,6 +109,9 @@ Optional (toggled by `include_*` query params):
 - `default_summary` — MeetingSummary (template_name, markdown_formatted)
 - `action_items[]` — ActionItem (description, user_generated, completed, recording_timestamp, recording_playback_url, assignee)
 - `crm_matches` — CRMMatches (contacts, companies, deals, error)
+- `highlights[]` — Highlight (type = bookmark label, summary, text, start_time, end_time in seconds from recording start) — toggled by `include_highlights=true` (added/verified 2026-06-13)
+
+You can also filter `GET /meetings` by `meeting_type={name}`. Discover valid names via the **`GET /meeting_types`** endpoint (returns `name`, `status` active/inactive, `created_at`) — see `fathom-api-reference.md`.
 
 ### Webhook payload (new meeting content ready)
 Same shape as a meeting object, with the fields requested in the webhook config populated.
@@ -138,10 +141,11 @@ Same shape as a meeting object, with the fields requested in the webhook config 
 ## Rate limits
 
 - Global: **60 requests per minute per user** (not per key — creating multiple keys doesn't raise this)
+- **Heavy requests: 30 per 60-second window** (down to **5 per 60s** in high-activity periods). Heavy = the recordings endpoints (`GET /recordings/{id}/transcript`, `GET /recordings/{id}/summary`) and any `GET /meetings` call with `include_summary` or `include_transcript`. This is stricter than the global 60/min and is the binding limit for any transcript/summary backfill — verified 2026-06-13.
 - Headers on every response:
-  - `RateLimit-Limit` — 60
+  - `RateLimit-Limit` — the max for the applicable limit
   - `RateLimit-Remaining` — requests left in the current window
-  - `RateLimit-Reset` — seconds until the window resets
+  - `RateLimit-Reset` — time remaining in the current window
 - On `429`, back off and respect `RateLimit-Reset`
 
 ## Deep dives

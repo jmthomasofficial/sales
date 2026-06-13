@@ -1,4 +1,4 @@
-<!-- Source: https://docs.getinboxzero.com/api-reference/introduction + https://www.getinboxzero.com/cli -->
+<!-- Source: https://docs.getinboxzero.com/api-reference/introduction + https://docs.getinboxzero.com/openapi.json + https://docs.getinboxzero.com/api-reference/cli — re-verified 2026-06-13 -->
 
 # Inbox Zero API Reference
 
@@ -14,8 +14,11 @@ Generate API keys from: Inbox Zero dashboard → Settings → API Keys. Select d
 
 ## Base URL
 
-**Hosted:** `https://www.getinboxzero.com/api/v1`
-**Self-hosted:** `https://your-domain.com/api/v1` (requires `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true`)
+**Hosted (production):** `https://www.getinboxzero.com/api/v1`
+**Local development:** `http://localhost:3000/api/v1`
+**Self-hosted:** `https://your-domain.com/api/v1` (requires `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true` plus `API_KEY_SALT`)
+
+Security scheme (OpenAPI): `ApiKeyAuth` — `apiKey` in header named `API-Key`.
 
 ## Supported Providers
 
@@ -29,9 +32,49 @@ Generate API keys from: Inbox Zero dashboard → Settings → API Keys. Select d
 | Method | Path | Description |
 |---|---|---|
 | GET | `/rules` | List automation rules for the scoped inbox account |
-| POST | `/rules` | Create an automation rule |
+| POST | `/rules` | Create an automation rule for the scoped inbox account |
+| GET | `/rules/{id}` | Get a single automation rule |
 | PUT | `/rules/{id}` | Replace an automation rule |
 | DELETE | `/rules/{id}` | Delete an automation rule |
+
+#### Rule data model (verified against OpenAPI 2026-06-13)
+
+A rule does **not** use a flat `instructions` string. It has a structured `condition`
+object plus an `actions` array. Both `condition` and `actions` (min 1) are required
+when creating/replacing a rule.
+
+`Rule` response object:
+```json
+{
+  "id": "rule_abc123",
+  "name": "Label client emails",
+  "enabled": true,
+  "runOnThreads": true,
+  "createdAt": "2026-04-20T10:30:00Z",
+  "updatedAt": "2026-04-20T10:30:00Z",
+  "condition": {
+    "conditionalOperator": "AND",
+    "aiInstructions": "If the email is from a client domain, treat as priority",
+    "static": { "from": "@acme.com", "to": null, "subject": null }
+  },
+  "actions": [
+    { "type": "LABEL", "fields": { "label": "Priority" } }
+  ]
+}
+```
+
+`RuleRequestBody` (POST/PUT) — required: `name`, `condition`, `actions` (minItems 1);
+optional `runOnThreads` (default `true`). There is **no** `automate` field.
+
+`ActionType` enum (15 values): `LABEL`, `ARCHIVE`, `MARK_READ`, `STAR`, `DRAFT_EMAIL`,
+`DRAFT_MESSAGING_CHANNEL`, `REPLY`, `FORWARD`, `SEND_EMAIL`, `MARK_SPAM`, `DIGEST`,
+`CALL_WEBHOOK`, `MOVE_FOLDER`, `NOTIFY_MESSAGING_CHANNEL`, `NOTIFY_SENDER`.
+
+`RuleAction` fields: `type` (required), `messagingChannelId`, `delayInMinutes`, and a
+`fields` object holding `label`, `to`, `cc`, `bcc`, `subject`, `content`, `webhookUrl`
+(target for `CALL_WEBHOOK`), `folderName`. `RuleCondition`: `conditionalOperator`
+(`AND`/`OR`), `aiInstructions` (the plain-English instruction), and a `static`
+object (`from`/`to`/`subject`).
 
 #### List rules
 
@@ -40,23 +83,13 @@ curl -H "API-Key: iz_your_key" \
   https://www.getinboxzero.com/api/v1/rules
 ```
 
-<!-- Constructed from docs — verify against live API -->
-```json
-{
-  "rules": [
-    {
-      "id": "rule_abc123",
-      "name": "Label client emails",
-      "instructions": "If the email is from @acme.com, label as Priority",
-      "actions": [{"type": "LABEL", "label": "Priority"}],
-      "enabled": true,
-      "automate": false,
-      "runOnThreads": false,
-      "createdAt": "2026-04-20T10:30:00Z",
-      "updatedAt": "2026-04-20T10:30:00Z"
-    }
-  ]
-}
+Response: `{ "rules": [ Rule, ... ] }`.
+
+#### Get rule
+
+```bash
+curl -H "API-Key: iz_your_key" \
+  https://www.getinboxzero.com/api/v1/rules/rule_abc123
 ```
 
 #### Create rule
@@ -66,9 +99,22 @@ curl -X POST -H "API-Key: iz_your_key" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Archive newsletters",
-    "instructions": "If the email is a newsletter I have not read in 30 days, archive it"
+    "condition": {
+      "conditionalOperator": "AND",
+      "aiInstructions": "If the email is a newsletter I have not read in 30 days"
+    },
+    "actions": [ { "type": "ARCHIVE" } ]
   }' \
   https://www.getinboxzero.com/api/v1/rules
+```
+
+#### Replace rule
+
+```bash
+curl -X PUT -H "API-Key: iz_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Archive newsletters", "condition": {...}, "actions": [{"type":"ARCHIVE"}] }' \
+  https://www.getinboxzero.com/api/v1/rules/rule_abc123
 ```
 
 #### Delete rule
@@ -82,20 +128,44 @@ curl -X DELETE -H "API-Key: iz_your_key" \
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/stats` | Get email analytics by time period |
+| GET | `/stats/by-period` | Email statistics grouped by time period |
+| GET | `/stats/response-time` | Email response-time statistics (summary + distribution + trend) |
 
-#### Get stats
+#### Stats by period
 
 ```bash
 curl -H "API-Key: iz_your_key" \
-  "https://www.getinboxzero.com/api/v1/stats?period=week"
+  "https://www.getinboxzero.com/api/v1/stats/by-period?period=week"
 ```
 
-### Learned Patterns
+Query params: `period` (`day`|`week`|`month`|`year`, default `week`), optional
+`fromDate`/`toDate` (numeric, nullable). Response:
+```json
+{
+  "result": [
+    { "startOfPeriod": "2026-06-01", "All": 342, "Sent": 87,
+      "Read": 300, "Unread": 42, "Unarchived": 127, "Archived": 215 }
+  ],
+  "allCount": 342, "inboxCount": 127, "readCount": 300, "sentCount": 87
+}
+```
 
-| Method | Path | Description |
-|---|---|---|
-| GET | `/group-emails` | Get learned email pattern groups |
+#### Stats response time
+
+```bash
+curl -H "API-Key: iz_your_key" \
+  "https://www.getinboxzero.com/api/v1/stats/response-time"
+```
+
+Query params: optional `fromDate`/`toDate` (numeric, nullable). Response has a
+`summary` (`medianResponseTime`, `averageResponseTime`, `within1Hour`,
+`previousPeriodComparison`) and a `distribution` (`lessThan1Hour`, `oneToFourHours`,
+`fourTo24Hours`, `oneToThreeDays`, `threeToSevenDays`, `moreThan7Days`).
+
+<!-- NOTE: the previously-documented GET /group-emails "learned patterns" endpoint
+     is NOT present in the live OpenAPI spec (docs.getinboxzero.com/openapi.json,
+     verified 2026-06-13). The introduction invites requesting new endpoints via
+     GitHub, so the public API surface is currently just /rules and /stats. -->
 
 ## CLI Wrapper
 
@@ -108,20 +178,32 @@ npm install -g @inbox-zero/api
 # Authenticate
 export INBOX_ZERO_API_KEY=iz_your_key
 
-# Commands
-npx inbox-zero rules list [--json]       # List all rules
-npx inbox-zero rules get <id>            # Get rule by ID
-npx inbox-zero rules create              # Create from stdin JSON
-npx inbox-zero stats by-period [--period day|week|month|year] [--json]
-npx inbox-zero config                    # Manage CLI settings
-npx inbox-zero openapi [--json]          # Fetch live OpenAPI schema
+# Commands (binary is `inbox-zero-api`)
+npx @inbox-zero/api rules list [--json]
+npx @inbox-zero/api rules get <rule_id> [--json]
+npx @inbox-zero/api rules create [--file <path>]   # else reads stdin JSON
+npx @inbox-zero/api rules update <rule_id> [--file <path>]
+npx @inbox-zero/api rules delete <rule_id>
+npx @inbox-zero/api stats by-period [--period day|week|month|year] [--json]
+npx @inbox-zero/api stats response-time [--json]
+npx @inbox-zero/api openapi [--json]               # Fetch live OpenAPI schema
 ```
+
+Config: `INBOX_ZERO_API_KEY` (required), optional `INBOX_ZERO_BASE_URL` (or `--base-url`)
+for self-hosted. Config file: `~/.inbox-zero-api/config.json`.
 
 ## Gaps
 
-- Individual endpoint request/response schemas not fetchable (docs are JS-rendered)
-- Pagination pattern not documented
-- Rate limits not documented — treat as standard SaaS, respect 429 responses
-- No webhook/callback support for rule execution events
-- No email read/send/archive endpoints — API is limited to rules management and analytics
-- OpenAPI spec available via `npx inbox-zero openapi --json` but not hosted at a static URL
+- Pagination pattern not documented in the OpenAPI spec.
+- Rate limits not documented — treat as standard SaaS, respect 429 responses.
+- No *inbound* webhook/event-notification API for rule executions. (There IS an
+  outbound `CALL_WEBHOOK` rule action that POSTs to a `webhookUrl` you set, gated by
+  `NEXT_PUBLIC_WEBHOOK_ACTION_ENABLED` on self-hosted; the signing scheme for those
+  outbound calls is not documented in the public docs — UNVERIFIED, do not assume a
+  specific signature header.)
+- No direct email read/send/archive REST endpoints — the public API is limited to
+  `/rules` and `/stats`. (Email actions like SEND_EMAIL, REPLY, FORWARD, ARCHIVE,
+  MARK_SPAM, MOVE_FOLDER, FORWARD exist only as rule *actions*, executed by the rule
+  engine — not as standalone API calls.)
+- The hosted OpenAPI spec is at `https://docs.getinboxzero.com/openapi.json` (also via
+  `npx @inbox-zero/api openapi --json`).

@@ -2,9 +2,9 @@
 
 ## Platform overview
 
-Customers.ai (CustomersAI) is a B2C visitor identification and remarketing platform built exclusively for Shopify brands using Klaviyo. It identifies anonymous website visitors via the X-Ray pixel (claiming 60-70% identification rate vs Klaviyo's native 15-20%), scores visitor intent with the Alfred AI agent, and includes the Inboxer deliverability suite to protect sender reputation. The platform also recovers shrinking ad retargeting audiences via first-party data for Meta, Google, and TikTok Ads.
+Customers.ai (CustomersAI) is a B2C visitor identification and remarketing platform built primarily for Shopify brands using Klaviyo (Klaviyo is the lead integration and the basis for pricing). It identifies anonymous website visitors via the X-Ray pixel (claiming 60-70% identification rate vs Klaviyo's native 15-20%), scores visitor intent with the Alfred AI agent, includes the Inboxer deliverability suite to protect sender reputation, and offers Super CAPI server-side Meta conversions tracking. The platform also recovers shrinking ad retargeting audiences via first-party data for Meta, Google, and TikTok Ads. As of 2026-06-13 it also publishes native integrations for non-Klaviyo ESPs/CRMs (SendGrid, Sendlane, HighLevel, Salesforce, Mailchimp).
 
-**Target audience**: Established Shopify brands ($500K-$2M+ GMV) with meaningful traffic volume, already running Klaviyo with core flows in place. Not suitable for pre-revenue stores, low-traffic sites, or non-Klaviyo ESP users.
+**Target audience**: Established Shopify brands ($500K-$2M+ GMV) with meaningful traffic volume, already running Klaviyo (or a supported ESP) with core flows in place. Not suitable for pre-revenue stores or low-traffic sites.
 
 ## Key modules
 
@@ -47,6 +47,14 @@ Recovers shrinking ad audiences caused by cookie deprecation and iOS privacy cha
 - **Benefit**: Brands that saw retargeting audiences shrink 40-60% after iOS 14.5+ can recover much of that reach.
 - **Included**: On all plans alongside the free trial.
 
+### Super CAPI (Server-Side Tracking) — NEW
+
+A server-side conversions-tracking product for **Meta Ads** (also referred to as "Meta CAPI" on the site), added since the original skill research and now a first-class, separately-priced product in the pricing calculator alongside X-Ray and Alfred.
+
+- **Purpose**: Send conversion events server-side to Meta to recover signal lost to browser/cookie restrictions (iOS, ad blockers), improving ad attribution and optimization.
+- **Pricing**: Configured separately in the pricing calculator with sync-tier and data-retention options.
+- **Relation to X-Ray**: Combines first-party identity data from X-Ray with server-side event delivery for stronger Meta Ads matching.
+
 ### Consumer Data Enrichment API
 
 Separate API product for enriching contacts programmatically.
@@ -58,31 +66,39 @@ Separate API product for enriching contacts programmatically.
 
 ## Pricing and limits
 
-| Plan | Monthly cost | Resolutions included | Overage per resolution |
-|---|---|---|---|
-| **Starter** | $600/mo | 3,000 | $0.20 |
-| **Grow** | $900/mo | 5,000 | $0.18 |
-| **Scale** | $1,500/mo | 10,000 | $0.15 |
-| **Enterprise** | Custom | Unlimited | Custom |
+**Pricing model changed (verified 2026-06-13).** The official pricing page (customers.ai/pricing) is now a **custom calculator**, not a set of fixed published tiers. Quote: pricing "is based on your total Klaviyo profiles — every profile in your account, including suppressed and unsubscribed ones." Your quote is driven by:
 
-- **Free trial**: 7 days, 500 resolutions, no credit card required. Includes X-Ray pixel, ad retargeting audience recovery, and ESP integration.
-- **ROI guarantee**: 5x attributable return or payment waived (attribution methodology defined by Customers.ai).
-- **All plans include**: X-Ray pixel, Alfred AI, Inboxer suite, ad retargeting recovery, Klaviyo integration.
-- **Overage behavior**: Once plan resolutions are used, additional identifications are charged at the overage rate. Monitor usage in dashboard.
+- **Total Klaviyo profile count** (the primary input).
+- **Product selection**: X-Ray (Identity Engine), Alfred (AI Audience Agent), and Super CAPI (Server-Side Tracking for Meta Ads) are each priced/configured separately, with signal-fidelity, sync-plan, and data-retention options.
+- **Contract duration and billing period** (annual vs monthly).
 
-**Economics check**: At $600/mo Starter, you need the identified contacts to generate >$600/mo in incremental revenue to break even. With 3,000 resolutions and a typical ecommerce email revenue-per-contact, you generally need $500K+ GMV and 50K+ monthly visitors for positive ROI.
+There are **no longer fixed Starter/Grow/Scale plan names with public dollar amounts** on the live page — the site directs you to "Contact us for purchasing and custom pricing."
+
+**Legacy tier reference (historical, third-party-sourced, no longer on the live pricing page):** Starter $600/mo (3,000 resolutions, $0.20 overage), Grow $900/mo (5,000, $0.18), Scale $1,500/mo (10,000, $0.15), Enterprise custom. Treat these as indicative of past resolution-based pricing only; do NOT quote them as current — the live model is profile-based and quoted by sales.
+
+- **Free trial**: 7 days, up to 500 visitor resolutions, no credit card required (verified 2026-06-13).
+- **ROI guarantee**: Customers.ai advertises an attributable-ROI-or-you-don't-pay guarantee. The number is stated inconsistently across their own pages at verification — the **pricing page says "4x ROI always guaranteed"** while the **homepage says "+5x directly attributable ROI."** Confirm the exact multiplier and attribution methodology in writing before relying on it.
+- **All products include**: X-Ray pixel, Alfred AI, Inboxer suite, ad retargeting recovery, and ESP integration (Klaviyo lead, plus SendGrid/Sendlane/HighLevel/Salesforce).
+- **Overage behavior**: Profile-based pricing replaces the old per-resolution overage model; per-resolution fees still apply for resolutions beyond plan allowance per sales. Monitor usage in dashboard.
+
+**Economics check**: Pricing is now profile-based and quoted by sales rather than a published $600 entry tier, but the economics logic is unchanged — identified contacts must generate more incremental revenue than your monthly spend. With a typical ecommerce email revenue-per-contact, the platform generally needs $500K+ GMV and 50K+ monthly visitors for positive ROI; get a calculator quote tied to your actual Klaviyo profile count before committing.
 
 ## Integrations
 
 | Integration | Type | Notes |
 |---|---|---|
-| **Klaviyo** | Native (primary) | Direct profile sync, behavioral data, flow triggers. Only supported ESP. |
-| **Shopify** | Native | Required. Pixel installs via theme editor or GTM. |
-| **Meta Ads** | Native | Ad retargeting audience recovery, first-party data push. |
+| **Klaviyo** | Native (primary) | Direct profile sync, behavioral data, flow triggers. Pricing is calculated off total Klaviyo profiles, so Klaviyo remains the lead ESP. |
+| **Shopify** | Native | Primary commerce platform. Pixel installs via theme editor or GTM. |
+| **Meta Ads** | Native | Ad retargeting audience recovery + Super CAPI server-side conversions tracking. |
 | **Google Ads** | Native | Ad retargeting audience recovery. |
 | **TikTok Ads** | Native | Ad retargeting audience recovery. |
+| **SendGrid** | Native | Verified non-Klaviyo ESP integration (dedicated help-center article). |
+| **Sendlane** | Native | Verified non-Klaviyo ESP integration (dedicated help-center article). |
+| **HighLevel (GoHighLevel)** | Native | Verified CRM/ESP integration (dedicated help-center article). |
+| **Salesforce** | Native | Listed as a supported connector on the Customers.ai site. |
+| **Semrush / Triple Whale / Elevar / Blotout** | Native | Listed as analytics/martech connectors on the Customers.ai site. |
 
-**Not supported**: Omnisend, Mailchimp, ActiveCampaign, Drip, or any non-Klaviyo ESP. Not supported on WooCommerce, BigCommerce, or custom ecommerce platforms.
+**ESP/CRM support is no longer Klaviyo-only.** As of 2026-06-13 verification, Customers.ai publishes dedicated integration help docs for SendGrid, Sendlane, and HighLevel, and lists Salesforce, Mailchimp, Google Sheets, and Zapier among supported connectors. Klaviyo remains the lead integration (and the basis for pricing), but it is not the sole ESP. Confirm WooCommerce / BigCommerce / custom-platform support directly — Shopify remains the primary commerce platform and no native non-Shopify commerce integration was confirmed at verification.
 
 ## Data model (API)
 
@@ -132,10 +148,10 @@ The Consumer Data Enrichment API is a separate product with its own endpoints �
 | **Accuracy** | 65-85% claimed | 15-25% independent reports | 35-45% (US, Pro+) | Varies |
 | **Intent scoring** | Yes (Alfred, daily) | Limited | No | Limited |
 | **Deliverability suite** | Yes (Inboxer, 4 tools) | No | N/A | No |
-| **ESP support** | Klaviyo only | Multiple | N/A (CRM) | Multiple |
-| **Ecommerce platform** | Shopify only | Multiple | Any website | Multiple |
-| **Ad retargeting** | Meta, Google, TikTok | Via Klaviyo only | No | Meta, Google |
-| **Starting price** | $600/mo | $500/mo bundled | $79/mo | Varies |
+| **ESP support** | Klaviyo (lead) + SendGrid, Sendlane, HighLevel, Salesforce, Mailchimp | Multiple | N/A (CRM) | Multiple |
+| **Ecommerce platform** | Shopify (primary) | Multiple | Any website | Multiple |
+| **Ad retargeting** | Meta, Google, TikTok + Super CAPI (Meta server-side) | Via Klaviyo only | No | Meta, Google |
+| **Starting price** | Custom (calculator by Klaviyo profile count) | $500/mo bundled | $79/mo | Varies |
 | **Contract** | Monthly | Annual required | Monthly | Varies |
 | **Geographic** | US focus | US only | US (person), global (company) | US focus |
 
@@ -152,7 +168,7 @@ The Consumer Data Enrichment API is a separate product with its own endpoints �
 
 - **Pre-revenue or early-stage stores** (<$50K GMV) — economics don't work at low traffic
 - **Low-traffic, high-AOV stores** — too few resolutions to justify $600/mo
-- **Non-Klaviyo ESP users** — no integration available
-- **Non-Shopify stores** — no native integration
-- **Brands without core Klaviyo flows** — you need welcome series, abandonment flows, and browse abandonment already running before adding identified visitors
+- **Non-Shopify stores** — Shopify is the primary commerce platform; confirm WooCommerce/BigCommerce/custom support directly before committing
+- **Brands without core ESP flows** — you need welcome series, abandonment flows, and browse abandonment already running (in Klaviyo or a supported ESP) before adding identified visitors
+- *(Note: non-Klaviyo ESP users are NO longer excluded — SendGrid, Sendlane, HighLevel, Salesforce and Mailchimp integrations now exist — but pricing is still calculated off Klaviyo profile count, so Klaviyo remains the path of least resistance.)*
 - **International-heavy traffic** — identity resolution works primarily on US visitors

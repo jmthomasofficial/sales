@@ -80,7 +80,7 @@ When answering, always:
 
 1. **Credit burn from waterfall enrichment is the #1 surprise cost.** Each provider in a waterfall consumes credits independently. A 5-provider waterfall on 10,000 rows can burn 50,000 credits if you're not using "only if empty" logic. Always test on small batches and monitor credit usage in table settings.
 
-2. **No public REST API — webhook-only integration model.** Clay doesn't expose traditional API endpoints for managing tables or data programmatically. All external integration is via inbound webhooks (POST to table URL) and outbound HTTP API actions. This surprises developers expecting a standard CRUD API.
+2. **No public CRUD REST API — webhook + MCP integration model.** Clay doesn't expose traditional CRUD endpoints for managing tables or rows programmatically. External integration is via inbound webhooks (POST to table URL), outbound HTTP API actions, and the **official Clay MCP server** (connect from Claude via `claude.com/connectors/clay`). A Clay API key exists in Settings but is only for Clay-native cross-table lookups. Inbound webhooks now support an optional auth token header — generate one for sensitive sources instead of relying on URL obscurity.
 
 3. **CRM Sync requires Growth plan ($446+/mo).** Many users sign up for Launch expecting to sync with Salesforce/HubSpot, then discover CRM sync is plan-gated. Same for HTTP API and webhooks — all require Growth.
 

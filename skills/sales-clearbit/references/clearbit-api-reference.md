@@ -11,7 +11,7 @@
 | SDKs | Ruby, Node.js, Python, Go (all **deprecated** — use direct HTTP) |
 | Streaming | Hold connection up to 60s instead of async webhook |
 
-**Important**: Clearbit was acquired by HubSpot (Dec 2023). The standalone API still works, but SDKs are deprecated and product investment has shifted to Breeze Intelligence (HubSpot add-on). The API endpoints and auth documented here are for the standalone API.
+**Important (re-verified 2026-06-13)**: Clearbit was acquired by HubSpot (Dec 2023). The standalone API still works **for legacy accounts**, but it is in wind-down: SDKs are deprecated, product investment has shifted to Breeze Intelligence (HubSpot), and **free Clearbit accounts are no longer being created**. New customers (2024+) are directed to Breeze Intelligence inside HubSpot rather than standalone API keys; only legacy accounts retain standalone API access. Recent sunsets: **Logo API (Dec 8, 2025)**, free tools incl. free Risk/Name-to-Domain access and Clearbit Connect (Apr 30, 2025), and the Autocomplete `logo` field now returns null (Sep 9, 2025). The endpoints and auth documented here are for the standalone API as used by legacy accounts.
 
 ## Authentication
 
@@ -290,6 +290,8 @@ GET https://prospector.clearbit.com/v1/people/search?domain={domain}
 GET https://company.clearbit.com/v1/domains/find?name={company_name}
 ```
 
+**Access (2026-06)**: Now a **customer-only API requiring a valid API key** — the free implementation was discontinued in the April 30, 2025 free-tools sunset.
+
 **Response:**
 ```json
 {
@@ -299,11 +301,15 @@ GET https://company.clearbit.com/v1/domains/find?name={company_name}
 }
 ```
 
+> Note: the `logo` URL points at `logo.clearbit.com`, which was **sunset Dec 8, 2025** — that URL no longer resolves.
+
 ### Risk API
 
 ```
 GET https://risk.clearbit.com/v1/calculate?email={email}&ip={ip}
 ```
+
+**Access (2026-06)**: Now a **customer-only API requiring a valid API key** — the previously free implementation was discontinued in the April 30, 2025 free-tools sunset.
 
 **Parameters:**
 | Parameter | Required | Description |
@@ -314,13 +320,13 @@ GET https://risk.clearbit.com/v1/calculate?email={email}&ip={ip}
 
 Returns risk score and signals (disposable email, free email provider, new domain, proxy IP, etc.).
 
-### Logo API (free)
+### Logo API — SUNSET (no longer available)
 
 ```
-GET https://logo.clearbit.com/{domain}
+GET https://logo.clearbit.com/{domain}   ← DISCONTINUED
 ```
 
-Returns the company logo as an image. Free to use, no authentication required.
+**The public Logo API was sunset on December 8, 2025.** Per the official HubSpot developer changelog: "The API will shut down on December 8, 2025. After the service is shut down, requests to logo.clearbit.com will fail to connect and no logos will be returned." HubSpot recommends migrating to **logo.dev** as a replacement. Do not build new integrations against `logo.clearbit.com` — it returns connection failures.
 
 ### Autocomplete API
 
@@ -328,7 +334,7 @@ Returns the company logo as an image. Free to use, no authentication required.
 GET https://autocomplete.clearbit.com/v1/companies/suggest?query={partial_name}
 ```
 
-Returns company name suggestions with domain and logo. Useful for typeahead in forms.
+Returns company name suggestions with domain. Still free, no API key required. **However, since September 9, 2025 the `logo` field in Autocomplete responses returns `null`** (the underlying Logo service was sunset). Use Autocomplete for name/domain typeahead only — do not rely on the logo field.
 
 ## Webhooks
 
@@ -375,7 +381,9 @@ Response includes `total` count for calculating pages.
 ## Gaps & Limitations
 
 - **SDKs deprecated**: Official Ruby, Node.js, Python, and Go SDKs are no longer maintained. Use direct HTTP requests.
-- **Standalone API future uncertain**: Post-HubSpot acquisition, it's unclear how long the standalone API will be supported. Breeze Intelligence is the go-forward product for HubSpot users.
+- **Logo API sunset (Dec 8, 2025)**: `logo.clearbit.com` no longer resolves — migrate to logo.dev. The Autocomplete `logo` field has returned null since Sep 9, 2025.
+- **Free access removed**: The April 30, 2025 free-tools sunset ended free implementations of the Risk API and Name to Domain API (now customer-only, API-key required) and removed the free Clearbit Platform, Clearbit Connect, Weekly Visitor Report, TAM Calculator, and free Slack integration. Free Clearbit accounts are no longer being created.
+- **Standalone API in wind-down**: Post-HubSpot acquisition, new accounts (2024+) are steered to Breeze Intelligence inside HubSpot rather than standalone API keys; only legacy accounts retain standalone API access. Breeze Intelligence is the go-forward product. (Rate limit of 600 req/min and HTTP Basic / Bearer auth remain as documented for legacy standalone usage — not contradicted by current official statements.)
 - **Prospector is a paid add-on**: Not included in standard enrichment API plans.
 - **Risk API documentation limited**: Endpoint details and response schema are not fully documented publicly.
 - **Reveal match rates are modest**: Expect 20-30% of website traffic to match — residential IPs, VPNs, and mobile connections can't be identified.

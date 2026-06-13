@@ -85,7 +85,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Developer Center is JS-rendered** — API Explorer and docs require JavaScript. CLI tool (`gc`) available as alternative for scripting.
 - **Service reliability** — 10 incidents in 90 days reported (6 major, 4 minor). UAE region experienced extended disruption. Monitor status.mypurecloud.com.
 - **Implementation timeline** — enterprise deployments take months, not weeks. Budget for professional services or partner engagement.
-- **OAuth Implicit Grant deprecation** — being removed May 2026. Migrate to Code Authorization or Client Credentials.
+- **OAuth Implicit Grant deprecation** — Token Implicit Grant (Browser) can no longer be used to create new OAuth clients from May 25, 2026, and is removed entirely on May 24, 2027. Migrate to PKCE (recommended) or another Code Authorization flow; Client Credentials for non-user services.
 
 ## Related skills
 

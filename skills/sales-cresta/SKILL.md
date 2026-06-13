@@ -89,7 +89,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **No public API documentation.** Developer portal at developers.cresta.com exists but API docs are behind auth/demo request. Can't evaluate API scope before buying. Ask for API docs during evaluation.
+- **No public API documentation.** Docs moved to docs.cresta.com (the legacy developers.cresta.com site stays live until June 30, 2026). The full API Reference and webhook docs are gated behind a Cresta Director login, so you can't evaluate API scope before buying. An OpenAPI spec with Postman/Insomnia collections exists, but concrete endpoints/auth/rate limits aren't public — ask for API docs during evaluation.
 - **Implementation timeline is months, not weeks.** Unlike lightweight tools, Cresta requires CCaaS integration, historical data ingestion, AI model training on your conversations, workflow configuration, and agent training. Plan for 3-6 months.
 - **Pricing is opaque and enterprise-level.** AWS Marketplace shows $150K/yr for 125K chats or 100K calls, plus $1.20-$1.50 per additional interaction. Smaller deployments reportedly start around $60K/yr. Always get a written quote with module breakdown.
 - **Transcription accuracy varies.** G2 reviews report inconsistent transcription, especially with accents, background noise, or fast speech. This affects real-time coaching accuracy since guidance depends on understanding what's being said.

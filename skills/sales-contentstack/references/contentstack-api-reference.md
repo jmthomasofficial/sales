@@ -215,6 +215,8 @@ Three methods:
 #### Webhooks
 - Configure event notifications for content lifecycle events
 - Events: entry/asset CRUD, publish/unpublish, workflow stage changes
+- **Signature verification:** Contentstack signs each webhook and adds the signature to the `X-Contentstack-Request-Signature` header. Signing uses the SHA-256 algorithm with an RSA-based private key; the signature is prefixed with `v1=` and is 256 characters long. Verify with the Contentstack signing public key retrieved from `https://<DOMAIN>/.well-known/public-keys.json` (use `crypto.verify()` with the request body, signature, and public key).
+- **Custom headers:** You can attach custom key-value headers to each webhook call so the destination can authenticate and reject requests missing them.
 
 #### Publishing & Releases
 - `POST /entries/{entry_uid}/publish` — Publish entry
@@ -324,9 +326,9 @@ Two required headers:
 
 ### Rate Limiting
 
-CDN-cached responses: not rate-limited. Origin requests: 100 req/s per organization.
+CDN-cached responses: not rate-limited (but still count toward usage quota). Origin (uncached) requests: **80 req/s per organization by default** (per current docs; the docs also cite a 100 req/s figure for uncached requests — the relationship between the two is not stated, so treat 80/s as the default and contact support for an increase). Plan-dependent; request an increase via support.
 
-URL size limitation: 8KB max (returns 414 if exceeded).
+URL size limitation: 8KB max (returns 414 URI Too Long if exceeded).
 
 ### Response Headers
 

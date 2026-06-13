@@ -83,11 +83,24 @@ Indie Hackers is a community-first platform — not a launch directory. Unlike P
 
 **Partner Up** — Co-founder and collaborator matching. Post what you're building and what skills you need.
 
-**The Build Board** — Daily leaderboard of active builders. Consistent posting and engagement increases visibility.
+**The Build Board** — The products feed / daily board of active builders. Every product-page update shows up on the day's Build Board. As of 2026, IH runs an AI filter that catches and keeps lazy "advertise my product" updates off the board — share behind-the-scenes work, learnings, and questions instead. Consistent posting and genuine engagement increases visibility.
+
+**Ideas DB** — A browsable database of startup/product ideas surfaced by the community (added since the original capture).
+
+**Vibe Coding Tools** — A directory section for AI-assisted "vibe coding" tools (added since the original capture, reflecting IH's shift toward AI-builder content).
+
+**Meetups** — In-person and local meetup listings for indie hackers.
+
+**Remote Jobs** — A remote job board listing roles at indie/bootstrapped companies.
 
 **IH+** — Premium subscription (~$24.75/mo). Gated content and features (specific benefits not publicly detailed).
 
-**Advertising** — Paid promotion to 165K+ entrepreneurs. Contact partnerships@indiehackers.com for packages.
+**Advertising** — Paid promotion to the IH audience. As of 2026 verification, ad inventory is sold with public, structured pricing through BuySellAds and Passionfroot (self-serve). The flagship product is the newsletter ("What's New", sent 3x/week Mon/Wed/Fri, 200K+ subscribers per BuySellAds / ~230K per Passionfroot):
+- **Sponsored Ad — Intro Section** (~50 words at top of newsletter): $749
+- **Sponsored Ad — Full Section** (~250 words + clickable cover image + logo): $999
+- **Newsletter Bundle** (one full + one intro section): $1,199
+- **Social (X/Twitter)** sponsored posts also available via Passionfroot (~148K followers).
+Custom/direct partnerships may still be arranged by contacting IH directly.
 
 ### Backlink and SEO value
 
@@ -133,7 +146,7 @@ Indie Hackers is a community-first platform — not a launch directory. Unlike P
 |---|---|---|
 | Free | $0 | Full access to forum, posts, products, groups, interviews, podcast |
 | IH+ | ~$24.75/mo | Premium/gated content (specifics not publicly detailed) |
-| Advertising | Contact for pricing | Paid promotion to 165K+ entrepreneurs |
+| Advertising | $749–$1,199 (newsletter, self-serve) | Newsletter sponsorship via BuySellAds/Passionfroot: Intro $749, Full Section $999, Bundle $1,199; X/social sponsorship also available. Custom/direct deals on request |
 
 ## Step 4 — Actionable guidance
 
@@ -167,7 +180,7 @@ Based on the user's situation:
 - **Community quality has degraded somewhat.** SEO-spam listicles ("Best X tools 2026") now flood the feed. Genuine founder posts still get engagement, but you're competing with noise. Stand out by being specific and authentic.
 - **IH+ features are opaque.** The premium tier costs ~$24.75/mo but specific benefits aren't clearly documented publicly. Verify before subscribing.
 - **No public API.** You can't programmatically post or pull data from IH. Third-party scrapers exist (Apify, Browse AI) but violate ToS.
-- **Advertising pricing isn't public.** Contact partnerships@indiehackers.com for packages. The audience (165K+ entrepreneurs) is highly targeted but niche.
+- **Advertising is now self-serve with public pricing.** As of 2026, newsletter sponsorships are listed on BuySellAds and Passionfroot: Intro Section $749, Full Section $999, Bundle $1,199 (newsletter sent 3x/week, 200K+ subscribers). The audience is highly targeted but niche. Custom/direct deals can still be arranged with IH directly.
 - **IH is indie again.** After being owned by Stripe (2017-2023), Courtland and Channing Allen bought it back. The platform may evolve faster now but with fewer resources.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

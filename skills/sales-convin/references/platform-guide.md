@@ -31,20 +31,23 @@ Automated flagging for regulatory adherence — HIPAA, GDPR, CCPA, PCI-DSS. Dete
 
 ## Pricing and limits
 
-- **Pricing model**: Custom/quote-based. No publicly disclosed per-agent rates.
-- **Free tier**: Exists with limited features (per review sites), but specifics unclear.
+- **Pricing model**: Custom/quote-based. No publicly disclosed per-agent rates. The pricing page (convin.ai/pricing, re-verified 2026-06-13) shows only a "Request a Quote" CTA — no published tiers.
+- **Product is packaged into 4 suites** (per convin.ai/pricing, 2026-06-13): **CX Suite** (AI Phone Calls), **Real-Time Suite** (Real-Time Agent Assist + Supervisor Assist), **Voice of Customer** (Convin Insights), and **Post Interaction Suite** (Automated QA, Automated Agent Coaching, AI LMS, Mobile App, Quality Management Software). Quotes are scoped by which suites you adopt.
+- **Free tier**: The **Quality Management Software** ("single manual QA platform" with flexible audit templates, audit workflows, and reporting) is marked **FREE** on the pricing page. AI-powered modules (auto QA, real-time assist, AI phone agent, LMS) require a paid quote.
 - **Enterprise**: Contact sales for demo and quote. Pricing tailored to team size and call volume.
-- **No published rate limits**: No API = no rate limits to worry about.
+- **No published rate limits**: No public API = no rate limits to worry about.
 
 ## Integrations
 
 30+ pre-built connectors across 15 categories. Custom integrations available with ~3-day turnaround.
 
-| Category | Platforms |
+The integrations directory (convin.ai/integrations, re-verified 2026-06-13) lists 15 categories: All, Business Intelligence, Calendar, CCaaS, CRM, Dialer, Experience Management, HR, Knowledge Base, Marketing Automation, Project Management, Team Messaging, Text/Chat, Ticketing, Video Conferencing, WFM. The directory paginates ("1 / 5") and does not state a total count.
+
+| Category | Platforms (confirmed in directory) |
 |---|---|
-| CCaaS | 8x8, Amazon Connect, Ameyo, Augutech, Avaya, Bright Pattern, CXM, Cirrus |
-| CRM | Close (confirmed), likely others on pages 2-5 |
-| Dialer | Aircall |
+| CCaaS | 8x8, Alvaria, Amazon Connect, Ameyo, Augutech, Avaya, Bright Pattern, CXM, Cirrus, Cloudtalk |
+| CRM | Close (confirmed in directory). See note below on Salesforce/HubSpot. |
+| Dialer | Aircall, Cloudtalk |
 | Calendar | Calendly |
 | HR | ADP, Bamboo HR |
 | BI / Data | Amazon S3, BigQuery |
@@ -54,13 +57,13 @@ Automated flagging for regulatory adherence — HIPAA, GDPR, CCPA, PCI-DSS. Dete
 | WFM | Assembled |
 | Call Tracking | CallRail |
 
-Additional categories: Experience Management, Marketing Automation, Team Messaging, Ticketing. Also listed on RingCentral App Gallery.
+Additional categories: Experience Management, Marketing Automation, Team Messaging, Text/Chat, Ticketing. Also listed on RingCentral App Gallery and Microsoft Azure Marketplace.
 
-**Notable gap**: No Salesforce or HubSpot integration confirmed on page 1. Check with Convin sales if your CRM is supported.
+**CRM coverage**: The integrations *directory* still only confirms **Close** under the CRM category. However, Convin's Conversation Intelligence product page (convin.ai, re-verified 2026-06-13) names **Salesforce, HubSpot, Freshworks, and Pipedrive** as CRM integrations, plus dialers RingCentral / Freshcaller / Dialpad / Outreach, conferencing Zoom / Google Meet / Microsoft Teams, and Slack / Google Chat team messaging. These aren't surfaced as directory tiles on page 1, so confirm with Convin sales for your specific CRM.
 
 ## Security and compliance
 
-GDPR, HIPAA, CCPA, SOC 2 Type II, ISO 27001 certified. End-to-end encryption. Deployment options: on-premises, client cloud, or Convin's private cloud.
+GDPR, HIPAA (acts as a Business Associate), CCPA, SOC 2 Type II (annual third-party audit), ISO 27001 — all confirmed on convin.ai/security (re-verified 2026-06-13). Data encrypted at rest and in transit (SSL at access points), role-based access controls, separate test/prod environments, centralized access logging. The security page states the platform is **hosted on AWS**; on-premises / client-cloud / Convin-private-cloud deployment options are no longer stated on that page (treat as unverified — confirm with sales if you need on-prem). PCI-DSS and ISO 42001 are not claimed on the security page (note: PCI-DSS appears only as a *monitored* regulation in Compliance Monitoring, not as a Convin certification).
 
 ## Competitive positioning
 

@@ -86,18 +86,18 @@ Gong is the #1 revenue intelligence platform, positioned as a "Revenue AI OS" fo
 
 **Collaboration**: Slack (call summaries, alerts).
 
-**MCP**: Gong announced Model Context Protocol (MCP) support in 2026 to unify AI agents across HubSpot, Microsoft, Salesforce, and others.
+**MCP**: Gong's Model Context Protocol (MCP) support is "coming soon — rolling in June 2026" per Gong's docs (not yet GA as of mid-2026). It has two parts: an **MCP client/gateway** that lets Gong's own AI (AI Briefer, Ask Anything) pull in external partner data, and an **MCP server** that lets external AI agents (Claude, ChatGPT, Microsoft Copilot, Salesforce) query Gong for account/deal insights. Initial integrations target Microsoft Dynamics 365 / 365 Copilot and Salesforce.
 
 **Gong Collective**: 230+ integration partners. Marketplace at collective.gong.io.
 
 ## Data model (API)
 
-**Base URL**: `https://api.gong.io/v2/`
+**Base URL**: `https://api.gong.io/v2/` is the common default, but it is **org/region-specific** — read your exact base URL from your Gong API authentication page (`https://<your-domain>.app.gong.io/company/api-authentication`); some orgs get region hosts like `https://us-XXXX.api.gong.io`.
 
 **Authentication**:
 - Basic Auth: `Authorization: Basic <base64(access_key:access_key_secret)>` — for internal integrations
 - OAuth 2.0: Required for public/multi-tenant integrations
-- API access scopes: `api:users:read`, `api:flows:read`, `api:calls:read`, etc.
+- API access scopes are granular per-resource: `api:calls:read:basic`, `api:calls:read:transcript`, `api:calls:read:extensive`, `api:users:read`, `api:flows:read`, `api:flows:write`, `api:crm:upload`, `api:crm:schema`, etc.
 
 **Key objects**:
 - **Calls** — recordings with metadata (participants, duration, direction, media type, language, system)
@@ -109,22 +109,21 @@ Gong is the #1 revenue intelligence platform, positioned as a "Revenue AI OS" fo
 
 **Key endpoints**:
 - `GET /v2/calls` — list calls with filters (date, users, deal)
-- `GET /v2/calls/{id}` — call metadata (participants, topics, trackers, scorecards)
-- `POST /v2/calls/{id}/transcript` — **POST** not GET — returns full transcript with monologues
-- `GET /v2/users` — list users
-- `GET /v2/users/{id}/stats` — user activity stats
-- `GET /v2/stats/activity` — activity statistics
-- `GET /v2/stats/interaction` — interaction statistics
-- `GET/POST /v2/crm/object` — CRM data operations
-- `GET/POST /v2/crm/map-fields` — CRM field mapping
-- `GET/POST/PUT /v2/flows` — Engage flow management (requires `api:flows:read` scope)
+- `GET /v2/calls/{id}` — basic call metadata
+- `POST /v2/calls/extensive` — rich call content (trackers, topics, parties, CRM context) via filter + contentSelector (`api:calls:read:extensive`)
+- `POST /v2/calls/transcript` — **POST with body filter** (callIds/date in body, NOT a per-id path) — returns transcripts with monologues (`api:calls:read:transcript`)
+- `GET /v2/users` — list users; `GET /v2/users/{id}` — single user; `POST /v2/users/extensive` — batch lookup
+- `POST /v2/stats/activity`, `POST /v2/stats/activity/day-by-day`, `POST /v2/stats/interaction` — usage/interaction stats (no per-user `/v2/users/{id}/stats` endpoint)
+- CRM (generic CRM API): `POST /v2/crm/integrations` (register), `POST /v2/crm/object/schema` (`api:crm:schema`), `POST /v2/crm/object/entities` (LDJSON upload, `api:crm:upload`), `GET /v2/crm/object/list`, `GET /v2/crm/request-status`
+- Engage flows: `GET /v2/flows`, `GET /v2/flows/folders`, `POST /v2/flows/prospects`, `POST /v2/flows/prospects/assign`, `POST /v2/flows/prospects/unassign-flows-by-crm-id`, `POST /v2/flows/prospects/unassign-flows-by-instance-id` (`api:flows:read`/`api:flows:write`). There is no `POST /v2/flows` or `PUT /v2/flows/{id}`.
 
 **Rate limits**:
 - **3 requests per second**
-- **~1,000 requests per hour**
-- **10,000 requests per day**
+- **10,000 requests per day** (these two are the only published limits — there is no hourly tier)
 - Headers on every response: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`
 - 429 responses include `Retry-After` header
+- Gong enforces a low concurrency ceiling — use a semaphore, don't fan out parallel requests
+- To raise limits, contact Gong support via the Gong support request form
 - **Design for this early** — queue all outbound API calls, cache call metadata, batch transcript fetches
 
 **Error responses**: 400 (malformed), 401 (auth failed), 403 (forbidden), 404 (not found), 429 (rate limited), 500+ (server errors)
@@ -178,7 +177,7 @@ Gong is the #1 revenue intelligence platform, positioned as a "Revenue AI OS" fo
 1. Generate API credentials (Settings → Developer Hub → API Keys)
 2. Set up webhook automation rule for "call processed" events
 3. Webhook receiver validates JWT signature, enqueues call ID
-4. Worker calls `POST /v2/calls/{id}/transcript` (note: POST, not GET)
+4. Worker calls `POST /v2/calls/transcript` with the callId(s) in the body filter (note: POST with body filter, not GET, not a per-id path)
 5. Rate-limit outbound calls to 2/sec (below 3/sec limit for headroom)
 6. Normalize transcript JSON, persist to warehouse, fan out to CRM/Slack
 7. Set up nightly reconcile job to catch missed webhooks
@@ -190,13 +189,14 @@ Gong is the #1 revenue intelligence platform, positioned as a "Revenue AI OS" fo
 - Bi-directional sync for deal/opportunity data
 - **Does NOT auto-populate**: custom methodology fields, MEDDPICC scores, opportunity stages, or custom objects. Use automation rules or iPaaS to bridge this gap.
 - **One CRM only** — cannot connect to Salesforce and HubSpot simultaneously
-- CRM field mapping available via API (`/v2/crm/map-fields`)
+- Programmatic CRM data flows via the generic CRM API: register with `POST /v2/crm/integrations`, push object schema with `POST /v2/crm/object/schema`, then upload entities (LDJSON) with `POST /v2/crm/object/entities` (there is no `/v2/crm/map-fields` endpoint)
 
 ### Gong Engage API
-- Separate from the core Gong API
-- Endpoints for flows (sequences), contacts, and engagement events
-- Requires `api:flows:read` scope
-- Use for programmatic sequence management, contact enrollment, and engagement tracking
+- Part of the same `/v2/` API surface (Engage-specific flow endpoints)
+- Read endpoints (`api:flows:read`): `GET /v2/flows`, `GET /v2/flows/folders`, `POST /v2/flows/prospects` (flows assigned to given prospects)
+- Write endpoints (`api:flows:write`): `POST /v2/flows/prospects/assign` (add up to 100 prospects to a flow), `POST /v2/flows/prospects/unassign-flows-by-crm-id`, `POST /v2/flows/prospects/unassign-flows-by-instance-id`
+- The API manages flow membership / prospect enrollment; it does NOT create or edit flow definitions (no `POST /v2/flows`, no `PUT /v2/flows/{id}`)
+- Assignment supports content overrides (subject, body, field placeholders) when enrolling prospects
 
 ### Data portability
 - **No bulk export via UI** — must download calls individually

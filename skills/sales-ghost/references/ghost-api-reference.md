@@ -82,18 +82,25 @@ The Admin API enables content creation and management. Everything Ghost Admin ca
 | Newsletters | ✓ | ✓ | ✓ | ✓ | — | — |
 | Offers | ✓ | ✓ | ✓ | ✓ | — | — |
 | Members | ✓ | ✓ | ✓ | ✓ | — | — |
+| Labels | ✓ | ✓ | ✓ | ✓ | — | ✓ |
 | Users | ✓ | ✓ | — | — | — | — |
 | Images | — | — | Upload | — | — | — |
 | Themes | — | — | Upload | — | — | Activate |
 | Webhooks | — | — | ✓ | ✓ | — | ✓ |
 | Site | — | ✓ | — | — | — | — |
 
+(Re-verified 2026-06-13: docs list a **Labels** resource — Browse/Read/Edit/Add/Delete — used for member tagging.)
+
+### User Authentication (secondary)
+Besides the two token methods above, the Admin API also supports session-based **user authentication** with email/password (and two-factor authentication via emailed verification code). This is used by the Ghost Admin client itself and is not the recommended path for integrations — use an Integration Token (JWT) or Staff Access Token for programmatic access.
+
 ### Common Parameters
 Same as Content API: `include`, `fields`, `filter`, `limit`, `page`, `order`
 
 ### Content Formats
-- Posts and Pages accept content in `mobiledoc` or `lexical` format
-- The `source` parameter controls input format: `source=html` allows sending raw HTML that Ghost converts
+- By default the Admin API expects and returns content in **Lexical** format only. (Re-verified 2026-06-13 — Lexical is the current standard; `mobiledoc` is legacy and no longer the default.)
+- To get HTML back in a response, use the `formats` parameter, e.g. `GET /admin/posts/?formats=html,lexical`.
+- To create/update a post from raw HTML, send the `html` field and pass `?source=html` — Ghost converts the HTML to Lexical. This conversion is lossy; for lossless HTML, wrap the markup in an HTML card: `<!--kg-card-begin: html--> ... <!--kg-card-end: html-->`.
 
 ### Creating a Post (example)
 ```json
@@ -148,9 +155,20 @@ await api.posts.add({title: 'New Post', html: '<p>Hello</p>'});
 ```
 
 ### Webhooks
-Create via Admin API or Ghost Admin → Integrations:
-- Events: `post.published`, `post.unpublished`, `member.added`, `member.updated`, `member.deleted`, `page.published`, `page.unpublished`
-- Payload: JSON with the full resource object
+Create via Admin API or Ghost Admin → Settings → Advanced → Integrations → Add custom integration.
+
+Full event list (re-verified 2026-06-13 against docs.ghost.org/webhooks — the member-update event is named `member.edited`, NOT `member.updated`):
+
+- **Site**: `site.changed`
+- **Posts**: `post.added`, `post.deleted`, `post.edited`, `post.published`, `post.published.edited`, `post.unpublished`, `post.scheduled`, `post.unscheduled`, `post.rescheduled`
+- **Pages**: `page.added`, `page.deleted`, `page.edited`, `page.published`, `page.published.edited`, `page.unpublished`, `page.scheduled`, `page.unscheduled`, `page.rescheduled`
+- **Tags**: `tag.added`, `tag.edited`, `tag.deleted`
+- **Post/Page tags**: `post.tag.attached`, `post.tag.detached`, `page.tag.attached`, `page.tag.detached`
+- **Members**: `member.added`, `member.edited`, `member.deleted`
+
+Payload: JSON object with data about the triggered event (typically the full resource, and for `*.edited` events a `current`/`previous` pair). A 2xx response marks the delivery successful.
+
+**Signing**: General Ghost webhooks have **no documented signature/HMAC verification** — there is no signature header to verify. (The `whsec_`/`WEBHOOK_SECRET` secret is specific to the Stripe webhook connection, not to Ghost custom-integration webhooks.) Validate inbound webhooks by other means (e.g. a secret path token, IP allowlisting, or re-fetching the resource via the Content/Admin API).
 
 ### Error Codes
 | Code | Meaning |

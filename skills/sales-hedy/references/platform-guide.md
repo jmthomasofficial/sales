@@ -39,8 +39,9 @@ Pro plan: unlimited coaching duration.
 ### Session Contexts
 Reusable custom instructions that shape coaching behavior per meeting type. Create contexts like "Discovery Call", "Demo", "1:1 Coaching" to get relevant real-time suggestions.
 
-- CRUD via API: `GET/POST/PATCH/DELETE /contexts`
+- CRUD via API: `GET/POST/PATCH/DELETE /contexts` (also `GET /contexts/{id}`)
 - Contexts persist across sessions
+- Free tier is limited to 1 session context; Pro/Lifetime unlimited
 
 ### Topics
 Organize sessions by topic/project/client for cross-session intelligence.
@@ -87,6 +88,9 @@ AppSumo lifetime deal: $179 (when available).
 - **viaSocket** — no-code visual workflow builder, 5,000+ apps.
 - **Pabbly Connect** — one-time pricing automation platform.
 
+### Wearables
+- **OMI** — wearable that streams live transcripts into Hedy sessions; works in the iOS, Android, macOS, and Windows apps.
+
 ### CRM connectivity
 No native CRM connectors. CRM integration requires:
 1. **Zapier/n8n route**: Hedy webhook → Zapier/n8n → CRM (HubSpot, Salesforce, Pipedrive, etc.)
@@ -94,15 +98,15 @@ No native CRM connectors. CRM integration requires:
 3. **MCP route**: AI assistant queries Hedy MCP → formats data → pushes to CRM
 
 ### MCP Server
-- **Endpoint**: `https://api.hedy.bot/mcp`
-- **Auth**: OAuth 2.1 with PKCE
-- **Compatible clients**: Claude Desktop, ChatGPT, Cursor, other MCP clients
+- **Endpoint**: `https://api.hedy.bot/mcp` (US) or `https://eu-api.hedy.bot/mcp` (EU)
+- **Auth**: OAuth 2.1 with PKCE (browser sign-in, no static API key)
+- **Compatible clients**: Claude Desktop, Claude Code, Cursor, Windsurf, Zed, Cline, Perplexity (paid), plus web-based platforms; `mcp-remote` bridge for clients needing a local server
 - **18 tools** across 5 categories: Sessions, Highlights, Tasks, Topics, Session Contexts
 - **Permissions**: Can organize (create/update/delete topics, contexts) but cannot delete recordings or transcripts
 - **Requires**: Pro subscription + cloud sync enabled
 
 ### Data export
-- REST API (on-demand pull)
+- REST API (on-demand pull) — US host `https://api.hedy.bot`, EU host `https://eu-api.hedy.bot` for EU data residency; cursor pagination via `limit` (default 50, max 100) + `after`
 - Webhooks (real-time push)
 - Automation platform triggers (webhook-powered)
 - Native export: Notion, Google Docs, OneNote, PDF, DOCX

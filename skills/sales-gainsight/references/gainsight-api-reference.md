@@ -1,5 +1,6 @@
 <!-- Source: https://support.gainsight.com/gainsight_nxt/API_and_Developer_Docs -->
 <!-- Fetched: 2026-04-14, updated 2026-04-15 with Bulk Export, Timeline, and Success Plan APIs -->
+<!-- Re-verified against live official docs: 2026-06-13 (see references/learnings.md) -->
 <!-- Note: PX API (Apiary) is JS-rendered — refer to docs directly. -->
 
 # Gainsight REST API Reference
@@ -23,7 +24,7 @@ Contact your Gainsight Admin to obtain an access key for your tenant.
 | Synchronous | 100 calls/min | 50,000/day |
 | Asynchronous (Bulk) | 10 calls/hour | 100/day |
 | User Management | 100 requests/hour | 1,000/day |
-| Success Plan | 5,000 calls/min | 50,000/day |
+| Success Plan | 100 calls/min | 50,000/day |
 | Timeline (single) | 200 calls/min | — |
 | Timeline (bulk) | 12 calls/hour | — |
 
@@ -167,6 +168,12 @@ Same endpoint. Add association details:
 **PUT** `https://personapi.gainsightcloud.com/v1/peoplemgmt/v1.0/people/async`
 
 Up to 50 records. Returns `statusId` for tracking (max 30 min processing).
+
+### Check Async Record Request Status
+
+**GET** `https://personapi.gainsightcloud.com/v1/peoplemgmt/v1.0/people/async/status/{statusId}`
+
+Poll with the `statusId` returned by the async upsert/delete call to retrieve completion state.
 
 ### Get Person
 
@@ -405,6 +412,10 @@ Body: Array of user GSIDs.
 | GU_2401 | Bulk user create failed | 400 |
 | GU_2402 | Bulk user update failed | 400 |
 | GU_2403 | Lookup configuration invalid | 400 |
+| GU_2404 | Lookup field is null/empty | 400 |
+| GU_2405 | Invalid target object name | 400 |
+| GU_2406 | Empty/null matching criteria | 400 |
+| GU_2407 | Fields missing from user record | 400 |
 | GU_2409 | Key not supported | 400 |
 | GU_2410 | Same user cannot be manager | 400 |
 | GU_2411 | Conflict in update (duplicate) | 400 |
@@ -520,6 +531,12 @@ Rate limits: Single operations 200 calls/min, bulk 12 calls/hour.
 
 States: COMPLETED, IN_PROGRESS, SUBMITTED, FAILED, NOT_STARTED, ABORTED.
 
+### Abort Bulk Job
+
+**PUT** `v1/ant/es/job/abort/<job_id>`
+
+Aborts an in-progress Timeline bulk job by job ID.
+
 ### Update Single Activity
 
 **PUT** `v1/ant/es/activity?identifier=<identifier>`
@@ -548,10 +565,31 @@ Retrieves deleted activities within ISO 8601 timestamp ranges.
 
 Standard query syntax with filtering and ordering.
 
+## Events API (inbound event publishing)
+
+The Events API lets external systems publish events INTO Gainsight (it is inbound only — Gainsight does NOT provide outbound webhooks or HMAC-signed callbacks). Published events can drive Rules Engine / Journey Orchestrator automation.
+
+### Publish an Event
+
+**POST** `version/eventManager/event`
+
+Auth is via a shared secret, NOT the standard `Accesskey` header.
+
+```
+Headers:
+  sharedSecret: <secret-token>
+  eventVersion: v01
+  eventName: <event-name>
+  tenantId: <tenant-id>
+  Content-Type: application/json
+```
+
+Supports system asset events with operation metadata (INSERT, UPDATE, UPSERT, DELETE).
+
 ## Gainsight PX API
 
 PX has a separate REST API documented at https://gainsightpx.docs.apiary.io/
 
 *Note: PX API docs are hosted on Apiary and require JavaScript to render. Could not fetch verbatim content. Refer to the Apiary page directly or https://support.gainsight.com/PX/API_for_Developers for PX-specific endpoints.*
 
-PX SDKs available: JavaScript (web), iOS, Android, React Native, Flutter, NativeScript, Java (server-side), C# (desktop).
+PX SDKs available: JavaScript (web), iOS, Android, React Native, Flutter, NativeScript, Xamarin, Java (server-side), C# (desktop). SDK source repos live at https://github.com/gainsight (px-android, px-ios, px-react-native-sdk, px-flutter, px-nativescript-sdk). The Java SDK requires a PX REST API key.

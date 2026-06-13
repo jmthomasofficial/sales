@@ -65,21 +65,22 @@ Pricing as of 2026-04 (best-effort — verify on fellow.ai/pricing):
 ### Automation
 - **Zapier**: 8,000+ app connections. Triggers for agendas, AI notes, transcripts. Available on Team, Business, Enterprise.
 - **n8n**: Official Fellow node (fellowapp/n8n-nodes-fellow on GitHub)
-- **API**: REST API for custom integrations (Team+)
+- **API**: REST API for custom integrations (Team+). Base URL `https://{subdomain}.fellow.app/api/v1/`, `X-API-KEY` auth. Outbound webhooks (Svix-signed) for `ai_note.generated`, `ai_note.shared_to_channel`, `action_item.assigned`, `action_item.completed`. See `fellow-api-reference.md`.
 
 ### MCP Server
-Third-party MCP server exists (github.com/liba2k/fellow-mcp) wrapping the Fellow API — provides tools for meeting data, transcripts, summaries, action items, participants.
+- **Official Fellow MCP server**: `https://fellow.app/mcp`, OAuth auth (admin must enable). Works with Claude (Custom Connectors), Cursor, ChatGPT, and any MCP-connector client. Access scoped to the connecting user's visible data.
+- A separate community MCP server (github.com/liba2k/fellow-mcp) also exists, wrapping the REST API locally.
 
 ## Data model (API)
 
-The API exposes:
-- **Meetings**: metadata, timestamps, participants
-- **Transcripts**: text with speaker labels and timestamps
-- **Agendas**: structured agenda items
-- **AI Notes**: summaries, action items
-- **Action items**: with owners and due dates
+The API exposes (all list endpoints are `POST` with a JSON body; cursor pagination, `page_size` 1–50):
+- **Recordings**: id, title, timestamps, transcript, AI notes, pre-signed `media_url` — `POST /recordings`, `GET /recording/{id}`
+- **Notes (AI notes)**: id, title, event details, recording_ids, attendees, markdown content — `POST /notes`, `GET /note/{id}`
+- **Action items**: id, text, status, due_date, assignees, AI-detection metadata — `POST /action_items`, `GET /action_item/{id}`, `POST .../complete`, `POST .../archive`
+- **User/workspace**: `GET /me`
+- **Webhooks**: `GET`/`POST /webhooks` plus get/update/delete
 
-API responses are JSON containing transcript text, speaker timestamps, agendas, and metadata.
+API responses are JSON. Transcripts and AI notes are returned inline (opt in via the `include` flags `transcript` / `ai_notes` / `content_markdown`).
 
 ## Workflow setup
 

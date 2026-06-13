@@ -83,18 +83,18 @@ Otherwise, answer directly using the reference below.
 
 ### Breeze Intelligence setup (HubSpot users)
 
-1. **Purchase credits** — go to HubSpot Settings → Account Management → Breeze Intelligence
+1. **Check your HubSpot Credits** — Breeze Intelligence enrichment consumes the unified **HubSpot Credits** included with paid seats (the old standalone Breeze credit packs were migrated into HubSpot Credits in June 2025). Buy additional credits if your edition's monthly allotment is short.
 2. **Enable auto-enrichment** — toggle on for new contacts and companies
 3. **Map fields** — Breeze auto-maps to standard HubSpot properties; review custom property mapping
 4. **Set up form shortening** — enable on HubSpot forms to auto-populate fields from email
-5. **Monitor credit usage** — credits don't roll over; adjust volume to match monthly needs
+5. **Monitor credit usage** — credits don't roll over and expire each usage period; overage is $0.010/credit. Adjust volume to match your included monthly allotment.
 
 ## Gotchas
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may be outdated.*
 
 - **HubSpot lock-in**: Breeze Intelligence requires a paid HubSpot subscription. If you use Salesforce, Pipedrive, or any other CRM, you must use the standalone Clearbit API (not Breeze Intelligence). The standalone API's future is uncertain post-acquisition.
-- **Credits don't roll over**: Breeze Intelligence credits reset monthly. If you buy 1,000 credits and use 200, you lose 800. Right-size your plan carefully.
+- **Credits don't roll over**: Breeze Intelligence enrichment now draws on the **unified HubSpot Credits** pool (legacy Breeze credit packs migrated into HubSpot Credits between June 2–15, 2025). Credits reset each usage period and unused credits expire — no rollover. Only paid seats can use HubSpot Credits; overage is $0.010/credit (billed in increments of 10). Right-size based on your edition's included monthly credits.
 - **Reveal identifies companies, not people**: The Reveal API returns company data from IP addresses, not individual visitors. You still need Prospector or another tool to find the specific contact at that company.
 - **SDK deprecation**: The official Ruby, Node.js, Python, and Go SDKs are all deprecated. Clearbit recommends direct HTTP requests. If your code uses these SDKs, plan migration to direct API calls.
 - **202 responses require webhooks**: Standard (non-streaming) enrichment endpoints return 202 if the person/company isn't in Clearbit's cache. You must configure a webhook URL to receive async results, or use the streaming endpoints which hold the connection open.

@@ -21,7 +21,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 |----------|-------|---------|------------|------|-----------|-------|------|
 | **Best for** | Data-flexible startups | Inbound + marketing | Enterprise, complex orgs | Relationship-focused | Pipeline-focused sales | High-velocity outbound | Budget-conscious |
 | **Team size sweet spot** | 3-50 | 1-500+ | 50-10,000+ | 1-20 | 3-50 | 5-50 | 3-100 |
-| **Free tier** | Yes (3 users) | Yes (unlimited users) | No (14-day trial) | Yes (limited) | No (14-day trial) | No (14-day trial) | Yes (3 users) |
+| **Free tier** | Yes (3 users) | Yes (unlimited users) | No (14-day trial) | No (14-day trial) | No (14-day trial) | No (14-day trial) | Yes (3 users) |
 | **Data model flexibility** | Excellent (custom objects) | Rigid (fixed objects) | Excellent (but complex) | Tag/list-based | Fixed pipeline | Fixed pipeline | Good (custom modules) |
 | **Marketing built-in** | No | Yes (strong) | Via Pardot/MCAE | Basic outreach | No | No | Yes (basic) |
 | **API quality** | Excellent (REST, MCP) | Good (REST, GraphQL) | Extensive (SOAP, REST) | Basic | Good (REST) | Good (REST) | Good (REST) |
@@ -69,7 +69,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - Large hiring pool — many marketers and sales ops people know HubSpot
 
 **Weaknesses**:
-- Steep pricing jump from free to paid (Starter $15/mo → Professional $800+/mo for Marketing Hub)
+- Steep pricing jump from free to paid (Starter $20/seat/mo → Professional $890/mo for Marketing Hub)
 - Rigid data model — fixed contacts, companies, deals, tickets objects
 - Feature gating pushes you to higher tiers quickly
 - Gets expensive at scale (per-contact pricing for Marketing Hub)
@@ -77,9 +77,9 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 
 **Pricing** (best-effort):
 - Free: Unlimited users, basic CRM features
-- Starter ($15/user/mo): Remove branding, simple automation, email sequences
-- Professional ($800+/mo flat for Marketing Hub; $90/user/mo for Sales Hub): Full automation, custom reporting, sequences
-- Enterprise ($3,600+/mo flat): Custom objects, advanced permissions, predictive lead scoring
+- Starter ($20/seat/mo): Remove branding, simple automation, email sequences (Customer Platform bundles all hubs at Starter from $20/seat/mo)
+- Professional ($890/mo for Marketing Hub incl. 3 seats + 2,000 contacts; $100/seat/mo for Sales Hub): Full automation, custom reporting, sequences
+- Enterprise ($3,600/mo for Marketing Hub incl. 5 seats; $150/seat/mo for Sales Hub): Custom objects, advanced permissions, predictive lead scoring
 
 **Best for**: Inbound-led startups that want marketing+sales in one platform. Teams that value ease of use and a large ecosystem over flexibility.
 
@@ -98,16 +98,19 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 **Weaknesses**:
 - Requires a dedicated admin (often full-time) for meaningful customization
 - Steep learning curve — training budget needed
-- Expensive once you add modules ($25 → $100 → $165 → $330/user/mo)
+- Expensive once you add modules ($25 → $100 → $175 → $350/user/mo)
 - Slow to implement — 2-6 months for proper setup
 - Rigid if you don't customize; overwhelming if you do
 - Contract lock-in with annual commitments
 
 **Pricing** (best-effort):
 - Starter Suite ($25/user/mo): Basic CRM, 1 email/contact/day
-- Professional ($100/user/mo): Pipeline management, forecasting
-- Enterprise ($165/user/mo): Advanced customization, AI
-- Unlimited ($330/user/mo): Full platform access
+- Pro Suite ($100/user/mo): Pipeline management, forecasting
+- Enterprise ($175/user/mo): Advanced customization, AI
+- Unlimited ($350/user/mo): Full platform access
+- Agentforce 1 Sales ($550/user/mo): Bundled AI agents (Einstein/Agentforce)
+
+(Salesforce raised Enterprise/Unlimited list prices ~6% in Aug 2025; numbers above reflect 2026 list pricing. Expect annual renewal uplifts on top.)
 
 **Best for**: Teams past $5M ARR with 50+ employees that need complex workflows, multiple departments on one system, and have budget for a Salesforce admin. Not for early-stage startups.
 
@@ -133,10 +136,10 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - Teams outgrow it around 20-50 people
 
 **Pricing** (best-effort):
-- Free: Limited contacts and features
-- Standard ($24/user/mo annual): Full CRM, 500 messages/mo
-- Premium ($44/user/mo annual): 1,000 messages/mo, advanced features
-- Custom: Enterprise pricing
+- No free plan — 14-day free trial only (defaults to Premium features)
+- Standard ($24/user/mo annual, $30 monthly): Full CRM, 2,000 messages/member/mo, 500 enrichment credits/mo
+- Premium ($48/user/mo annual, $60 monthly): 5,000 messages/member/mo, email sequences, custom objects, API access, dashboards
+- Enterprise (from $80/user/mo annual): Custom limits, dedicated support, custom billing
 
 **Best for**: Solo founders, small teams under 10, relationship-heavy businesses (VCs, agencies, consultants, recruiters). Great as a first CRM for non-technical teams who find traditional CRMs intimidating.
 
@@ -160,11 +163,12 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - Can feel limiting for complex B2B sales with multiple stakeholders
 
 **Pricing** (best-effort):
-- Essential ($14/user/mo annual): Basic pipeline, 3K deals
-- Advanced ($29/user/mo annual): Email sync, automations
-- Professional ($49/user/mo annual): Revenue forecasting, AI
-- Power ($64/user/mo annual): Project planning, phone support
-- Enterprise ($99/user/mo annual): Custom objects, advanced permissions
+
+Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Professional/Power/Enterprise names are retired). Current plans:
+- Lite ($14/user/mo annual): Basic pipeline + contacts (was Essential)
+- Growth ($39/user/mo annual): Email sync, automations, forecasting, lead tracking (was Advanced)
+- Premium ($49/user/mo annual): Revenue forecasting, Smart Docs, LeadBooster, AI (was Professional/Power)
+- Ultimate ($79/user/mo annual): Unlimited everything, advanced permissions, dedicated support (was Enterprise)
 
 **Best for**: Outbound-heavy small teams (3-30 people) who want a simple, visual CRM focused on deal progression. SDR teams doing high-volume prospecting.
 
@@ -188,9 +192,12 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - Phone features are US/Canada focused
 
 **Pricing** (best-effort):
-- Startup ($49/user/mo annual): Core CRM + calling
-- Professional ($99/user/mo annual): Sequences, custom objects
-- Enterprise ($139/user/mo annual): Predictive dialer, call coaching
+- Solo ($9/user/mo annual, $19 monthly): Single-user core CRM + calling
+- Essentials ($35/user/mo annual): Core CRM, sequences, calling
+- Growth ($99/user/mo annual): Custom objects, advanced reporting, workflows
+- Scale ($139/user/mo annual): Predictive dialer, call coaching, advanced controls
+
+(Close renamed its plans to Solo/Essentials/Growth/Scale — the older Startup/Professional/Enterprise names are retired. Phone/dialer credits and Call Assistant are add-ons that raise effective cost.)
 
 **Best for**: Inside sales teams doing high-volume cold calling. Startups with SDRs running call-heavy outbound sequences. Not for teams that need marketing or complex enterprise deal management.
 

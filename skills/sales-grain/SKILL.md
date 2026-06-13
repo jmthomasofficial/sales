@@ -61,7 +61,7 @@ Answer using only the relevant section. Don't dump the entire reference.
 
 Once you have the relevant reference content:
 
-1. **For API questions** — note that API access requires Business plan (since Dec 2025) or Enterprise. Base URL is `api.grain.com`. Auth via Bearer token (`GRAIN_API_TOKEN`). Developer docs are at `developers.grain.com`. Rate-limit guidance: 1 req/sec recommended based on official examples.
+1. **For API questions** — note that API access requires Business plan (since Dec 2025) or Enterprise. REST API base URL is `https://api.grain.com`; all endpoints sit under `/_/public-api/v2/`. Auth header is `Authorization: Bearer TOKEN` using one of three token types: Personal Access Token (user-level access), Workspace Access Token (full-workspace access), or OAuth2 Authorization Code + PKCE. Developer docs are at `developers.grain.com`. Rate limit: **300 requests/minute**, then `429 Too Many Requests`. Webhooks exist via `POST /_/public-api/v2/hooks/create` (events: recording_added/updated/deleted, highlight_added/updated/deleted, story_added/updated/deleted, upload_status) — no documented signature, so secure the receiver with a secret URL.
 2. **For MCP Server setup** — point to the native integration URL `https://api.grain.com/_/mcp` for Claude, or the `mcp-remote` config for Cursor/Windsurf. Free for all plans. Built-in prompts: Voice of Customer, Pipeline IQ, SPICED/MEDDICC, Sales Skill Scorecards.
 3. **For CRM sync** — HubSpot and Salesforce require Business plan ($29/seat annual). Sync is activity-level (notes attached to contacts/deals), not structured field-level updates like Gong or Avoma. For structured CRM field enrichment, suggest using the API + Zapier to map specific transcript data to CRM fields.
 4. **For bot issues** — Grain bot auto-joins via calendar integration. To stop it: disconnect calendar in Grain settings, remove the Grain app from Zoom/Meet/Teams. Known issue: bot can persist after uninstall — check for lingering calendar integrations and app marketplace connections.
@@ -73,7 +73,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research (2026-04) — review plan-gated features and integration gotchas that may be outdated.*
 
-- **API is Business+ only.** Free and Starter plans cannot use the REST API. Developer docs at `developers.grain.com` are Notion-hosted and may load slowly.
+- **API is Business+ only.** Free and Starter plans cannot use the REST API. Developer docs at `developers.grain.com`. The API is rate-limited to 300 requests/minute (returns `429` beyond that) — not the old "1 req/sec" guidance.
 - **CRM integrations (HubSpot, Salesforce) require Business plan.** Starter only gets Slack, Productboard, and Zapier. Aircall also requires Business.
 - **Free plan caps at 20 meetings.** After 20 meetings, you need a paid seat. Free *viewer* seats are unlimited but cannot record.
 - **Downgrading locks recordings.** Users report losing access to recordings/meetings when downgrading from a paid plan. Export data before downgrading.
@@ -134,6 +134,6 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Transcript formatting broken when copying
 **Symptom**: Copy-pasting from the Grain transcript view produces garbled formatting
 **Cause**: The web UI's rich text doesn't copy cleanly to plain text contexts
-**Solution**: Use the API endpoint to fetch transcripts in JSON format (`transcript_format=json`), which gives structured speaker-labeled text. Alternatively, use the Zapier integration to export transcript text to Notion/Google Docs where formatting is preserved.
+**Solution**: Use the API transcript endpoint `GET /_/public-api/v2/recordings/:recording_id/transcript` for structured speaker-labeled JSON, or `.txt`/`.vtt`/`.srt` variants for clean plain text / subtitle formats. Alternatively, use the Zapier integration to export transcript text to Notion/Google Docs where formatting is preserved.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

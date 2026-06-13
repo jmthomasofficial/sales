@@ -71,11 +71,11 @@ You no longer need the platform guide — focus on the user's specific situation
 - **Regular transcription (up to 10 hrs/mo)** → Pro ($29/mo for 600 min, 3 seats included)
 - **High-volume production (up to 100 hrs/mo)** → Business ($89/mo for 6,000 min, 5 seats, style guides)
 - **Overflow credits**: $0.20/min ($12/hr) once monthly allotment is exhausted
-- **Human transcription**: $2.00/min ($120/hr) — order separately from subscription
+- **Human transcription**: priced per language, from ~€1.75/min for English/Spanish; more for other languages (French ~€2.50/min, German ~€3.00/min) — ordered separately from the subscription
 
 **AI vs Human decision:**
 - AI (85% accuracy) → drafts, internal use, content with clear audio and common accents
-- Human (99% accuracy) → legal, broadcast, publication, heavy accents, poor audio quality
+- Human (99% accuracy, priced per language from ~€1.75/min English) → legal, broadcast, publication, heavy accents, poor audio quality
 
 **Accuracy optimization:**
 1. Upload highest quality audio (minimize background noise, crosstalk)
@@ -94,9 +94,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Free trial is 10 minutes total, not recurring.** Exports are watermarked on free tier. You cannot evaluate properly without paying.
 - **Pricing can change suddenly.** Multiple users report unexpected price increases. Lock in annual billing to protect your rate.
 - **Style guides are Business-only.** Teams needing formatting consistency across projects must be on Business ($89/mo) or Enterprise.
-- **API rate limit is 200 req/hour.** Lower than most transcription APIs — queue requests and cache responses for high-volume pipelines.
+- **API rate limit is 200 req/hour** (on the transcription-creation endpoint, per user). Lower than most transcription APIs — queue requests and cache responses for high-volume pipelines. Contact sales to raise it.
 - **Editor can lose unsaved work.** Some users report page refresh bugs that wipe edits. Save frequently and export drafts.
-- **Human transcription is billed separately.** The $2.00/min cost is on top of your subscription fee, not instead of it.
+- **Human transcription is billed separately and priced per language.** The cost (from ~€1.75/min for English, higher for other languages) is on top of your subscription fee, not instead of it. Human subtitles/translation cost more again.
 
 ## Related skills
 
@@ -128,7 +128,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 3: Transcription accuracy is terrible with accented speakers
 **User says**: "HappyScribe keeps getting names and technical terms wrong — the transcript is unusable for our legal team."
 **Skill does**:
-1. Explains 85% AI accuracy is typical — for legal-grade work, recommends human transcription ($2.00/min, 99% accuracy)
+1. Explains 85% AI accuracy is typical — for legal-grade work, recommends human transcription (99% accuracy; priced per language, from ~€1.75/min for English)
 2. For AI transcription improvement: create a custom glossary with names and technical terms (Business+ required), upload highest quality audio, ensure clear speaker separation
 3. Suggests a hybrid workflow: AI transcription first for speed, then order human proofreading on critical sections
 **Result**: Practical fix with cost/accuracy trade-off guidance.
@@ -138,7 +138,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### AI transcription accuracy drops with multiple speakers or accents
 **Symptom**: Transcript has frequent word errors, especially with non-native English speakers or cross-talk
 **Cause**: HappyScribe's AI engine (Whisper-based) struggles with overlapping speech, strong accents, and domain-specific terminology
-**Solution**: Upload the highest quality audio available. Create a custom glossary (Business+) with proper nouns, technical terms, and acronyms. For critical content, use human transcription ($2.00/min). If accuracy is consistently below 70%, the audio quality may be the limiting factor — consider using a dedicated recording tool with noise cancellation.
+**Solution**: Upload the highest quality audio available. Create a custom glossary (Business+) with proper nouns, technical terms, and acronyms. For critical content, use human transcription (priced per language, from ~€1.75/min for English). If accuracy is consistently below 70%, the audio quality may be the limiting factor — consider using a dedicated recording tool with noise cancellation.
 
 ### Editor loses changes on page refresh
 **Symptom**: Edits disappear after the browser refreshes or the page reloads unexpectedly

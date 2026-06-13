@@ -81,7 +81,7 @@ Contentstack is an enterprise headless CMS and "Agentic Experience Platform" (AX
 - CMA Write (POST/PUT/DELETE): 10 req/s per organization
 - CMA Bulk: 1 req/s
 - Stack creation: 1 per minute
-- CDA origin: 100 req/s per organization (CDN-cached responses are not rate-limited)
+- CDA origin (uncached): 80 req/s per organization by default (CDN-cached responses are not rate-limited but count toward quota; docs also cite 100 req/s for uncached — treat 80/s as the default, request increases via support)
 - Launch/Automate/Personalize: 10 req/s per organization
 - GenAI/Knowledge Vault: 10 write req/s per organization
 
@@ -175,7 +175,7 @@ Contentstack is an enterprise headless CMS and "Agentic Experience Platform" (AX
 - Events: entry/asset create, update, delete, publish, unpublish, workflow stage change
 - Channels: HTTP endpoint, Slack, custom
 - Retry: configurable with exponential backoff
-- Security: signing secret for payload verification
+- Security: payloads are signed in the `X-Contentstack-Request-Signature` header (SHA-256 + RSA private key, `v1=` prefix, 256-char signature); verify with the public key from `https://<DOMAIN>/.well-known/public-keys.json`. Custom headers can also be attached for endpoint authentication.
 
 ### Visual Builder / Live Preview
 - Available on higher plans

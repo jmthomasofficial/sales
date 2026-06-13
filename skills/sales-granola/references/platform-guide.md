@@ -34,7 +34,7 @@ Organize notes into team folders. Share with colleagues for collaborative review
 | CRM integrations (HubSpot, Attio, Affinity) | No | Yes | Yes |
 | Slack, Notion integration | No | Yes | Yes |
 | Zapier (8,000+ apps) | No | Yes | Yes |
-| MCP integration (beta) | No | Yes | Yes |
+| MCP integration | No | Yes | Yes |
 | Personal API access | No | Yes | Yes |
 | Enterprise API access | No | No | Yes |
 | SSO (30+ providers) | No | No | Yes (50+ users required) |
@@ -63,8 +63,8 @@ Organize notes into team folders. Share with colleagues for collaborative review
 ### Automation
 - **Zapier** (Business+): Two triggers — "Note Added to Granola Folder" and "Note Shared to Zapier". Connect to 8,000+ apps including Salesforce, Linear, Asana, Jira, Monday.com.
 
-### MCP (Beta)
-- Available on Business+ plans. Enables AI assistants (Claude, Cursor) to access Granola meeting data.
+### MCP
+- Official MCP server (no longer "beta" — "generally available to test"). Enables AI assistants (Claude, ChatGPT, Cursor) to access Granola meeting data. Browser-based OAuth 2.0 with Dynamic Client Registration. Tools: `query_granola_meetings`, `list_meeting_folders`, `list_meetings`, `get_meetings`, `get_meeting_transcript`, `get_account_info`. Some tools (transcript access, folder/shared-notes listing) are paid-plans-only (Business/Enterprise). On Enterprise, MCP is disabled by default for all members — admin enables it in Settings → Workspace > General.
 
 ### Meeting platforms
 - Zoom, Google Meet, Microsoft Teams, Webex, Slack huddles
@@ -75,7 +75,7 @@ Organize notes into team folders. Share with colleagues for collaborative review
 ### Note object
 - `id` — unique note identifier
 - `title` — meeting title
-- `owner` — note creator
+- `owner` — note creator object with `name` and `email` fields
 - `summary` — AI-generated summary (only present if AI processing completed)
 - `transcript` — array of transcript items (must request via `include=transcript`)
 
@@ -92,8 +92,9 @@ Organize notes into team folders. Share with colleagues for collaborative review
 **Base URL**: `https://public-api.granola.ai/v1`
 
 **Authentication**: Bearer token — `Authorization: Bearer grn_YOUR_API_KEY`
-- Create keys in desktop app: Settings → API → Create new key
-- Enterprise: workspace admins can enable/disable Personal API key creation via "Allow personal API keys" toggle
+- Create keys in app settings: **Settings → Connectors → API keys** → Create new key
+- Any workspace member on a **Business** or **Enterprise** plan can create API keys; on Enterprise, admins control API access
+- At creation you pick note-access **scopes**: **Personal notes** (notes you own + directly shared with you) and/or **Public notes** (workspace-visible + Team space notes). Keys can be revoked or rescoped from the same screen.
 - Personal API keys: rate limits applied per user
 - Enterprise API keys: rate limits applied per workspace
 
@@ -126,8 +127,8 @@ Parameters:
 Response: Note object with `id`, `title`, `owner`, `summary`, `transcript[]`
 
 ### Rate limits
-- **Burst**: 25 requests within 5 seconds
-- **Sustained**: 5 requests/second maximum
+- **Burst**: 25 requests within a 5-second window
+- **Sustained**: 5 requests/second (300/minute)
 - Exceeding returns HTTP 429 (Too Many Requests)
 - Personal API keys: limits per user
 - Enterprise: limits per workspace
@@ -156,7 +157,7 @@ Response: Note object with `id`, `title`, `owner`, `summary`, `transcript[]`
 5. Test with a real meeting; verify fields map correctly
 
 ### Workflow 3: API integration for custom pipeline
-1. Generate API key in Settings → API → Create new key
+1. Generate API key in Settings → Connectors → API keys → Create new key (pick the Personal/Public note scopes you need)
 2. Poll `GET /notes?created_after={last_check}` on a schedule (every 5-10 min)
 3. For each note, fetch `GET /notes/{id}?include=transcript` for full transcript
 4. Parse summary + transcript into your internal schema

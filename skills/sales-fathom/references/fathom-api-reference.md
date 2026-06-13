@@ -36,6 +36,10 @@ Authenticated requests are subject to a global limit. This is the maximum number
 | `RateLimit-Reset`     | The time remaining in the current time window               |
 
 Currently, you are able to make a maximum of 60 calls to the API in a 60 second window.
+
+### Heavy request rate limits
+
+Heavy requests — the recordings endpoints (`GET /recordings/{recording_id}/transcript`, `GET /recordings/{recording_id}/summary`) and `GET /meetings` calls made with `include_summary` or `include_transcript` — are subject to a stricter limit: a maximum of **30 calls in a 60 second window**. During high-activity periods this may be reduced to **5 every 60 seconds**. (Verified live 2026-06-13 against https://developers.fathom.ai/api-overview.md — this heavy-request tier is in addition to the global 60/min limit and applies to any pipeline that pulls transcripts or summaries in bulk.)
 > ## Documentation Index
 > Fetch the complete documentation index at: https://developers.fathom.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -625,6 +629,26 @@ paths:
             type: boolean
             default: false
         - in: query
+          name: include_highlights
+          description: >-
+            Include the highlights for each meeting. Each highlight object has
+            `type` (bookmark label), `summary`, `text` (when it differs from
+            summary), `start_time`, and `end_time` (seconds from recording
+            start). (Added per live docs verified 2026-06-13.)
+          schema:
+            type: boolean
+            default: false
+        - in: query
+          name: meeting_type
+          description: >-
+            Filter by meeting type name. Returns only meetings assigned the
+            meeting type with this name. Discover valid names via the
+            `GET /meeting_types` endpoint. (Documented filter verified
+            2026-06-13.)
+          schema:
+            type: string
+            example: Quarterly Business Review
+        - in: query
           name: recorded_by[]
           description: |
             Email addresses of users who recorded meetings.
@@ -1040,6 +1064,110 @@ components:
       scheme: bearer
 
 ````> ## Documentation Index
+> Fetch the complete documentation index at: https://developers.fathom.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# List meeting types
+
+<!-- Added 2026-06-13 from https://developers.fathom.ai/api-reference/meetings/list-meeting-types.md (page is new since the 2026-04 capture). -->
+
+> List the meeting types defined for your account. Use the `name` values to filter `GET /meetings?meeting_type=...`.
+
+## OpenAPI
+
+````yaml /api-reference/openapi.yaml get /meeting_types
+openapi: 3.1.0
+info:
+  title: Fathom API
+servers:
+  - url: https://api.fathom.ai/external/v1
+paths:
+  /meeting_types:
+    get:
+      summary: List meeting types
+      description: >-
+        Returns a paginated list of the meeting types configured for your
+        account. Authenticate with the `X-Api-Key` header or a Bearer token.
+      parameters:
+        - in: query
+          name: cursor
+          description: Cursor for pagination.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated list of meeting types.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingTypeListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+components:
+  schemas:
+    MeetingTypeListResponse:
+      type: object
+      required:
+        - limit
+        - next_cursor
+        - items
+      properties:
+        limit:
+          type: integer
+          nullable: true
+          example: 1
+        next_cursor:
+          type: string
+          nullable: true
+          example: eyJwYWdlX251bSI6Mn0=
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeetingType'
+    MeetingType:
+      type: object
+      required:
+        - name
+        - status
+        - created_at
+      properties:
+        name:
+          type: string
+          description: The meeting type identifier.
+          example: Quarterly Business Review
+        status:
+          type: string
+          enum:
+            - active
+            - inactive
+          description: Whether the type is currently assignable to new meetings.
+        created_at:
+          type: string
+          format: date-time
+          example: '2023-11-10T12:00:00Z'
+````
+
+Example response:
+
+```json
+{
+  "limit": 1,
+  "next_cursor": "eyJwYWdlX251bSI6Mn0=",
+  "items": [
+    {
+      "name": "Quarterly Business Review",
+      "status": "active",
+      "created_at": "2023-11-10T12:00:00Z"
+    }
+  ]
+}
+```
+
+> ## Documentation Index
 > Fetch the complete documentation index at: https://developers.fathom.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 

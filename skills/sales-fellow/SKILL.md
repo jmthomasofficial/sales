@@ -105,8 +105,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 1. Confirms Team+ plan (API access required) and admin has enabled Developer API
 2. Walks through key creation in User Settings > Developer Tools
 3. Recommends Zapier triggers for agendas/AI notes/transcripts as the simplest path (Business+)
-4. For custom builds, points to REST endpoints at developers.fellow.ai — JSON responses with transcript text, speaker timestamps, agendas, metadata
-5. Flags user-scoped keys — for team-wide ingestion, each user needs their own key
+4. For custom builds, points to the REST API at `https://{subdomain}.fellow.app/api/v1/` (auth via `X-API-KEY` header; docs at developers.fellow.ai) — `POST /recordings`, `POST /notes`, `POST /action_items` return JSON with transcript text, AI notes, action items, and metadata; or wire up Svix-signed webhooks (`ai_note.generated`) for push delivery
+5. Flags user-scoped keys — for team-wide ingestion, each user needs their own key. Rate limits are 3 req/sec and 10,000 req/day per key
 **Result**: Clear path from plan check to working pipeline architecture.
 
 ### Example 3: Bot keeps joining external calls
@@ -128,7 +128,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Can't find transcript export
 **Symptom**: AI notes and agenda export fine, but can't find the raw transcript
 **Cause**: Transcript export is in a different menu than AI notes export
-**Solution**: From the meeting view, look for a separate transcript tab/section — it's not co-located with the AI notes export button. The API (`developers.fellow.ai`) provides programmatic access to transcripts in JSON if the UI export is too clunky.
+**Solution**: From the meeting view, look for a separate transcript tab/section — it's not co-located with the AI notes export button. The REST API (`https://{subdomain}.fellow.app/api/v1/`, docs at `developers.fellow.ai`) provides programmatic access to transcripts in JSON via `POST /recordings` or `POST /notes` with the `include` flags if the UI export is too clunky.
 
 ### Zapier automation not triggering
 **Symptom**: Fellow Zap is set up but doesn't fire when meetings end

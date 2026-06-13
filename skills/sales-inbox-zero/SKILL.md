@@ -89,7 +89,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Slack integration requires Plus ($28/mo).** Starter plan has no messaging integrations.
 - **Attachment auto-filing requires Plus ($28/mo).** Google Drive and OneDrive filing is plan-gated.
 - **Self-hosting requires Google PubSub.** The most common deployment failure is missing `GOOGLE_PUBSUB_TOPIC_NAME` — without it, real-time email processing won't work for Gmail.
-- **API is rules + analytics only.** You cannot read/send/archive emails via the API — it manages automation rules and retrieves inbox stats.
+- **API is rules + analytics only.** The public REST API (verified 2026-06-13) exposes only `/rules` CRUD and `/stats/by-period` + `/stats/response-time` — there are no standalone read/send/archive email endpoints. Email actions (SEND_EMAIL, REPLY, FORWARD, ARCHIVE, MARK_SPAM, MOVE_FOLDER, etc.) exist only as rule *actions* run by the rule engine. There is a `CALL_WEBHOOK` rule action that POSTs to a URL you set (outbound only; gated by `NEXT_PUBLIC_WEBHOOK_ACTION_ENABLED` on self-hosted).
+- **Rules use a structured `condition` + `actions` shape, not a flat `instructions` string.** Create/replace requires `name`, `condition` (with `aiInstructions`/`static`), and at least one `action`. There is no `automate` field.
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
 ## Related skills

@@ -73,7 +73,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **API keys are user-scoped, not workspace-scoped.** An admin's key only sees their own recordings plus team-shared ones — it does NOT unlock other users' unshared meetings. For team-wide access, use OAuth with each user's consent or list team members and have each authorize.
 - **OAuth apps cannot use `include_transcript` or `include_summary` query params on `GET /meetings`.** Must fetch these separately via `GET /recordings/{recording_id}/transcript` and `GET /recordings/{recording_id}/summary`. Plan this into pipelines — it's 1 extra API call per meeting for OAuth builds.
 - **Create-webhook requires at least one of `include_transcript`, `include_crm_matches`, `include_summary`, or `include_action_items`** to be `true`. An empty payload is rejected.
-- **Rate limit is 60 calls/minute, user-based (not key-based).** Creating multiple API keys won't raise it. Bulk backfills must respect this — queue requests and handle `429` with the `RateLimit-Reset` header.
+- **Rate limit is 60 calls/minute, user-based (not key-based).** Creating multiple API keys won't raise it. Bulk backfills must respect this — queue requests and handle `429` with the `RateLimit-Reset` header. **Heavy requests are stricter: 30/min** (down to 5/min in high-activity periods) for the recordings endpoints and any `GET /meetings` with `include_summary`/`include_transcript` — this is the binding limit for transcript/summary backfills, not the global 60.
 - **Webhook signatures use Svix-style HMAC-SHA256** with three headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`). The secret string starts with `whsec_` — strip that prefix and base64-decode the remainder before HMACing. Signed content is `${id}.${timestamp}.${raw_body}`. Verify timestamp within 5 minutes to prevent replay.
 - **Team/Business plans require 2-user minimum and cap at max 3 CRM users per domain.** This is a common surprise when quoting small teams.
 - **SDK 0.0.30 introduced breaking changes** in both Python and TypeScript — if pinning an older version, consult `sdks/breaking-changes/*` before upgrading.
@@ -126,7 +126,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### `429 Too Many Requests` during bulk backfill
 **Cause**: Exceeding the global 60 calls/minute per-user rate limit
-**Solution**: Read the `RateLimit-Remaining` and `RateLimit-Reset` headers on every response. Queue requests at 1/second (max sustainable). For OAuth apps fetching N meetings + N transcripts + N summaries, that's 3N calls — budget accordingly. Adding more API keys to the same user account doesn't help (limit is user-based, not key-based).
+**Solution**: Read the `RateLimit-Remaining` and `RateLimit-Reset` headers on every response. The global limit is 60/min, but transcript/summary pulls hit the **heavy-request limit of 30/min** (≈1 every 2 seconds, and as low as 5/min during high-activity periods) — pace the transcript/summary calls to that, not to 60. For OAuth apps fetching N meetings + N transcripts + N summaries, that's 3N calls (the 2N transcript+summary calls count as heavy) — budget accordingly. Adding more API keys to the same user account doesn't help (limit is user-based, not key-based).
 
 ### OAuth app transcripts are empty
 **Cause**: OAuth apps cannot use `include_transcript=true` on `GET /meetings` — the field silently returns null

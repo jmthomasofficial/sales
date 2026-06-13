@@ -65,14 +65,14 @@ Otherwise, answer directly from the DevHunt reference below.
 | Model | Open-source daily voting + weekly rankings |
 | Free submission | Yes — dofollow backlink |
 | DR | 57-62 (sources vary; LaunchDirectories reports DR62) |
-| DA | 31 (Moz) |
+| DA | 32 (Moz) |
 | Backlink (free) | Dofollow |
 | Featured placement | $49 — promoted visibility |
 | Authentication | GitHub login required (prevents spam) |
 | Categories | 25+ developer-focused (Open Source, DevOps, AI, CI/CD, Code, NoCode, Analytics, QA, API, Database, Design, Helpers, Hosting, UI Library, Marketing, Emails, Framework, Language, Crypto, Web3, Charts, IDE, Monitoring, Workflow Automation, CMS, Security, Tailwind CSS, Boilerplate) |
 | Traffic | ~2K-9K monthly organic visitors |
 | Users | 100,000+ developers claimed |
-| Open source | Yes — github.com/MarsX-dev/devhunt (411+ stars) |
+| Open source | Yes — github.com/MarsX-dev/devhunt (419+ stars) |
 | Part of | MarsX.Dev ecosystem |
 | API | None public |
 
@@ -96,6 +96,8 @@ Otherwise, answer directly from the DevHunt reference below.
 4. **Choose free or featured ($49)** — featured gets promoted visibility
 5. **Product goes live** — appears in daily/weekly rankings, community votes
 6. **Engage with voters** — respond to comments, share updates
+
+**Note**: DevHunt is collaborative and open-source — per the official repo (github.com/MarsX-dev/devhunt), listings are handled via GitHub pull requests and user logins are used for genuine voting. Submitting through the web form is the standard path; the PR mechanism reflects the platform's open-source listing model.
 
 ### How DevHunt compares
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Open-source AI email assistant (10.6K GitHub stars) that auto-labels, drafts replies in your voice, blocks cold emails, bulk unsubscribes, and lets you write automation rules in plain English. Works with Gmail and Outlook. Self-hostable via Docker. SOC 2 Type 2 certified.
+Open-source AI email assistant (~11.2K GitHub stars, as of 2026-06-13) that auto-labels, drafts replies in your voice, blocks cold emails, bulk unsubscribes, and lets you write automation rules in plain English. Works with Gmail and Outlook. Self-hostable via Docker. SOC 2 Type 2 certified.
 
 ## Capabilities & automation surface
 
@@ -36,12 +36,13 @@ Open-source AI email assistant (10.6K GitHub stars) that auto-labels, drafts rep
 | Priority support | No | No | Yes |
 | Dedicated onboarding | No | No | Yes |
 
-- Annual billing saves ~20% (Starter $20 → $18, Plus $35 → $28, Professional $50 → $42)
-- 7-day free trial on all plans, 14-day money-back guarantee
-- Student/nonprofit/open-source discounts available (email them)
-- Enterprise: custom pricing for SSO, on-premise, dedicated account manager
+- **Prices above are per user / month, billed monthly** (verified 2026-06-13). Annual billing
+  is cheaper per month: Starter $14.40/mo (save 10%), Plus $22.40/mo (save 20%),
+  Professional $35.28/mo (save 16%).
+- 7-day free trial on all plans; 14-day money-back guarantee (email within 14 days of upgrading)
+- Enterprise: custom pricing for SSO, SCIM, on-premise deployment, dedicated account manager
 - **Self-hosted: free** — BYO infrastructure (Docker + PostgreSQL + Google Cloud for PubSub)
-- API access included on all paid plans; self-hosted requires `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true`
+- API access included on all paid plans; self-hosted requires `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true` (plus `API_KEY_SALT`)
 
 ## Integrations
 
@@ -52,9 +53,9 @@ Open-source AI email assistant (10.6K GitHub stars) that auto-labels, drafts rep
 | Google Drive | Write (attachment filing) | Plus+ |
 | OneDrive | Write (attachment filing) | Plus+ |
 | Google Calendar | Read (meeting context for drafts) | All |
-| Slack | Write (email digests) | Plus+ |
+| Slack | Write (email digests, channel notifications) | Plus+ |
 | Telegram | Write (email digests) | Plus+ |
-| Microsoft Teams | Write (coming soon) | TBD |
+| Microsoft Teams | AI assistant chat in DMs (setup doc live; channel digests/attachment notifications are Slack-only) | See docs |
 
 **No Zapier/Make/iPaaS.** The only programmatic interfaces are the REST API and CLI.
 
@@ -62,43 +63,55 @@ Open-source AI email assistant (10.6K GitHub stars) that auto-labels, drafts rep
 
 ### Automation Rule
 
-<!-- Constructed from docs + CLI output — verify against live API -->
+<!-- Verified against live OpenAPI 2026-06-13. A rule uses a structured `condition`
+     object + `actions` array — NOT a flat `instructions` string, and there is no
+     `automate` field. -->
 ```json
 {
   "id": "rule_abc123",
   "name": "Label client emails as Priority",
-  "instructions": "If the email is from a client domain (@acme.com, @bigco.io), label it Priority and draft a brief acknowledgment",
-  "actions": [
-    {
-      "type": "LABEL",
-      "label": "Priority"
-    },
-    {
-      "type": "DRAFT_EMAIL"
-    }
-  ],
   "enabled": true,
-  "automate": false,
-  "runOnThreads": false,
+  "runOnThreads": true,
   "createdAt": "2026-04-20T10:30:00Z",
-  "updatedAt": "2026-04-20T10:30:00Z"
+  "updatedAt": "2026-04-20T10:30:00Z",
+  "condition": {
+    "conditionalOperator": "AND",
+    "aiInstructions": "If the email is from a client domain, treat as priority and draft a brief acknowledgment",
+    "static": { "from": "@acme.com", "to": null, "subject": null }
+  },
+  "actions": [
+    { "type": "LABEL", "fields": { "label": "Priority" } },
+    { "type": "DRAFT_EMAIL" }
+  ]
 }
 ```
 
-### Analytics Period
+`actions[].type` is one of 15 `ActionType` values: `LABEL`, `ARCHIVE`, `MARK_READ`,
+`STAR`, `DRAFT_EMAIL`, `DRAFT_MESSAGING_CHANNEL`, `REPLY`, `FORWARD`, `SEND_EMAIL`,
+`MARK_SPAM`, `DIGEST`, `CALL_WEBHOOK`, `MOVE_FOLDER`, `NOTIFY_MESSAGING_CHANNEL`,
+`NOTIFY_SENDER`. The `CALL_WEBHOOK` action POSTs to `actions[].fields.webhookUrl`.
 
-<!-- Constructed from CLI output description — verify against live API -->
+### Stats by period (GET /stats/by-period)
+
+<!-- Verified against live OpenAPI 2026-06-13. -->
 ```json
 {
-  "period": "week",
-  "emailsReceived": 342,
-  "emailsSent": 87,
-  "emailsArchived": 215,
-  "averageResponseTimeMinutes": 45,
-  "topSenders": [
-    { "email": "jane@acme.com", "count": 28 },
-    { "email": "alerts@github.com", "count": 19 }
-  ]
+  "result": [
+    { "startOfPeriod": "2026-06-01", "All": 342, "Sent": 87,
+      "Read": 300, "Unread": 42, "Unarchived": 127, "Archived": 215 }
+  ],
+  "allCount": 342, "inboxCount": 127, "readCount": 300, "sentCount": 87
+}
+```
+
+### Stats response time (GET /stats/response-time)
+
+```json
+{
+  "summary": { "medianResponseTime": 45, "averageResponseTime": 62,
+    "within1Hour": 0.58, "previousPeriodComparison": { "medianResponseTime": 51, "percentChange": -11.8 } },
+  "distribution": { "lessThan1Hour": 120, "oneToFourHours": 80, "fourTo24Hours": 60,
+    "oneToThreeDays": 30, "threeToSevenDays": 10, "moreThan7Days": 4 }
 }
 ```
 
@@ -116,19 +129,23 @@ npm install -g @inbox-zero/api
 export INBOX_ZERO_API_KEY=iz_your_key_here
 
 # List all rules as JSON
-npx inbox-zero rules list --json
+npx @inbox-zero/api rules list --json
 
-# Create a new rule from stdin
+# Create a new rule from stdin (condition + actions required, no flat "instructions")
 echo '{
   "name": "Archive marketing emails",
-  "instructions": "If the email is a marketing newsletter and I have not replied to this sender in the last 30 days, archive it and add the label Newsletters"
-}' | npx inbox-zero rules create
+  "condition": {
+    "conditionalOperator": "AND",
+    "aiInstructions": "If the email is a marketing newsletter and I have not replied to this sender in the last 30 days"
+  },
+  "actions": [ { "type": "ARCHIVE" }, { "type": "LABEL", "fields": { "label": "Newsletters" } } ]
+}' | npx @inbox-zero/api rules create
 
 # Get inbox stats for the past week
-npx inbox-zero stats by-period --period week --json
+npx @inbox-zero/api stats by-period --period week --json
 ```
 
-**Gotcha:** The CLI requires an API key from Settings → API Keys in the Inbox Zero dashboard. Self-hosted users must set `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true`.
+**Gotcha:** The CLI requires an API key from Settings → API Keys in the Inbox Zero dashboard. Self-hosted users must set `NEXT_PUBLIC_EXTERNAL_API_ENABLED=true` (and `API_KEY_SALT`).
 
 ### Recipe 2: Manage rules via REST API
 
@@ -139,12 +156,17 @@ npx inbox-zero stats by-period --period week --json
 curl -H "API-Key: iz_your_key" \
   https://www.getinboxzero.com/api/v1/rules
 
-# Create a rule
+# Create a rule (name + condition + actions are required)
 curl -X POST -H "API-Key: iz_your_key" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Flag urgent client emails",
-    "instructions": "If subject contains URGENT and sender is from a known client domain, label as Urgent and draft a quick acknowledgment"
+    "condition": {
+      "conditionalOperator": "AND",
+      "aiInstructions": "If subject contains URGENT and sender is from a known client domain",
+      "static": { "subject": "URGENT" }
+    },
+    "actions": [ { "type": "LABEL", "fields": { "label": "Urgent" } }, { "type": "DRAFT_EMAIL" } ]
   }' \
   https://www.getinboxzero.com/api/v1/rules
 
@@ -162,11 +184,12 @@ curl -X DELETE -H "API-Key: iz_your_key" \
 ```bash
 # Install CLI (requires Docker + Node.js v24+)
 npm install -g @inbox-zero/cli
+# or: brew install inbox-zero/inbox-zero/inbox-zero
 
 # Interactive setup (configures OAuth, database, PubSub)
 npx @inbox-zero/cli setup
 
-# Start the application
+# Start the application (containers)
 npx @inbox-zero/cli start
 
 # Access at http://localhost:3000
@@ -187,21 +210,19 @@ npx @inbox-zero/cli start
 
 The CLI is designed for AI agent consumption — all commands support `--json` output:
 
-1. Agent reads rules: `npx inbox-zero rules list --json`
-2. Agent analyzes inbox stats: `npx inbox-zero stats by-period --period day --json`
-3. Agent creates/modifies rules based on user request
+1. Agent reads rules: `npx @inbox-zero/api rules list --json`
+2. Agent analyzes inbox stats: `npx @inbox-zero/api stats by-period --period day --json`
+3. Agent creates/modifies rules based on user request (each rule needs `name` + `condition` + `actions`)
 4. Agent confirms changes by re-reading rules
-
-The CLI is also available as an OpenClaw skill for broader agent platforms.
 
 ### REST API integration
 
-- **Auth:** `API-Key: iz_...` header on every request
+- **Auth:** `API-Key: iz_...` header on every request (OpenAPI scheme `ApiKeyAuth`)
 - **Base URL:** `https://www.getinboxzero.com/api/v1` (hosted) or `https://your-domain.com/api/v1` (self-hosted)
-- **Endpoints:** Rules CRUD (`/rules`), analytics (`/stats`), learned patterns (`/group-emails`)
+- **Endpoints:** Rules CRUD (`GET/POST /rules`, `GET/PUT/DELETE /rules/{id}`) and analytics (`GET /stats/by-period`, `GET /stats/response-time`). There is no `/group-emails` endpoint in the live spec; the public surface is just `/rules` + `/stats`.
 - **Format:** JSON request/response
 - **Rate limits:** Not publicly documented — treat as standard SaaS (respect 429 responses, exponential backoff)
-- **Pagination:** Not documented — likely offset-based for list endpoints
+- **Pagination:** Not documented in the OpenAPI spec
 
 ### Webhook / push notifications (self-hosted only)
 

@@ -1,5 +1,6 @@
-<!-- Source: https://github.com/antiwork/gumroad (open-source Rails codebase, API v2 controllers) -->
-<!-- Supplemented by: https://rollout.com/integration-guides/gumroad/api-essentials, https://nocodeapi.com/docs/gumroad-api/, https://hexdocs.pm/gumroad_elixir/Gumroad.html -->
+<!-- Source: https://gumroad.com/api (official API reference, antiwork Mintlify docs) -->
+<!-- Verified against: https://github.com/antiwork/gumroad/blob/main/config/routes.rb (v2 namespace) + app/controllers/api/v2/ controllers -->
+<!-- Re-verified 2026-06-13. Supplemented by: https://rollout.com/integration-guides/gumroad/api-essentials -->
 
 # Gumroad API v2 Reference
 
@@ -17,9 +18,10 @@
 
 | Scope | Used By |
 |---|---|
-| `view_public` | Products, Offer Codes, Custom Fields, Variant Categories, Variants, SKUs, User |
+| `view_public` | Products, Offer Codes, Custom Fields, Variant Categories, Variants, SKUs, Categories, User |
 | `view_sales` | Sales, Subscribers, Resource Subscriptions |
-| `edit_products` | Product CRUD, Offer Codes, Custom Fields, Variants, Covers, Files, Bundle Contents, Licenses |
+| `view_payouts` | Payouts (add `view_sales` to include per-sale detail) |
+| `edit_products` | Product CRUD, Offer Codes, Custom Fields, Variants, Covers, Thumbnail, Files, Bundle Contents, Licenses, Refund Policy |
 | `edit_sales` | Resend Receipt, Refund |
 | `refund_sales` | Refund |
 | `mark_sales_as_shipped` | Mark as Shipped |
@@ -35,8 +37,8 @@
 | GET | `/products/:id` | `view_public` | Get a single product |
 | PUT | `/products/:id` | `edit_products` | Update a product |
 | DELETE | `/products/:id` | `edit_products` | Delete a product (soft delete) |
-| POST | `/products/:id/enable` | `edit_products` | Publish a product |
-| POST | `/products/:id/disable` | `edit_products` | Unpublish a product |
+| PUT | `/products/:id/enable` | `edit_products` | Publish a product (member action, **PUT** not POST) |
+| PUT | `/products/:id/disable` | `edit_products` | Unpublish a product (member action, **PUT** not POST) |
 
 **Create/Update parameters:**
 - `name` (string, required on create)
@@ -71,9 +73,11 @@
 | Method | Endpoint | Scope | Description |
 |---|---|---|---|
 | GET | `/sales` | `view_sales` | List sales (paginated) |
+| GET | `/sales/summary` | `view_sales` | Aggregated sales summary |
+| POST | `/sales/exports` | `view_sales` | Trigger a sales CSV export |
 | GET | `/sales/:id` | `view_sales` | Get a single sale |
-| POST | `/sales/:id/mark_as_shipped` | `mark_sales_as_shipped` | Mark sale as shipped |
-| POST | `/sales/:id/refund` | `refund_sales` or `edit_sales` | Refund a sale |
+| PUT | `/sales/:id/mark_as_shipped` | `mark_sales_as_shipped` | Mark sale as shipped (member action, **PUT** not POST) |
+| PUT | `/sales/:id/refund` | `refund_sales` or `edit_sales` | Refund a sale (member action, **PUT** not POST) |
 | POST | `/sales/:id/resend_receipt` | `edit_sales` | Resend purchase receipt |
 
 **List parameters:**
@@ -83,6 +87,7 @@
 - `product_id` (string)
 - `order_id` (string)
 - `page_key` (string, cursor pagination)
+- `page` (integer, **deprecated** offset pagination — prefer `page_key`)
 
 **Mark as Shipped parameters:**
 - `tracking_url` (string, optional)
@@ -121,11 +126,11 @@
 - `product_id` or `product_permalink` (required for enable/disable/rotate/decrement)
 
 **Verify additional parameters:**
-- `increment_uses_count` (boolean, default false)
+- `increment_uses_count` (boolean, **default true** — the counter increments unless you explicitly pass `false`; verified in `licenses_controller.rb`, which treats any value other than `"false"`/`false` as true)
 
-**Verify response includes:** `success`, `uses`, `purchase` object (id, created_at, variants, custom_fields, offer_code, refunded, chargebacked, subscription status, test)
+**Verify response includes:** `success`, `uses`, `purchase` object (id, created_at, variants, custom_fields, offer_code, refunded, chargebacked, subscription status fields `subscription_ended_at`/`subscription_cancelled_at`/`subscription_failed_at`, test)
 
-**Important:** Products created after Jan 9, 2023 require `product_id` instead of `product_permalink`.
+**Important:** Products created on or after a server-side cutoff (Jan 9, 2023) require `product_id` — verifying such a product with only `product_permalink` returns **HTTP 500** with a message telling you to set `product_id`. Older products still accept `product_permalink`.
 
 ---
 
@@ -211,11 +216,12 @@
 
 ---
 
-## 10. User
+## 10. User & Categories
 
 | Method | Endpoint | Scope | Description |
 |---|---|---|---|
 | GET | `/user` | `view_public` | Get authenticated user info |
+| GET | `/categories` | `view_public` | List Discover taxonomy categories |
 
 ---
 
@@ -224,7 +230,7 @@
 | Method | Endpoint | Scope | Description |
 |---|---|---|---|
 | GET | `/resource_subscriptions` | `view_sales` | List resource subscriptions |
-| POST | `/resource_subscriptions` | `view_sales` | Create a resource subscription |
+| PUT | `/resource_subscriptions` | `view_sales` | Create a resource subscription (**PUT** not POST) |
 | DELETE | `/resource_subscriptions/:id` | `view_sales` | Delete a resource subscription |
 
 **List parameters:**
@@ -232,7 +238,7 @@
 
 **Create parameters:**
 - `resource_name` (string, required)
-- `post_url` (string, required — URL to receive POSTs)
+- `post_url` (string, required — URL to receive POSTs; must be a public HTTP/HTTPS URL, **not** localhost/127.0.0.1/0.0.0.0)
 
 **Supported resource names:**
 1. `sale`
@@ -252,6 +258,8 @@
 |---|---|---|---|
 | POST | `/products/:product_id/covers` | `edit_products` | Upload a cover image |
 | DELETE | `/products/:product_id/covers/:id` | `edit_products` | Delete a cover image |
+| POST | `/products/:product_id/thumbnail` | `edit_products` | Create/replace the product thumbnail |
+| DELETE | `/products/:product_id/thumbnail` | `edit_products` | Delete the product thumbnail |
 
 **Create parameters (one required):**
 - `signed_blob_id` (string — pre-signed blob)
@@ -263,8 +271,12 @@
 
 | Method | Endpoint | Scope | Description |
 |---|---|---|---|
-| POST | `/products/:product_id/files/presign` | `edit_products` | Get presigned S3 upload URLs |
-| POST | `/products/:product_id/files/complete` | `edit_products` | Complete multipart upload |
+| POST | `/files/presign` | `edit_products` | Get presigned S3 upload URLs |
+| POST | `/files/complete` | `edit_products` | Complete multipart upload |
+| POST | `/files/abort` | `edit_products` | Abort an in-progress multipart upload |
+| POST | `/direct_uploads` | `edit_products` | Create a direct (single-shot) upload |
+
+(Note: file routes live at the v2 root — `/v2/files/presign`, `/v2/files/complete`, `/v2/files/abort`, `/v2/direct_uploads` — not nested under a product.)
 
 **Presign parameters:**
 - `filename` (string, required)
@@ -290,7 +302,41 @@
 
 ---
 
-## 15. Ping / Webhooks (Dashboard-configured)
+## 15. Payouts
+
+| Method | Endpoint | Scope | Description |
+|---|---|---|---|
+| GET | `/payouts` | `view_payouts` | List completed payouts (paginated; up to ~10 per page) |
+| GET | `/payouts/:id` | `view_payouts` | Get a single payout |
+| GET | `/payouts/upcoming` | `view_payouts` | List upcoming (unprocessed) payouts |
+
+**List parameters:**
+- `after` / `before` (string, "YYYY-MM-DD")
+- `page_key` (string, cursor pagination)
+- `include_upcoming` (boolean — include upcoming payouts in the list)
+
+**Get / upcoming parameters:**
+- `include_sales` (boolean — embed associated sales; also requires `view_sales`)
+- `include_transactions` (boolean — embed transaction lines)
+
+**Payout object fields:** `id`, `amount`, `currency`, `status`, `created_at`, `processed_at`, `payment_processor`, `bank_account_visual`, `paypal_email`, plus optional `sales`, `refunded_sales`, `disputed_sales`, `transactions`.
+
+**Status values:** `creating`, `processing`, `unclaimed`, `completed`, `failed`, `cancelled`, `reversed`, `returned`.
+
+---
+
+## 16. Refund Policy (account-wide)
+
+Per-product refund policies were sunset; refund policy is now account-wide.
+
+| Method | Endpoint | Scope | Description |
+|---|---|---|---|
+| GET | `/refund_policy` | `view_public` | Read the account refund policy |
+| PUT | `/refund_policy` | `edit_products` | Update the account refund policy |
+
+---
+
+## 17. Ping / Webhooks (Dashboard-configured)
 
 Configure at **Settings → Advanced → Ping endpoint**. Gumroad POSTs to your URL on events. Retries up to 3 times over 15–20 minutes if no response.
 

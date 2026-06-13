@@ -83,7 +83,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially pricing and plan-gated features which change frequently.*
 
-- **The free-to-paid pricing jump is enormous.** Free CRM is genuinely useful. But Marketing Hub Professional is $890/mo vs Starter at $20/mo — a 44x jump. Plan your growth path before you build workflows you can't keep without upgrading.
+- **The free-to-paid pricing jump is enormous.** Free CRM is genuinely useful. But Marketing Hub Professional is ~$800/mo annual (full workflow builder) vs Starter at $9/seat/mo annual — a huge jump for the automation tier. Plan your growth path before you build workflows you can't keep without upgrading. (HubSpot Free is now capped at 2 users and 1,000 contacts.)
 - **Annual contracts auto-renew and can't be canceled mid-term.** HubSpot explicitly bans mid-contract downgrades. You pay for the full year regardless of usage. Set a calendar reminder 60 days before renewal.
 - **Marketing contacts pricing adds up fast.** You pay per marketing contact, not per contact stored. At scale ($50/1,000 contacts/mo), a 100K-contact list costs $5,000/mo on top of the base fee.
 - **The data model is rigid compared to Attio or Salesforce.** Standard objects (contacts, companies, deals, tickets) can't be fundamentally restructured. Custom objects require Enterprise tier ($150+/seat/mo).
@@ -123,10 +123,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Result**: CRM configured with pipeline, email sync, and first automation
 
 ### Example 2: Marketing Hub pricing confusion
-**User says**: "I'm on HubSpot Starter but I need marketing automation. Professional is $890/mo — is there a cheaper way?"
+**User says**: "I'm on HubSpot Starter but I need marketing automation. Professional is ~$800/mo annual — is there a cheaper way?"
 **Skill does**:
-1. Explains Marketing Hub Starter ($20/mo) includes simple automation (form follow-ups, email sequences) but not full workflow builder
-2. Notes the $890/mo Professional price includes 2,000 marketing contacts and 3 seats
+1. Explains Marketing Hub Starter ($9/seat/mo annual) includes simple automation (form follow-ups, email sequences) but not full workflow builder
+2. Notes the $800/mo annual ($890 monthly) Professional price includes 2,000 marketing contacts and 3 seats
 3. Suggests alternatives: use Sales Hub sequences for 1:1 outreach (much cheaper), or evaluate whether a dedicated ESP like Kit or Mailchimp handles the email campaigns at lower cost while keeping HubSpot as CRM
 4. Flags HubSpot for Startups discount if eligible
 **Result**: User understands options without overpaying

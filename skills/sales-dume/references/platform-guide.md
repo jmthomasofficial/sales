@@ -20,7 +20,9 @@ Dume.ai is a chat-first AI executive assistant that connects 50+ workplace tools
 | Voice input | Dictation and voice chat with real-time text-to-speech | **UI-only** |
 | People Search | Find contact information and company data | **Built-in tool** |
 | Web Scraper | Extract structured data from websites without coding | **Built-in tool** |
-| Memory | Persistent context across conversations with user-controlled storage | **Automatic** |
+| Memory | Persistent context across conversations with user-controlled storage (plan-capped: 1–10 Mb) | **Automatic** |
+| AI Phone Calls | Reach the assistant by phone and have it call you when something needs attention — full voice access, no typing (Web/Desktop v3.0, Jun 2026) | **Voice / phone** |
+| Autonomous Routines | Describe a repeatable task in plain language and Dume automates it — no visual builder or code required (Web/Desktop v3.0, Jun 2026) | **Natural-language automation** |
 | GitHub integration | PR analysis, code review, task generation from commits | **Connected service** |
 | Task management | Create/assign tasks in Jira, Linear, Notion via chat | **Connected service** |
 
@@ -28,25 +30,30 @@ Dume.ai is a chat-first AI executive assistant that connects 50+ workplace tools
 
 ## Pricing, limits & plan gates
 
-| Feature | Free ($0) | GO ($8-9/mo) | PRO ($15-18/mo) | MAX ($33-40/mo) |
+Prices verified from dume.ai/pricing on 2026-06-13. Monthly price shown is the standard (month-to-month) rate; the lower number is the effective monthly rate when paid yearly. Annual totals: GO $96/yr, PRO $180/yr, MAX $396/yr.
+
+| Feature | Free ($0) | GO ($9/mo, $8 yearly) | PRO ($18/mo, $15 yearly) | MAX ($40/mo, $33 yearly) |
 |---|---|---|---|---|
 | Credits | 1,200/year | 30,000/year | 60,000/year | 144,000/year |
 | Messages | 20/day | Unlimited | Unlimited | Unlimited |
-| Integrations | 1 | Unlimited | Unlimited | Unlimited |
-| AI models | Basic | Standard | Premium (GPT-5, Gemini 3.1) | All models |
-| Webhooks | No | No | Yes | Yes |
-| Custom agents | Limited | Limited | Yes | Unlimited |
-| Custom builds | No | No | No | Yes |
-| MCP integration | No | No | Yes | Yes |
+| Integrations | 1 | All | All | All |
+| MCP connections | 1 | 5 | 10 | Unlimited |
+| Agents | 5 | 10 | Unlimited | Unlimited |
+| AI models | Basic | Standard | Premium | All Frontier AI Models |
+| Webhooks / triggers | None | None | All Triggers | All Triggers |
+| Memory | 1 Mb | 2 Mb | 5 Mb | 10 Mb |
+| Custom builds (AI workflow creation) | None | None | 5 AI Workflow Creations/mo | Unlimited |
 | Dume Cowork | Basic | Standard | Full | Full |
 
 Enterprise tier available with custom pricing, dedicated development, and tailored solutions.
 
 **Plan selection guidance**:
-- Free is a trial — 20 msgs/day and 1 integration limit prevents real use
-- GO is the sweet spot for solopreneurs — unlimited messages, unlimited integrations
-- PRO justified if you need webhook-triggered workflows, MCP integration, or premium AI models
-- MAX for power users with many custom agents and high-volume automation
+- Free is a trial — 20 msgs/day, 1 integration, and 1 MCP connection prevent real use
+- GO is the sweet spot for solopreneurs — unlimited messages, all integrations, 5 MCP connections, 10 agents
+- PRO justified if you need webhook/trigger workflows, more MCP connections (10), unlimited agents, premium AI models, or AI workflow creation (5/mo)
+- MAX for power users — unlimited MCP connections, unlimited AI workflow creation, all frontier models, 10 Mb memory
+
+Note: webhooks/triggers and the "AI Workflow Creation" custom-build allowance both start at PRO. Agents are unlimited from PRO up (Free 5, GO 10).
 
 **AppSumo lifetime deal** has been available at ~$59 — check AppSumo for availability.
 
@@ -139,16 +146,25 @@ Dume doesn't expose a data model via API. Core objects based on UI behavior:
 
 ## Version history (key releases)
 
+Versioning uses separate tracks per surface: **Web vX.Y**, **Desktop vX.Y**, **Chrome vX.Y** (verified from dume.ai/whats-new on 2026-06-13). There is no single "v4.x" build number — the latest release across surfaces is v3.0 (June 10, 2026).
+
 | Version | Date | Key additions |
 |---|---|---|
-| 4.2 | March 29, 2026 | Task automation scheduling, Windows app, interactive widgets |
-| 4.1 | March 16, 2026 | Dume Cowork desktop agent, Chrome extension, GPT-5/Gemini 3.1 |
-| 3.11 | Nov 19, 2025 | GPT-5.1, dynamic reasoning |
-| 3.9 | Nov 7, 2025 | Memory system (persistent context) |
-| 3.8 | Oct 31, 2025 | WhatsApp integration |
-| 3.7 | Oct 14, 2025 | Email triage, multi-calendar, trigger/delay nodes, morning briefing |
-| 3.6 | Sep 24, 2025 | Custom agents, voice chat, multi-account, workflow scheduling |
-| 3.0 | Aug 14, 2025 | Workflow Studio launch |
+| Web v3.0 / Desktop v3.0 | Jun 10, 2026 | AI Phone Calls (call/get-called by the assistant, full voice access), Autonomous Routines (describe a repeatable task in plain language — no builder/code), rebuilt web app for hours-long task persistence |
+| Desktop v1.2 / Web v2.9 | Mar 29, 2026 | Windows desktop app, desktop task automation, interactive widgets in chat |
+| Desktop v1.1 | Mar 22, 2026 | Reliability & macOS improvements (MCP-tagged) |
+| Chrome v0.1 / Desktop v1.0 / Web v2.8 | Mar 16, 2026 | Dume for Chrome extension, Dume Cowork desktop agent launch, expanded AI model lineup (GPT-5, Gemini 3.1) |
+| Web v2.7 | Nov 19, 2025 | Frontier AI update — GPT-5.1 & Gemini 3 Pro |
+| Web v2.6 | Nov 17, 2025 | WhatsApp voice/video/location/contact messages, native image generation |
+| Web v2.5 | Nov 7, 2025 | Memory ("Dume Gets a Brain") — persistent context |
+| Web v2.4 | Oct 31, 2025 | WhatsApp integration ("Dume Assistant on WhatsApp") |
+| Web v2.3 | Oct 14, 2025 | Smarter assistant, calendar control, Trigger & Delay nodes, workflow upgrades |
+| Web v2.2 | Sep 24, 2025 | Voice chat, multi-account support, agent upgrades |
+| Web v2.1 | Aug 30, 2025 | Custom Agents & workflow scheduling |
+| Web v2.0 | Aug 14, 2025 | Workflow Engine/Studio launch, MCP support, dashboard |
+| Web v1.3 | Aug 2, 2025 | Deep Research & memory layer |
+| Web v1.1 | Jun 6, 2025 | GitHub integration & advanced tools |
+| Web v1.0 | May 25, 2025 | Core platform launch |
 
 ## Affiliate program
 

@@ -64,7 +64,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **For Smart Tracker problems**: Start with fewer, more specific phrases (10-15 per tracker). Add negative examples to train the model. Review false positives weekly and refine. Expect 50-100 examples before accuracy improves meaningfully.
 
-**For API integrations**: Queue all outbound calls — 3 req/sec is aggressive. Cache call metadata. Use webhooks for real-time, polling for backfill. The transcript endpoint is POST, not GET (common gotcha).
+**For API integrations**: Queue all outbound calls — 3 req/sec + 10k/day are the only published limits, and Gong's concurrency ceiling is low (use a semaphore, don't fan out). Cache call metadata. Use webhooks for real-time, polling for backfill. The transcript endpoint is `POST /v2/calls/transcript` with the callId(s) in the body filter — not GET, and not a per-id path (common gotcha). The base URL is org/region-specific — read it from your API authentication page.
 
 **For CRM sync**: Gong can only connect to one CRM at a time. Web conference calls appear in CRM within 15 minutes; config changes can take 2-24 hours. Initial sync can take up to 24 hours.
 
@@ -77,7 +77,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Mandatory bundling (2024+)**: New contracts often require Forecast + Engage bundles at $250/user/month even if you only want conversation intelligence. Negotiate hard for CI-only pricing if that's all you need.
-- **Transcript endpoint is POST, not GET.** Every other vendor uses GET for transcripts — Gong is the exception. This is the most common first-integration bug.
+- **Transcript endpoint is `POST /v2/calls/transcript` with a body filter.** It's POST (every other vendor uses GET) AND the callId goes in the request-body filter, not in the URL path. This is the most common first-integration bug.
 - **3 req/sec rate limit is real.** At 500 calls/day you'll hit it fast when fetching metadata + transcript + participants per call. Queue everything, cache aggressively, honor `Retry-After` headers.
 - **Smart Trackers need 50-100 examples for accuracy.** Out of the box they rely on keyword matching, which generates high false-positive rates. Budget 40+ RevOps hours/month for training and tuning.
 - **Gong Forecast is widely considered weak.** ~40% of Gong customers stack Clari on top for forecasting. If forecasting is your primary need, evaluate Clari first.
@@ -116,7 +116,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Skill does**:
 1. Reads platform guide and API reference for endpoint details
 2. Recommends webhook-first architecture (automation rule fires on call processed)
-3. Walks through the POST transcript endpoint (not GET — common gotcha)
+3. Walks through `POST /v2/calls/transcript` with callIds in the body filter (POST, not GET, not a per-id path — common gotcha)
 4. Designs rate-limit-aware queueing (2 req/sec target against 3/sec limit)
 5. Adds nightly reconcile job to catch missed webhooks
 **Result**: Production-shaped pipeline architecture with specific endpoints and rate-limit design

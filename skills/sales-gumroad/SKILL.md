@@ -115,9 +115,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Solution**: Wait 10–15 minutes and retry. Check email and bank — the charge may have gone through. If persistent, try a different card. Gumroad has no PayPal fallback since Oct 2024.
 
 ### License key not verifying via API
-**Symptom**: `POST /licenses/verify` returns 404 or error
-**Cause**: Using `product_permalink` instead of `product_id` for products created after Jan 9, 2023
-**Solution**: Switch to `product_id` parameter. Check `increment_uses_count` is set correctly. Test with a known-good key first.
+**Symptom**: `POST /licenses/verify` returns an error (HTTP 500 for newer products, or 404 "license does not exist")
+**Cause**: Using `product_permalink` instead of `product_id` for products created after Jan 9, 2023 — these return HTTP 500 with a message telling you to set `product_id`
+**Solution**: Switch to the `product_id` parameter. Note `increment_uses_count` defaults to TRUE (the counter bumps on every verify) — pass `false` if you're only checking validity. Test with a known-good key first.
 
 ### Webhook (Ping) not firing
 **Symptom**: No POST requests hitting your endpoint after a sale

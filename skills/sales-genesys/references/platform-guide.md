@@ -4,7 +4,7 @@
 
 Genesys Cloud CX is an AI-powered experience orchestration platform — the leading enterprise CCaaS (Contact Center as a Service) solution. It enables organizations to manage customer interactions across voice, digital, and self-service channels from a single cloud platform. Target audience is mid-market to large enterprise contact centers (50-10,000+ agents). Reached ~$2.5B in annual recurring revenue by early 2026 with 35% YoY cloud growth.
 
-Key differentiators vs competitors: composable architecture, deep Salesforce joint product (CX Cloud), AppFoundry marketplace (450+ apps), 15 regional deployments, and phased migration support from on-prem (PureBridge program).
+Key differentiators vs competitors: composable architecture, deep Salesforce joint product (CX Cloud), AppFoundry marketplace (~693 apps as of mid-2026), 15+ regional deployments (incl. newer Mexico Central), and phased migration support from on-prem (PureBridge program).
 
 ## Key modules
 
@@ -66,7 +66,7 @@ Voice and screen recording. Dual-channel recording for quality purposes. Storage
 - **Smart Connector for Salesforce**: Data sync between Genesys Cloud and Salesforce.
 
 ### AppFoundry Marketplace
-450+ curated apps, integrations, and services. Categories include CRM connectors, WFM add-ons, analytics, compliance, and AI. Tiered partnership (Bronze entry, progression based on cloud recurring revenue KPIs).
+~693 curated apps, integrations, and services (mid-2026, up from ~450). Three categories: Developer Apps (free, community-built), Genesys Apps (free or paid, Genesys-built), and ISV Applications (premium, purchasable). Tiered partnership (Bronze entry, progression based on cloud recurring revenue KPIs). Source: https://appmarketplace.com/marketplaces/genesys-appfoundry/ , https://help.genesys.cloud/articles/appfoundry-overview/
 
 ### Native integrations
 - CRM: Salesforce, Microsoft Dynamics 365, Zendesk, ServiceNow
@@ -98,6 +98,7 @@ Endpoints: `/oauth/authorize` (user auth), `/oauth/token` (token exchange)
 | US East 2 | `https://api.use2.us-gov-pure.cloud` |
 | US West | `https://api.usw2.pure.cloud` |
 | Canada | `https://api.cac1.pure.cloud` |
+| Mexico (Central) | `https://api.mxc1.pure.cloud` |
 | São Paulo | `https://api.sae1.pure.cloud` |
 | Dublin | `https://api.mypurecloud.ie` |
 | Frankfurt | `https://api.mypurecloud.de` |
@@ -120,16 +121,18 @@ Routing, Conversations, Analytics, Users, Groups, Architect (Flows), Outbound, Q
 - **API Explorer**: Browser-based API documentation and inline request testing
 - **Platform API CLI (`gc`)**: Command-line tool for scripting
 - **Archy**: YAML-based Architect flow authoring for CI/CD
-- **Notification relay**: WebSocket-based real-time event streaming
+- **Notifications API**: WebSocket subscribe/topic real-time event streaming (`GET /api/v2/notifications/availabletopics`, `POST /api/v2/notifications/channels`; 20 channels/user/app, 1000 topics/connection)
+- **Amazon EventBridge integration**: push-model event stream into AWS for backend integrations (no HMAC webhooks — see api-reference)
 - **Developer Center**: https://developer.genesys.cloud/
 
 ### GitHub
-Organization: MyPureCloud (101 public repos)
+Organization: MyPureCloud (~103 public repos as of mid-2026)
 Notable repos:
-- `terraform-provider-genesyscloud` (54 stars, 65 open issues) — Terraform provider for infrastructure-as-code
-- `developercenter-tutorials` (26 stars) — Sample code and tutorials
-- `openapi-explorer` (18 stars) — API documentation tool
-- `client-app-sdk` (15 stars, 22 open issues) — Client application SDK
+- `terraform-provider-genesyscloud` (54 stars) — Terraform provider for infrastructure-as-code
+- `platform-client-sdk-javascript` / `-python` / `-java` — official Platform Client SDKs
+- `genesys-cloud-webrtc-sdk` — WebRTC SDK for browser softphone
+- `developercenter-tutorials` — Sample code and tutorials
+Source: https://github.com/MyPureCloud
 
 ## Workflow setup
 
@@ -167,8 +170,8 @@ Genesys offers PureBridge Cloud program for migrating from Genesys Engage (on-pr
 - SOC 2 Type II, ISO 27001, PCI DSS, HIPAA eligible
 - GDPR compliance tools (data subject requests via API)
 - FedRAMP authorized (US East 2 region)
-- Data residency options across 15 regions
-- MFA enforcement for administrators (required from March 2026)
+- Data residency options across 15+ regions (incl. newer Mexico Central)
+- MFA enforcement for administrators: username/password-only admin login is deprecated **no sooner than March 9, 2026** — from the effective date, admins (except those on SSO, which already requires MFA) must use multi-factor authentication. Source: https://help.genesys.cloud/announcements/deprecation-ability-for-administrators-to-log-in-using-user-name-and-password-only/
 
 ### Partner ecosystem
 - **Ascend Partner Program**: Solution providers, referral partners, technology distributors (NA only), services partners

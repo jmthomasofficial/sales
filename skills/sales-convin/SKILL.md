@@ -75,7 +75,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Dashboard delays.** Calls don't always surface immediately — expect occasional delays of hours. Don't build real-time alerting workflows that depend on instant call availability.
 - **AI scoring lacks explanations.** When the AI marks a criterion as "No," it doesn't always explain why. Supervisors may need to listen to the call to understand the score, which partially defeats the purpose of automated QA.
 - **Steep initial learning curve.** Plan 2-4 weeks of admin training. The platform has many modules and configuration isn't intuitive out of the box.
-- **Custom pricing only.** No self-serve plans — you must go through sales. A free tier exists but with limited features.
+- **Custom pricing only.** No self-serve paid plans — you must go through sales (convin.ai/pricing shows only "Request a Quote"). The product is packaged into 4 suites (CX, Real-Time, Voice of Customer, Post Interaction); the **Quality Management Software** (single manual-QA platform) is the FREE tier — all AI-powered modules (auto QA, real-time assist, AI phone agent, LMS) require a paid quote.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 

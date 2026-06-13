@@ -4,15 +4,16 @@
 
 | Property | Value |
 |----------|-------|
-| Auth | No traditional API auth — webhook-based integration |
-| API style | Webhooks (inbound/outbound) + HTTP API actions (outbound) |
-| REST API | No public REST API for table/data management |
+| Auth | No traditional CRUD API auth — webhook-based integration. Inbound webhooks support an optional auth token header. HTTP API actions (outbound) support Bearer / `X-API-Key` / Basic / JWT auth on the *external* API you call. |
+| API style | Webhooks (inbound/outbound) + HTTP API actions (outbound) + official MCP server |
+| REST API | No public CRUD REST API for table/data management. A versioned surface exists at `api.clay.com/v3` but is currently exposed only as the MCP endpoint (`https://api.clay.com/v3/mcp`), not as documented CRUD endpoints. |
+| Clay API key | Found in Settings → Account → API key. Used for Clay-*native* lookup integrations (e.g., look up a single/multiple rows in another Clay table) — NOT a general public REST API. |
 | Enterprise API | People & Company API (Enterprise plan only) |
 | Rate limit | Configurable per HTTP API action (e.g., 10 requests/1000ms) |
-| Plan gates | HTTP API and webhooks require Growth plan ($446+/mo) |
+| Plan gates | HTTP API actions and outbound webhook automations require Growth plan ($446+/mo). MCP server available on Launch/Growth/Enterprise (company/contact lookups free for free/trial). |
 | Docs | university.clay.com/docs |
 
-**Important**: Clay does not have a traditional REST API. Integration is webhook-based — you push data into Clay via inbound webhooks and pull data out via HTTP API actions or native integrations. The Enterprise plan includes a lightweight People & Company API for lookups.
+**Important**: Clay does not have a traditional public CRUD REST API for programmatically managing tables/rows. Integration is webhook-based — you push data into Clay via inbound webhooks and pull data out via HTTP API actions, native integrations, or the MCP server. A Clay API key exists but is for Clay-native cross-table lookups, not external CRUD. The Enterprise plan includes a lightweight People & Company API for lookups.
 
 ## Inbound Webhooks
 
@@ -20,9 +21,10 @@ Push data into a Clay table by POSTing JSON to the table's unique webhook URL.
 
 ### Getting the webhook URL
 
-1. Open your Clay table
-2. Click **Sources** → **Webhook**
+1. Open your Clay workbook
+2. Click **+ Add** → search for **Webhooks** → **Monitor webhook**
 3. Copy the unique webhook URL (format: `https://app.clay.com/webhook/...`)
+4. (Optional) Generate an **authentication token** to secure the webhook. Per Clay's docs you can only view/copy this token once, so save it immediately.
 
 ### Sending data
 
@@ -41,7 +43,7 @@ curl -X POST "https://app.clay.com/webhook/{table_webhook_id}" \
 - Each POST creates a new row in the table
 - JSON keys map to column names (auto-created if they don't exist)
 - Enrichments configured on the table run automatically on new rows
-- No authentication required on the webhook URL (security via URL obscurity)
+- **Optional authentication**: Clay's webhook docs state you "can include an authentication token in the header of your request" to secure the webhook. If you generate one, the sending system must include that token header. If you don't, the URL is unauthenticated and relies on URL obscurity — so generate the token for any sensitive inbound source. (Note: community sources reference `x-clay-webhook-auth` / `x-clay-signature` HMAC-SHA256 headers, but the exact header names and signing scheme are not spelled out on the official webhook page — verify in the Clay UI when you generate the token.)
 
 **Use cases**:
 - Form submissions → Clay enrichment
@@ -64,6 +66,16 @@ In your Clay table:
    - **Query parameters**: Key-value pairs appended to URL
    - **Body**: JSON payload (can use dynamic column values)
    - **Field path**: JSONPath to extract specific fields from the response
+
+### Auth schemes for the external API
+
+Clay's HTTP API action supports several ways to authenticate against the *external* API you're calling:
+- **Bearer token**: header `Authorization: Bearer YOUR_TOKEN_HERE`
+- **API key header**: header `X-API-Key: YOUR_API_KEY_HERE`
+- **Basic auth**: header `Authorization: Basic <base64(username:password)>`
+- **JWT (dynamic token)**: a separate "HTTP API with JWT authentication" mode where Clay calls your token endpoint with stored username/password, receives a JWT, injects it as `Authorization: Bearer <token>`, and auto-refreshes it (~every 55 minutes). The token's location in the response is set via dot-notation (e.g., `access_token`, `data.token`); the header name and prefix are customizable.
+
+Credentials can be saved at the workspace level in an **HTTP API (Headers)** account and reused across enrichments rather than hardcoded per call.
 
 ### Rate limiting
 
@@ -104,6 +116,27 @@ Available only on Enterprise plans. Lightweight lookup API for basic profile and
 ### Details
 
 No public documentation available for endpoint URLs, authentication, or response schemas. Contact Clay sales or your dedicated Growth Strategist for Enterprise API access and documentation.
+
+## Clay MCP Server
+
+Clay publishes an **official MCP (Model Context Protocol) server** that turns Clay into a context layer LLMs can call — letting reps run enrichments and custom **Functions** (workflows built by RevOps) directly inside Claude, ChatGPT, or other MCP clients without opening Clay.
+
+### Capabilities
+- Default enrichment data points (headcount growth, recent news, tech stack, email, work history, etc.)
+- Run custom **Functions** built by RevOps for the team to consume
+- Company / contact lookups across providers
+- Generate personalized outreach at scale
+
+### Connecting from Claude
+- Easiest path: connect via the Claude Connectors page (`https://claude.com/connectors/clay`) — an OAuth-style flow; existing Clay users connect immediately, new users get an account created during setup. No paid Claude plan required; first connection grants 500 complimentary credits. On a Claude Enterprise plan, an admin must add the Clay connector first.
+- Direct MCP endpoint (for clients configured by URL): `https://api.clay.com/v3/mcp`.
+
+### Plan gate
+- Available on Launch, Growth, and Enterprise (modern and legacy).
+- Company/contact lookups remain available to free and trial users.
+- Credit budgets per MCP user are set on the **MCP Users settings** page; Function permissions on the **Function settings** page.
+
+> Note: This is distinct from **Claygent connecting to other tools' MCP servers** (Salesforce, Gong, Google Docs, Notion). The Clay MCP server exposes *Clay* to outside LLM clients; Claygent's MCP support lets Clay *consume* external MCP servers.
 
 ## Native CRM Integrations
 
@@ -210,8 +243,8 @@ Push Clay Audiences to advertising platforms:
 
 ## Gaps & Limitations
 
-- **No public REST API**: Clay does not expose endpoints for programmatic table management, row CRUD, or enrichment triggering outside of webhooks. This is a deliberate product choice — Clay is a workflow platform, not an API service.
+- **No public CRUD REST API**: Clay does not expose documented endpoints for programmatic table management, row CRUD, or enrichment triggering outside of webhooks. A versioned `api.clay.com/v3` surface exists but is currently exposed only as the MCP endpoint, not as documented CRUD endpoints. For LLM-driven access, use the official MCP server. The Clay API key in Settings is for Clay-native cross-table lookups, not external CRUD.
 - **Enterprise API undocumented**: The People & Company API (Enterprise only) has no public documentation. Contact Clay for specs.
-- **Webhook security**: Inbound webhook URLs have no authentication — security relies on URL obscurity. For sensitive data, consider adding a verification layer in your source system.
+- **Webhook security**: Inbound webhooks now support an optional authentication token in the request header — generate one for sensitive sources rather than relying on URL obscurity. The exact header name (community references `x-clay-webhook-auth`) and any HMAC signature scheme (`x-clay-signature`) are not fully documented on the official webhook page; verify in the Clay UI.
 - **Credit costs per provider not public**: Exact Data Credit costs for each of the 150+ providers are not publicly documented. Check within the Clay UI when configuring enrichments.
-- **No official SDKs**: Clay does not publish client libraries. Use direct HTTP requests for webhook and HTTP API integration.
+- **No official SDKs**: Clay does not publish client libraries. Use direct HTTP requests for webhook and HTTP API integration, or the MCP server for LLM clients.

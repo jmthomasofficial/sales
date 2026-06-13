@@ -62,7 +62,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **CRM sync**: Pro plan required. Automatic call logging, contact sync, and click-to-dial from CRM. Texts sync inconsistently with some CRM connectors — verify SMS logging specifically.
 
-**API development**: Use the Python SDK (`pip install dialpad`) for quick prototyping. Stats API is async — POST to start a report, wait 15-20s, then GET the result. Download the OpenAPI spec from `dialpad.com/static/openapi/platform-v1.0.json` for Postman.
+**API development**: API base URL is `https://dialpad.com/api/v2/` (sandbox: `https://sandbox.dialpad.com/api/v2/`); auth via `Authorization: Bearer {token}`. Use the Python SDK (`pip install python-dialpad`, import `from dialpad import DialpadClient`, pass `token=`) for quick prototyping. Stats API is async — POST to start a report, wait 15-20s, then GET the result. Rate limit is 20 req/sec per company. Webhook events are JWTs signed with a shared secret (HS256) — verify the signature. Download the OpenAPI spec from `developers.dialpad.com/reference/download-api-specification` for Postman.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 

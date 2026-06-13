@@ -36,11 +36,15 @@ CEO: Veronika Wax. Available in 18 countries (DE, AT, CH, GB, US, CA, FR, IT, ES
 - Human-in-the-loop verification before syncing (99-100% accuracy claimed)
 - Works with Salesforce, HubSpot, Pipedrive
 
-### AI Crew (add-on)
+### AI Crew (usage-based, free Starter tier)
 - Autonomous workflow agents triggered by custom logic and outcomes
 - Stalled deal rescue — detects deals going dark and sends follow-ups
 - Automated outreach based on conversation outcomes
-- Tiered pricing: €299/mo (5,000 events), €999/mo (25,000 events)
+- Billed by "runs" (each agent execution = 1 run, covering infrastructure, triggers, scheduling, CRM write-back, routing):
+  - Starter: 1,000 runs/mo — included free with every plan
+  - Growth: 5,000 runs/mo — €299/mo
+  - Scale: 25,000 runs/mo — €999/mo
+  - Enterprise: unlimited runs — custom pricing
 
 ### Mobile App
 - Captures offline meetings, phone calls, and in-person conversations
@@ -50,18 +54,19 @@ CEO: Veronika Wax. Available in 18 countries (DE, AT, CH, GB, US, CA, FR, IT, ES
 
 | Plan | Price | Includes |
 |---|---|---|
-| Standard | €49/user/mo (annual) / €59/mo (monthly) | AI Assistant, AI Coach, AI Analyst, AI CRM Concierge |
-| Enterprise | Custom | SSO, premium support, dedicated onboarding, custom AI agents |
-| AI Crew (add-on) | €299/mo (5K events) or €999/mo (25K events) | Autonomous workflow agents |
-| Viewer seats | Free | Non-sales team members can view recordings, transcripts, dashboards |
+| Coaching & AI | €49/user/mo (monthly) / €39.20/user/mo (annual, 20% off) | AI Assistant, AI Coach, AI Analyst, AI CRM Concierge, **API access**, free licenses for other departments |
+| Enterprise | Custom | Everything in Coaching & AI + custom agent implementation, performance audits, agent training, custom onboarding, priority support |
+| AI Crew | Usage-based by runs — Starter 1,000 runs/mo free; Growth 5,000 runs €299/mo; Scale 25,000 runs €999/mo; Enterprise unlimited custom | Autonomous workflow agents (free Starter tier included with every plan) |
+| Viewer seats | Free | Non-sales team members / meeting invitees don't require seats |
 
-- 14-day free trial, no credit card required
-- Annual billing saves ~20%
+- 14-day free trial, no credit card required (includes full access to AI Crew, Agent Builder, and 1,000 agent runs)
+- Annual billing saves ~20% (€49 → €39.20/user/mo)
 - Historical plan references: Scheduling plan (€29/user/mo) and Meeting plan (€79/user/mo) may still appear in some documentation — these were legacy plans before the AI-first rebrand
+- API access is included in the Coaching & AI plan (not a separate add-on)
 
 ### Rate limits (API)
 - Global: 120 requests/minute per API key
-- Per-endpoint: 60 requests/minute per API key
+- Recordings endpoint: 60 requests/minute per API key
 - Listing endpoints: 20 requests/minute
 - Returns 429 with optional Retry-After header
 
@@ -102,10 +107,12 @@ CEO: Veronika Wax. Available in 18 countries (DE, AT, CH, GB, US, CA, FR, IT, ES
 
 **Meeting (scheduled_demo)**: token, hosts, participants, bookers, booking questions, event type, custom data
 
-### Webhook events (13)
+### Webhook events (10 per V2 OpenAPI spec)
 - Demo lifecycle: `demo.scheduled`, `demo.rescheduled`, `demo.handovered`, `demo.canceled`, `demo.started`, `demo.ended`
 - Demo metadata: `demo.call_note_updated`, `demo.event_response_updated`
 - Recording: `recording.uploaded`, `recording.transcription_postprocessed`
+
+Note: the help-center API Reference article currently lists only the 8 core events (omitting the two `demo.*` metadata events). Confirm availability with support.
 
 Webhook activation requires emailing support@demodesk.com with endpoint URLs.
 

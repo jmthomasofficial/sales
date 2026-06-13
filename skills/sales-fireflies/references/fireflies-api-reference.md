@@ -843,10 +843,11 @@ The Fireflies API accommodates a range of file sizes for different user types. H
 
 To maintain the quality of service and availability for all users, our API enforces rate limits based on the type of subscription plan.
 
-| Plan                  | API Rate Limit      |
-| --------------------- | ------------------- |
-| Free / Pro            | 50 requests per day |
-| Business / Enterprise | 60 requests per min |
+| Plan                  | API Rate Limit       |
+| --------------------- | -------------------- |
+| Free                  | 50 requests per day  |
+| Pro                   | 500 requests per day |
+| Business / Enterprise | 60 requests per min  |
 
 ### Add to Live API Rate Limit
 
@@ -858,7 +859,8 @@ The Share Meeting API has a rate limit of 10 requests per hour. Each request sup
 
 ### Navigating API Rate Limits
 
-* **Free and Pro Plans:** These plans are ideal for light to moderate usage, with a cap of 50 API requests per day. This rate is suitable for testing and small-scale applications.
+* **Free Plan:** Ideal for testing and light usage, with a cap of 50 API requests per day. This rate is suitable for testing and small-scale applications.
+* **Pro Plan:** Suited for moderate to heavy usage, with a cap of 500 API requests per day (raised from 50 in API v2.24.1).
 * **Business and Enterprise Plans:** Designed for more demanding use cases, these plans allow up to 60 requests per minute, providing ample capacity for larger applications and higher volume demands.
 
 <strong>

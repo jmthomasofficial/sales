@@ -1,11 +1,14 @@
-<!-- Source: https://www.hedy.ai/help/hedy-api/ + https://www.hedy.ai/integrations + https://www.hedy.ai/help/webhooks/ -->
-<!-- Full SwaggerHub docs at https://app.swaggerhub.com/apis-docs/HedyAI/hedy-api/ (auth-gated, could not WebFetch) -->
+<!-- Source: https://www.hedy.ai/help/hedy-api/ + https://www.hedy.ai/integrations/ + https://www.hedy.ai/help/webhooks/ -->
+<!-- Re-verified 2026-06-13 against live docs above. Full SwaggerHub docs + raw OpenAPI at https://api.hedy.bot/v1/docs (could not WebFetch). -->
 
 # Hedy API Reference
 
 ## Base URL
 
-`https://api.hedy.bot/v1`
+- **US**: `https://api.hedy.bot` (v1 paths under `/v1`)
+- **EU**: `https://eu-api.hedy.bot` — EU data residency option; same endpoints
+
+Pick the regional host that matches your account's data residency.
 
 ## Authentication
 
@@ -23,34 +26,47 @@ Generate API keys from Hedy Settings → API Access.
 
 200 requests per minute per API key.
 
+## Pagination
+
+List endpoints support cursor pagination:
+- `limit` — page size, default 50, max 100
+- `after` — cursor for the next page
+
 ## Endpoints
 
 ### Sessions
 
 - `GET /sessions` — List and retrieve meeting sessions with transcripts and summaries
+- `GET /sessions/{id}` — Retrieve a specific session's details
 
 ### Highlights
 
-- Retrieve important moments from meetings (exact path not documented outside SwaggerHub)
+- `GET /highlights` — Retrieve important moments with AI-generated insights
 
 ### Topics
 
-- `GET /topics` — List topics
-- `POST /topics` — Create a topic
-- `PATCH /topics/{id}` — Update a topic
+- `GET /topics` — List all topics with insights and session counts
+- `GET /topics/{id}` — Retrieve a specific topic's details
+- `POST /topics` — Create a topic (body: `name`, `description`, `color`, `icon`)
+- `PATCH /topics/{id}` — Update topic properties or custom context
 - `DELETE /topics/{id}` — Delete a topic
 - `GET /topics/{id}/sessions` — List sessions within a topic
 
+Topics support custom context instructions up to 20,000 characters.
+
 ### Todos
 
-- Retrieve and manage action items (exact path not documented outside SwaggerHub)
+- `GET /todos` — Retrieve action items across sessions
 
 ### Session Contexts
 
 - `GET /contexts` — List session contexts
-- `POST /contexts` — Create a session context
+- `GET /contexts/{id}` — Retrieve a specific session context
+- `POST /contexts` — Create a session context (body: `title`, `content`)
 - `PATCH /contexts/{id}` — Update a session context
 - `DELETE /contexts/{id}` — Delete a session context
+
+Free tier is limited to 1 session context.
 
 ### Webhooks
 
@@ -90,7 +106,7 @@ All webhooks send HTTP POST requests with JSON body.
 ### Security
 
 Every webhook request includes:
-- `X-Hedy-Signature` header — HMAC-SHA256 hash of the request body, signed with your webhook's unique secret
+- `X-Hedy-Signature` header — raw, hex-encoded HMAC-SHA256 hash of the request body, signed with your webhook's unique secret (no `sha256=` prefix in the value)
 - `X-Hedy-Event` header — event type identifier
 
 HTTPS required for all webhook URLs.
@@ -119,9 +135,9 @@ Use built-in test function in Settings → API Access to verify webhook function
 
 ## MCP Server
 
-- **Endpoint**: `https://api.hedy.bot/mcp`
-- **Auth**: OAuth 2.1 with PKCE
-- **Compatible clients**: Claude Desktop, ChatGPT, Cursor, other MCP clients
+- **Endpoint**: `https://api.hedy.bot/mcp` (US) or `https://eu-api.hedy.bot/mcp` (EU)
+- **Auth**: OAuth 2.1 with PKCE — browser sign-in, no static API key to rotate
+- **Compatible clients**: direct OAuth support in Claude Desktop, Claude Code, Cursor, Windsurf, Zed, Cline, Perplexity (paid), plus web-based platforms; clients needing a local server can use the open-source `mcp-remote` bridge
 - **18 tools** across 5 categories:
   - **Sessions**: view sessions, retrieve details, see highlights, list action items
   - **Highlights**: browse all highlights, get full context for any moment

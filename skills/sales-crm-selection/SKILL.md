@@ -108,7 +108,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 1. **70% of CRM implementations fail** — the #1 cause is unclear goals, not bad software. Define what you need before evaluating tools.
 
-2. **HubSpot's free tier is genuinely useful, but the jump to paid is steep.** The free plan covers unlimited users and contacts. But the moment you need marketing automation, custom reporting, or sequences, you're looking at $45-$800+/mo depending on tier. Plan for this before you're locked in.
+2. **HubSpot's free tier is genuinely useful, but the jump to paid is steep.** The free plan covers unlimited users and contacts. But the moment you need marketing automation, custom reporting, or sequences, you're looking at $20/seat/mo (Starter) up through $890/mo (Marketing Hub Professional) and beyond depending on tier. Plan for this before you're locked in.
 
 3. **"We'll need Salesforce eventually" is usually wrong for startups.** Most SaaS startups don't need Salesforce until past $5M ARR and 50+ employees. Starting on Salesforce too early means paying for admin overhead you can't afford and complexity you don't need.
 
@@ -167,7 +167,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ### "HubSpot free is great but I'm worried about vendor lock-in"
 **Symptom**: Fear of steep pricing jump when outgrowing free tier
-**Cause**: HubSpot's paid tiers jump significantly ($0 → $45-$800+/mo)
+**Cause**: HubSpot's paid tiers jump significantly ($0 → $20/seat/mo Starter → $890/mo Marketing Hub Professional)
 **Solution**: Export contacts and deals regularly. Avoid building critical workflows in HubSpot-specific features you can't replicate elsewhere. If budget is a real constraint at scale, evaluate Attio or Zoho before upgrading to HubSpot paid.
 
 ### "We have data in multiple systems and nothing syncs"

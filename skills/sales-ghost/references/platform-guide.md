@@ -49,7 +49,7 @@ Ghost can be self-hosted for free or used via Ghost(Pro) managed hosting startin
 - **Zapier**: Official integration — triggers: new member, member updated, member deleted, post published, page published
 - **40+ integrations**: Slack, Discord, Google Analytics, Buffer, Discourse, Spotify, social media platforms
 - **Custom integrations**: Create via Ghost Admin → Integrations → Add custom integration (generates Content API key + Admin API key)
-- **Webhooks**: Configurable per integration — trigger on member/post/page events
+- **Webhooks**: Configurable per integration — 29 events across site/post/page/tag/member (e.g. `post.published`, `member.added`, `member.edited`, `member.deleted`, `post.tag.attached`). Note the member-update event is `member.edited`, not `member.updated`. No HMAC/signature verification — see `ghost-api-reference.md`.
 
 ### Analytics
 - Built-in dashboard: total members, MRR, member growth over time
@@ -73,7 +73,7 @@ Ghost can be self-hosted for free or used via Ghost(Pro) managed hosting startin
 | Priority support | No | No | Yes | Yes |
 | Dedicated IP | No | No | No | Yes |
 
-*Prices shown are annual billing. Monthly billing is higher. All plans include: SSL, CDN, automated backups, device verification.*
+*Prices shown are annual billing. Monthly billing is higher (e.g. Starter is $15/mo billed yearly vs $18/mo billed monthly — re-verified 2026-06-13 against ghost.org/pricing). All plans include: SSL, CDN, automated backups, device verification.*
 
 **Self-hosted**: Free (open source, MIT license). You pay for hosting ($5-20/mo VPS) + Mailgun ($15-35/mo for newsletters). Full feature parity with Ghost(Pro) Business tier — no plan-gated features.
 
@@ -115,13 +115,14 @@ Auth: `?key={content_api_key}` query parameter
 All endpoints support: `include`, `fields`, `filter`, `limit`, `page`, `order`
 
 ### Admin API (JWT or Staff Token auth)
-- **Posts**: CRUD + copy, supports mobiledoc/lexical format
+- **Posts**: CRUD + copy. Content is **Lexical** by default (mobiledoc is legacy); use `?formats=html,lexical` to get HTML back and `?source=html` to create from raw HTML
 - **Pages**: CRUD + copy
 - **Tags**: CRUD
 - **Tiers**: Browse, Read, Edit, Add
 - **Newsletters**: Browse, Read, Edit, Add
 - **Offers**: Browse, Read, Edit, Add
 - **Members**: Browse, Read, Edit, Add (includes subscription data, labels, email preferences)
+- **Labels**: Browse, Read, Edit, Add, Delete (member tags)
 - **Users**: Browse, Read only
 - **Images**: Upload
 - **Themes**: Upload, Activate

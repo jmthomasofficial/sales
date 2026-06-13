@@ -1,6 +1,6 @@
 ---
 name: sales-fireflies
-description: "Fireflies.ai platform help — AI meeting note-taker with GraphQL API, webhooks (V1 + V2), AskFred AI, real-time events, and Fred bot that joins Zoom/Meet/Teams to transcribe. Use when Fireflies transcripts not syncing to CRM, webhooks not firing or signatures failing HMAC verification, hitting 50 req/day or 60 req/min rate limits on the GraphQL API, building a transcript pipeline from Fireflies to Snowflake/BigQuery/warehouse, migrating from Webhooks V1 to V2, the Fireflies bot not joining calls or users wanting to disable auto-join, deciding between Free, Pro ($10), Business ($19), or Enterprise ($39) tier, or wiring AskFred or Real-time API into an internal app. Do NOT use for comparing Fireflies vs Fathom/Avoma/Gong or selecting a note-taker (use /sales-note-taker) or reviewing a single sales call for coaching (use /sales-call-review)."
+description: "Fireflies.ai platform help — AI meeting note-taker with GraphQL API, webhooks (V1 + V2), AskFred AI, real-time events, and Fred bot that joins Zoom/Meet/Teams to transcribe. Use when Fireflies transcripts not syncing to CRM, webhooks not firing or signatures failing HMAC verification, hitting the 50 req/day (Free), 500 req/day (Pro), or 60 req/min (Business/Enterprise) rate limits on the GraphQL API, building a transcript pipeline from Fireflies to Snowflake/BigQuery/warehouse, migrating from Webhooks V1 to V2, the Fireflies bot not joining calls or users wanting to disable auto-join, deciding between Free, Pro ($10), Business ($19), or Enterprise ($39) tier, or wiring AskFred or Real-time API into an internal app. Do NOT use for comparing Fireflies vs Fathom/Avoma/Gong or selecting a note-taker (use /sales-note-taker) or reviewing a single sales call for coaching (use /sales-call-review)."
 argument-hint: "[describe what you need help with in Fireflies]"
 license: MIT
 version: 1.0.0
@@ -61,7 +61,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 - **API design rule of thumb**: GraphQL means you can request exactly the fields you need. Don't fetch `transcript.sentences` + `audio_url` + `summary` for 100 meetings in one query — GraphQL complexity limits bite. Fetch metadata in one query, then fetch transcripts per-meeting in response to webhooks.
 - **Webhook choice**: For new integrations, use Webhooks V2 (`meeting.transcribed` + `meeting.summarized` events, granular subscription). V1 still works but only fires one event and uses a different payload shape.
-- **Rate-limit sizing**: Free/Pro = 50 req/day — barely enough for backfills. Business/Enterprise = 60 req/min — the only realistic tier for a production pipeline. Anything beyond that needs queue-and-retry.
+- **Rate-limit sizing**: Free = 50 req/day, Pro = 500 req/day (raised from 50 in API v2.24.1) — Pro now handles modest backfills but is still per-day, not per-minute. Business/Enterprise = 60 req/min — the only realistic tier for a production pipeline. Anything beyond that needs queue-and-retry.
 - **Team-wide webhooks** require Enterprise + Super Admin role. Without those, each user must configure their own webhook — doesn't scale.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there with today's date.
@@ -73,7 +73,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Webhooks fire only for meeting owners** (`organizer_email`). If a non-owner attendee recorded the meeting via Fred, no webhook fires for them. Team-wide webhooks exist but require **Enterprise + Super Admin**.
 - **V1 and V2 webhooks coexist.** Both use `X-Hub-Signature` with `sha256=<hex>` format, but V1 has one event (`Transcription completed`) with `meetingId/eventType` payload, while V2 supports `meeting.transcribed` and `meeting.summarized` with `meeting_id/event/timestamp`. Don't mix consumers.
 - **`meeting.transcribed` ≠ `meeting.summarized`.** Transcript is ready before the AI summary is. Subscribe to both if you need action items / notes — or accept a 1-3 minute delay and fetch summary by polling after transcript.
-- **Free and Pro tiers are capped at 50 API requests per day.** A single backfill of 500 historical meetings will hit this hard. Upgrade to Business or Enterprise for a 60 req/min ceiling.
+- **Free is capped at 50 API requests per day; Pro at 500 req/day** (Pro was raised from 50 to 500 in API v2.24.1). A single backfill of 500 historical meetings will exhaust Pro's daily budget in one shot and break Free. Upgrade to Business or Enterprise for a 60 req/min ceiling.
 - **Add to Live is 3 req per 20 min**, Share Meeting is 10 req/hour (up to 50 emails per request) — these are separate from the standard GraphQL limits.
 - **Upload limits**: 200MB audio for all tiers; 100MB video on Free, 1.5GB video on paid tiers.
 - **Bot auto-join complaints are common** — granting calendar access makes Fred auto-join every scheduled call. Users frequently ask how to disable this; point them to the Fireflies dashboard's Auto-join settings (calendar-level and meeting-level).
@@ -103,7 +103,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 2: Picking a tier for a 30-person sales team with warehouse pipeline
 **User says**: "We have 30 reps doing ~50 calls/week and want every transcript in BigQuery within 5 min. Which Fireflies tier?"
 **Skill does**:
-1. Rules out Free ($0) and Pro ($10/seat) — both capped at **50 API requests per day**, would break on day one of backfill
+1. Rules out Free ($0, **50 req/day**) and Pro ($10/seat, **500 req/day** since API v2.24.1) — both per-day caps, so a ~50-rep backfill would exhaust Pro's daily budget and break Free on day one
 2. Recommends Business ($19/seat) for the 60 req/min ceiling, unlimited storage, and video recording
 3. Flags that **team-wide webhooks require Enterprise + Super Admin** ($39/seat) — without it, each rep has to configure their own webhook
 4. Suggests Enterprise if compliance (HIPAA, custom retention) or SSO/SCIM matters, otherwise Business with a shared team API key from the super-admin
@@ -131,7 +131,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Cause**: Authorization header missing, malformed, or using a rotated/expired key.
 **Solution**: Confirm the header is exactly `Authorization: Bearer your_api_key` (note: word `Bearer` + space + key). Regenerate the key in dashboard → Integrations → Fireflies API if you suspect rotation. API keys are user-scoped — if you're trying to access a teammate's meetings, you need them shared to your account or a Super Admin key on Enterprise.
 
-### Hitting 50 req/day on Free/Pro during a backfill
-**Symptom**: After ~50 requests, every call returns a rate-limit error until the next day.
-**Cause**: Free/Pro plans are intentionally capped at 50 requests **per day** (not per minute). This is not the same as Business's 60 req/min ceiling.
+### Hitting the daily request cap on Free/Pro during a backfill
+**Symptom**: After your daily quota of requests, every call returns a rate-limit error until the next day.
+**Cause**: Free is capped at 50 requests **per day**; Pro is capped at 500 requests **per day** (Pro was raised from 50 to 500 in API v2.24.1). Both are per-day, not per-minute — different from Business's 60 req/min ceiling.
 **Solution**: Either upgrade to Business ($19/seat/mo annual) for 60 req/min, or spread the backfill across multiple days using the `date_from`/`date_to` filter on `transcripts(...)`. For production pipelines, Business is effectively the minimum viable tier.

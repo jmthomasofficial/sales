@@ -1,6 +1,6 @@
 ---
 name: sales-influencer-hero
-description: "Influencer Hero platform help — all-in-one influencer marketing with discovery (200M+ profiles), automated outreach (AI-personalized email + DMs), CRM, affiliate tracking, product gifting, UGC capture, reporting, creator storefronts, and API. Use when Influencer Hero campaigns aren't generating replies, outreach sequences have low response rates, influencer relationships are hard to track, affiliate codes aren't attributing sales, Shopify/WooCommerce integration isn't syncing, Chrome extension isn't showing data, or API calls are failing. Do NOT use for general influencer marketing strategy (use /sales-influencer-marketing), affiliate program design (use /sales-affiliate-program), or other influencer platforms (use /sales-modash, /sales-aspire, /sales-hypeauditor, etc.)."
+description: "Influencer Hero platform help — all-in-one influencer marketing with discovery (450M+ profiles), automated outreach (AI-personalized email + DMs), CRM, affiliate tracking, product gifting, UGC capture, reporting, creator storefronts, and API. Use when Influencer Hero campaigns aren't generating replies, outreach sequences have low response rates, influencer relationships are hard to track, affiliate codes aren't attributing sales, Shopify/WooCommerce integration isn't syncing, Chrome extension isn't showing data, or API calls are failing. Do NOT use for general influencer marketing strategy (use /sales-influencer-marketing), affiliate program design (use /sales-affiliate-program), or other influencer platforms (use /sales-modash, /sales-aspire, /sales-hypeauditor, etc.)."
 argument-hint: "[describe what you need help with in Influencer Hero]"
 license: MIT
 version: 1.0.0
@@ -34,9 +34,9 @@ Ask the user:
 2. **What plan are you on?**
    - A) Standard ($649/mo — 1 seat, 1K outreach/mo)
    - B) Pro ($1,049/mo — 3 seats, 5K outreach/mo)
-   - C) Business ($2,490/mo — unlimited seats, 10K outreach/mo)
-   - D) Free trial (14 days)
-   - E) Not sure / evaluating
+   - C) Business ($2,490/mo — 8 seats, 10K outreach/mo)
+   - D) Custom / Agency (custom price — unlimited seats & outreach)
+   - E) Free trial / evaluating
 
 3. **What's your ecommerce platform?**
    - A) Shopify
@@ -68,7 +68,7 @@ Influencer Hero is an all-in-one influencer marketing platform used by 1,200+ br
 
 | Module | What it does |
 |---|---|
-| **Influencer Discovery** | Search 200M+ profiles across Instagram, TikTok, YouTube, and blogs. Filter by audience demographics, location, engagement, niche, follower range. AI-powered search with natural language queries. |
+| **Influencer Discovery** | Search 450M+ creator profiles across Instagram, TikTok, and YouTube. Filter by audience demographics, location, engagement, niche, follower range (20+ filters), with fake-follower detection and lookalike search. AI-powered natural language queries. (A separate ~200M+ opt-in pool provides compliant contact info.) |
 | **Automated Outreach** | AI-personalized email campaigns + Instagram/TikTok DM outreach. Templates, A/B testing, automated follow-ups. Gmail/Outlook/SMTP/IMAP integration. |
 | **Influencer CRM** | Relationship management with deal pages, outreach boards, relationship boards. Track comms, status, performance, and payments per influencer. |
 | **Affiliate Marketing** | Unique discount codes and affiliate links per influencer. Track sales attribution, commissions, and payouts. Code leakage prevention. |
@@ -81,14 +81,15 @@ Influencer Hero is an all-in-one influencer marketing platform used by 1,200+ br
 
 ### Pricing and plan-gated features
 
-| Feature | Standard ($649/mo) | Pro ($1,049/mo) | Business ($2,490/mo) |
-|---|---|---|---|
-| **Seats** | 1 | 3 | Unlimited |
-| **Outreach/month** | 1,000 | 5,000 | 10,000 |
-| **Core modules** | Search, Outreach, CRM, Affiliate & Payments, Gifting | All Standard + UGC capture, Reporting, AI integration, Templates | All Pro + Media Expert, full feature set |
-| **Account manager** | No | Yes | Yes |
+| Feature | Standard ($649/mo) | Pro ($1,049/mo) | Business ($2,490/mo) | Custom / Agency |
+|---|---|---|---|---|
+| **Seats** | 1 | 3 | 8 | Custom |
+| **Outreach/month** | 1,000 | 5,000 | 10,000 | Unlimited |
+| **Influencer payments** | 20 | 100 | Unlimited | Unlimited |
+| **Core modules** | Search, Outreach, CRM, Affiliate & Payments, Gifting | All Standard + Unlimited Templates, Conversion-enhanced filters, AI integration | All Pro + UGC tracking, Custom API integrations, Follower check unlimited | Everything in Business + unlimited quota + custom feature requests |
+| **Account manager** | No | Yes (dedicated) | Yes | Yes |
 
-*14-day free trial with full access to core outreach and CRM tools.*
+*All plans carry a 3-month minimum commitment. Commitment discounts: Quarterly −20%, Yearly −30%. Free trial available. Note: live pricing page lists Business at **8 seats** (not unlimited — unlimited seats require the Custom/Agency tier) and gates Custom API integrations to the Business plan.*
 
 ### Integrations (45+)
 
@@ -163,9 +164,13 @@ Based on the user's specific question, provide:
 - **Follow-up emails may start new threads.** Some users report follow-ups being sent as new email threads instead of replies to the original message. This makes tracking harder for both you and the influencer. Test your follow-up sequence with a test email address before launching.
 - **Pricing is per brand.** If you manage multiple brands (agency model), each brand requires a separate subscription. This adds up quickly — evaluate the Business plan or contact sales for agency pricing.
 - **No creator-side portal.** Unlike marketplace platforms (Afluencer, Collabstr), Influencer Hero doesn't have a portal where creators can sign up and browse brand opportunities. All outreach is brand-initiated. Onboarding a single known creator requires adding them manually or creating a campaign for them.
-- **UGC capture and reporting are Pro+ only.** The Standard plan covers core modules (search, outreach, CRM, affiliate, gifting) but UGC post capture and reporting/analytics dashboards require the Pro plan ($1,049/mo) or higher.
+- **Reporting/analytics is Pro+; UGC tracking scales by tier.** The live pricing page shows UGC tracking on every plan but with rising caps — Standard tracks 200 influencers, Pro 500, Business 1,500 (auto-captures stories, reels, and feed posts). Reporting/analytics dashboards ("access aggregated campaign data" — funnel, aggregated sales, clicks, EMV) require Pro ($1,049/mo) or higher and are NOT on Standard.
 - **Steep learning curve for small teams.** The platform is feature-rich, which means new users often feel overwhelmed. Start with one module (usually discovery + outreach), get comfortable, then expand to CRM, affiliate, and gifting.
-- **14-day free trial may not be enough.** Given the learning curve, 14 days is tight to evaluate all modules. Focus your trial on the 1-2 features most critical to your decision.
+- **14-day free trial may not be enough.** Given the learning curve, a free trial is tight to evaluate all modules. Focus on the 1-2 features most critical to your decision. (Note: all plans carry a 3-month minimum commitment, so factor that into the buying decision.)
+
+- **API is plan-gated and rate-limited.** The REST API lives at `https://api.influencer-hero.com` (all paths prefixed `/v1/`), authenticated with an `X-API-KEY` header. API/custom integrations are gated to the Business plan (Pro may have access at lower limits). Rate limits are 4 req/sec (240/min) on Pro and 8 req/sec (480/min) on Business, universal across endpoints with no burst — design batch jobs accordingly. Find your key and webhook signing secret at `app.influencer-hero.com/api_integration`.
+
+- **Verify webhook signatures (HMAC-SHA256).** Webhooks send `X-InfluencerHero-Signature` and `X-InfluencerHero-Timestamp` headers. Compute HMAC-SHA256 over the raw request body with your signing secret and compare timing-safely; optionally reject timestamps outside a ~5-minute window to block replays. Event types: `new_payout_request`, `new_max_bid`, `update_discount_code`, `update_custom_link`, `product_sent`, `new_email_sent`, `new_influencer_reply`, `new_influencer_post`.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -226,5 +231,5 @@ Based on the user's specific question, provide:
 
 ### Influencer posts not appearing in UGC library
 **Symptom**: Influencers have posted about your brand but content isn't captured
-**Cause**: UGC capture requires Pro plan or higher. Also, auto-capture depends on correct hashtag/mention tracking configuration.
-**Solution**: Verify you're on Pro or Business plan. Check that you've configured the correct hashtags and @mentions for tracking. Note that capture may take up to 24 hours to detect new posts. For Instagram Stories, capture must happen within the 24-hour story window.
+**Cause**: You may have hit your plan's UGC tracking cap (Standard tracks 200 influencers, Pro 500, Business 1,500). Auto-capture also depends on those influencers being tracked and on correct hashtag/mention configuration.
+**Solution**: Check whether you're at your plan's tracked-influencer cap and upgrade or free up slots if so. Verify the influencer is added to UGC tracking and that hashtags/@mentions are configured. The system auto-captures stories, reels, and feed posts, but capture may take time to detect new posts, and Instagram Stories must be captured within the 24-hour story window. (Note: reporting/analytics dashboards over this captured data are Pro+ only.)

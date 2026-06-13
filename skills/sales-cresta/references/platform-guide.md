@@ -9,11 +9,12 @@ Cresta is an enterprise-grade generative AI platform for contact centers, combin
 ### AI Agents
 Virtual AI agents that handle customer conversations autonomously across voice and chat channels. Full lifecycle management:
 - **Discover** — identify automation opportunities from conversation data
-- **Build** — create AI agent workflows using no-code Opera interface
-- **Test & Deploy** — staged rollout with guardrails
+- **Build** — create AI agent workflows using the no-code interface
+- **Test & Deploy** — staged rollout with governed rollouts, change visibility, and rollback guardrails
 - **Optimize** — continuous improvement from production data
 - **AI Receptionist** — handles inbound call routing and simple requests
 - **Agent Operations Center** — unified command center for monitoring both human and AI agents, quality and compliance tracking
+- **Cresta Conductor** *(launched June 11, 2026)* — "a developer-first agentic engine for building and optimizing AI agents on the Cresta platform"; a natural-language engine spanning the entire agent lifecycle (Discovery & planning → Build with prompts/orchestration/custom code → pre-launch testing with synthetic customers → post-launch optimization). Cresta claims it ships production-grade AI agents ~2x faster.
 
 ### Agent Assist
 Real-time generative AI guidance for human agents during live conversations:
@@ -55,8 +56,8 @@ Five9, Amazon Connect, NICE CXone, Genesys Cloud CX, Avaya, LivePerson, Twilio, 
 ### CRM & Customer Engagement
 Salesforce, Pega, ServiceNow, Microsoft Dynamics 365, Pipedrive, Zendesk, HubSpot, Oracle, Intercom, Zoho
 
-### Knowledge Management
-API, PDF ingestion, Salesforce Knowledge, Google Drive, SharePoint, Zendesk Guide, Bloomfire, Shelf, Contentful
+### Knowledge Management (also surfaced as the platform-level "Unified Knowledge" module)
+API, Web (URL/site crawl), PDF ingestion, Salesforce Knowledge, Google Drive, SharePoint, Zendesk Guide, Bloomfire, Shelf, Contentful
 
 ### Marketing (data flow)
 Salesforce Marketing Cloud, BigCommerce, Shopify, Facebook Ads, Adobe, HubSpot Marketing, Google Ads, Marketo
@@ -72,14 +73,15 @@ Amazon S3, Bynder, Databricks, AWS Glue, SQL databases, MySQL, AWS Lambda, SQS, 
 
 ## API
 
-**Developer portal**: developers.cresta.com
+**Developer portal**: docs.cresta.com (new docs experience as of 2026 — faster search, improved navigation). The legacy developers.cresta.com docs site remains active until **June 30, 2026**, then redirects to docs.cresta.com.
 - SDK and API for integrating with Cresta conversation services
 - API is platform-agnostic, works with existing chat and voice platforms
-- No public endpoint documentation — API docs require demo/auth access
-- REST + webhooks with API key auth (reported)
+- **No public endpoint documentation** — the full API Reference / webhook docs are gated behind a Cresta Director login (verified 2026-06-13). You must sign in with valid Cresta credentials or request a demo to see base URLs, auth, endpoints, and webhook payloads. Cannot evaluate the full API scope before buying.
+- OpenAPI/Swagger spec exists with Postman and Insomnia collections (per API Tracker), but the concrete endpoint/auth/rate-limit details are not publicly published.
+- REST + webhooks with API key auth (reported; not independently verifiable from public pages)
 - Future plans include public SDK and exposed public API for historical data ingestion and exports
 
-**GitHub**: github.com/cresta (78 public repos, all internal tooling — no product SDK)
+**GitHub**: github.com/cresta (78 public repos, all internal/infra tooling — e.g. allow-cresta-s3-data-transfer and allow-cresta-aws-connect CloudFormation templates for data/Connect integration; no consumer-facing product SDK as of 2026-06-13)
 
 ## Security and compliance
 
@@ -105,8 +107,8 @@ Amazon S3, Bynder, Databricks, AWS Glue, SQL databases, MySQL, AWS Lambda, SQS, 
 
 ### AI Agent deployment
 1. Use Automation Discovery to identify high-volume, low-complexity conversation types
-2. Build AI agent workflows in Opera (no-code)
-3. Test with simulated conversations
+2. Build AI agent workflows in the no-code builder (older docs called this "Opera"; 2026 builds increasingly go through **Cresta Conductor**, the natural-language agent-development engine)
+3. Test with simulated/synthetic conversations
 4. Deploy with human-in-the-loop supervision via Agent Operations Center
 5. Monitor quality and compliance metrics
 6. Gradually reduce human oversight as confidence increases

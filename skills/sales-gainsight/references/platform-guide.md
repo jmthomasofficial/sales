@@ -82,7 +82,7 @@ Gainsight is the #1 Gartner Magic Quadrant Leader for Customer Success Managemen
 - User segmentation based on behavior, attributes, and events
 - A/B testing for in-app experiences
 - Knowledge Center: In-app resource hub
-- PX SDK: JavaScript (web), iOS, Android, React Native, Flutter, NativeScript
+- PX SDK: JavaScript (web), iOS, Android, React Native, Flutter, NativeScript, Xamarin, Java (server-side)
 - Pricing: MAU-based, separate from CS. Free Starter tier (100 MAU), paid plans $30K-100K+/yr
 - Implementation: Typically 3-6 months (can take 18+ months for complex deployments)
 
@@ -152,7 +152,8 @@ Gainsight does not publicly disclose detailed pricing. All pricing below is best
 - Synchronous: 100 calls/min, 50,000 calls/day
 - Asynchronous (Bulk): 10 calls/hour, 100 calls/day
 - User Management: 100 requests/hour, 1,000 requests/day
-- Success Plan: 5,000 calls/min, 50,000/day
+- Success Plan: 100 calls/min, 50,000/day (standard synchronous limit)
+- Timeline: single 200 calls/min, bulk 12 calls/hour
 - Fixed window rate limiting
 
 **Data limits:**

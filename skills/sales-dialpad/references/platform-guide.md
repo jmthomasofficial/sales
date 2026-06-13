@@ -77,16 +77,17 @@ Dialpad is an AI-native unified communications and contact center platform built
 ## Data model (API)
 
 **API docs**: developers.dialpad.com
-**Auth**: Manual API Key (Admin Settings > API Keys) or OAuth 2.0
-**OpenAPI spec**: `dialpad.com/static/openapi/platform-v1.0.json`
-**Python SDK**: `pip install dialpad` (github.com/dialpad/dialpad-python-sdk)
+**Base URL**: `https://dialpad.com/api/v2/` (production) / `https://sandbox.dialpad.com/api/v2/` (sandbox)
+**Auth**: Manual API Key (Admin Settings > My Company > Authentication > API Keys) or OAuth 2.0. Pass as `Authorization: Bearer {token}` (recommended) or `apikey=<token>` query param (discouraged).
+**OpenAPI spec**: download from `developers.dialpad.com/reference/download-api-specification`; AI-agent index at `developers.dialpad.com/llms.txt`
+**Python SDK**: `pip install python-dialpad` — import `from dialpad import DialpadClient`, instantiate with `token=` (and `sandbox=True` for sandbox) (github.com/dialpad/dialpad-python-sdk)
 
 **Key API categories:**
 - **Stats APIs**: Async report generation — POST to create, GET to retrieve CSV. Two export types: Stats (aggregated) and Records (per-call detail). Targeting by `office_id` or `target_id`.
 - **SMS API**: Send/receive SMS, A2P compliance required
 - **Digital Engagement API**: Chat, messaging channels
 - **AI Virtual Agent API**: Configure and manage AI agents
-- **Event Subscriptions**: Real-time webhooks for call events, agent status changes
+- **Event Subscriptions**: Real-time webhooks for call, SMS, contact, agent-status, and change-log events. Events are sent as JWTs signed with a shared secret (HS256) — the secret is separate from the API key; verify the signature to confirm origin. Plain JSON is sent if no secret is set. Limits: 100 subscriptions/type per company (10/type when targeting the company).
 - **WFM APIs**: Workforce management schedule data (via Surfboard)
 
 **Stats API specifics:**
@@ -96,7 +97,7 @@ Dialpad is an AI-native unified communications and contact center platform built
 - Results cached: 30 min for `is_today`, 3 hrs for `days_ago`
 - Timezone values must be IANA "tz database name" format
 
-**Rate limits**: Not publicly documented per-endpoint. Retry on 429 with exponential backoff. Don't repeat identical POST requests.
+**Rate limits** (published at developers.dialpad.com/docs/rate-limits): Global 20 requests/second per company. Per-endpoint: create contacts 100/min, initiate calls 5/min per user target, send SMS 100/min, callbacks 5/min (number) / 100/min (call center) / 1000/min (company), update callrouter 1 per 5 min. Retry on 429 with exponential backoff. Don't repeat identical POST requests.
 
 ## Workflow setup
 

@@ -83,6 +83,8 @@ GET https://company.clearbit.com/v1/domains/find?name={company_name}
 
 Returns `{ name, domain, logo }`. Useful for building prospect lists from company names without domains.
 
+> **Access note (2026-06)**: As of the April 30, 2025 free-tools sunset, the Name to Domain API is a **customer-only API requiring a valid API key** — it is no longer available for free without an account. The `logo` field references `logo.clearbit.com`, which was **sunset Dec 8, 2025**, so logo URLs returned here no longer resolve.
+
 ## Form Shortening
 
 Auto-populate form fields when a visitor enters their email:
@@ -103,6 +105,8 @@ GET https://risk.clearbit.com/v1/calculate?email={email}&ip={ip}&name={name}
 
 Returns risk score and signals (disposable email, IP proxy, new domain, etc.).
 
+> **Access note (2026-06)**: After the April 30, 2025 free-tools sunset, the Risk API is a **customer-only API requiring a valid API key** — the previously free implementation was discontinued.
+
 ## Breeze Intelligence (HubSpot)
 
 For HubSpot users, Clearbit is integrated as **Breeze Intelligence**:
@@ -112,21 +116,27 @@ For HubSpot users, Clearbit is integrated as **Breeze Intelligence**:
 - **Buyer intent** — Reveal data powers HubSpot's intent features
 - **40+ attributes** — firmographic, demographic, technographic data on every record
 
-**Credit system**: 100 credits = $45/mo, 1,000 = $150/mo, 10,000 = $700/mo. One credit per record enriched. Credits reset monthly (no rollover). Requires paid HubSpot subscription.
+**Credit system (updated)**: Between **June 2–15, 2025**, legacy Breeze Intelligence credit packs migrated into the unified **HubSpot Credits** system. Conversion at migration: 100 Breeze Credits → 3,000 HubSpot Credits, 1,000 → 15,000, 10,000 → 125,000. Credits are now consumed from your account's monthly HubSpot Credit pool (used for data enrichment, smart properties, buyer intent, and other Breeze features), not bought as standalone Breeze "100/1,000/10,000" packs. Overage is **$0.010 per credit, invoiced in increments of 10 credits**. Included credits vary by HubSpot subscription edition (consult HubSpot's Products & Services catalog for the current per-edition amount). Credits **do not roll over** — unused credits expire at the end of each usage period. Only paid seats (Core/Sales/Service/Commerce/Partner) can use HubSpot Credits; free/view-only seats cannot. Source verified 2026-06-13.
+
+> Historical note: the older standalone Breeze pricing of "100 credits = $45/mo, 1,000 = $150/mo, 10,000 = $700/mo" no longer reflects how Breeze Intelligence is billed after the June 2025 HubSpot Credits migration.
 
 ## API Quick Reference
 
-| API | Base URL | Method | Key param |
-|-----|----------|--------|-----------|
-| Person | `person.clearbit.com/v2/people/find` | GET | `email` |
-| Person (stream) | `person-stream.clearbit.com/v2/people/find` | GET | `email` |
-| Company | `company.clearbit.com/v2/companies/find` | GET | `domain` |
-| Company (stream) | `company-stream.clearbit.com/v2/companies/find` | GET | `domain` |
-| Combined | `person.clearbit.com/v2/combined/find` | GET | `email` |
-| Reveal | `reveal.clearbit.com/v1/companies/find` | GET | `ip` |
-| Prospector | `prospector.clearbit.com/v1/people/search` | GET | `domain` |
-| Name to Domain | `company.clearbit.com/v1/domains/find` | GET | `name` |
-| Risk | `risk.clearbit.com/v1/calculate` | GET | `email`, `ip` |
+| API | Base URL | Method | Key param | Status (2026-06) |
+|-----|----------|--------|-----------|------------------|
+| Person | `person.clearbit.com/v2/people/find` | GET | `email` | Active (legacy accounts) |
+| Person (stream) | `person-stream.clearbit.com/v2/people/find` | GET | `email` | Active (legacy accounts) |
+| Company | `company.clearbit.com/v2/companies/find` | GET | `domain` | Active (legacy accounts) |
+| Company (stream) | `company-stream.clearbit.com/v2/companies/find` | GET | `domain` | Active (legacy accounts) |
+| Combined | `person.clearbit.com/v2/combined/find` | GET | `email` | Active (legacy accounts) |
+| Reveal | `reveal.clearbit.com/v1/companies/find` | GET | `ip` | Active (legacy accounts) |
+| Prospector | `prospector.clearbit.com/v1/people/search` | GET | `domain` | Active (legacy accounts) |
+| Name to Domain | `company.clearbit.com/v1/domains/find` | GET | `name` | Active, customer-only (API key) |
+| Risk | `risk.clearbit.com/v1/calculate` | GET | `email`, `ip` | Active, customer-only (API key) |
+| Autocomplete | `autocomplete.clearbit.com/v1/companies/suggest` | GET | `query` | Active, no key — but `logo` field returns null since 2025-09-09 |
+| ~~Logo~~ | ~~`logo.clearbit.com/{domain}`~~ | GET | domain | **SUNSET 2025-12-08 — requests now fail; migrate to logo.dev** |
+
+**Account access note**: Per Clearbit, free Clearbit accounts are no longer being created, and the standalone API is in maintenance/wind-down after the HubSpot acquisition. New accounts (2024+) are steered to **Breeze Intelligence inside HubSpot** rather than standalone API keys; only legacy accounts retain standalone API access.
 
 **Auth**: HTTP Basic Auth — API key as username, empty password. Or `Authorization: Bearer {api_key}`.
 
