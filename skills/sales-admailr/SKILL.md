@@ -65,7 +65,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 1. **$100 minimum payout threshold**: You won't receive payment until earnings reach $100. Monthly payouts on the 20th via PayPal, ACH, or check.
-2. **Variable CPC rates**: Each ad pays differently — there's no fixed rate. Revenue depends on advertiser bids, your audience targeting data, and click-through performance.
+2. **Variable CPC rates + 70/30 split**: Each ad pays differently — there's no fixed rate. Revenue depends on advertiser bids, your audience targeting data, and click-through performance. Per Admailr's FAQ, the publisher keeps **70% of revenue from confirmed ad clicks** (Admailr retains 30%).
 3. **Dark mode rendering**: Ad images may not render correctly in dark mode email clients. Test creatives across clients before committing to specific banner sizes.
 4. **Apple MPP affects attribution**: Mail Privacy Protection pre-fetches images, inflating open counts. Admailr's algorithms account for this, but CPC metrics are more reliable than CPM for measuring actual engagement.
 5. **Native ads outside US only**: If your audience is international, only native ad formats are available — no display banners for non-US recipients.

@@ -1,6 +1,6 @@
 ---
 name: sales-11x
-description: "11x.ai platform help — AI digital workers for revenue operations: Alice (AI SDR for multi-channel outbound via email, LinkedIn, SMS, WhatsApp) and Mike/Julian (AI phone agent for inbound calls, 24/7 qualification, meeting booking). Use when Alice's outreach personalization feels generic, campaign reply rates are below expectations, CRM sync with Salesforce or HubSpot not working, wondering if 11x is worth the annual contract cost, phone agent not handling objections well, want to connect 11x to your stack via API, or evaluating 11x vs AiSDR vs Artisan vs Salesforge for AI SDR. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability)."
+description: "11x.ai platform help — AI digital workers for revenue operations: Alice (AI SDR for outbound prospecting via email, LinkedIn, phone) and Julian (AI phone/chat agent, formerly 'Mike', for inbound qualification + consented outbound across phone, chat, SMS, WhatsApp). Use when Alice's outreach personalization feels generic, campaign reply rates are below expectations, CRM sync with Salesforce/HubSpot/Pipedrive/Zoho not working, wondering if 11x is worth the annual contract cost (Alice Growth $3,750/mo, Julian voice $5,333/mo), phone agent not handling objections well, want to connect 11x to your stack via API, or evaluating 11x vs AiSDR vs Artisan vs Salesforge for AI SDR. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability)."
 argument-hint: "[describe your 11x.ai question — e.g., 'Alice messages sound too generic' or 'should I choose 11x or AiSDR']"
 license: MIT
 version: 1.0.0
@@ -18,8 +18,8 @@ Ask the user:
 1. **What do you need help with?**
    - A) Setting up Alice (AI SDR) for outbound campaigns
    - B) Improving Alice's personalization or reply rates
-   - C) Setting up Mike/Julian (AI phone agent)
-   - D) CRM integration (Salesforce, HubSpot, Zoho)
+   - C) Setting up Julian (AI phone/chat agent, formerly "Mike")
+   - D) CRM integration (Salesforce, HubSpot, Pipedrive, Zoho)
    - E) Understanding pricing, contracts, or ROI
    - F) Comparing 11x to other AI SDR tools
    - G) API or webhook integration
@@ -27,11 +27,11 @@ Ask the user:
 
 2. **Are you an existing customer or evaluating?**
    - A) Active customer — using Alice
-   - B) Active customer — using Alice + Mike/Julian
+   - B) Active customer — using Alice + Julian
    - C) In trial / proof of concept
    - D) Evaluating — comparing options
 
-3. **What CRM do you use?** (Salesforce, HubSpot, Zoho, other)
+3. **What CRM do you use?** (Salesforce, HubSpot, Pipedrive, Zoho, other)
 
 **If the user's request already provides most of this context, skip directly to the relevant step.**
 
@@ -59,7 +59,7 @@ Based on the user's specific question:
 
 1. **Campaign setup** — configure Alice's ICP targeting, messaging context, channel mix
 2. **Personalization** — improve AI Strategist inputs, provide better context signals
-3. **Phone agent** — set up Mike/Julian, configure CRM push, tune qualification criteria
+3. **Phone agent** — set up Julian, configure CRM push, tune qualification criteria
 4. **Integration** — connect CRM via Ampersand OAuth, use API for custom workflows
 5. **Evaluation** — honest comparison against alternatives with pricing context
 
@@ -69,10 +69,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Annual contracts are mandatory and hard to exit.** 11x requires annual commitments (~$60K/yr minimum). Multiple users report inflexible cancellation terms and auto-renewal. Negotiate cancellation windows and performance guarantees before signing.
-- **~$5,000/month for ~3,000 contacts is steep.** At ~$1.67/contact, 11x is 5-10x more expensive than AiSDR ($900/mo for similar volume). Ensure the higher automation level and phone agent justify the premium for your use case.
-- **"Full autopilot" is overpromised.** Despite the positioning, Alice handles email and LinkedIn only — no phone, no deep research, no strategic selling. Multiple reviewers describe it as "40% of an SDR's job at 100% of the cost." Set expectations accordingly.
-- **Phone agent quality is inconsistent.** Mike/Julian struggles with natural conversation, objection handling, and proper qualification according to user reports. Test thoroughly in a proof-of-concept before committing.
+- **Annual contracts are the default and products are priced separately.** 11x publishes a Growth tier per product (Alice $3,750/mo billed annually ≈ $45K/yr; Julian voice $5,333/mo, chat $2,417/mo) with custom Pro/Enterprise. Official pricing pages state contracts "do not auto-renew without 30-day written notice" and cap renewal price increases — but third-party reviews still report cancellation friction, so get the cancellation/notice terms in writing. Pricing is per lead, not per send.
+- **Alice Growth ≈ $3,750/mo for 2,000 prospects is steep.** That is several times AiSDR's $900/mo. Ensure the higher automation level (and Julian's phone/chat agent, billed separately) justify the premium for your use case.
+- **"Full autopilot" can be overpromised.** Alice covers email, LinkedIn, and consented phone; Julian covers inbound phone/chat/SMS/WhatsApp. Reviewers still warn the autonomous output needs human review. Set expectations and review message quality regularly.
+- **Phone/chat agent quality is inconsistent.** Julian (formerly "Mike") can struggle with natural conversation, objection handling, and qualification per user reports. Test thoroughly in a proof-of-concept before committing.
 - **Personalization can be generic.** Users report Alice's outreach sometimes reads as templated despite "AI personalization." The AI Strategist needs rich context — company docs, value props, specific pain points — to produce quality output.
 - **High churn rates reported.** Third-party reports suggest gross retention below 50%, meaning most customers cancel within a year. Request references from customers in your industry before committing.
 - **Platform stability concerns.** Users report campaigns breaking, analytics not loading, and integrations failing. Ask about SLA guarantees and support response times.
@@ -109,7 +109,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 **User says**: "Is 11x worth $5K/month when AiSDR is $900? What am I actually getting for the extra cost?"
 **Skill does**:
 1. Reads platform guide for pricing comparison
-2. Compares: 11x includes AI phone agent (Mike/Julian), 400M+ contact database, multi-channel (email+LinkedIn+SMS+WhatsApp) vs AiSDR's email+LinkedIn only at lower volume
+2. Compares: 11x includes Julian (AI phone/chat agent, billed separately), 400M+ contact database, multi-channel (Alice email+LinkedIn+phone; Julian phone+chat+SMS+WhatsApp) vs AiSDR's email+LinkedIn only at lower volume — and notes Alice Growth ($3,750/mo) plus Julian voice ($5,333/mo) are separate line items
 3. Notes the controversy: high churn, generic personalization reports, annual lock-in
 4. Recommends: if you need phone agent + high volume, 11x may justify the cost. If email+LinkedIn is enough, AiSDR at $900/mo or Salesforge Agent Frank at $499/mo are far better value.
 **Result**: Honest cost-benefit analysis with clear recommendation
@@ -145,6 +145,6 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 **Solution**: Check the Ampersand connection status in integration settings. Verify the 11x user account has read/write permissions on Contact/Lead objects. Check CRM Request Logs in the 11x dashboard for error details. Re-authorize the OAuth connection if expired.
 
 ### Phone agent producing poor outcomes
-**Symptom**: Mike/Julian answers calls but fails to qualify leads or book meetings
+**Symptom**: Julian answers calls but fails to qualify leads or book meetings
 **Cause**: Insufficient training context, overly complex qualification criteria, or unrealistic expectations
 **Solution**: Simplify the qualification script — reduce the number of questions the agent asks. Provide more background context about your product and common objections. Test with internal calls first before going live. Set realistic expectations: AI phone agents are best for simple qualification, not complex discovery calls.

@@ -1,6 +1,6 @@
 ---
 name: sales-brandmentions
-description: "BrandMentions platform help — social listening, brand monitoring, emotion AI sentiment analysis, competitor intelligence, Share of Voice, white-label reports, REST API (Enterprise only). Use when BrandMentions mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is hitting its limit before the month ends, sentiment analysis results seem inaccurate or emotion categories don't match your perception, you want to compare your brand's Share of Voice against competitors, you need to pull BrandMentions data into your CRM or dashboard via the API, BrandMentions alerts aren't catching mentions you know exist, or white-label reports need customization for client delivery. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
+description: "BrandMentions platform help — social listening, brand monitoring, emotion AI sentiment analysis, competitor intelligence, Share of Voice, white-label reports, REST API (Expert plan and up). Use when BrandMentions mentions are full of irrelevant noise and you need to tighten keyword queries, mention quota is hitting its limit before the month ends, sentiment analysis results seem inaccurate or emotion categories don't match your perception, you want to compare your brand's Share of Voice against competitors, you need to pull BrandMentions data into your CRM or dashboard via the API, BrandMentions alerts aren't catching mentions you know exist, or white-label reports need customization for client delivery. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in BrandMentions — e.g., 'too many irrelevant mentions' or 'how do I use the API to export mentions']"
 license: MIT
 version: 1.0.0
@@ -28,7 +28,7 @@ Ask the user:
 2. **Which plan are you on?**
    - A) Starter ($99/mo — 5kw, 5K mentions, daily updates)
    - B) Pro ($299/mo — 20kw, 30K mentions, hourly updates)
-   - C) Expert ($499/mo — 50kw, 75K mentions, real-time, Boolean, white-label)
+   - C) Expert ($499/mo — 50kw, 75K mentions, real-time, Boolean, white-label, API access)
    - D) Enterprise ($1,299+/mo — API access, custom limits)
    - E) Free trial / evaluating
 
@@ -58,7 +58,7 @@ You no longer need the platform guide — focus on the user's specific situation
 2. **Quota management** — prioritize high-value keywords, reduce low-signal projects, consider plan upgrade
 3. **Sentiment tuning** — manually correct high-impact mentions, review emotion categories for domain fit
 4. **Competitive benchmarking** — set up identical monitoring for each competitor, track SOV monthly
-5. **API integration** — confirm Enterprise plan, use PostSearch → callback → GetMentions pattern
+5. **API integration** — confirm Expert plan or higher (API access starts at Expert $499/mo), use PostSearch → callback (or GetProcessedMentions polling) → GetMentions pattern
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -66,11 +66,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **API is Enterprise-only ($1,299+/mo).** There is no API access on Starter, Pro, or Expert plans. If you need programmatic access on a lower tier, your only option is CSV export. Contact support to activate your API key even on Enterprise.
+- **API access starts at Expert ($499/mo).** Starter and Pro have no API access — CSV export is the only egress there. Expert and Enterprise include the API; contact support to activate your API key once your plan includes it. (Re-verified 2026-06-13: the live pricing page and help center both list API access on Expert and custom plans, not Enterprise-only.)
 - **Free trial billing can surprise you.** Some users report being charged immediately during what looks like a free trial. Read the signup flow carefully and check which plan gets auto-selected. Cancel before the 7-day trial ends to avoid charges.
 - **Mention limit is a hard stop.** When you hit your monthly mention limit (5K/30K/75K), monitoring pauses — no partial results or degraded mode. Plan your keyword count and query specificity to avoid hitting the wall mid-month.
 - **Boolean search is Expert+ only.** Starter and Pro plans only support basic keyword matching. If you need AND/OR/NOT operators to reduce noise, you need Expert ($499/mo) or higher.
-- **No Zapier, Make, or webhook support.** The only programmatic interface is the REST API (Enterprise) or manual CSV export. No iPaaS connectors exist for automated workflows on lower plans.
+- **No Zapier or Make, but callbacks (webhooks) do exist.** PostSearch and AddProject accept a `callback` URL that BrandMentions POSTs to on completion (`search_hash` / `project_id` in the body) — available with the API (Expert+). There are no iPaaS connectors; for Starter/Pro the only egress is manual CSV export. The callback POST has no documented HMAC signing, so re-fetch results via the API using the supplied id rather than trusting the body.
 - **Update frequency varies by plan.** Starter = daily, Pro = hourly, Expert/Enterprise = real-time. If you need crisis detection, daily updates on Starter won't cut it.
 
 ## Before recommending a specific platform skill
@@ -110,8 +110,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ### Example 2: API integration for dashboard
 **User says**: "How do I use the BrandMentions API to pull mention data into my custom dashboard?"
 **Skill does**:
-1. Confirms the user is on Enterprise plan (API access requirement)
-2. Walks through the async search pattern: PostSearch → wait for callback → GetMentions
+1. Confirms the user is on Expert plan or higher (API access starts at Expert $499/mo)
+2. Walks through the async search pattern: PostSearch → wait for callback (or poll GetProcessedMentions) → GetMentions
 3. Provides working cURL examples for creating a search and retrieving results
 4. Notes the 1-hour search hash expiration and credit costs
 **Result**: Working API integration pulling mentions into external dashboard

@@ -23,7 +23,7 @@ Base64-encode the credentials and send as:
 Authorization: Basic amRvZUBleGFtcGxlLmNvbS90b2tlbjo2d2lJQldiR2tCTW8xbVJETXVWd2t3MUVQc05rZVVqOTVQSXoyYWt2
 ```
 
-API tokens are managed in Admin Center > Apps and integrations > APIs > Zendesk API. Accounts can maintain up to 256 active tokens.
+API tokens are managed in Admin Center > Apps and integrations > APIs > Zendesk API. Accounts can maintain up to 256 active tokens; if you are at the limit you must delete an existing token to add a new one. Accounts that already have more than 256 tokens have a higher limit of 2048 tokens (verified 2026-06-13).
 
 ### OAuth 2.0 (Bearer Token)
 
@@ -66,7 +66,7 @@ All Zendesk v2 API connections require TLS 1.2 protocol support and SNI (Server 
 | Endpoint | Limit |
 |---|---|
 | List Tickets (page > 500) | 50 req/min |
-| Update Ticket | 30 updates per 10 min per user per ticket; 100 req/min per account |
+| Update Ticket | 30 updates per 10 min per user per ticket; 100 req/min per account (300 req/min with High Volume add-on) |
 | Incremental Exports | 10 req/min (30 with add-on) |
 | Update User | 5 req/min per user |
 | Get Ticket Attachment | 2500 req/min |
@@ -129,6 +129,41 @@ Monitor active incidents and scheduled maintenance.
 
 ### Answer Bot API
 Provide Help Center article suggestions automatically.
+
+## Webhooks API
+
+Base path: `/api/v2/webhooks`. A webhook sends an HTTP request to a specified URL in response to an activity in Zendesk (verified 2026-06-13).
+
+### Endpoints
+
+| Operation | Endpoint | Method |
+|---|---|---|
+| List webhooks | `/api/v2/webhooks` | GET |
+| Create webhook | `/api/v2/webhooks` | POST |
+| Clone webhook | `/api/v2/webhooks?clone_webhook_id={id}` | POST |
+| Show webhook | `/api/v2/webhooks/{webhook_id}` | GET |
+| Update webhook | `/api/v2/webhooks/{webhook_id}` | PUT |
+| Patch webhook | `/api/v2/webhooks/{webhook_id}` | PATCH |
+| Delete webhook | `/api/v2/webhooks/{webhook_id}` | DELETE |
+| Test webhook | `/api/v2/webhooks/test` | POST |
+| List invocations | `/api/v2/webhooks/{webhook_id}/invocations` | GET |
+| List invocation attempts | `/api/v2/webhooks/{webhook_id}/invocation_attempts` | GET |
+| Show signing secret | `/api/v2/webhooks/{webhook_id}/signing_secret` | GET |
+| Reset signing secret | `/api/v2/webhooks/{webhook_id}/signing_secret` | POST |
+
+### Event/source types
+
+A webhook can be triggered by a trigger/automation action or subscribed to event sources including: Ticket events, Article events, Community post events, Organization events, User events, Agent Availability events, Omnichannel routing configuration events, Live Messaging Metrics events, and Messaging events.
+
+### Signature verification
+
+Zendesk signs every webhook request. Verify authenticity as follows (verified 2026-06-13):
+- Signature header: `X-Zendesk-Webhook-Signature`
+- Signature timestamp header: `X-Zendesk-Webhook-Signature-Timestamp`
+- Algorithm: `base64(HMAC-SHA256(TIMESTAMP + BODY))` using the webhook's signing secret as the key. Concatenate the value of the timestamp header with the raw request body, HMAC-SHA256 with the secret, then base64-encode the digest and compare (constant-time) to the signature header. Requests without a body sign an empty/null body string.
+- Additional headers sent on every request: `X-Zendesk-Account-Id`, `X-Zendesk-Webhook-Id`, `X-Zendesk-Webhook-Invocation-Id` (use the invocation id for idempotent processing).
+- Retrieve the signing secret via `GET /api/v2/webhooks/{webhook_id}/signing_secret`, or in Admin Center on the webhook's details page via "Reveal secret". Treat the secret like any other credential — never commit it to code.
+- For pre-creation testing, Zendesk uses a static signing secret: `dGhpc19zZWNyZXRfaXNfZm9yX3Rlc3Rpbmdfb25seQ==`.
 
 ## SDKs & Widgets
 

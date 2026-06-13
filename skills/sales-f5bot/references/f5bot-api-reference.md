@@ -10,7 +10,7 @@ All API requests require a Bearer token in the `Authorization` header.
 Authorization: Bearer <your-token>
 ```
 
-Generate and manage tokens from the API Dashboard at f5bot.com. API access requires the **Ultra plan** ($58.33/mo annual).
+Generate and manage tokens from the API Dashboard at f5bot.com. API access requires the **Ultra plan** ($69.99/mo or $58.33/mo annual).
 
 **Base URL**: `https://f5bot.com`
 

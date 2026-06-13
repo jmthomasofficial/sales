@@ -76,7 +76,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Free tier is only 30 minutes/month.** Enough for a test, not for regular use. Pro ($11.67/mo annual) is effectively the entry point.
 - **API tokens expire after 1 year.** Set a calendar reminder to rotate — failed auth will silently stop your pipeline.
 - **Media URLs expire after 1 hour.** If you need to store audio/video, download immediately after fetching the signed URL. Don't cache the URL itself.
-- **Rate limits are tight for bulk operations.** 60 req/min and 1,000/day per token. For backfills, use `POST /v1/sessions/bulk` (up to 50 sessions) instead of individual fetches.
+- **Rate limits.** 60 req/min and 10,000/day per token (higher limits available on request for production integrations). For backfills, use `POST /v1/sessions/bulk` (up to 50 sessions) instead of individual fetches.
 - **Voice ID requires training.** Speaker labeling improves over time as Wave learns voices — early recordings may have unlabeled or mislabeled speakers.
 - **"Stuck on saving" is a known issue.** Some users report the app hanging on transcription. Force-close and reopen — the recording is usually saved but processing may be delayed.
 - **Export formatting degrades in OneNote.** Copy-paste from Wave to OneNote loses formatting. Use the native OneNote integration instead of clipboard.

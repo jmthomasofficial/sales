@@ -1,6 +1,6 @@
 ---
 name: sales-buzzabout
-description: "Buzzabout platform help — AI social media intelligence analyzing billions of conversations across Reddit, TikTok, YouTube, Instagram, LinkedIn, and X for audience insights, sentiment, trend/narrative tracking, competitive research, and synthetic audience segments. Use when Buzzabout research credits (RH) run out too fast and you need to optimize usage, AI analysis isn't surfacing the pain points or trends you expected, you want narrative tracking with Slack alerts for emerging topics, synthetic audience segments feel too broad and don't match your customers, you need to reverse-engineer a competitor's content strategy from social conversations, you want to automate content ideas from trending discussions via Zapier webhook, or you're comparing Buzzabout vs SparkToro vs Reddinbox vs BuzzSumo for audience intelligence. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
+description: "Buzzabout platform help — AI social media intelligence analyzing billions of conversations across Reddit, TikTok, YouTube, Instagram, LinkedIn, and X for audience insights, sentiment, trend/narrative tracking, competitive research, and synthetic audience segments. Use when Buzzabout credits run out too fast and you need to optimize usage, AI analysis isn't surfacing the pain points or trends you expected, you want tracking-agent alerts to Slack/email/webhook for emerging topics, you're wiring the REST API (api.buzzabout.ai/v1, x-api-key, Business+) or MCP server (mcp.buzzabout.ai, Pro+) into Claude/Cursor or a CRM, synthetic audience segments feel too broad, you need to reverse-engineer a competitor's content strategy, or you're comparing Buzzabout vs SparkToro vs Reddinbox vs BuzzSumo for audience intelligence. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Buzzabout]"
 license: MIT
 version: 1.0.0
@@ -19,13 +19,13 @@ Ask the user:
 
 1. **What area of Buzzabout do you need help with?**
    - A) Research setup — topics, keywords, language filters
-   - B) Credit management — optimizing RH usage, understanding overage costs
+   - B) Credit management — optimizing credit usage, understanding per-credit overage costs
    - C) AI analysis — interpreting sentiment, trends, pain points
    - D) Narrative tracking — setting up Slack alerts for topic shifts
    - E) Audience segmentation — creating and refining synthetic audiences
    - F) Competitive research — reverse-engineering competitor strategies
-   - G) Integrations — Zapier webhook, Slack alerts, API (Enterprise)
-   - H) Billing — Pro vs Business vs Enterprise plan differences
+   - G) Integrations — webhook/Slack/email alerts, MCP server (Pro+), REST API (Business+)
+   - H) Billing — Starter vs Pro vs Business vs Enterprise plan differences
    - I) Something else — describe it
 
 2. **What's your goal?** (describe your specific question or problem)
@@ -65,9 +65,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Credit-based pricing is unpredictable.** Research Hours (RH) consumption varies by query complexity and data volume. A broad topic scan burns more credits than a narrow one. Monitor usage in the dashboard and set overage alerts ($0.25/RH overage adds up fast).
-- **API is Enterprise-only.** Pro and Business plans have no programmatic access except via the Zapier webhook digest workaround. If you need API access, you must contact sales for Enterprise pricing.
-- **Zapier webhook is the only automation path on Pro/Business.** Insert Zapier's webhook URL as a digest destination to route topic alerts to Slack, email, or other tools. There is no native REST API endpoint.
+- **Credit-based pricing is unpredictable.** Plans bundle monthly **credits** (2,000 Starter / 10,000 Pro / 50,000 Business) and cap mentions per research (300 / 1,000 / 1,000). Consumption varies by query complexity and data volume; a broad scan burns more than a narrow one. Overage is tiered per credit ($0.025 / $0.02 / $0.015) and the API returns `402 insufficient_credits` when you run dry.
+- **REST API starts on Business; MCP on Pro.** Starter has neither — only webhook/Slack/email alerts. The **MCP server** (`https://mcp.buzzabout.ai/mcp/`) unlocks at **Pro** for read-only assistant access. The **REST API** (`https://api.buzzabout.ai/v1`, `x-api-key: bz_live_...`) unlocks at **Business**. Custom data sources remain Enterprise-only.
+- **Webhooks/Slack/email alerts are the only automation on Starter.** Tracking agents push daily/weekly alerts to Slack, email, or a webhook URL (e.g. a Zapier Catch Hook). Webhook payload schema and signature verification are not publicly documented — inspect a test payload.
 - **Synthetic audiences are AI-generated, not tracked cohorts.** They're derived from conversation patterns, not actual user profiles. Useful for messaging direction, not for targeting.
 - **Data sources are broad but depth varies.** Reddit and TikTok analysis is strongest. Instagram, LinkedIn, and X coverage depends on public data access, which platforms restrict periodically.
 - **Free trial is limited.** Evaluate whether the credit allocation covers your research scope before committing to a paid plan.
@@ -83,21 +83,21 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ## Examples
 
 ### Example 1: Optimize credit usage for market research
-**User says**: "I'm burning through my 200 RH in the first week doing competitor research — how do I make credits last?"
+**User says**: "I'm burning through my monthly credits in the first week doing competitor research — how do I make credits last?"
 **Skill does**:
-1. Reviews how RH consumption works — broader queries and longer date ranges consume more
+1. Reviews how credit consumption works — broader queries and longer date ranges consume more
 2. Recommends narrowing date ranges to last 30 days instead of all-time
 3. Suggests batching related competitor queries into single research sessions
 4. Notes credit rollovers mean unused credits carry over — consider spreading research across weeks
-**Result**: Practical credit optimization strategy to stretch 200 RH across a full month
+**Result**: Practical credit optimization strategy to stretch the monthly credit allowance across a full month
 
 ### Example 2: Set up automated content ideas via Zapier
 **User says**: "How do I get Buzzabout to send me trending topic ideas in Slack every morning?"
 **Skill does**:
-1. Explains the Zapier webhook integration — insert webhook URL as digest destination
-2. Walks through setting up a Zapier workflow: Buzzabout digest → Zapier webhook trigger → OpenAI action (generate content ideas) → Slack message
-3. Notes this is the only automation path on Pro/Business — no native API
-4. Suggests daily digest frequency to avoid credit overconsumption
+1. Notes the simplest path is a native Slack alert from a tracking agent (no Zapier needed); for AI-generated ideas, route a tracking-agent alert to a webhook URL (e.g. a Zapier Catch Hook) instead
+2. Walks through the Zapier workflow: Buzzabout alert → Zapier webhook trigger → OpenAI action (generate content ideas) → Slack message
+3. Notes Starter has only webhook/Slack/email alerts; Pro adds the MCP server and Business adds the REST API (api.buzzabout.ai/v1) if a programmatic pull is needed instead
+4. Suggests daily alert frequency to avoid credit overconsumption
 **Result**: Working Zapier automation pipeline from Buzzabout to Slack with AI content generation
 
 ### Example 3: Compare Buzzabout vs SparkToro for audience research
@@ -106,7 +106,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 1. Explains the fundamental difference: Buzzabout analyzes what audiences say (conversations, sentiment, pain points); SparkToro reveals where audiences spend attention (websites, podcasts, channels)
 2. Notes Buzzabout is better for understanding motivations and trending narratives; SparkToro is better for channel discovery and ad placement
 3. Suggests using both if budget allows — SparkToro for finding channels, Buzzabout for understanding what resonates
-4. Compares pricing: Buzzabout Pro $49/mo vs SparkToro Personal $50/mo
+4. Compares pricing: Buzzabout Starter $50/mo ($40/mo billed yearly) vs SparkToro Personal $50/mo — similar entry price
 **Result**: Clear comparison based on user's specific research goals
 
 ## Troubleshooting
@@ -117,9 +117,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Solution**: Narrow the research topic with specific keywords, competitor names, or product categories. Use language filters if your market is non-English. Try the AI Chat interface to ask follow-up questions that drill into specific themes. Reduce the date range to focus on recent conversations where trends are clearer.
 
 ### Research credits depleting too fast
-**Symptom**: Running out of 200 RH (Pro) or 600 RH (Business) well before month end
+**Symptom**: Running out of monthly credits (2,000 Starter / 10,000 Pro / 50,000 Business) well before month end
 **Cause**: Running broad queries, long date ranges, or too many parallel research sessions
-**Solution**: Check credit usage in the dashboard. Batch related queries into fewer sessions. Use custom date ranges (last 30 days) instead of all-time scans. Consider the one-time top-up option for spike months rather than upgrading plans. Credits roll over, so light months offset heavy ones.
+**Solution**: Check credit usage in the dashboard. Batch related queries into fewer sessions. Use custom date ranges (last 30 days) instead of all-time scans. Lower-tier plans also cap mentions-per-research (300 on Starter), so a narrower scope is cheaper. Watch for `402 insufficient_credits` on API calls. Overage is billed per credit ($0.025 / $0.02 / $0.015 by tier), so for sustained heavy use the next tier up is usually cheaper than overage.
 
 ### Slack alerts aren't arriving for narrative tracking
 **Symptom**: You set up narrative tracking but Slack notifications aren't coming through

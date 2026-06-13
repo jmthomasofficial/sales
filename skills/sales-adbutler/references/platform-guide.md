@@ -22,21 +22,25 @@ AdButler is a full-stack ad tech platform for publishers, retailers, and ad netw
 
 ## Pricing, limits & plan gates
 
-| Feature | Essentials ($179/mo) | Standard ($682/mo) | Advanced/Enterprise |
-|---|---|---|---|
-| Ad requests | 1M | 10M | Custom |
-| Zones | 10 | 100 | Custom |
-| Advertisers | 10 | 50 | Custom |
-| Users | 1 | 5 | Role-based |
-| Ad formats | Display, mobile, in-app | + Video | + All |
-| API Access | **Paid add-on** | **Paid add-on** | Included |
-| Targeting | **Paid add-on** | **Paid add-on** | Included |
-| Programmatic | **Paid add-on** | **Paid add-on** | Included |
-| Financial reporting | No | Yes | Yes |
-| Mobile SDK | No | Yes | Yes |
-| Sandbox account | No | No | Yes |
+Verified against the live pricing page on 2026-06-13. AdButler now lists **four named tiers** (Advanced is a concrete published tier, not "custom").
 
-**Key gate:** API Access is a paid add-on on Essentials and Standard. You cannot use the management API without it.
+| Feature | Essentials ($179/mo) | Standard ($682/mo) | Advanced ($2,988/mo) | Enterprise |
+|---|---|---|---|---|
+| Ad requests | 1M | 10M | 50M | Custom (unlimited) |
+| Zones | 10 | 100 | 1,000 | Custom |
+| Advertisers | 10 | 50 | 100 | Custom |
+| Users | 1 | 5 | 5 | Custom |
+| Ad formats | Display, mobile, in-app | + Video | + All | + All |
+| API Access | **Paid add-on** | **Paid add-on** | Included | Included |
+| Targeting | **Paid add-on** | **Paid add-on** | Add-on | Custom |
+| Programmatic | **Paid add-on** | **Paid add-on** | Included | Included |
+| Financial reporting | No | Yes | Yes | Yes |
+| Mobile SDK | No | Yes | Yes | Yes |
+| Sandbox account | No | No | No | Yes |
+
+**Key gate:** API Access is included on Advanced and Enterprise but is a **paid add-on on Essentials and Standard** — you cannot use the management API on those tiers without it (per AdButler's subscription add-ons doc: "Enterprise and Advanced subscribers already have this feature").
+
+**Add-ons (Essentials/Standard):** API Access, Targeting, Programmatic, Enhanced Ads, Log Level Data, Contract Management, Self-Serve Marketplace (BETA), Enhanced Analytics, White Label Domains. Exact add-on dollar amounts are not authoritatively published on the help docs — confirm in your account/contract.
 
 **Overage behavior:** Not publicly documented — check your contract terms. G2 reviewers flag hidden overage costs.
 

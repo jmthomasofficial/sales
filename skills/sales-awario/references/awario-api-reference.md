@@ -1,4 +1,4 @@
-<!-- Source: https://awario.com/help/api/api-overview/ , https://awario.com/help/api/api-authentication/ , https://awario.com/help/api/get-mentions/ , https://awario.com/help/api/get-insights/ , https://awario.com/help/api/rate-limits/ , https://awario.com/help/api/error-codes/ -->
+<!-- Source: https://awario.com/help/api/api-overview/ , https://awario.com/help/api/api-authentication/ , https://awario.com/help/api/get-alerts-list/ , https://awario.com/help/api/get-mentions/ , https://awario.com/help/api/get-insights/ , https://awario.com/help/api/rate-limits/ , https://awario.com/help/api/error-codes/ ; re-verified 2026-06-13 -->
 
 # Awario API Reference
 
@@ -30,28 +30,40 @@ curl "https://api.awario.com/v1.0/alerts/YOUR_ALERT_ID/mentions?access_token=YOU
 
 ### Get Alerts
 
-**GET** `/alerts`
+**GET** `/alerts/list`
 
-Returns list of all alerts (Mention and Leads types) in your account.
+Returns list of all alerts (Mention and Leads types) in your account, plus a `limits` array describing plan quota state.
 
 | Parameter | Required | Description |
 |---|---|---|
 | `access_token` | Yes | API key |
 
-<!-- Constructed from docs — verify against live API -->
+```bash
+curl "https://api.awario.com/v1.0/alerts/list?access_token=YOUR_API_KEY"
+```
+
 ```json
 {
+  "limits": [
+    {
+      "limit_name": "new_mentions",
+      "limit_reached": false,
+      "limit_renewal_date": 1714003200000
+    }
+  ],
   "alerts": [
     {
-      "id": 123456,
-      "type": "mention",
-      "name": "My Brand",
+      "alert_id": 123456,
+      "alert_type": "mentions",
+      "alert_name": "My Brand",
       "project_id": 789,
-      "mentions_count": 1542
+      "project_name": "My Project"
     }
   ]
 }
 ```
+
+**Note:** `alert_type` is `"mentions"` or `"leads"` (plural `mentions`, not `mention`).
 
 ### Get Mentions
 
@@ -82,11 +94,11 @@ Returns mentions for a specific alert with pagination.
 {
   "limits": { "...plan restriction info..." },
   "alert_data": {
-    "id": 123456,
-    "type": "mention",
-    "name": "My Brand",
+    "alert_id": 123456,
+    "alert_type": "mentions",
+    "alert_name": "My Brand",
     "project_id": 789,
-    "mentions_count": 1542
+    "project_name": "My Project"
   },
   "mentions": [
     {
@@ -97,16 +109,19 @@ Returns mentions for a specific alert with pagination.
       "author": {
         "name": "username",
         "url": "https://...",
-        "avatar": "https://..."
+        "avatar": "https://...",
+        "audience": 15000,
+        "description": "Author bio..."
       },
       "source": "reddit",
       "sentiment": "positive",
       "reach": 15000,
-      "country": "US",
       "language": "en",
       "date": 1714003200000,
+      "done": false,
+      "starred": false,
       "tags": ["tag1"],
-      "entity_info": {
+      "entities": {
         "highlighted_text": "...text with <em>highlights</em>..."
       }
     }
@@ -114,6 +129,8 @@ Returns mentions for a specific alert with pagination.
   "next": "cursor_token_for_next_page"
 }
 ```
+
+**Mention fields (per current docs):** `id`, `date`, `reach`, `language`, `url`, `snippet`, `title`, `done`, `starred`, `tags`, `author` (`name`, `avatar`, `audience`, `description`, `url`), `sentiment`, `source`, `entities`.
 
 ### Get Insights — Total
 
@@ -140,7 +157,7 @@ Returns aggregate statistics for a date range.
 
 Returns metrics over time with configurable granularity.
 
-**Available types:** `mentions`, `sentiment`, `reach`
+**Available types:** `mentions`, `sentiment`, `reach`, `countries`, `languages`, `sources`, `topic_cloud`, `gender`, `age` (same set as the total endpoint per current docs)
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -196,7 +213,7 @@ All errors return JSON:
 
 ## Gaps
 
-- **Get Alerts endpoint URL** not confirmed — docs page returned 404. Likely `/alerts` but verify.
+- **Get Alerts endpoint confirmed** (2026-06-13) — path is `/alerts/list` (GET); response uses `alert_id`/`alert_type`/`alert_name`/`project_id`/`project_name` plus a `limits` array.
 - **No write endpoints** — the API is read-only. Cannot create/update/delete alerts or mentions via API.
 - **No webhook support** — Awario does not push data. You must poll or use Zapier.
 - **Response headers** not documented — no info on `X-RateLimit-Remaining` or similar.

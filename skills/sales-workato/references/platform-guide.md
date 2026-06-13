@@ -133,7 +133,7 @@ Workato is an enterprise iPaaS (Integration Platform as a Service) and automatio
 
 The Workato Developer API is organized around these core resources:
 
-- **Recipes**: The fundamental automation unit. Has triggers, actions, connections, versions, health status.
+- **Recipes**: The fundamental automation unit. Has triggers, actions, connections, versions, health status. (Note: the Developer API `POST /recipes`, `POST /recipes/:id/copy`, and `POST /connections` endpoints require a `folder_id` parameter from May 7, 2026.)
 - **Connections**: Authenticated links to external apps. Each connection stores credentials.
 - **Jobs**: Individual recipe executions. Each job has a status, start/end time, and step-by-step logs.
 - **Connectors**: Available integration connectors (pre-built + custom).

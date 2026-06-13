@@ -6,7 +6,7 @@ Clearcue is a GTM signal engine that detects real-time buying intent by monitori
 
 ## Capabilities & automation surface
 
-### Signals — API-accessible (MCP), webhook-accessible (Pro+)
+### Signals — API-accessible (MCP), webhook-accessible (all plans)
 Real-time monitoring across 10+ data sources. Create signals using natural language descriptions of buying behaviors (e.g., "CFOs at Series B fintech companies who engage with content about payment automation"). AI qualification layer filters noise from keyword matches. Supports signal types:
 - Competitor engagement (liking posts, following accounts)
 - Job posting activity and hiring signals (role, seniority, location, remote/hybrid)
@@ -16,7 +16,7 @@ Real-time monitoring across 10+ data sources. Create signals using natural langu
 - Customer complaints about competitors
 - LinkedIn profile viewers and connections
 
-### Signal Stacking — API-accessible (MCP), webhook-accessible (Pro+)
+### Signal Stacking — API-accessible (MCP), webhook-accessible (all plans)
 Combine multiple signals with AND/OR logic. Two modes:
 - **Person mode**: tracks individual-level behavior across signals
 - **Company mode**: aggregates signals at the company level
@@ -49,8 +49,8 @@ Pre-configured signal templates by use case:
 | AI signal qualification | Yes | Yes | Yes | Yes |
 | Company AI qualification | No | Yes | Yes | Yes |
 | Signal stacking | Yes | Yes | Yes | Yes |
-| MCP access | Yes (on request) | Yes (on request) | Yes (on request) | Yes |
-| Webhooks | No | Yes | Yes | Yes |
+| MCP access | Yes | Yes | Yes | Yes |
+| Webhooks | Yes | Yes | Yes | Yes |
 | CRM integrations | No | No | Yes (HubSpot, Salesforce, Pipedrive) | Yes |
 | Slack notifications | Yes | Yes | Yes | Yes |
 | CSV export | Yes | Yes | Yes | Yes |
@@ -65,7 +65,9 @@ Monthly pricing: Starter €99, Pro €249, Scale €549.
 **Key cost considerations:**
 - Flat-rate pricing with unlimited users on all plans — no per-seat cost
 - "Active signals" = number of monitoring queries running, not number of results
-- CRM sync locked to Scale (€439/mo) — use webhooks on Pro as workaround
+- Webhooks and Clearcue MCP are included on ALL plans (Starter included) — no upgrade needed for programmatic push or AI-assistant access
+- CRM sync locked to Scale (€439/mo) — use webhooks (any plan) or MCP as workaround on Starter/Pro
+- Company AI qualification is the only Starter→Pro upgrade trigger (Starter does keyword-only matching)
 - No rate limit documentation for MCP or webhooks
 
 ## Integrations
@@ -86,7 +88,7 @@ Monthly pricing: Starter €99, Pro €249, Scale €549.
 No Zapier or Make support. All automation through webhooks, MCP, or native connectors.
 
 ### MCP (Model Context Protocol)
-Available on request from Clearcue. Personal access token authentication. Works with Claude Code, Claude Desktop, ChatGPT, Perplexity, Cursor.
+Publicly available and included on all plans (self-serve since Feb 12, 2026 — no longer "on request"). Find your MCP URL in **Settings > Integrations > Clearcue MCP** and paste it into the client's Custom Connectors; connection takes ~5 minutes. Two auth paths: paste the remote MCP URL into Custom Connectors (OAuth), or use a personal access token ("MCP token authentication," added Apr 30, 2026, as an alternative to OAuth). Works with Claude Code, Claude Desktop, ChatGPT, Perplexity, Cursor.
 
 Capabilities via MCP:
 - Create and manage signals
@@ -195,8 +197,8 @@ Capabilities via MCP:
 **Trigger:** You want Claude Code to automatically analyze and qualify Clearcue leads.
 
 **Steps:**
-1. Contact Clearcue to enable MCP access
-2. Configure MCP endpoint in Claude Code settings with personal access token
+1. Open Clearcue **Settings > Integrations > Clearcue MCP** to get your MCP URL (MCP is on all plans, self-serve — no support request needed)
+2. Add it as a Custom Connector in Claude (paste the MCP URL), or authenticate with a personal access token
 3. Query: "Show me leads who engaged with competitor content this week"
 4. Ask Claude to analyze: "For each lead, write a personalized opening line based on their signal context"
 5. Push qualified leads to HeyReach/Lemlist/Instantly via Clearcue's native connectors
@@ -211,14 +213,14 @@ Capabilities via MCP:
 ```
 
 **Gotchas:**
-- MCP is available on request — not enabled by default
-- Personal access token auth (not OAuth) — token rotation not documented
+- MCP is self-serve and included on all plans (publicly available since Feb 12, 2026) — get the MCP URL from Settings > Integrations > Clearcue MCP
+- Two auth paths: paste the remote MCP URL into Custom Connectors (OAuth), or use personal access token auth (added Apr 30, 2026 as an OAuth alternative) — token rotation not documented
 - MCP returns data in markdown or CSV format, configurable per query
 
 ## Integration patterns
 
-### Webhook listener (Pro+)
-Clearcue sends POST requests when new signals match. Set up an endpoint to receive:
+### Webhook listener (all plans)
+Webhooks launched Oct 14, 2025 and are available on every plan (including Starter). The "About me" profile field is included in webhook payloads (added Feb 25, 2026). Clearcue sends POST requests when new signals match. Set up an endpoint to receive:
 1. New lead detected
 2. Signal stack threshold reached
 3. Engagement data from HeyReach flowing back
@@ -231,7 +233,7 @@ Native bidirectional sync with HubSpot, Salesforce, Pipedrive:
 - Pull: CRM data enriches Clearcue audience filtering
 - Sync includes "About me" field from profiles
 
-**Workaround for Starter/Pro:** Use webhooks (Pro) to push to CRM via middleware (Clay, n8n, Make). Or use CSV export for batch updates.
+**Workaround for Starter/Pro:** Use webhooks (available on every plan, including Starter) to push to CRM via middleware (Clay, n8n, Make). Or use CSV export for batch updates.
 
 ### Outreach pipeline
 Native connectors to Salesloft, Outreach, HeyReach, Lemlist, Instantly:

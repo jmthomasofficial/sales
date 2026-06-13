@@ -1,41 +1,69 @@
-<!-- Source: https://help.epom.com/reference/get_ads-api-v3 and https://help.epom.com -->
+<!-- Source: https://help.epom.com/reference/get_ads-api-v3, https://help.epom.com/reference/get_analytics-format-username-hash-timestamp-do, https://help.epom.com/reference/post_user-sign-up-key-hash-timestamp-do — re-verified 2026-06-13 -->
 
 # Epom Ad Server API Reference
 
 ## Authentication
 
-Epom uses HMAC-based authentication. Every API request requires three parameters:
+Epom uses **MD5 signature-based** authentication (NOT HMAC, NOT Bearer tokens). The auth
+credentials are passed as **path segments** in the request URL — `username`, `hash`, and
+`timestamp` are part of the path, and management/REST endpoints end in a **`.do`** suffix.
 
 | Parameter | Description |
 |-----------|-------------|
-| `username` | Your Epom account username |
-| `hash` | HMAC-SHA256 signature: `HMAC-SHA256(timestamp, password)` |
-| `timestamp` | Current Unix timestamp (must be within ~5 minutes of server time) |
+| `username` | Your Epom account username (for most management/analytics endpoints) |
+| `key` | Your Epom Ad Server **public key** (used in place of username on some endpoints, e.g. user sign-up) |
+| `hash` | MD5 signature (computation varies per endpoint — see below) |
+| `timestamp` | Current **UNIX milliseconds** timestamp (NOT seconds) |
 
-**Auth quick-start (cURL)**:
+**Hash computation (verified):**
+- Analytics & most management endpoints: `hash = MD5( MD5(password) + timestamp )` — i.e. MD5
+  of the concatenation of the user's MD5-hashed password and the UNIX-milliseconds timestamp.
+- User sign-up endpoint: `hash = MD5( username + password + email + privateKey + timestamp )`
+  where `privateKey` is the Epom Ad Server **private key** (the secret paired with the public key).
+
+The timestamp guards against replay; keep it current. There is a public key / private key pair:
+the public key (`key`) identifies the account, the private key is the never-transmitted secret.
+
+**Auth quick-start (cURL)** — analytics report (path-parameter auth, `.do` suffix):
 ```bash
-# Generate hash: HMAC-SHA256 of timestamp using password as key
-TIMESTAMP=$(date +%s)
-HASH=$(echo -n "$TIMESTAMP" | openssl dgst -sha256 -hmac "your_password" | cut -d' ' -f2)
+# UNIX MILLISECONDS timestamp
+TIMESTAMP=$(($(date +%s) * 1000))
+# MD5 of (MD5(password) + timestamp)
+PWD_MD5=$(printf '%s' "your_password" | md5sum | cut -d' ' -f1)
+HASH=$(printf '%s' "${PWD_MD5}${TIMESTAMP}" | md5sum | cut -d' ' -f1)
 
-curl "https://your-adserver.epom.com/rest-api/advertisers?\
-username=your_username&hash=$HASH&timestamp=$TIMESTAMP"
+curl "https://n9999.epom.com/rest-api/analytics/JSON/your_username/$HASH/$TIMESTAMP.do?range=LAST_7_DAYS&groupBy=CAMPAIGN"
 ```
 
 ## Base URLs
 
-- **Management API**: `https://your-adserver.epom.com/rest-api/`
+- **Management / Analytics REST API**: `https://nXXXX.epom.com/rest-api/.../{username}/{hash}/{timestamp}.do`
 - **Ad Serving API**: `https://your-adserver.epom.com/ads-api-v3`
 
-The management API domain is your white-label domain or Epom-assigned subdomain (e.g., `n999.epom.com`).
+The REST API domain is your white-label domain or Epom-assigned subdomain (e.g., `n9999.epom.com`).
+The canonical analytics path is `/rest-api/analytics/{format}/{username}/{hash}/{timestamp}.do`,
+and the user sign-up path is `/rest-api/user-sign-up/{key}/{hash}/{timestamp}.do`. The simplified
+`/rest-api/<resource>` query-string forms shown elsewhere in this file are illustrative — the live
+auth/path convention is the `.do` path-parameter form above.
 
 ## API Endpoint Categories
 
 ### Analytics API
 
+**Verified endpoint (2026-06-13):** `GET /rest-api/analytics/{format}/{username}/{hash}/{timestamp}.do`
+
+- `format` (path): `HTML`, `CSV`, `PDF`, `XLSX`, `JSON` (note: `XLSX`, not `XLS`).
+- Query parameters (verified):
+  - `range` — `TODAY`, `YESTERDAY`, `LAST_7_DAYS`, `LAST_30_DAYS`, `THIS_MONTH`, `LAST_MONTH`, `LAST_3_MONTH`, `LAST_6_MONTH`, `CURRENT_YEAR`, `LAST_YEAR`, `CUSTOM`. Default `TODAY`.
+  - `customFrom` / `customTo` — `YYYY-MM-DD`, required when `range=CUSTOM` (these replace the older `dateFrom`/`dateTo`).
+  - `groupBy` — grouping dimensions: `SITE`, `ZONE`, `CAMPAIGN`, `COUNTRY`, etc.
+  - `statisticType` — report type: `HADOOP_ADREQUESTS`, `IMPRESSIONS_LOG`, `CLICKS_LOG`, `CONVERSIONS_LOG`. Omit for the General report.
+  - `groupRange` — time granularity: `NONE`, `HOUR`, `DAY`, `MONTH`, `YEAR`.
+  - `limit` / `offset` — pagination controls.
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/analytics` | Get analytics report (40+ metrics, filterable by campaign/zone/geo/device/date) |
+| GET | `/analytics/{format}/{username}/{hash}/{timestamp}.do` | Get analytics report (40+ metrics; filter via `range`/`groupBy`/`statisticType`) |
 | GET | `/analytics-reports-layout-settings` | Get report column configuration |
 | GET | `/reporting-api-settings-list` | List third-party reporting API settings |
 | POST | `/reporting-api-settings-save` | Save third-party reporting API settings |
@@ -204,6 +232,11 @@ Epom describes "high-frequency usage with generous rate thresholds" — specific
   }
 }
 ```
+
+**Auth-error triage (verified 2026-06-13):** A 401 almost always means the MD5 hash was computed
+wrong. Recompute as `MD5(MD5(password) + timestamp)` for analytics/management endpoints, use a
+**fresh UNIX-milliseconds** timestamp (not seconds), and place `username`/`hash`/`timestamp` in the
+URL **path** (with `.do` suffix), not the query string.
 
 ## SDKs & Developer Tools
 

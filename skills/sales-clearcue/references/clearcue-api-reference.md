@@ -1,4 +1,4 @@
-<!-- Source: https://clearcue.ai/changelog, https://clearcue.ai/blog/clearcue-claude-code-lead-gen-workflow -->
+<!-- Source: https://clearcue.ai/changelog, https://clearcue.ai/pricing, https://clearcue.ai/blog/how-to-build-gtm-automation-stack-mcp-claude, https://clearcue.ai/blog/clearcue-claude-code-lead-gen-workflow. Re-verified 2026-06-13. -->
 
 # Clearcue API Reference
 
@@ -7,14 +7,17 @@
 Clearcue does not offer a public REST API. The primary programmatic interfaces are:
 
 1. **MCP (Model Context Protocol)** — query and create signals, manage audiences, run Researcher
-2. **Webhooks (Pro+)** — receive push notifications for new signal matches
+2. **Webhooks (all plans)** — receive push notifications for new signal matches
 3. **Native connectors** — direct integrations with CRM and outreach tools
 
 ## MCP Server
 
+### Availability
+- Publicly available since Feb 12, 2026; included on all plans (Starter, Pro, Scale, Enterprise). Self-serve — no support request required.
+
 ### Authentication
-- **Method:** Personal access token (PAT)
-- **Setup:** Contact Clearcue support to enable MCP access, then configure in your AI tool's settings
+- **Method (option 1):** Remote MCP URL pasted into the client's Custom Connectors (OAuth). Find the URL in **Settings > Integrations > Clearcue MCP**; connection takes ~5 minutes.
+- **Method (option 2):** Personal access token (PAT) — "MCP token authentication" added Apr 30, 2026 as an alternative to OAuth.
 - **Token management:** Generated in Clearcue dashboard (rotation/expiry not documented)
 
 ### Supported AI tools
@@ -44,13 +47,17 @@ MCP returns data in markdown or CSV format. Configurable per query. Responses in
 "Tag these leads as 'warm-competitor'"
 ```
 
-## Webhooks (Pro+ only)
+## Webhooks (all plans)
+
+Launched Oct 14, 2025. Available on every plan including Starter (per the official pricing comparison table).
 
 ### Setup
 Configure webhook URL in Clearcue dashboard. Webhooks fire on:
 - New lead detected matching a signal
 - Signal stack threshold reached
-- Engagement data received from integrated tools (e.g., HeyReach)
+- Engagement data received from integrated tools (e.g., HeyReach — webhook integration added Apr 21, 2026)
+
+The `About me` profile field is included in webhook payloads (added Feb 25, 2026).
 
 ### Payload
 <!-- Webhook payload schema not publicly documented -->

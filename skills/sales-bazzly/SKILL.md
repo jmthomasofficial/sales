@@ -1,6 +1,6 @@
 ---
 name: sales-bazzly
-description: "Bazzly platform help — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, Chrome extension for sending, and Reply Boost for visibility. Use when Bazzly AI-drafted messages sound generic and need heavy rewriting before posting, false positive leads are wasting your outreach credits, you want to reduce Reddit ban risk when using Bazzly DMs, subreddit limits on your plan are too restrictive for your niche, the Chrome extension isn't detecting leads in subreddits you've configured, you need to optimize credit usage across comments and Reply Boosts, or you're comparing Bazzly vs KeyMentions vs RedShip vs ReplyGuy for Reddit lead generation. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening)."
+description: "Bazzly platform help — AI-powered Reddit lead generation with intent scoring, contextual DM/reply drafting, high-karma autopilot accounts, a Chrome extension for posting from your own account, Reply Boost (smart upvotes), plus a REST API (api.bazzly.ai) and MCP server. Use when Bazzly AI-drafted messages sound generic and need heavy rewriting before posting, false positive leads are wasting your credits, you want to reduce Reddit ban risk on DMs, you need to optimize the 100 monthly credits across comments/upvotes/drafts, the Chrome extension isn't detecting leads, you're wiring opportunities into a CRM via the API or the Bazzly MCP server in Claude/Cursor, or you're comparing Bazzly vs KeyMentions vs RedShip vs ReplyGuy. Do NOT use for social listening strategy across tools or choosing between Reddit monitoring platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in Bazzly — e.g., 'AI messages need too much editing' or 'running out of credits too fast']"
 license: MIT
 version: 1.0.0
@@ -19,16 +19,16 @@ Ask the user:
    - A) Setting up monitoring (subreddits, keywords, targeting)
    - B) Improving AI message quality (replies and DMs)
    - C) Reducing false positive leads
-   - D) Credit optimization (getting more from 100/200/unlimited credits)
+   - D) Credit optimization (getting more from the 100 monthly credits + top-ups)
    - E) Account safety and ban prevention
    - F) Chrome extension issues
-   - G) Something else — describe it
+   - G) API / MCP integration (api.bazzly.ai, MCP server in Claude/Cursor)
+   - H) Something else — describe it
 
-2. **Which plan are you on?**
-   - A) Starter ($19/mo — 200 leads, 4 subreddits, 20 AI credits)
-   - B) Growth ($39/mo — unlimited leads, 6 subreddits, 200 AI credits)
-   - C) Elite ($99/mo — unlimited everything)
-   - D) Free trial
+2. **What's your setup?**
+   - A) Paid "All in One" plan ($99/mo — 100 credits, unlimited leads, high-karma autopilot, API + MCP)
+   - B) Free start / evaluating
+   - C) Driving Bazzly via the REST API or MCP server
 
 3. **What's your goal?**
    - A) Lead generation (find people asking for recommendations)
@@ -53,7 +53,7 @@ Otherwise, answer directly from the platform reference below.
 
 ## Step 3 — Bazzly platform reference
 
-**Read `references/platform-guide.md`** for the full platform reference — capabilities, pricing, credit system, Chrome extension setup, message optimization, and account safety guidance.
+**Read `references/platform-guide.md`** for the full platform reference — capabilities, pricing, credit system, Chrome extension setup, message optimization, and account safety guidance. For the REST API and MCP server (endpoints, auth, Claude/Cursor config), read `references/bazzly-api-reference.md`.
 
 Answer the user's question using only the relevant section. Don't dump the full reference.
 
@@ -74,10 +74,10 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 *Best-effort from research — review these, especially items about pricing and capabilities that may change.*
 
 - **Chrome extension only.** No Firefox, Safari, or mobile support. You must run the extension in Chrome (or Chromium-based browsers) for sending. No standalone desktop or mobile app.
-- **No API, webhooks, or Zapier.** Entirely UI-driven. You cannot pipe Bazzly data into a CRM, dashboard, or automation workflow. If programmatic access matters, use RedShip ($19/mo, REST API + webhooks on all plans).
+- **REST API + MCP, but NO webhooks/Zapier.** Bazzly now ships a public REST API (`https://api.bazzly.ai`, Bearer `bzly_live_` keys, scopes read/write/top-ups) and an MCP server (`https://api.bazzly.ai/mcp`) for Claude/Cursor, so you CAN pipe opportunities into a CRM — but only by polling (e.g. `GET /public/v1/opportunities`), not via push events. There are still no documented webhooks or Zapier. If you specifically need webhooks, RedShip offers REST + webhooks.
 - **30% of AI messages need significant rewrites.** Treat AI drafts as rough starting points, not final copy. The AI occasionally misses sarcasm, context, and subtle nuances in Reddit threads.
 - **15% false positive rate on leads.** Not every flagged lead is genuine — review intent scores before spending credits on comments or DMs.
-- **Subreddit limits are tight.** Starter gives 4, Growth gives 6. Choose carefully based on where your audience actually asks for recommendations.
+- **Single plan now ($99/mo, 100 credits).** The old Starter/Growth/Elite tiers (with 4/6/unlimited subreddits and 20/200/unlimited credits) are gone — there is one "All in One" plan with 100 monthly credits plus top-ups. Budget around the 100 credits; comments cost 10 each.
 - **Reply Boost (smart upvotes) carries risk.** Vote manipulation violates Reddit TOS. Use sparingly and understand the risk.
 - **Credit costs vary significantly.** A comment via high-karma account costs 10 credits vs 0.1 for an AI draft. Plan credit allocation around your highest-intent leads.
 
@@ -104,7 +104,7 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 **Result**: Clear strategy to improve message authenticity and reduce spam signals
 
 ### Example 2: Running out of credits too fast
-**User says**: "I'm on the Growth plan and burning through 200 AI credits in a week. How do I optimize?"
+**User says**: "I'm burning through my 100 monthly credits in a week. How do I optimize?"
 **Skill does**:
 1. Reads platform guide for credit cost breakdown
 2. Identifies AI drafts (0.1 credits) vs comments (10 credits) vs upvotes (0.2 credits) cost structure
@@ -112,13 +112,13 @@ If you discover a gotcha not covered in `references/learnings.md`, append it the
 4. Suggests batch-reviewing AI drafts to filter out low-quality leads early
 **Result**: Credit allocation strategy that extends monthly budget
 
-### Example 3: Comparing Bazzly to alternatives with API access
+### Example 3: Feeding Reddit lead data into a CRM
 **User says**: "I want to feed Reddit lead data into my CRM. Can Bazzly do this?"
 **Skill does**:
-1. Confirms Bazzly has no API, webhooks, or iPaaS support — entirely UI + Chrome extension
-2. Recommends alternatives: RedShip ($19/mo, REST API + webhooks on all plans), Syften (REST API + webhooks), or Octolens ($119/mo, REST + webhooks + MCP)
-3. Routes to `/sales-social-listening` for a full comparison of tools with developer-friendly integrations
-**Result**: Clear answer that Bazzly can't do this, with actionable alternatives
+1. Confirms Bazzly now has a REST API (`https://api.bazzly.ai`, Bearer `bzly_live_` keys) and an MCP server (`https://api.bazzly.ai/mcp`) — so yes, you can pull opportunities programmatically
+2. Notes the egress is poll-based: `GET /public/v1/opportunities` (or the `list_opportunities` MCP tool), since Bazzly has no webhooks/Zapier
+3. Suggests RedShip or Syften (REST + webhooks) if push-based delivery is required, and routes to `/sales-social-listening` for a full comparison
+**Result**: Clear path to wire Bazzly into a CRM via API/MCP, with webhook alternatives noted
 
 ## Troubleshooting
 

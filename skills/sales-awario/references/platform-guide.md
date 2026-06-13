@@ -27,8 +27,8 @@ Awario is a budget-friendly social listening and brand monitoring platform that 
 
 | | Starter | Pro | Enterprise |
 |---|---|---|---|
-| **Annual price** | €29/mo | €89/mo | €249/mo |
-| **Monthly price** | €49/mo | €149/mo | €399/mo |
+| **Annual price** | $29/mo | $89/mo | $249/mo |
+| **Monthly price** | $49/mo | $149/mo | $399/mo |
 | **Topics (alerts)** | 3 | 15 | 100 |
 | **Monthly new mentions** | 30,000 | 300,000 | 1,000,000 |
 | **Stored mentions/topic** | 5,000 | 15,000 | 50,000 |
@@ -62,18 +62,17 @@ Awario is a budget-friendly social listening and brand monitoring platform that 
 
 ### Alert object
 
-<!-- Constructed from docs — verify against live API -->
 ```json
 {
-  "id": 123456,
-  "type": "mention",
-  "name": "My Brand Alert",
+  "alert_id": 123456,
+  "alert_type": "mentions",
+  "alert_name": "My Brand Alert",
   "project_id": 789,
-  "mentions_count": 1542
+  "project_name": "My Project"
 }
 ```
 
-Alert types: `mention` (brand monitoring) and `leads` (Awario Leads prospecting).
+Alert types: `mentions` (brand monitoring) and `leads` (Awario Leads prospecting). The `GET /alerts/list` response wraps these in an `alerts` array alongside a `limits` array (`limit_name`, `limit_reached`, `limit_renewal_date`).
 
 ### Mention object
 
@@ -92,11 +91,12 @@ Alert types: `mention` (brand monitoring) and `leads` (Awario Leads prospecting)
   "source": "reddit",
   "sentiment": "neutral",
   "reach": 15000,
-  "country": "US",
   "language": "en",
   "date": 1714003200000,
+  "done": false,
+  "starred": false,
   "tags": ["competitor-mention"],
-  "entity_info": {
+  "entities": {
     "highlighted_text": "...recommend a good <em>social listening</em> tool..."
   }
 }

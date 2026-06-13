@@ -82,7 +82,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 2. **No guaranteed fill rate** — BuySellAds does not guarantee any fill rate. Niche sites with low traffic may see significant unsold inventory.
 3. **API key requires account manager** — you cannot self-generate an API key. Contact your account manager or support@buysellads.com.
 4. **Click discrepancy is common** — advertisers report Google Analytics showing fewer clicks than BSA dashboard. Use UTM parameters and compare carefully.
-5. **Wire transfer minimum $500 with $35 fee** — PayPal is available but also has fees. Factor payout costs into your revenue calculations.
+5. **Payout minimums and the 30-day hold** — funds are available to cash out 30 days after an ad is purchased. PayPal min $20 (every 2-3 days, up to 2/month), bank check min $50 (1/month), wire transfer $500 min + $35 fee (weekly). Factor payout costs into your revenue calculations.
 6. **Email integration only documented for Buttondown** — other ESPs require custom implementation using the Ad Serving API JSON endpoint.
 7. **Advertiser API is read-only** — you can pull stats but cannot create or modify campaigns via API.
 

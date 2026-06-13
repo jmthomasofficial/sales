@@ -1,37 +1,43 @@
-<!-- Source: https://catchintent.com/docs/getting-started/ , https://catchintent.com/docs/getting-started/quick-start/ , https://www.pulsemcp.com/servers/catchintent -->
+<!-- Sources: https://catchintent.com/changelog/ , https://catchintent.com/pricing/ , https://catchintent.com/blog/introducing-the-intent-layer/ , https://www.pulsemcp.com/servers/catchintent — re-verified 2026-06-13 -->
 
 # CatchIntent API & Integration Reference
+
+> **2026-06-13 re-verification.** CatchIntent is now **LinkedIn-only** (Reddit/HN/Bluesky sunset v3.0.0 2026-05-13; X/Twitter sunset v3.1.0 2026-05-25). The original `catchintent.com/docs/getting-started/` path now 404s. The authoritative public sources are the changelog, the pricing page, and the PulseMCP/Stork MCP listings.
 
 ## No Traditional REST API
 
 CatchIntent does not expose a traditional REST API with documented endpoints. Programmatic access is provided through:
 
-1. **MCP Server** (primary) — OAuth-based, compatible with Claude, Cursor, ChatGPT, and MCP-compatible tools
-2. **Webhooks** (Pro+ plans) — push signal data to external endpoints on new signal events
-3. **Native CRM integrations** (Pro+ plans) — one-click push to HubSpot, Pipedrive, Close, Lemlist, Instantly, Apollo
+1. **MCP Server** (primary) — OAuth-based, **27 typed tools** (leads, agents, outreach, workspace), at `https://engine.catchintent.com/mcp`, compatible with Claude, Cursor, Codex, and MCP-compatible tools. On all plans.
+2. **Native CRM push** — **HubSpot live** (v1.7.0); Pipedrive, Close, Zoho listed as coming soon.
+3. **Alert channels** — Email, Slack, Discord, Telegram (with temperature + interactive buttons).
+
+<!-- UNVERIFIED: outbound webhooks to arbitrary endpoints (previously listed as a Pro+ feature) are NOT confirmed in the current changelog/docs/pricing. The CRM connectors Lemlist/Instantly/Apollo are also no longer listed. Retained below under their original headings but flagged. -->
 
 ## MCP Server
 
-**Authentication**: OAuth flow (browser-based, no API key required)
+**Endpoint**: `https://engine.catchintent.com/mcp` (Streamable HTTP transport)
 
-**GitHub**: https://github.com/CatchIntent/skills
+**Authentication**: OAuth flow (initiated on connect, no API key required) — "one command, one authorization, done"
 
-**Capabilities** (based on PulseMCP listing):
-- Query signals with natural language
-- Manage listeners
-- Access lead enrichment data
-- Pipeline management
+**Tools**: **27 typed tools** spanning **leads, agents, outreach, and workspace** (changelog v2.5.0, 2026-03-30)
 
-**Compatible clients**: Claude Desktop, Cursor, ChatGPT (with MCP support), any MCP-compatible tool
+**Compatible clients**: Claude, Cursor, Codex, any MCP-compatible client supporting remote Streamable HTTP
 
-**Plan availability**: All plans (Basic, Pro, Enterprise)
+**Plan availability**: All plans, no add-on, no separate pricing (Growth, Scale, Enterprise)
+
+**Workspaces**: multi-brand, OAuth-scoped, isolated agents and leads per brand
 
 **Setup**:
-1. Add CatchIntent MCP server to your MCP client configuration
-2. Complete OAuth flow in browser when prompted
+1. Add the CatchIntent MCP server (`https://engine.catchintent.com/mcp`) to your MCP client configuration
+2. Complete the OAuth flow in browser when prompted
 3. Query naturally — no endpoint construction needed
 
-## Webhooks (Pro+ only)
+<!-- The GitHub org https://github.com/CatchIntent / a /skills repo were referenced in the earlier capture but not re-confirmed at re-verification — treat as unverified. -->
+
+## Webhooks (UNVERIFIED — not confirmed in current docs)
+
+> **2026-06-13:** Outbound webhooks to a custom endpoint are NOT documented in the current changelog, pricing page, or product copy, which describe alert delivery only via Email, Slack, Discord, and Telegram. The schema below was constructed from the older social-listening signal model and may not reflect any current capability. Do not rely on webhooks without confirming directly with CatchIntent.
 
 **Trigger**: New signal captured by a listener
 
@@ -68,25 +74,27 @@ CatchIntent does not expose a traditional REST API with documented endpoints. Pr
 
 **Retry behavior**: Unknown — test and monitor for delivery reliability
 
-## Native CRM Integrations (Pro+ only)
+## Native CRM Integrations
 
-| CRM/Tool | Integration type | Notes |
+*Re-verified 2026-06-13. Current pricing lists "CRM push" on all tiers. Only HubSpot is confirmed live.*
+
+| CRM/Tool | Integration type | Status |
 |---|---|---|
-| HubSpot | Push leads | Creates contacts with signal context |
-| Pipedrive | Push leads | Creates deals/contacts |
-| Close | Push leads | Creates leads |
-| Lemlist | Push to sequences | Adds leads to email sequences |
-| Instantly | Push to campaigns | Adds leads to cold email campaigns |
-| Apollo | Push leads | Adds to Apollo lists |
+| HubSpot | Push leads | Live (changelog v1.7.0, 2026-02-04) — creates contacts with signal context |
+| Pipedrive | Push leads | Coming soon (pending as of v3.1.0) |
+| Close | Push leads | Coming soon (pending as of v3.1.0) |
+| Zoho | Push leads | Coming soon (pending as of v3.1.0) |
 
-All CRM integrations are one-click manual push from the CatchIntent dashboard, not continuous auto-sync. For automated sync, use webhooks.
+<!-- UNVERIFIED / HISTORICAL: Lemlist (push to sequences), Instantly (push to campaigns), and Apollo (push leads) were listed in the earlier capture but are not corroborated in current materials. -->
 
-## Gaps
+CRM push is a manual/one-click action from the dashboard, not a continuous auto-sync. The MCP server (27 tools) is the primary path for automated lead/outreach workflows.
 
-- No REST API endpoint documentation exists
-- Webhook payload schema is not formally documented (constructed above from signal data model)
-- MCP server tool list and parameters not publicly documented
-- Rate limits not documented
-- No pagination pattern (no API)
-- No error response schema
-- Webhook retry/failure behavior unknown
+## Gaps (as of 2026-06-13 re-verification)
+
+- No REST API endpoint documentation exists; MCP is the programmatic surface.
+- The 27 MCP tool names, parameters, and response schemas are not enumerated in public docs (only the four categories — leads, agents, outreach, workspace — are named).
+- Outbound webhooks are not confirmed as a current feature (see Webhooks section) — alert delivery is documented only via Email/Slack/Discord/Telegram.
+- Rate limits, pagination, and error-response schemas not documented.
+- Exact Growth/Scale dollar prices are not shown publicly (trial/demo gated).
+- Pipedrive/Close/Zoho CRM connectors are announced but unconfirmed as shipped.
+- The signal/listener JSON shapes in platform-guide.md predate the LinkedIn-only pivot and reflect the older multi-platform schema.

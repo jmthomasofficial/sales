@@ -2,7 +2,7 @@
 
 ## Overview
 
-Adserver.Online is a cloud-hosted ad tech platform for building and running ad networks, ad serving, and ad tracking. Targets publishers, advertisers, and ad network operators. Key differentiator: competitive pricing ($199/mo for 10M requests with RTB, email, video, and API access), multicurrency bidding, and ad network builder features.
+Adserver.Online is a cloud-hosted ad tech platform for building and running ad networks, ad serving, and ad tracking. Targets publishers, advertisers, and ad network operators. Key differentiator: competitive pricing ($199/mo for 10M requests on Premium with email, video, and REST API access) and ad network builder features. Programmatic OpenRTB serving, Prebid adapters, Google RTB, and multicurrency bidding are gated to the Ultimate plan ($599/mo).
 
 ## Capabilities & automation surface
 
@@ -14,7 +14,7 @@ Adserver.Online is a cloud-hosted ad tech platform for building and running ad n
 | Sites | Publisher site management, URL verification, category assignment | API-accessible |
 | Users | Publisher/advertiser/manager accounts, balances, role management | API-accessible |
 | Targeting | Geo (country/region/city), device/OS/browser, carrier/ISP, language, custom targeting, retargeting | API-accessible (campaign fields) |
-| Programmatic (RTB) | OpenRTB decisioning endpoints, Prebid adapter, XML/JSON feed support | Premium+ plan, UI + API |
+| Programmatic (RTB) | OpenRTB decisioning endpoints, Prebid adapter, XML/JSON feed support, multicurrency bidding | Ultimate plan, UI + API |
 | Statistics | 30+ grouping dimensions, date range queries, advertiser/publisher/campaign/zone breakdowns | API-accessible |
 | Payments/Payouts | Publisher payouts, advertiser payments, transaction management | API-accessible |
 | White-label | Custom domains, UI branding, data center selection (EU/US) | Ultimate plan, UI-only |
@@ -35,7 +35,9 @@ Adserver.Online is a cloud-hosted ad tech platform for building and running ad n
 | Video banners (VAST) | No | Yes | Yes |
 | Email banners | No | Yes | Yes |
 | Web-push notifications | No | Yes | Yes |
-| Programmatic (OpenRTB) | No | Yes | Yes |
+| Programmatic (OpenRTB) | No | No | Yes |
+| XML/JSON feeds | No | No | Yes |
+| Multicurrency bidding | No | No | Yes |
 | Prebid adapters | No | No | Yes |
 | Google RTB | No | No | Yes |
 | API access | No | Yes | Yes |
@@ -59,7 +61,7 @@ Adserver.Online is a cloud-hosted ad tech platform for building and running ad n
 
 ## Integrations
 
-- **Programmatic**: OpenRTB endpoints (Premium+), Prebid adapter (Ultimate), XML/JSON feed support
+- **Programmatic**: OpenRTB endpoints, Prebid adapter, XML/JSON feed support, multicurrency bidding — all Ultimate plan only. OpenRTB v2.5 protocol (Banner, Native, VAST, Direct Link, Push formats).
 - **ESPs**: Email ad code generator supports popular ESPs with built-in macros. Custom option available for in-house systems.
 - **Analytics**: Power BI integration (Ultimate). Report export via API.
 - **No iPaaS**: No native Zapier, Make, or n8n connectors. No webhooks. API-only automation.
@@ -315,7 +317,7 @@ Adserver.Online uses three token types with different endpoint access:
 
 | Token type | Accessible endpoints | Use case |
 |---|---|---|
-| Owner | `/user`, `/campaign`, `/ad`, `/site`, `/zone`, `/stats`, `/payment`, `/payout`, `/transaction`, `/referral`, `/dict` | Full platform management |
+| Owner | `/user`, `/campaign`, `/group`, `/ad`, `/site`, `/zone`, `/stats`, `/payment`, `/payout`, `/transaction`, `/referral`, `/dict` | Full platform management |
 | Publisher | `/publish/site`, `/publish/zone`, `/publish/stats`, `/publish/payout`, `/publish/transaction`, `/publish/dict` | Publisher self-service |
 | Advertiser | `/advert/campaign`, `/advert/ad`, `/advert/stats`, `/advert/dict` | Advertiser self-service |
 
@@ -343,7 +345,7 @@ Adserver.Online uses three token types with different endpoint access:
 | Price per 10M | $199/mo | $682/mo | ~$250/mo | ~$449/mo |
 | Email ad zones | Yes (Premium+) | Yes (all plans) | Yes (all plans) | Yes (all plans) |
 | API access | Premium+ | Paid add-on | All plans | All plans |
-| RTB/Programmatic | Premium+ | Yes | Yes (free for pubs) | Via Prebid |
+| RTB/Programmatic | Ultimate only | Yes | Yes (free for pubs) | Via Prebid |
 | Self-serve portal | No | Yes | No | No |
 | White-label | Ultimate ($599) | Paid add-on | Premium package | All plans |
 | MCP server | No | Yes | No | No |

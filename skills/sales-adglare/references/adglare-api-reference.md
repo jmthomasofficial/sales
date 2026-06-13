@@ -1,18 +1,19 @@
-<!-- Source: https://www.adglare.com/docs/api -->
-<!-- Source: https://www.adglare.com/docs/api/workspaces -->
-<!-- Source: https://www.adglare.com/docs/api/campaigns -->
-<!-- Source: https://www.adglare.com/docs/api/zones -->
-<!-- Source: https://www.adglare.com/docs/api/creatives -->
-<!-- Note: Advertisers, Reports, Folders, and Audit Trails endpoint pages were JS-rendered and returned marketing content instead of API docs. Partial info only for those endpoints. -->
+<!-- Source: https://www.adglare.com/api-docs/v2/introduction -->
+<!-- Source: https://www.adglare.com/api-docs/v2/campaigns -->
+<!-- Source: https://www.adglare.com/api-docs/v2/zones -->
+<!-- Source: https://www.adglare.com/api-docs/v2/creatives -->
+<!-- Re-verified 2026-06-13 against live api-docs.adglare.com (docs moved from /docs/api to /api-docs/v2). Targeting/Reports/Advertisers/Folders/Audit Trails detail still partial on the live pages. -->
 
 # AdGlare API v2 Reference
 
 ## Overview
 
-- **Base URL**: `https://{yourname}.api.adglare.app/v2`
-- **Authentication**: Bearer token — `Authorization: Bearer {token}`
+- **Management API base URL**: `https://{yourname}.api.adglare.app/v2`
+- **Authentication**: Bearer token — `Authorization: Bearer {api_key}`
+- **API keys**: created in the dashboard under **Settings => API Keys**. Each key can be scoped per-endpoint, per-HTTP-method, and restricted to allow-listed server IPs.
 - **Format**: JSON request and response bodies
-- **Plan requirement**: Enterprise plan only (€649/mo)
+- **Plan requirement**: Management API, Reporting API, and Ad Decision API are available on **Enterprise and Custom** plans only. (The JavaScript display-ad API/ad tags are available on all plans.)
+- **Two APIs**: the Management API documented here automates AdOps (campaigns, creatives, zones, reports) but does **not serve ads**. Ad delivery uses the separate **Ad Decision API**.
 
 ## Status codes
 
@@ -80,37 +81,14 @@ DELETE /workspaces/{id}
 
 ## Campaigns
 
-Campaigns contain delivery settings, pricing, pacing, targeting, and flight dates.
-
-### List campaigns
+Campaigns contain delivery (flight) settings, pricing, pacing, and targeting.
 
 ```
-GET /campaigns
-```
-
-Response:
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "name": "Summer Promotion",
-      "advertiser_id": 123,
-      "delivery": {
-        "type": "impressions",
-        "quantity": 100000
-      },
-      "pricing": {
-        "model": "CPM",
-        "rate": 5.00
-      },
-      "pacing": "even",
-      "start_date": "2026-06-01",
-      "end_date": "2026-06-30",
-      "status": "active"
-    }
-  ]
-}
+GET    /campaigns           List campaigns
+GET    /campaigns/{id}      Retrieve a single campaign
+POST   /campaigns           Create campaign
+PUT    /campaigns/{id}      Update campaign
+DELETE /campaigns/{id}      Delete campaign
 ```
 
 ### Create campaign
@@ -119,77 +97,52 @@ Response:
 POST /campaigns
 ```
 
-Request body:
+**Required fields**: `name` (string), `folder_id` (integer), `ad_format` (string — one of `display`, `native`, `vast`, `redirect`).
+
+Most settings (status, weighting, pricing, pacing, delivery window, linked zones, targeting) are then set via **Update** (PUT). Fields available on update include:
+
 ```json
 {
   "name": "Summer Promotion",
+  "is_active": true,
+  "tier": 1,
+  "weight": 10,
+  "zone_ids": [1, 2],
+  "conversion_tracker_id": 0,
   "advertiser_id": 123,
   "delivery": {
-    "type": "impressions",
-    "quantity": 100000
+    "start": 1717200000,
+    "end": 1719792000
   },
   "pricing": {
     "model": "CPM",
-    "rate": 5.00
+    "value": 5.00
   },
-  "pacing": "even",
-  "start_date": "2026-06-01",
-  "end_date": "2026-06-30",
-  "targeting": {
-    "geo": ["US", "CA"],
-    "device": ["desktop", "mobile"],
-    "os": ["windows", "macos", "ios", "android"],
-    "browser": ["chrome", "firefox", "safari"],
-    "language": ["en"],
-    "frequency": {
-      "cap": 3,
-      "period": "day"
-    }
-  }
+  "pacing": {
+    "event": "impressions",
+    "period": "due_date",
+    "speed": "spread",
+    "value": 100000
+  },
+  "targeting": []
 }
 ```
 
-**Delivery types**: `impressions`, `clicks`, `conversions`
-**Pricing models**: `CPM`, `CPC`, `CPA`
-**Pacing options**: `even`, `asap`
-
-### Update campaign
-
-```
-PUT /campaigns/{id}
-```
-
-### Delete campaign
-
-```
-DELETE /campaigns/{id}
-```
+- **delivery**: `start` / `end` are **unix timestamps** (`0` = immediate start / infinite end), not date strings.
+- **pricing.model**: `CPM` or `CPC` only. The rate field is `value` (not `rate`). No CPA model is documented.
+- **pacing** is an **object** (not a `"even"`/`"asap"` string): `event` = `impressions` | `clicks` | `conversions`; `period` = `due_date` | `day`; `speed` = `spread` | `asap`; `value` = integer cap.
+- **targeting**: appears as an array/object on the campaign. The campaign doc shows it as `[]`; the creatives doc enumerates the targeting sub-fields (`geo`, `languages`, `keywords`, `keyvalues`, `devices`).
 
 ## Zones
 
-Zones define where ads appear. Each zone has a format and format-specific data.
-
-### List zones
+Zones define where ads appear. Each zone has an `ad_format` and format-specific `data`.
 
 ```
-GET /zones
-```
-
-Response:
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "name": "Homepage Leaderboard",
-      "format": "display",
-      "data": {
-        "width": 728,
-        "height": 90
-      }
-    }
-  ]
-}
+GET    /zones           List zones
+GET    /zones/{id}      Retrieve a single zone
+POST   /zones           Create zone
+PUT    /zones/{id}      Update zone
+DELETE /zones/{id}      Delete zone
 ```
 
 ### Create zone
@@ -198,60 +151,15 @@ Response:
 POST /zones
 ```
 
-**Display zone**:
+**Required fields**: `name` (string), `folder_id` (integer), `ad_format` (string).
+
+The zone API documents `ad_format` values **`display`, `native`, `vast`, `redirect`**. (The product/UI also offers a 5th `catalog` format for retail product feeds — see user-guide/zones — but it is not enumerated in the zone API field description.)
+
 ```json
 {
   "name": "Sidebar Banner",
-  "format": "display",
-  "data": {
-    "width": 300,
-    "height": 250
-  }
-}
-```
-
-**Native zone**:
-```json
-{
-  "name": "In-Feed Native",
-  "format": "native",
-  "data": {
-    "title_max_length": 50,
-    "description_max_length": 150,
-    "image_width": 600,
-    "image_height": 400
-  }
-}
-```
-
-**VAST zone**:
-```json
-{
-  "name": "Pre-Roll Video",
-  "format": "vast",
-  "data": {
-    "duration_max": 30,
-    "skip_after": 5
-  }
-}
-```
-
-**Redirect zone**:
-```json
-{
-  "name": "Sponsored Link",
-  "format": "redirect"
-}
-```
-
-**Catalog zone**:
-```json
-{
-  "name": "Product Carousel",
-  "format": "catalog",
-  "data": {
-    "products_count": 4
-  }
+  "folder_id": 1,
+  "ad_format": "display"
 }
 ```
 
@@ -261,6 +169,14 @@ POST /zones
 PUT /zones/{id}
 ```
 
+**Required on update**: `name`, `is_active` (boolean), `folder_id`, and `data` (object, structure varies by `ad_format`).
+
+Format-specific `data` fields:
+- **All formats**: `blocked_creatives` (array of creative IDs)
+- **Display**: `ad_sizes`, `auto_refresh`, `lazy_loading`
+- **Native**: `log_impression`, `max_ads`
+- **VAST**: `vast_version` (supported versions 2.0 through 4.3)
+
 ### Delete zone
 
 ```
@@ -269,74 +185,61 @@ DELETE /zones/{id}
 
 ## Creatives
 
-Creatives are linked to campaigns and define the actual ad content.
-
-### List creatives
+Creatives are **nested under a campaign** (not a top-level resource). They inherit the campaign's `ad_format`.
 
 ```
-GET /creatives
+GET    /campaigns/{cid}/creatives           List creatives
+GET    /campaigns/{cid}/creatives/{id}      Retrieve a single creative
+POST   /campaigns/{cid}/creatives           Create creative
+PUT    /campaigns/{cid}/creatives/{id}      Update creative
+DELETE /campaigns/{cid}/creatives/{id}      Delete creative
 ```
 
 ### Create creative
 
 ```
-POST /creatives
+POST /campaigns/{cid}/creatives
 ```
 
-**Display creative**:
-```json
-{
-  "name": "Summer Banner 728x90",
-  "campaign_id": 1,
-  "ad_type": "image",
-  "image_url": "https://example.com/banner.jpg",
-  "click_url": "https://example.com/landing",
-  "width": 728,
-  "height": 90
-}
-```
+**Required fields**: `name` (string), `ad_type` (string). Allowed `ad_type` values depend on the parent campaign's `ad_format`:
 
-**Native creative**:
-```json
-{
-  "name": "Sponsored Article",
-  "campaign_id": 1,
-  "ad_type": "native",
-  "title": "10 Tips for Better Sleep",
-  "description": "Discover science-backed methods...",
-  "image_url": "https://example.com/native-image.jpg",
-  "click_url": "https://example.com/article",
-  "cta": "Read More"
-}
-```
-
-**VAST creative**:
-```json
-{
-  "name": "Pre-Roll 15s",
-  "campaign_id": 1,
-  "ad_type": "vast",
-  "video_url": "https://example.com/video.mp4",
-  "click_url": "https://example.com/landing",
-  "duration": 15
-}
-```
+| Campaign ad_format | Allowed `ad_type` values |
+|---|---|
+| display | `image`, `code`, `video`, `zip`, `external` |
+| native | `json` |
+| vast | `video`, `url`, `wrapper` |
+| redirect | `url` |
 
 ### Update creative
 
 ```
-PUT /creatives/{id}
+PUT /campaigns/{cid}/creatives/{id}
 ```
+
+Update fields include `name`, `is_active`, and a `data` object whose contents vary by `ad_type`, e.g.:
+
+- `data.filehash`, `data.width`, `data.height`
+- `data.landing_page`, `data.target_window`, `data.use_iframe`, `data.alt_text`
+- `data.ad_verification_code`
+- `delivery` (`start` / `end` unix timestamps)
+- `targeting` (`geo`, `languages`, `keywords`, `keyvalues`, `devices`)
 
 ### Delete creative
 
 ```
-DELETE /creatives/{id}
+DELETE /campaigns/{cid}/creatives/{id}
 ```
 
-## Additional endpoints
+## API resource groups (per live overview)
 
-The following endpoints exist but their documentation pages were JS-rendered and could not be fetched in full:
+The Management API is organized into four groups:
+
+1. **Campaign API** — Campaigns, Creatives
+2. **Inventory API** — Zones
+3. **Reporting API** — Real-time reports, Data Shipping (export), Anomalies (anomaly detection)
+4. **Additional APIs** — Advertisers, Workspaces, Folders, Audit Trails
+
+The following endpoints exist but their request/response schemas were not fully captured from the live pages:
 
 - **Advertisers** — CRUD operations for advertiser accounts
 - **Reports / Real-time** — Query reporting data (impressions, clicks, conversions, viewability, fill rates)
@@ -345,39 +248,17 @@ The following endpoints exist but their documentation pages were JS-rendered and
 - **Folders** — Organize campaigns and zones into folders
 - **Audit Trails** — Track changes and actions
 
-## PHP SDK
+## PHP class
 
-Official PHP SDK available at `github.com/adglare` (GPL-3.0 license).
+AdGlare publishes a small PHP helper class at `github.com/adglare/ad-server-api` (`AdGlareAPI.php`, GPL-3.0). Per its README it is scoped to **pulling statistical data** from the Ad Server API to your own server — it is not a full fluent CRUD SDK covering campaigns/zones/creatives. For full Management API automation, call the REST endpoints directly (Bearer auth, base URL above). No official SDK for other languages is published in the `adglare` GitHub org.
 
-```php
-$client = new AdGlare\Client('YOUR_API_TOKEN', 'yourname');
+> Note: an earlier version of this reference showed a fictional `new AdGlare\Client(...)->campaigns()->list()` fluent API. That signature is **not** what `AdGlareAPI.php` exposes; treat the repo as a stats-pull helper, not a CRUD client.
 
-// List campaigns
-$campaigns = $client->campaigns()->list();
+## Gaps / unverified
 
-// Create a zone
-$zone = $client->zones()->create([
-    'name' => 'Header Banner',
-    'format' => 'display',
-    'data' => ['width' => 728, 'height' => 90]
-]);
-
-// Create a creative
-$creative = $client->creatives()->create([
-    'name' => 'Summer Banner',
-    'campaign_id' => 1,
-    'ad_type' => 'image',
-    'image_url' => 'https://example.com/banner.jpg',
-    'click_url' => 'https://example.com/landing',
-    'width' => 728,
-    'height' => 90
-]);
-```
-
-## Gaps
-
-- Rate limit specifics (requests per minute/hour) not documented
-- Pagination pattern not documented in fetched pages
-- Webhook support not documented
-- Reports endpoint request/response schema not available (JS-rendered page)
-- Advertisers endpoint request/response schema not available (JS-rendered page)
+- Rate limit specifics (requests per minute/hour) not documented on the live API pages.
+- Pagination pattern not documented in fetched pages.
+- Webhook support not documented (no events/payload/signing surface found).
+- **Ad Decision API** (ad delivery) base path/parameters not captured — only referenced as a separate API in the overview.
+- Reports / Advertisers / Folders / Audit Trails request/response schemas remain partial on the live pages.
+- Exact constructor signature of `AdGlareAPI.php` not captured.

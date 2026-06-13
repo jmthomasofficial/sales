@@ -2,14 +2,14 @@
 
 ## Overview
 
-11x.ai provides AI "digital workers" for revenue operations — Alice (AI SDR for multi-channel outbound) and Mike/Julian (AI phone agent for inbound calls). Enterprise-focused, ~$5K/mo minimum with annual contracts. Backed by a16z and Benchmark. Notable controversy: TechCrunch investigation into customer list inflation, reported gross retention below 50%. Best for enterprise teams with budget who need autonomous multi-channel outbound including phone; consider cheaper alternatives (AiSDR, Salesforge) if email+LinkedIn is sufficient.
+11x.ai provides AI "digital workers" for revenue operations — Alice (AI SDR for outbound prospecting across email, LinkedIn, and phone) and Julian (AI phone/chat agent for inbound qualification + consented outbound, across phone, chat, SMS, and WhatsApp). Note: the phone agent previously branded "Mike" is now uniformly called **Julian** on 11x's product pages — treat "Mike" as a legacy alias. Enterprise-focused with annual contracts; 11x now publishes named Growth tiers with custom Pro/Enterprise (see Pricing). Backed by a16z and Benchmark. Notable controversy: TechCrunch investigation into customer list inflation, reported gross retention below 50%. Best for enterprise teams with budget who need autonomous multi-channel outbound including phone; consider cheaper alternatives (AiSDR, Salesforge) if email+LinkedIn is sufficient.
 
 ## Capabilities & automation surface
 
 | Module | What it does | Access |
 |---|---|---|
-| **Alice (AI SDR)** | Multi-channel outbound: email, LinkedIn, SMS, WhatsApp. AI-personalized sequences with follow-up | UI + API |
-| **Mike/Julian (AI Phone Agent)** | Inbound call handling, 24/7 qualification, objection handling, meeting booking within 20 seconds | UI + API + Browser SDK |
+| **Alice (AI SDR)** | Outbound prospecting: email, LinkedIn, and phone (consented outbound calling). AI-personalized multi-channel sequences with follow-up and reply classification | UI + API |
+| **Julian (AI Phone/Chat Agent)** | Inbound call handling + consented outbound, real-time qualification, meeting booking and live transfers, across phone, chat, SMS, and WhatsApp simultaneously. (Formerly branded "Mike.") | UI + API + Browser SDK |
 | **Prospect Database** | 400M+ verified contacts with real-time search and signal detection | UI + API |
 | **Website Visitor Tracking** | Identify companies visiting your site for trigger-based outreach | UI |
 | **Signal & Trigger Detection** | Monitor job changes, funding, hiring patterns, tech stack changes | UI |
@@ -19,33 +19,43 @@
 | **Lead Routing** | Intelligent routing of qualified leads to the right rep | UI |
 | **Analytics** | Campaign performance, deliverability metrics, call analytics | UI |
 | **Deliverability Monitoring** | Mailbox health, domain reputation, sending reputation | UI |
-| **Number Management** | Phone number rotation and spam detection for Mike/Julian | UI |
-| **CRM Integration** | Bi-directional sync with Salesforce, HubSpot, Zoho via Ampersand OAuth | Native + API |
+| **Number Management** | Phone number rotation and spam detection for Julian | UI |
+| **CRM Integration** | Bi-directional sync with native Salesforce, HubSpot, **Pipedrive**, and Zoho connectors (no middleware); other platforms via API | Native + API |
 | **Slack Integration** | Notifications and updates in Slack channels | Native |
 
 ## Pricing, limits & plan gates
 
-*Best-effort from third-party reports — 11x does not publish pricing. Verify with their sales team.*
+*As of 2026-06-13, 11x publishes named tiers on per-product pricing pages (Alice and Julian priced separately). Growth is published; Pro and Enterprise are "Custom." Pricing is **per lead, not per send** — touchpoint volume doesn't change the price. Always confirm a quote with their sales team.*
 
-| Metric | Estimated entry tier | Expanded tier |
-|---|---|---|
-| Monthly cost | ~$5,000 | $6,500-$8,500 |
-| Annual cost | ~$60,000 | $78,000-$102,000+ |
-| Contacts/month | ~3,000 | 5,000-7,500 |
-| Emails/month | ~15,000 | Scales with contacts |
-| Cost per contact | ~$1.67 | Varies |
-| Contract | Annual (required) | Annual |
-| Channels | Email + LinkedIn | Email + LinkedIn + SMS + WhatsApp |
+**Alice (AI SDR) — `/products/alice/pricing`:**
 
-**Not included in base pricing:**
-- Phone dialer for outbound calls (Alice doesn't call) — need Orum, Nooks, or ConnectAndSell ($200-500/mo extra)
-- Website visitor identification — unclear if included or add-on
+| Tier | Price | End users | New prospects/mo | Notes |
+|---|---|---|---|---|
+| **Growth** | $3,750/mo (billed annually ≈ $45,000/yr) | Up to 5 | 2,000 | 11x Managed Gmail Mailboxes; bi-directional CRM sync; domain setup/warmup/inbox rotation/monitoring |
+| **Pro** | Custom (billed annually) | Up to 10 | 5,000 | Adds multi-language outreach (105+) |
+| **Enterprise** | Custom (annual or multi-year) | Unlimited | 10,000+ | Custom features |
+
+**Julian (AI Phone/Chat Agent) — `/products/julian/pricing`:**
+
+| Tier | Voice price | Chat price | Volume | Notes |
+|---|---|---|---|---|
+| **Growth** | $5,333/mo (annual) | $2,417/mo (annual) | 2,000 calls/mo, 3,000 chats/mo | SMS + WhatsApp, 2 languages, knowledge base, **CRM integration**, **API access included** |
+| **Pro** | Custom | Custom | 4,000 calls/mo, 7,000 chats/mo | Voice cloning, simulated testing, real-time API lookup, email follow-up, dedicated onboarding |
+| **Enterprise** | Custom | Custom | 50,000+ calls/mo, 100,000+ chats/mo | Advanced routing, Alice integration, SSO, custom integrations, white-glove onboarding |
+
+**Contract terms (per official pricing pages):** Annual contracts are the default; Pro and Enterprise support two- and three-year commitments with discount tiers. "Contracts do not auto-renew without 30-day written notice, price increases at renewal are capped." (Note: third-party reviews still report friction on cancellation — see Controversies.)
+
+**No hidden costs (Julian):** every plan includes phone number provisioning, warm-up, live transfers, CRM sync, knowledge base, and onboarding.
+
+**Not included / to budget for:**
+- Phone *dialer for Alice outbound* if you want high-volume cold dialing — Alice's calling is consented outbound; for parallel-dialer cold calling consider Orum, Nooks, or ConnectAndSell ($200-500/mo extra)
+- Website visitor identification — confirm inclusion in your quote
 - Custom enterprise features require negotiation
 
 **Competitive pricing context:**
 | Platform | Starting price | Contacts/mo | Channels |
 |---|---|---|---|
-| 11x.ai | ~$5,000/mo | ~3,000 | Email, LinkedIn, SMS, WhatsApp + phone (inbound) |
+| 11x.ai | Alice Growth $3,750/mo; Julian voice Growth $5,333/mo (each billed annually) | Alice 2,000 prospects/mo (Growth) | Alice: email, LinkedIn, phone. Julian: phone, chat, SMS, WhatsApp |
 | AiSDR | $900/mo | ~1,200 messages | Email, LinkedIn |
 | Salesforge (Agent Frank) | $499/mo | ~1,000 | Email only |
 | Artisan (Ava) | Quote-based | 1,000-5,400+ | Email, LinkedIn |
@@ -57,9 +67,10 @@
 
 | Integration | Direction | Details |
 |---|---|---|
-| **Salesforce** | Bidirectional | Via Ampersand OAuth. Schedule calls, push call objects, write extracted data back to records. |
-| **HubSpot** | Bidirectional | Via Ampersand OAuth. Same capabilities as Salesforce. |
-| **Zoho CRM** | Bidirectional | Via Ampersand OAuth. Same capabilities as Salesforce. |
+| **Salesforce** | Bidirectional | Native connector (no middleware). Schedule calls, push call objects, write extracted data (activities, call outcomes, transcripts, summaries, custom variables) back to chosen fields. Auto-creates CRM records for unknown inbound callers. |
+| **HubSpot** | Bidirectional | Native connector. Same capabilities as Salesforce. |
+| **Pipedrive** | Bidirectional | Native connector (added to the official CRM integration page). Same capabilities as Salesforce. |
+| **Zoho CRM** | Bidirectional | Native connector. Same capabilities as Salesforce. |
 | **Slack** | 11x → Slack | Notifications on meetings booked, qualified leads, campaign updates. |
 | **G2** | G2 → 11x | Intent signals from G2 buyer activity. |
 | **API** | Bidirectional | One API across Alice and Julian. Trigger outbound, inbound, and meeting booking from any system. Push data in, pull outreach/transcripts/outcomes out. |
@@ -79,26 +90,28 @@
 - Pull outreach records, call transcripts, research, replies, outcomes
 - Webhook subscriptions for real-time events
 
-**Limitations:** Full API docs are not publicly accessible. Contact 11x for developer documentation.
+**Plan gate:** API access is a stated inclusion on **Julian Growth** ("API Access Included") alongside CRM integration. (Full long-form developer reference is not openly published — contact 11x for complete endpoint docs.)
 
-### Browser SDK (Mike/Julian)
+### Browser SDK (Julian, formerly "Mike")
 
-For embedding the phone agent in web applications:
+For embedding the phone agent in web applications, 11x's Julian is built on Sindarin's Persona platform (`@sindarin/persona` npm package).
 
-**Client endpoint:**
+**Client endpoint (current Sindarin host):**
 ```
-https://api.prod.centralus.az.sindarin.tech/PersonaClientPublicV2?apikey=<YOUR_11X_KEY>
+https://api.prod.dal.lat.sindarin.tech/PersonaClientPublicV2?apikey=<YOUR_CLIENT_KEY>
 ```
+*Note: the host is region-specific and has changed over time (a prior `api.prod.centralus.az.sindarin.tech` host was previously documented). Prefer loading the client via the `@sindarin/persona` npm package, which resolves the current endpoint, and confirm the host against your 11x/Sindarin dashboard.*
 
-**Authentication:** API key (passed in URL and init config)
+**Authentication:** API key / client key (passed in URL as `apikey` and/or to the constructor: `new PersonaClient("<YOUR_CLIENT_KEY>")`).
 
 **Configuration:**
 ```javascript
-const personaClient = new PersonaClient();
+import PersonaClient from "@sindarin/persona";
+const personaClient = new PersonaClient("<YOUR_CLIENT_KEY>");
 await personaClient.init({
-  personaId: "your-mike-agent-id",    // Required
+  personaId: "your-julian-agent-id",  // Required
   userId: "optional-user-id",
-  personaName: "Mike",
+  personaName: "Julian",
   details: {
     companyName: "Acme Corp",
     productInfo: "Custom context for the agent"
@@ -123,12 +136,14 @@ personaClient.on('messages_update', (messages) => {
 });
 ```
 
-### CRM Integration (via Ampersand)
+### CRM Integration (native connectors)
 
-**Auth:** OAuth (Salesforce, HubSpot, Zoho)
+**Connectors:** Native Salesforce, HubSpot, Pipedrive, and Zoho ("Direct integrations with no middleware"). Other platforms via API.
+
+**Auth:** OAuth. (The skill's earlier notes attribute the OAuth layer to Ampersand; the current official CRM page describes the connectors as native/no-middleware and does not name Ampersand — treat the specific Ampersand attribution as unverified and confirm in your dashboard.)
 
 **Required fields:**
-- `Agent Identifier` — Text/dropdown uniquely identifying each Mike agent
+- `Agent Identifier` — Text/dropdown uniquely identifying each Julian agent
 - `Phone Number` — Must conform to **E.164 format** for multi-country routing
 
 **Optional fields:**
@@ -143,7 +158,7 @@ personaClient.on('messages_update', (messages) => {
 
 **Best practice:** Create a dedicated "11x user" account in your CRM for activity attribution rather than having activities attributed to individual reps.
 
-<!-- Source: https://docs.11x.ai, https://www.11x.ai/platform/integrations/api, https://docs.11x.ai/integrations/mike-crm-integration -->
+<!-- Source: https://www.11x.ai/platform/integrations/crm-integration, https://www.11x.ai/platform/integrations/api, https://www.11x.ai/products/alice/pricing, https://www.11x.ai/products/julian/pricing, https://www.11x.ai/platform/inbound-handling/ai-phone-agent, https://www.npmjs.com/package/@sindarin/persona — re-verified 2026-06-13 -->
 
 ## Data model
 
@@ -168,7 +183,7 @@ personaClient.on('messages_update', (messages) => {
 <!-- Constructed from docs — verify against live API -->
 
 ```json
-// Call outcome (Mike/Julian)
+// Call outcome (Julian)
 {
   "call_id": "call_xyz789",
   "prospect_id": "prospect_abc123",
@@ -219,7 +234,7 @@ personaClient.on('messages_update', (messages) => {
 
 **Gotcha:** Don't blast 3,000 contacts on day one. Ramp gradually or risk deliverability issues.
 
-### Recipe 2: Set up Mike phone agent with Salesforce
+### Recipe 2: Set up Julian phone agent with Salesforce
 
 **Trigger:** Want inbound call handling connected to CRM
 
@@ -228,8 +243,8 @@ personaClient.on('messages_update', (messages) => {
 3. Map required fields:
    - `Agent Identifier` → custom text field on Contact/Lead
    - `Phone Number` → standard phone field (ensure E.164 format)
-4. Configure optional context fields to pass prospect data to Mike before calls
-5. Configure update fields for Mike to write qualification data back to records
+4. Configure optional context fields to pass prospect data to Julian before calls
+5. Configure update fields for Julian to write qualification data back to records
 6. Enable deduplication with a time buffer (e.g., 7 days)
 7. Create a dedicated "11x" user in Salesforce for activity attribution
 8. Test with internal calls before going live
@@ -240,15 +255,17 @@ personaClient.on('messages_update', (messages) => {
 
 **Trigger:** Comparing 11x against alternatives
 
-Calculate your cost-per-meeting benchmark:
+Calculate your cost-per-meeting benchmark (using Alice Growth as the published baseline):
 ```
-Monthly cost: ~$5,000
-Expected meetings/month: 15-30 (at 0.5-1% conversion on 3,000 contacts)
-Cost per meeting: $167-$333
+Monthly cost: $3,750/mo (Alice Growth, billed annually ≈ $45,000/yr)
+Prospects/month: 2,000 (Growth tier)
+Expected meetings/month: ~10-20 (at 0.5-1% conversion on 2,000 prospects)
+Cost per meeting: ~$190-$375
+(Add Julian voice at $5,333/mo Growth if you also need inbound phone qualification.)
 
 Compare to:
 - AiSDR at $900/mo: cost per meeting ~$75-$300 (fewer contacts but similar conversion)
-- Human SDR at $5,000/mo loaded cost: cost per meeting ~$200-$500 (but handles phone + complex deals)
+- Human SDR at ~$5,000/mo loaded cost: cost per meeting ~$200-$500 (but handles phone + complex deals)
 - Salesforge Agent Frank at $499/mo: cost per meeting ~$50-$250 (email only)
 ```
 

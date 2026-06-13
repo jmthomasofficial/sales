@@ -8,16 +8,16 @@ BrandMentions is a social listening and brand monitoring platform that tracks on
 
 | Capability | Description | Automation |
 |---|---|---|
-| **Brand monitoring** | Track mentions across web, social, news, blogs, forums, reviews. 9.4B+ mentions analyzed. Sources: Facebook, X, Instagram, LinkedIn, Reddit, YouTube, TikTok, Bluesky | API-accessible (Enterprise only) |
-| **Sentiment analysis** | Emotion AI with categories (admiration, frustration, sarcasm, joy). Basic AI on Starter, advanced multilingual on Pro+ | API-accessible (Enterprise only) |
-| **Competitor intelligence** | Side-by-side competitor tracking, Share of Voice analysis | API-accessible (Enterprise only) |
+| **Brand monitoring** | Track mentions across web, social, news, blogs, forums, reviews. 9.4B+ mentions analyzed. Sources: Facebook, X, Instagram, LinkedIn, Reddit, YouTube, TikTok, Bluesky | API-accessible (Expert+ plans) |
+| **Sentiment analysis** | Emotion AI with categories (admiration, frustration, sarcasm, joy). Basic AI on Starter, advanced multilingual on Pro+ | API-accessible (Expert+ plans) |
+| **Competitor intelligence** | Side-by-side competitor tracking, Share of Voice analysis | API-accessible (Expert+ plans) |
 | **Real-time alerts** | Email notifications for new mentions and links. Volume spike detection | UI-only (email delivery) |
 | **White-label reports** | Customizable branded reports without BrandMentions branding | UI-only (Expert+ plans) |
-| **Influencer identification** | GetProjectInfluencers endpoint returns top authors/influencers by reach | API-accessible (Enterprise only) |
-| **Historical data** | Backfill searches by month. Starter = 3mo, Pro = 6mo, Expert = 12mo, Enterprise = unlimited | API-accessible (Enterprise only) |
-| **Review monitoring** | AddReviewSourceToProject integrates review platforms | API-accessible (Enterprise only) |
+| **Influencer identification** | GetProjectInfluencers endpoint returns top authors/influencers by reach | API-accessible (Expert+ plans) |
+| **Historical data** | Backfill searches by month. Starter = 3mo, Pro = 6mo, Expert = 12mo, Enterprise = unlimited | API-accessible (Expert+ plans) |
+| **Review monitoring** | AddReviewSourceToProject integrates review platforms | API-accessible (Expert+ plans) |
 | **Data export** | CSV export. Starter = 1K rows, Pro = 10K, Expert = 100K, Enterprise = unlimited | UI-only (manual download) |
-| **Boolean search** | AND, OR, NOT, exact phrases — Expert+ plans only | API-accessible (Enterprise only) |
+| **Boolean search** | AND, OR, NOT, exact phrases — Expert+ plans only | API-accessible (Expert+ plans) |
 
 ## Pricing, limits & plan gates
 
@@ -34,8 +34,10 @@ BrandMentions is a social listening and brand monitoring platform that tracks on
 | **Boolean search** | No | No | Yes | Yes |
 | **White-label reports** | No | No | Yes | Yes |
 | **Data export rows** | 1,000 | 10,000 | 100,000 | Unlimited |
-| **API access** | No | No | No | Yes |
+| **API access** | No | No | Yes | Yes |
 | **App white-label** | No | No | No | Yes |
+
+**API access starts at Expert ($499/mo)** — confirmed on the live pricing page (the "API & Boolean Search" row is Yes for Expert and Enterprise) and the help center ("API access on the Expert and custom subscription packages"). Contact support to activate the key once your plan includes it. (Re-verified 2026-06-13; was previously documented here as Enterprise-only.)
 
 **7-day free trial** on all plans — no credit card required. Watch for auto-upgrade billing behavior.
 
@@ -47,11 +49,12 @@ BrandMentions has a limited integration surface:
 
 - **Email alerts**: Real-time mention notifications via email (all plans)
 - **CSV export**: Manual data export with row limits per plan
-- **REST API**: Enterprise only — full programmatic access
-- **No Zapier/Make/webhooks**: No iPaaS connectors or webhook support
+- **REST API**: Expert ($499/mo) and Enterprise — full programmatic access
+- **Callbacks (webhooks)**: PostSearch and AddProject accept a `callback` URL that BrandMentions POSTs to on completion (`search_hash` / `project_id` in body). No HMAC signing documented. Available wherever the API is (Expert+).
+- **No Zapier/Make**: No iPaaS connectors
 - **No MCP server**: No AI assistant integration
 
-For non-Enterprise users, the only data egress path is manual CSV export.
+For Starter/Pro users (no API), the only data egress path is manual CSV export.
 
 ## Data model
 
@@ -93,9 +96,9 @@ For non-Enterprise users, the only data egress path is manual CSV export.
 ### Search result (from PostSearch → GetMentions flow)
 
 ```json
-<!-- Constructed from docs — verify against live API -->
+<!-- search_hash and status are from live docs; mention sub-fields partly reconstructed -->
 {
-  "search_hash": "a1b2c3d4e5",
+  "search_hash": 3186302626,
   "status": "completed",
   "total_results": 247,
   "mentions": [
@@ -131,8 +134,10 @@ BASE = "https://api.brandmentions.com/command.php"
 
 resp = requests.get(BASE, params={"api_key": API_KEY, "command": "GetRemainingCredits"})
 credits = resp.json()
-print(f"Search credits: {credits.get('post_search_credits')}")
-print(f"Project credits: {credits.get('add_project_credits')}")
+# Response shape: {"PostSearch": 99, "AddProject": 2, "Mentions": 3459}
+print(f"Search credits: {credits.get('PostSearch')}")
+print(f"Project credits: {credits.get('AddProject')}")
+print(f"Mention quota remaining: {credits.get('Mentions')}")
 ```
 
 **Gotcha**: Each PostSearch costs 1 credit. GetMentions and GetProcessedMentions are free.
@@ -146,10 +151,15 @@ print(f"Project credits: {credits.get('add_project_credits')}")
 curl -X POST "https://api.brandmentions.com/command.php" \
   -d "api_key=YOUR_API_KEY" \
   -d "command=PostSearch" \
-  -d "keywords[0]=Acme Corp" \
-  -d "keywords[1]=AcmeCorp" \
-  -d "match_type=exact"
+  -d "keyword1=Acme Corp" \
+  -d "keyword2=AcmeCorp" \
+  -d "match_type1=exact" \
+  -d "active_sources[]=web" \
+  -d "active_sources[]=twitter"
+  # optional: -d "callback=https://your-app.example.com/bm-webhook" to be POSTed the search_hash on completion
 ```
+
+**Note**: keywords use numbered params (`keyword1`..`keyword5`), match type is per-keyword (`match_type1`, values `exact`/`broad`/`case_sensitive`), and sources use `active_sources[]` array notation — NOT `keywords[0]`/`sources`. Per-keyword `required_keywordsN[]` and `excluded_keywordsN[]` add include/exclude terms for noise reduction.
 
 **cURL (retrieve results — use the search_hash from PostSearch response):**
 ```bash
@@ -168,11 +178,12 @@ BASE = "https://api.brandmentions.com/command.php"
 search_resp = requests.post(BASE, data={
     "api_key": API_KEY,
     "command": "PostSearch",
-    "keywords[0]": "Acme Corp",
-    "keywords[1]": "AcmeCorp",
-    "match_type": "exact"
+    "keyword1": "Acme Corp",
+    "keyword2": "AcmeCorp",
+    "match_type1": "exact",
+    "active_sources[]": ["web", "twitter"]
 })
-search_hash = search_resp.json().get("search_hash")
+search_hash = search_resp.json().get("search_hash")  # returned as a number
 
 # Step 2: Poll for results (13-second intervals)
 while True:
@@ -197,9 +208,9 @@ print(f"Found {len(mentions)} mentions")
 ```
 
 **Gotchas**:
-- Search hash expires after 1 hour
-- Up to 5 keywords per search (3-50 chars each)
-- Use GetProcessedMentions with 13-second polling intervals for partial results
+- Search hash expires after 1 hour (returned as a number, e.g. `3186302626`)
+- Up to 5 keywords per search (3-50 chars each), passed as `keyword1`..`keyword5`
+- Use GetProcessedMentions with 13-second polling intervals for partial results — or pass a `callback` URL on PostSearch and skip polling (BrandMentions POSTs the `search_hash` when done)
 
 ### Recipe 3: List project mentions with pagination
 
@@ -242,14 +253,17 @@ print(f"Total mentions exported: {len(all_mentions)}")
 
 ## Integration patterns
 
-### CRM sync (Enterprise only)
+### CRM sync (Expert+ plans)
 
-Since BrandMentions has no webhooks, CRM sync requires polling:
+CRM sync runs over the API (Expert $499/mo and up). Two patterns:
 
-1. **Scheduled fetch**: Run GetProjectMentions on a cron (hourly or daily)
+- **Poll**: Run GetProjectMentions on a cron (hourly or daily).
+- **Callback-driven**: Pass a `callback` URL on AddProject/PostSearch; BrandMentions POSTs the `project_id`/`search_hash` on completion, then you fetch the mentions. No HMAC signing — re-fetch via the API using the supplied id rather than trusting the POST body.
+
+1. **Fetch**: GetProjectMentions on a cron, or react to the callback POST
 2. **Dedup**: Track last-seen mention date/URL to avoid duplicates
 3. **Map fields**: mention.url → CRM note URL, mention.sentiment → custom field, mention.author → contact lookup
-4. **Error handling**: Check `status` field in every response. Error codes 3/4 = auth failure, retry with fresh key
+4. **Error handling**: Check `status` field in every response. Error code 3 = missing API key (auth failure) — retry with a fresh key
 
 ### Batch export pattern
 
@@ -258,9 +272,9 @@ Since BrandMentions has no webhooks, CRM sync requires polling:
 3. Rate limit: No documented rate limit, but space requests by 1-2 seconds
 4. Export to CSV/JSON for BI tools
 
-### No-API workaround (non-Enterprise plans)
+### No-API workaround (Starter / Pro plans)
 
-For plans without API access:
+For plans without API access (Starter, Pro):
 1. Use manual CSV export (limited to plan's row cap)
 2. Schedule weekly exports and import into Google Sheets or BI tool
 3. Use email alerts as a lightweight trigger (forward to Zapier Email Parser for basic automation)

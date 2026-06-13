@@ -5,7 +5,7 @@ argument-hint: "[describe your AdGlare question or ad serving goal]"
 license: MIT
 version: 1.0.0
 tags: [sales, advertising, ad-server, platform]
-github: https://github.com/adglare
+github: https://github.com/adglare/ad-server-api
 ---
 
 # AdGlare Platform Help
@@ -55,7 +55,7 @@ Focus on the user's specific situation:
 - **Publisher getting started**: Create a workspace, set up zones (display/native/VAST/redirect/catalog), create campaigns with targeting rules, link creatives to campaigns, get the ad tag or JSON endpoint, paste into your site template.
 - **Native ads**: Create a native zone, fetch JSON from the zone endpoint, render with your own HTML template. Response includes title, description, image, CTA fields.
 - **Video ads**: Create a VAST zone, get the VAST tag URL, configure your video player (JW Player, Video.js, etc.) to use it as a pre/mid/post-roll source.
-- **API automation**: Enterprise plan required (€649/mo). Bearer token auth, base URL `https://{name}.api.adglare.app/v2`. Full CRUD on workspaces, campaigns, zones, creatives.
+- **API automation**: Enterprise/Custom plan required (€649/mo+) for the Management API. Bearer token auth (`Authorization: Bearer {api_key}`, keys from Settings => API Keys), base URL `https://{name}.api.adglare.app/v2`. CRUD on workspaces, campaigns, zones, advertisers, folders. Note: campaign create is minimal (name, folder_id, ad_format) then configure pricing/pacing/delivery via PUT; creatives are nested under `/campaigns/{id}/creatives`. Pricing models are CPM/CPC (no CPA); pacing is an object (event/period/speed/value), not an `even`/`asap` string.
 - **Choosing AdGlare vs alternatives**: AdGlare is best for publishers needing a premium hosted ad server with display, native, and video support, cookieless by design. For email newsletter ads, use AdButler or AdSpeed. For self-hosted free, use Revive. For API-first custom builds, use Kevel.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
@@ -65,8 +65,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features that may be outdated.*
 
 1. **No email newsletter zones** — AdGlare supports display, native, VAST, redirect, and catalog zones only. If you need email ad serving, use AdButler, AdSpeed, Broadstreet, or Revive Adserver instead.
-2. **API is Enterprise-only (€649/mo)** — the REST API v2 is not available on Lite (€99) or Professional (€499) plans. If you need API access on a budget, consider AdSpeed (API on all plans) or Epom (API from $250/mo).
-3. **Native ads are Enterprise-only** — native ad format zones require the Enterprise plan.
+2. **Management API is Enterprise/Custom only (€649/mo+)** — the REST Management/Reporting/Decision APIs are not available on Lite (€99) or Professional (€499). (A JavaScript display-ad API/ad tag works on all plans.) Need full API on a budget? Consider AdSpeed (API on all plans) or Epom (API from $250/mo). API keys are created in Settings => API Keys and can be scoped per-endpoint/method and IP-locked.
+3. **Native ads & video are Enterprise/Custom only** — native, VAST video, and CTV zones require Enterprise or Custom. Lite/Professional are display, redirect, and catalog only.
 4. **Impression tracking near plan limits** — users report inaccurate counting when approaching monthly impression caps. Monitor usage proactively and consider a buffer.
 5. **Limited DSP/exchange integrations** — AdGlare has fewer native programmatic connections than platforms like OpenX or PubMatic. You may need custom integration work for programmatic demand.
 
@@ -90,7 +90,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 2: Automating campaign management via the API
 **User says**: "How do I use the AdGlare API to create campaigns and pull reporting data?"
-**Skill does**: Explains Enterprise plan requirement (€649/mo), demonstrates Bearer token auth, shows campaign creation with POST /campaigns endpoint including targeting/pacing fields, explains that Reports endpoint exists but docs were partially available, provides working cURL and Python examples
+**Skill does**: Explains Enterprise/Custom plan requirement (€649/mo+) for the Management API, demonstrates Bearer token auth, shows the two-step campaign flow (POST /campaigns with name/folder_id/ad_format, then PUT to set pacing/pricing/delivery/targeting), notes creatives live under /campaigns/{id}/creatives, explains that Reports endpoint exists but docs were partially available, provides working cURL and Python examples
 **Result**: User understands API access requirements and has working integration code
 
 ### Example 3: Choosing between ad servers

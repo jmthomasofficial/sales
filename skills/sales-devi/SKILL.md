@@ -75,7 +75,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **Chrome must stay open for monitoring to work.** Devi is a browser extension — it scans while Chrome is running. Close your laptop lid or quit Chrome and monitoring stops. Keep a dedicated Chrome profile running.
 - **Private Facebook group monitoring requires membership.** You must be a member of a group to monitor it — Devi can't access groups you haven't joined.
-- **No REST API.** Devi offers webhooks only (Settings > Webhook) for external integrations. No Zapier, no Make, no MCP. If you need programmatic data access, this isn't the right tool.
+- **No REST API.** Devi has no public REST API. For external integrations you have two egress paths: the native webhook (Settings > Webhook) and a published **Zapier** app. The Zapier app is **trigger-only** — one trigger, **New Posts** ("Triggers when lead found"), with no actions, so you can fan leads out to 8,000+ apps but can't write back into Devi. No native Make app and no native MCP server (Devi is reachable via Zapier MCP only). If you need true programmatic data access or write-back, this isn't the right tool.
 - **ChatGPT API calls are capped per plan.** Monthly plan gets 250 calls, annual gets 1,000. Once exhausted, AI outreach drafts stop working until the next billing cycle.
 - **$2/group add-on costs add up.** Base plan includes 25 groups. If you monitor 50 Facebook groups + subreddits, that's an extra $50/mo on top of the $49/mo base.
 - **Data stays in your browser.** Devi doesn't store data server-side — it caches temporarily in your browser. This means you lose lead history if you clear browser data or switch machines.
@@ -104,11 +104,11 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 2: Connect Devi leads to a CRM via webhook
 **User says**: "How do I get Devi leads into my CRM automatically?"
 **Skill does**:
-1. Explains webhook setup in Settings > Webhook
-2. Shows how to use a webhook relay (e.g., webhook.site or n8n) to transform the payload
+1. Offers two paths: the published **Zapier** app (trigger-only, "New Posts") for no-code routing, or the native webhook (Settings > Webhook) for full payload control
+2. For HubSpot specifically, recommends the Zapier path: Devi New Posts trigger → HubSpot create-contact action; for a custom CRM, shows a webhook relay (webhook.site or n8n) to transform the payload
 3. Suggests mapping Devi lead data (platform, keyword match, post content) to CRM contact fields
-4. Notes the limitation: no REST API, so webhook is the only programmatic path
-**Result**: Webhook pipeline from Devi → middleware → CRM
+4. Notes the limitation: no REST API and trigger-only Zapier, so both paths are one-way (Devi → CRM) with no write-back
+**Result**: Lead pipeline from Devi → Zapier/middleware → CRM
 
 ### Example 3: Reduce noise in LinkedIn lead monitoring
 **User says**: "I'm getting hundreds of irrelevant LinkedIn mentions from my keywords"

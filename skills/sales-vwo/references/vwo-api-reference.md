@@ -1,16 +1,23 @@
-<!-- Source: https://developers.vwo.com/reference/introduction-1, https://developers.vwo.com/v2/docs/fme-rest-apis, https://help.vwo.com/hc/en-us/articles/360020559993 -->
+<!-- Source: https://developers.wingify.com/reference/introduction-1, https://developers.wingify.com/v2/docs/fme-rest-apis, https://developers.wingify.com/reference/api-rate-limits-1, https://developers.wingify.com/v2/docs/fme-configure-webhooks, https://help.vwo.com/hc/en-us/articles/360020559993 -->
+<!-- Re-verified 2026-06-13. NOTE: the developer docs moved — developers.vwo.com now 301-redirects to developers.wingify.com. -->
 
 # VWO API Reference
 
 ## Overview
 
-VWO API is organized around REST and encodes data in JSON. API access is available on the **Enterprise plan only**. For questions or new app development, contact api@vwo.com.
+VWO API is organized around REST and encodes data in JSON. API access is available on the **Enterprise plan only** (confirmed by the VWO Help Center: "This feature is only available in our Enterprise plan"). For questions or new app development, contact api@vwo.com.
+
+Developer docs live at **developers.wingify.com** (the old `developers.vwo.com` URLs 301-redirect there).
 
 ## Authentication
 
 Generate API tokens at: `https://app.vwo.com/#/developers/tokens`
 
-Select the appropriate permission level for your use case. Token is passed as a bearer token in the `Authorization` header.
+Select the appropriate permission level for your use case. The token is passed in the request header — official docs state "Each API request is authenticated by a token in the request header." Tokens do **not** expire: "A user authentication token authorized to your application is not time-bound and is valid indefinitely without requiring you to re-authorize." Tokens can be revoked from the Control Panel.
+
+## Rate limits
+
+Per official docs (developers.wingify.com/reference/api-rate-limits-1): **"We rate limit 1 request per second for every token."** The limit is applied to the token, not the application — "Applications are not rate limited, though the limit is applied upon the token generated for an account." Organizations needing higher limits should contact VWO support. (Separately, VWO's pricing page lists an FME "API Access" allowance of 60,000 calls/month per the feature table.)
 
 ## SDKs (Feature Management & Experimentation)
 
@@ -74,6 +81,22 @@ VWO FME SDKs are available for multiple languages, all hosted on GitHub under th
 | PATCH | Toggle Feature Flag Status for an Environment | Control flag activation per environment |
 | DELETE | Delete a Feature Flag Rule | Permanently remove a rule from a flag |
 
+## FME Webhooks
+
+VWO Feature Experimentation can push **outbound webhooks** when SDK-relevant settings change (e.g. a feature flag is modified in the control panel). Source: developers.wingify.com/v2/docs/fme-configure-webhooks.
+
+- **Trigger**: an event in the source system, e.g. a feature flag is modified.
+- **Delivery**: HTTP POST to a configured Webhook URL.
+- **Payload fields**:
+  - `timestamp` — Unix timestamp of the change
+  - `event` — currently always `settings_changed` for SDK-related updates
+  - `action` — specific change indicator (e.g. `campaign_settings_changed`, `feature_flag_updated`)
+  - `triggered_by` — usually `vwo`
+- **Authentication**: API-key based, **not HMAC**. VWO "supports API key-based authentication using a secret key" and includes it in the request header as `x-vwo-auth: YOUR_SECRET_KEY`. Validate inbound webhooks by comparing this header to the secret you generated.
+- **Configuration**: Configurations → Website and Apps → select the Default Project → enable the Webhook option in the Environment(s) section → provide the endpoint URL in the `Webhook URL` field → generate and securely store the secret key.
+
+> The FME server-side SDKs also accept an optional `webhook_auth_key` so they can validate the `settings_changed` webhook and refetch settings.
+
 ## VWO Engage API
 
 VWO Engage (web push notifications) has a separate API. See VWO Help Center for Engage-specific API key generation and endpoints.
@@ -86,5 +109,5 @@ Forward VWO experiment impressions to Segment using `@segment/analytics-next`. P
 
 - API questions: api@vwo.com
 - General support: support@vwo.com
-- Developer docs: https://developers.vwo.com
+- Developer docs: https://developers.wingify.com (old https://developers.vwo.com URLs redirect here)
 - Help center: https://help.vwo.com

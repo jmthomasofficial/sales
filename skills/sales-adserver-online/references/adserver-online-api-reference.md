@@ -1,6 +1,6 @@
-<!-- Source: https://adserver.online/site/openapi (OpenAPI v2.4.0 spec) -->
+<!-- Source: https://adserver.online/site/openapi (OpenAPI v2.4.1 spec) -->
 
-# Adserver.Online API v2.4.0 Reference
+# Adserver.Online API v2.4.1 Reference
 
 ## Overview
 
@@ -9,13 +9,13 @@
 - **Rate limit**: 100 requests per minute per API token
 - **Response format**: JSON
 - **Pagination**: Page-based with `X-Pagination-*` headers
-- **Plan requirement**: Premium ($199/mo) or higher
+- **Plan requirement**: REST API (management + reporting) requires Premium ($199/mo) or higher. The Decisioning / programmatic (OpenRTB) API requires the Ultimate plan ($599/mo).
 
 ## Authentication
 
 Create API tokens in Account > API tokens menu. Three token types:
 
-- **Owner token**: Access to all endpoints (`/user`, `/campaign`, `/ad`, `/site`, `/zone`, `/stats`, `/payment`, `/payout`, `/transaction`, `/referral`, `/dict`)
+- **Owner token**: Access to all endpoints (`/user`, `/campaign`, `/group`, `/ad`, `/site`, `/zone`, `/stats`, `/payment`, `/payout`, `/transaction`, `/referral`, `/dict`)
 - **Publisher token**: Access to `/publish/*` endpoints only
 - **Advertiser token**: Access to `/advert/*` endpoints only
 
@@ -121,6 +121,15 @@ Request a specific page: `?page=2`
 **Time targeting (`timetargeting`)**: 2D array — days 1-7, hours 0-23. Set cell to 0 to disable.
 
 **Rate geo adjustments (`rate_geo`)**: Per-country rate overrides.
+
+### Campaign Groups
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/group` | List campaign groups (paginated; supports `page`, `per-page`, `sort`, `filter`) |
+| POST | `/group` | Create campaign group (body: `name`) |
+
+Added in API v2.4.1. The "Campaign grouping" feature must first be enabled in Settings / Common. The Campaign object then exposes a `group` property, and stats can be filtered/grouped by `idgroup`. No DELETE method exists for `/group`.
 
 ### Ads
 
@@ -272,6 +281,7 @@ curl -G https://api.adsrv.net/v2/stats \
 
 | Version | Date | Changes |
 |---|---|---|
+| 2.4.1 | 2025-08-01 | Added `GET|POST /group` for campaign group management |
 | 2.4.0 | 2025-08-01 | Added `GET /publish/zone`, `/publish/payout`, `/publish/transaction` |
 | 2.3.2 | 2024-08-06 | AdDirectLink renamed to AdLink; counter type as integer |
 | 2.3.0 | 2024-04-19 | Renamed `iddimension` to `idsize`; `dimensions` to `sizes` |

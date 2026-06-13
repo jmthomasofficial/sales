@@ -41,24 +41,26 @@ AdGlare supports 5 zone formats:
 
 | Plan | Monthly impressions | Price/mo | Key features |
 |---|---|---|---|
-| Lite | 1,000,000 | €99 | Display, VAST, redirect, catalog zones |
-| Professional | 10,000,000 | €499 | + All Lite features, more volume |
-| Enterprise | 10,000,000 | €649 | + API access, native ads, custom dimensions |
-| Custom | Up to 10 billion | Contact sales | Custom limits and features |
+| Lite | 1,000,000 | €99 | Display, redirect, catalog zones; JS display ad API |
+| Professional | 10,000,000 | €499 | + All Lite features, more volume, 1-year data retention |
+| Enterprise | 10,000,000 | €649 | + Native ads & video (VAST/CTV), Management/Reporting/Decision APIs, custom metrics/dimensions, ML optimization, white-label, SSO, 3-year retention |
+| Custom | Up to 10 billion | Contact sales | All Enterprise features, custom volume, 5-year retention |
 
-**Plan-gated features**:
-- **API v2**: Enterprise only (€649/mo)
-- **Native ads**: Enterprise only
-- **Custom dimensions**: Enterprise only
+**Plan-gated features** (per live pricing page, re-verified 2026-06-13):
+- **Management API v2 / Reporting API / Ad Decision API**: Enterprise and Custom plans only. (The JavaScript display-ad API/ad tags are available on all plans.)
+- **Native ads & video**: Enterprise and Custom plans only (Lite and Professional are display/redirect/catalog).
+- **Custom metrics & custom dimensions, branded PDF reports, ML creative optimization, white-label, SSO**: Enterprise and Custom only.
+- **Data retention**: Professional 1 year, Enterprise 3 years, Custom 5 years.
 
-**Free trial**: 14 days on all plans.
+**Free trial**: 14 days, no credit card needed.
 
 ## API reference
 
-**Base URL**: `https://{yourname}.api.adglare.app/v2`
-**Auth**: Bearer token (`Authorization: Bearer {token}`)
+**Base URL**: `https://{yourname}.api.adglare.app/v2` (Management API)
+**Auth**: Bearer token (`Authorization: Bearer {api_key}`). API keys are created in **Settings => API Keys**, and each key can be scoped per-endpoint, per-HTTP-method, and locked to allow-listed server IPs.
 **Format**: JSON request/response
-**Plan requirement**: Enterprise (€649/mo)
+**Plan requirement**: Management/Reporting/Decision APIs are Enterprise + Custom only (€649/mo+). JS display ad tags work on all plans.
+**Note**: the Management API automates AdOps but does not serve ads — ad delivery uses the separate Ad Decision API.
 
 ### Authentication
 
@@ -72,50 +74,64 @@ curl -X GET "https://yourname.api.adglare.app/v2/workspaces" \
 | Resource | Endpoints | Key fields |
 |---|---|---|
 | Workspaces | GET/POST/PUT/DELETE `/workspaces` | name, timezone, currency |
-| Campaigns | GET/POST/PUT/DELETE `/campaigns` | name, advertiser_id, delivery (impressions/clicks/conversions), pricing (CPM/CPC/CPA), pacing, targeting, flight dates |
-| Zones | GET/POST/PUT/DELETE `/zones` | name, format (display/native/vast/redirect/catalog), data (format-specific config) |
-| Creatives | GET/POST/PUT/DELETE `/creatives` | name, campaign_id, ad_type, targeting |
+| Campaigns | GET/POST/PUT/DELETE `/campaigns` (+`/{id}`) | create requires name, folder_id, ad_format (display/native/vast/redirect); PUT sets pricing {model CPM\|CPC, value}, pacing {event, period, speed, value}, delivery {start, end unix ts}, zone_ids, targeting |
+| Creatives | GET/POST/PUT/DELETE `/campaigns/{id}/creatives` (+`/{id}`) | nested under campaign; create requires name, ad_type (varies by ad_format: image/code/video/zip/external, json, video/url/wrapper, url) |
+| Zones | GET/POST/PUT/DELETE `/zones` (+`/{id}`) | create requires name, folder_id, ad_format; PUT sets data (display: ad_sizes/auto_refresh/lazy_loading, native: log_impression/max_ads, vast: vast_version 2.0–4.3) |
 | Advertisers | CRUD available | Details in full API reference |
-| Reports | GET available | Details partially documented |
+| Reports | GET available | Real-time, Data Shipping, Anomalies |
 | Folders | CRUD available | Details in full API reference |
 | Audit Trails | GET available | Details in full API reference |
 
 ### Campaign creation example
 
+Create is minimal (name + folder + format); pricing/pacing/delivery/targeting are set on a follow-up PUT.
+
 ```bash
+# 1. Create the campaign shell
 curl -X POST "https://yourname.api.adglare.app/v2/campaigns" \
-  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Summer Promotion",
-    "advertiser_id": 123,
-    "delivery": {
-      "type": "impressions",
-      "quantity": 100000
-    },
-    "pricing": {
-      "model": "CPM",
-      "rate": 5.00
-    },
-    "pacing": "even",
-    "start_date": "2026-06-01",
-    "end_date": "2026-06-30"
+    "folder_id": 1,
+    "ad_format": "display"
+  }'
+
+# 2. Configure it (returns the new id from step 1)
+curl -X PUT "https://yourname.api.adglare.app/v2/campaigns/123" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "is_active": true,
+    "zone_ids": [1],
+    "pricing": { "model": "CPM", "value": 5.00 },
+    "pacing":  { "event": "impressions", "period": "due_date", "speed": "spread", "value": 100000 },
+    "delivery": { "start": 1717200000, "end": 1719792000 }
   }'
 ```
 
 ### Zone creation example
 
 ```bash
+# Create the zone shell
 curl -X POST "https://yourname.api.adglare.app/v2/zones" \
-  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Homepage Leaderboard",
-    "format": "display",
-    "data": {
-      "width": 728,
-      "height": 90
-    }
+    "folder_id": 1,
+    "ad_format": "display"
+  }'
+
+# Configure format-specific data on PUT
+curl -X PUT "https://yourname.api.adglare.app/v2/zones/1" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Homepage Leaderboard",
+    "is_active": true,
+    "folder_id": 1,
+    "data": { "ad_sizes": ["728x90"], "auto_refresh": 0, "lazy_loading": true }
   }'
 ```
 
@@ -126,7 +142,7 @@ import requests
 
 BASE = "https://yourname.api.adglare.app/v2"
 HEADERS = {
-    "Authorization": "Bearer YOUR_API_TOKEN",
+    "Authorization": "Bearer YOUR_API_KEY",
     "Content-Type": "application/json"
 }
 
@@ -134,33 +150,23 @@ HEADERS = {
 resp = requests.get(f"{BASE}/campaigns", headers=HEADERS)
 campaigns = resp.json()
 
-# Create a display zone
+# Create a display zone (shell first, then configure with PUT)
 zone = requests.post(f"{BASE}/zones", headers=HEADERS, json={
     "name": "Sidebar 300x250",
-    "format": "display",
-    "data": {"width": 300, "height": 250}
+    "folder_id": 1,
+    "ad_format": "display"
+}).json()
+requests.put(f"{BASE}/zones/{zone['id']}", headers=HEADERS, json={
+    "name": "Sidebar 300x250",
+    "is_active": True,
+    "folder_id": 1,
+    "data": {"ad_sizes": ["300x250"]}
 })
-print(zone.json())
 ```
 
-### PHP SDK
+### PHP helper class
 
-AdGlare provides an official PHP SDK on GitHub (`github.com/adglare`, GPL-3.0):
-
-```php
-// Install via Composer or clone from GitHub
-$client = new AdGlare\Client('YOUR_API_TOKEN', 'yourname');
-
-// List campaigns
-$campaigns = $client->campaigns()->list();
-
-// Create a zone
-$zone = $client->zones()->create([
-    'name' => 'Header Banner',
-    'format' => 'display',
-    'data' => ['width' => 728, 'height' => 90]
-]);
-```
+AdGlare publishes a small PHP helper at `github.com/adglare/ad-server-api` (`AdGlareAPI.php`, GPL-3.0). Per its README it is scoped to **pulling statistical data** from the Ad Server API — it is not a full fluent CRUD SDK. For full automation, call the REST endpoints directly (Bearer auth + base URL above). No official SDK for other languages is published.
 
 ## Ad tag integration
 
@@ -235,9 +241,9 @@ jwplayer("player").setup({
 |---|---|---|---|---|
 | Starting price | €99/mo | $179/mo | $9.95/mo | Free (self-hosted) |
 | Email newsletter zones | No | Yes | Yes | Yes |
-| API access | Enterprise (€649/mo) | All plans | All plans | All (XML-RPC) |
-| Native ads | Enterprise | Yes | No | No |
-| VAST video | Yes | Yes | Yes | Via plugin |
+| API access | Enterprise/Custom (€649/mo+); JS display API on all plans | All plans | All plans | All (XML-RPC) |
+| Native ads | Enterprise/Custom | Yes | No | No |
+| VAST/CTV video | Enterprise/Custom | Yes | Yes | Via plugin |
 | Self-serve portal | No | Yes | Yes | No |
 | Cookieless | Yes (by design) | Optional | No | No |
 | MCP server | No | Yes | No | No |

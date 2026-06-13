@@ -38,7 +38,7 @@ Yoast SEO is the most widely used WordPress SEO plugin with 13M+ active installa
 
 ### AI features
 - **Yoast SEO Premium**: AI-generated SEO titles and meta descriptions
-- **Yoast SEO AI+** (€358.80/yr): Extended AI content suggestions
+- **Yoast SEO AI+** (€358.80/yr): Top "complete search visibility package" — bundles everything in Yoast WooCommerce SEO (which itself includes Premium + News/Local/Video SEO + 1 free Google Docs add-on seat) PLUS **Yoast AI Brand Insights**, a web-based brand-monitoring dashboard (launched in beta Oct 1, 2025; accessed via MyYoast SSO) that scans whether your brand is mentioned in AI-generated answers across ChatGPT, Perplexity, and Gemini — tracking mentions, sentiment (positive/neutral/negative), source attribution, competitor benchmarking, and progress over time. (AI+ is NOT just "extended content suggestions" — its differentiator is AI answer-engine brand monitoring.)
 - **Shopify**: AI-powered suggestions for meta descriptions and titles built into the Product Editor
 
 ### llms.txt (Shopify, March 2026)
@@ -58,7 +58,7 @@ Yoast SEO is the most widely used WordPress SEO plugin with 13M+ active installa
 | Yoast SEO Free (WordPress) | $0 | Single focus keyphrase, basic schema, XML sitemaps, readability analysis |
 | Yoast SEO Premium (WordPress) | €118.80/yr per site | 5 keyphrases, redirect manager, internal linking, AI titles/meta, 24/7 support, Local/Video/News SEO plugins bundled |
 | Yoast WooCommerce SEO | €178.80/yr per site | Product schema, enhanced breadcrumbs, WooCommerce-specific optimizations |
-| Yoast SEO AI+ (WordPress) | €358.80/yr per site | Extended AI content suggestions beyond Premium |
+| Yoast SEO AI+ (WordPress) | €358.80/yr per site ($29.90/mo billed annually) | Top "complete search visibility package" — bundles WooCommerce SEO (incl. Premium + News/Local/Video SEO + Google Docs seat) plus Yoast AI Brand Insights (AI answer-engine brand monitoring across ChatGPT/Perplexity/Gemini) |
 | Yoast SEO for Shopify | $19/30 days | Content analysis, schema, AI suggestions, readability, llms.txt |
 
 **Key limits**:

@@ -56,7 +56,7 @@ Focus on the user's specific situation:
 - **Publisher getting started**: Create a site and zones (display/email/video), create campaigns with ads, assign ads to zones, generate ad code and paste into your site. Ads rotate automatically.
 - **Email newsletter ads**: Requires Premium plan ($199/mo). On the zone page, select "Email" as the code type, choose your ESP, copy the generated `<a>` + `<img>` tag into your template. Image banners only — no JavaScript in email. Each message needs a unique ID via ESP macro.
 - **API automation**: Create a Bearer token in Account > API tokens. Make requests to `https://api.adsrv.net/v2/{endpoint}`. Owner, publisher, and advertiser tokens access different endpoint sets. 100 req/min rate limit.
-- **Choosing Adserver.Online vs alternatives**: Best for ad network operators and publishers wanting RTB + email + video in one platform at competitive pricing ($199/mo for 10M). For self-serve portal, use AdButler. For API-first custom builds, use Kevel. For free self-hosted, use Revive.
+- **Choosing Adserver.Online vs alternatives**: Best for ad network operators and publishers wanting email + video + REST API in one platform at competitive pricing (Premium $199/mo for 10M). Note: programmatic OpenRTB, Prebid, Google RTB, and multicurrency bidding require the Ultimate plan ($599/mo) — not Premium. For self-serve portal, use AdButler. For API-first custom builds, use Kevel. For free self-hosted, use Revive.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -98,7 +98,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 3: Choosing between ad servers
 **User says**: "I'm building an ad network. Should I use Adserver.Online, AdButler, or Epom?"
-**Skill does**: Compares all three: Adserver.Online ($199/mo for 10M, RTB + email + video, multicurrency, white-label on Ultimate), AdButler ($682/mo for 10M, self-serve portal, MCP, programmatic SSP), Epom ($250/mo, white-label DSP, RTB included on all plans). Notes Adserver.Online's competitive pricing and ad network builder focus.
+**Skill does**: Compares all three: Adserver.Online (Premium $199/mo for 10M with email + video + API; RTB, multicurrency, and white-label gated to Ultimate $599/mo), AdButler ($682/mo for 10M, self-serve portal, MCP, programmatic SSP), Epom ($250/mo, white-label DSP, RTB included on all plans). Notes Adserver.Online's competitive pricing and ad network builder focus, and that programmatic on Adserver.Online is Ultimate-only.
 **Result**: User picks the right ad server based on budget, self-serve needs, and RTB requirements
 
 ## Troubleshooting

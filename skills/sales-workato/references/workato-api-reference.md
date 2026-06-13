@@ -4,7 +4,7 @@
 
 ## Authentication
 
-Bearer token authentication via API clients. Include `Authorization: Bearer <api_token>` header in all requests. Legacy API keys deprecated as of July 14, 2025.
+Bearer token authentication via API clients. Include `Authorization: Bearer <api_token>` header in all requests. Legacy API keys (the old `x-user-token` + `x-user-email` headers) were fully deprecated as of July 14, 2025 — requests authenticated with legacy keys are rejected — with final removal from Oct 14, 2025 onwards.
 
 **Requirements**: Root email, Environment admin role, or custom role with API platform privilege to generate tokens.
 
@@ -20,6 +20,7 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | SG | `https://app.sg.workato.com/api/` |
 | AU | `https://app.au.workato.com/api/` |
 | IL | `https://app.il.workato.com/api/` |
+| KR | `https://app.kr.workato.com/api/` |
 | CN | `https://app.workatoapp.cn/api/` |
 | Developer Sandbox | `https://app.trial.workato.com/api/` |
 
@@ -33,6 +34,28 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | 403 | Forbidden |
 | 404 | Not Found |
 | 500 | Server Error |
+
+## Rate Limits
+
+Source: https://docs.workato.com/workato-api/limits.html
+
+| Scope | Limit |
+|---|---|
+| **Default (most endpoints)** | 60 requests per minute |
+| **Request timeout** | 40 seconds |
+| Agent Studio — list/get genies, knowledge bases, skills | 1,000 requests per minute |
+| Connections — list connections | 60 requests per minute |
+| Connections — all other endpoints | 1 request per second |
+| Custom connectors — all other endpoints | 1 request per second |
+| Recipes — create recipe | 1 request per second |
+| Recipes — start recipe health analysis | 20 requests per minute |
+| Jobs — repeat jobs | 25 jobs per request, 1 request per second |
+| Lookup tables — batch delete | 1 request per second |
+| Recipe lifecycle — import package | 500 requests per hour per user ID |
+| Workspace collaborators — invite collaborator | 60 requests per minute, plus one request per user/workspace every 20 minutes |
+| Event streams — max payload size | 1 MB |
+
+Exceeding a limit returns an error response (the docs do not publish a specific status code or rate-limit headers for the Developer API). Note: these Developer API limits are separate from API Platform endpoint limits (~10 req/sec) and the webhook gateway (20 events/sec steady + 9,000-event burst, 429 on overflow).
 
 ## API Resources
 
@@ -90,7 +113,8 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/recipes/:id` | Get recipe details |
-| POST | `/api/recipes` | Create recipe |
+| POST | `/api/recipes` | Create recipe (**`folder_id` required from May 7, 2026**) |
+| POST | `/api/recipes/:recipe_id/copy` | Copy recipe (**`folder_id` required from May 7, 2026**) |
 | PUT | `/api/recipes/:id` | Update recipe |
 | GET | `/api/recipes` | List recipes |
 | PUT | `/api/recipes/:id/start` | Start recipe |
@@ -119,7 +143,7 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/connections` | List all connections |
-| POST | `/api/connections` | Create connection |
+| POST | `/api/connections` | Create connection (**`folder_id` required from May 7, 2026**) |
 | PUT | `/api/connections/:id` | Update connection |
 | POST | `/api/connections/:id/disconnect` | Disconnect |
 | DELETE | `/api/connections/:id` | Delete connection |
@@ -139,6 +163,16 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | POST | `/api/sdk/generate_schema/json` | Generate schema from JSON |
 | POST | `/api/sdk/generate_schema/csv` | Generate schema from CSV |
 
+### Custom OAuth Profiles
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/custom_oauth_profiles` | List custom OAuth profiles |
+| GET | `/api/custom_oauth_profiles/:id` | Get custom OAuth profile by ID |
+| POST | `/api/custom_oauth_profiles` | Create custom OAuth profile |
+| PUT | `/api/custom_oauth_profiles/:id` | Update custom OAuth profile |
+| DELETE | `/api/custom_oauth_profiles/:id` | Delete custom OAuth profile |
+
 ### Data Tables
 
 | Method | Endpoint | Description |
@@ -155,6 +189,20 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | DELETE | `/api/v1/tables/:id/records/:rid` | Delete record |
 | POST | `/api/v1/tables/:id/fields/:fid/file` | Upload file |
 | GET | `/api/v1/tables/:id/records/:rid/fields/:fid/file` | Download file |
+
+### Lookup Tables
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/lookup_tables` | List lookup tables |
+| POST | `/api/lookup_tables` | Create lookup table |
+| POST | `/api/lookup_tables/batch_delete` | Delete lookup tables in batch |
+| GET | `/api/lookup_tables/:lookup_table_id/lookup` | Look up a row |
+| GET | `/api/lookup_tables/:lookup_table_id/rows` | List rows |
+| GET | `/api/lookup_tables/:lookup_table_id/rows/:row_id` | Get a row |
+| POST | `/api/lookup_tables/:lookup_table_id/rows` | Add a row |
+| PUT | `/api/lookup_tables/:lookup_table_id/rows/:row_id` | Update a row |
+| DELETE | `/api/lookup_tables/:lookup_table_id/rows/:row_id` | Delete a row |
 
 ### Event Streams
 
@@ -241,6 +289,16 @@ Bearer token authentication via API clients. Include `Authorization: Bearer <api
 | DELETE | `/api/iam/users/:id` | Delete user |
 | GET | `/api/iam/user_groups` | List user groups |
 | POST | `/api/iam/user_groups` | Create user group |
+
+### Environment Roles
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/environment_roles` | List environment roles |
+| GET | `/api/environment_roles/:id` | Get environment role details |
+| POST | `/api/environment_roles` | Create an environment role |
+| PUT | `/api/environment_roles/:id` | Update an environment role |
+| DELETE | `/api/environment_roles/:id` | Delete an environment role |
 
 ### Test Automation
 

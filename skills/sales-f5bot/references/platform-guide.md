@@ -21,11 +21,11 @@ F5Bot is a keyword monitoring service that tracks mentions across Reddit, Hacker
 | CSV bulk keyword upload | Power+ |
 | RSS feeds | Power+ |
 | JSON feeds | Power+ |
-| AI semantic alerts (natural language descriptions) | Ultra only |
+| AI semantic alerts (natural language descriptions; 2 included, token-metered) | Ultra only |
 | REST API (CRUD alerts) | Ultra only |
 | Webhooks (HTTP POST on match) | Ultra only |
-| Slack integration | Ultra only |
-| Discord integration | Ultra only |
+| Slack integration (2 included) | Ultra only |
+| Discord integration (2 included) | Ultra only |
 | Sentiment analysis | Not available |
 | AI reply generation | Not available |
 | Lead scoring | Not available |
@@ -36,15 +36,16 @@ F5Bot is a keyword monitoring service that tracks mentions across Reddit, Hacker
 
 | Plan | Monthly cost | Keywords | Hits/day | Flag length | Key features |
 |------|-------------|----------|----------|-------------|-------------|
-| Free | $0 | 200 | 50 | Basic | Email alerts, basic filtering |
-| Power | $14.17/mo (annual) | 350 | 1,000 | 1,024 chars | RSS/JSON, scheduled delivery, CSV upload, full flag set |
-| Ultra | $58.33/mo (annual) | 1,000 | 1,000 | 1,024 chars | AI semantic alerts, API, webhooks, Slack/Discord |
-| Enterprise | Custom | Custom | Custom | Custom | Contact for pricing |
+| Free | $0 | 200 | 50 | 150 chars | Email alerts, basic filtering, ad-supported, 5-min email grouping |
+| Power | $16.99/mo, or $14.17/mo (billed annually) | 350 | 1,000 | 1,024 chars | Ad-free, RSS/JSON, instant/grouped/scheduled delivery, CSV upload, full flag set, full-text excerpts, alert grouping |
+| Ultra | $69.99/mo, or $58.33/mo (billed annually) | 1,000 | 1,000 | 1,024 chars | All Power features + AI semantic alerts (2 included), API, webhooks, 2 Slack/Discord integrations |
+| Enterprise | Custom | Metered | Metered | 1,024 chars | Contact for pricing, all features metered |
 
-- **No free trial mentioned** for paid plans
-- **No annual discount** — annual billing is the default pricing shown
+- **Annual billing discounts the monthly rate**: Power $16.99/mo → $14.17/mo annual; Ultra $69.99/mo → $58.33/mo annual.
+- **No free trial mentioned** for paid plans.
 - **Common word restriction**: Free tier may reject very common single words. Upgrade to Power to remove this restriction.
 - **Disabled keywords**: Keywords that hit 50 matches in 24 hours (free) or 1,000 (paid) are temporarily disabled until the next day.
+- **AI semantic alerts metering**: Ultra includes 2 semantic alerts. They use AI and incur LLM token usage costs billed separately in addition to the subscription, typically invoiced during the first week of each month (see LLM Usage & Billing page). The semantic alert limit can be raised on request.
 - **Subscription cancellation**: Alerts remain but paid features stop working until resubscription.
 
 ## Filtering flags reference
@@ -80,6 +81,19 @@ F5Bot is a keyword monitoring service that tracks mentions across Reddit, Hacker
 | `group=name` | Bundle alerts with same group into one email | `group="competitor mentions"` |
 
 **Important**: `only-` flags use OR logic. If you use `only-reddit only-url=/r/saas`, you get ALL of Reddit plus the subreddit filter. Remove `only-reddit` to restrict to just the subreddit.
+
+## AI semantic alerts (Ultra only)
+
+Semantic alerts use an LLM to evaluate content against a natural-language description instead of exact keyword matching. Two ways to run them:
+
+- **Direct semantic alert**: monitor selected sites (Reddit, Hacker News, Lobsters) directly with a description of what you want to find.
+- **Routing from a keyword alert**: add the `semantic=` flag to an existing keyword alert to run the matched content through an LLM evaluation. When one keyword alert routes to multiple semantic destinations, token usage multiplies because each destination runs its own LLM evaluation.
+
+Constraints and costs:
+- **2 semantic alerts included** on Ultra; the limit can be raised on request.
+- **Description field**: 50–1,000 characters.
+- **Up to 5 subreddits per semantic alert.**
+- **LLM token costs are billed separately** in addition to the subscription tier, typically invoiced during the first week of each month. Monitor spend on the LLM Usage & Billing page.
 
 ## Integrations
 

@@ -27,8 +27,8 @@ Ask the user:
 
 2. **Which plan are you on?**
    - A) Free (200 keywords, 50 hits/day, email only)
-   - B) Power ($14.17/mo annual — 350 keywords, RSS/JSON, scheduled delivery)
-   - C) Ultra ($58.33/mo annual — 1000 keywords, AI alerts, API, Slack/Discord)
+   - B) Power ($16.99/mo or $14.17/mo annual — 350 keywords, RSS/JSON, scheduled delivery)
+   - C) Ultra ($69.99/mo or $58.33/mo annual — 1000 keywords, AI alerts, API, Slack/Discord)
    - D) Not sure / haven't signed up yet
 
 3. **What's your goal?**
@@ -62,8 +62,8 @@ Focus on the user's specific situation:
 
 1. **Noise reduction** — use multi-word keywords with the `whole` flag, add `exclude=` for false positives, use `only-url=` to restrict to specific subreddits, use `no-url=` to block noisy subreddits
 2. **Hit limit management** — if hitting 50/day on free, upgrade to Power (1,000/day) or tighten keywords first
-3. **Integration** — API and webhooks require Ultra ($58.33/mo). For cheaper programmatic access, consider Syften (API at €39.95/mo) or RedShip (API at $19/mo)
-4. **AI alerts** — Ultra-only semantic alerts match on meaning, not just keywords. Write natural language descriptions of what you want to find
+3. **Integration** — API and webhooks require Ultra ($69.99/mo or $58.33/mo annual). For cheaper programmatic access, consider Syften (API at €39.95/mo) or RedShip (API at $19/mo)
+4. **AI alerts** — Ultra includes 2 semantic alerts that match on meaning, not just keywords. Write natural-language descriptions (50–1,000 chars, up to 5 subreddits each). LLM token usage is billed separately on top of the subscription; the 2-alert limit can be raised on request
 
 If you discover a gotcha or tip not covered in `references/learnings.md`, append it there.
 
@@ -72,7 +72,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
 - **50 hits/day cap on free tier is brutal for common keywords.** If you track "CRM" you'll exhaust the limit in minutes. Use multi-word phrases or upgrade to Power (1,000 hits/day).
-- **API and webhooks are Ultra-only ($58.33/mo annual).** Free and Power users have no programmatic access. If you need API access at a lower price, Syften starts at €39.95/mo with API.
+- **API and webhooks are Ultra-only ($69.99/mo or $58.33/mo annual).** Free and Power users have no programmatic access. If you need API access at a lower price, Syften starts at €39.95/mo with API.
 - **No regex or wildcards.** Keywords match exactly as entered (case-insensitive). You cannot use patterns — add each variation as a separate keyword.
 - **Matches can trigger from URLs and titles, not just body text.** If getting unexpected matches, use `in-body` or `in-title` flags (Power+) to restrict where keywords match.
 - **`only-reddit` and `only-url` flags are OR-based.** If you use `only-reddit only-url=/r/saas`, you get ALL Reddit matches plus the subreddit — remove `only-reddit` to restrict to just that subreddit.
@@ -131,7 +131,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 ### Hitting 50 hits/day limit before noon
 **Symptom**: Stop receiving alerts partway through the day on the free plan
 **Cause**: Keywords are too broad, matching high-volume terms across all of Reddit
-**Solution**: Use multi-word phrases with the `whole` flag. Add `exclude=` for recurring false positives. Use `only-url=` to restrict to 3-5 relevant subreddits. If legitimate volume exceeds 50/day, upgrade to Power ($14.17/mo, 1,000 hits/day) or Ultra ($58.33/mo, 1,000 hits/day).
+**Solution**: Use multi-word phrases with the `whole` flag. Add `exclude=` for recurring false positives. Use `only-url=` to restrict to 3-5 relevant subreddits. If legitimate volume exceeds 50/day, upgrade to Power ($16.99/mo or $14.17/mo annual, 1,000 hits/day) or Ultra ($69.99/mo or $58.33/mo annual, 1,000 hits/day).
 
 ### Webhook deliveries failing
 **Symptom**: Webhook URL configured but alerts aren't arriving at your endpoint

@@ -113,9 +113,9 @@ Based on the user's goal, provide step-by-step instructions:
 
 1. **Intent topics are subscription-dependent** — you only receive intent signals for topics configured in your ZoomInfo account. If a user asks about intent data they're not seeing, check their topic configuration first — the API won't return topics that aren't in their subscription.
 
-2. **Credit system is complex** — different actions consume different credit amounts (search vs enrich vs export). Bulk operations can burn through credits fast. Always check `X-Usage-Record-Limit-Remaining` header or the Usage API before large operations.
+2. **Credit system is complex** — different actions consume different credit amounts (Search and Lookup are free; Enrich spends 1 bulk credit per new record; Research/Account-summary spend AI action credits). Bulk operations can burn through credits fast. **Rate-limit headers are NOT returned** by the current GTM API — check the Usage API (`GET /gtm/data/v1/users/current/usage`) before large operations rather than relying on response headers.
 
-3. **JWT expires every 60 minutes** — API integrations MUST handle token refresh. A common failure mode is hardcoding a token and having it silently expire. Implement auto-refresh logic that checks the JWT expiration claim.
+3. **OAuth access tokens are short-lived** — the CURRENT GTM API uses OAuth 2.0 (Client Credentials / Auth Code+PKCE / Refresh Token) with a short-lived bearer token (~1000 s in ZoomInfo's documented example), NOT the legacy PKI/JWT `/authenticate` 60-minute token. API integrations MUST handle token refresh; a common failure mode is hardcoding a token and having it silently expire. Implement auto-refresh. (The legacy Enterprise API's PKI/JWT 60-min token still exists at api-docs.zoominfo.com but is labeled "Legacy".)
 
 4. **Copilot is Elite-only** — AI features (next-best-action, deal predictions, auto-research) require the Elite plan (~$39,995/yr). Don't recommend Copilot features to users who may be on Professional or Advanced plans.
 
@@ -153,7 +153,7 @@ Based on the user's goal, provide step-by-step instructions:
 
 ### Example 3: API integration for custom enrichment
 **User says**: "I'm building a lead scoring system and need to pull ZoomInfo data via API whenever a new lead comes in"
-**Skill does**: Provides API authentication setup (PKI method), shows the Contact Enrich endpoint with request/response format, explains credit implications, recommends implementing JWT refresh logic and rate limit handling.
+**Skill does**: Provides API authentication setup (OAuth 2.0 Client Credentials → bearer token from `/gtm/oauth/v1/token`), shows the Enrich Contacts endpoint (`POST /gtm/data/v1/contacts/enrich`) with request/response format, explains credit implications, recommends implementing token-refresh logic and 429 backoff handling.
 **Result**: User has working API integration code for real-time lead enrichment.
 
 ## Troubleshooting
@@ -165,8 +165,8 @@ Based on the user's goal, provide step-by-step instructions:
 
 ### API returns 401 after working initially
 **Symptom**: API calls that were working suddenly return 401 Unauthorized
-**Cause**: JWT token expired (60-minute lifespan)
-**Solution**: Implement token refresh logic — check the `exp` claim in the JWT payload and re-authenticate before expiration. Use the PKI auth method for programmatic access (more reliable than username/password for automated systems).
+**Cause**: OAuth access token expired (short-lived — ~1000 s in ZoomInfo's documented example; the legacy PKI/JWT token lasted 60 min)
+**Solution**: Implement token-refresh logic. On the current GTM API, re-request a token from `POST /gtm/oauth/v1/token` (Client Credentials) or use the Refresh Token flow before `expires_in` elapses. For server-to-server automation, use the Client Credentials flow with the `client_id`/`client_secret` from an app registered at developer.zoominfo.com. 401 is non-retryable — re-auth and retry once.
 
 ### Enrichment returning incomplete data
 **Symptom**: Bulk enrichment returns records with missing fields (no phone, no email)

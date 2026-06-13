@@ -27,10 +27,11 @@ Ask the user:
    - I) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Starter ($29/mo — 3 keywords, Reddit + LinkedIn + HN + GitHub, daily alerts)
-   - B) Pro ($99/mo — 10 keywords, all platforms, real-time alerts, Slack, API 1K/day)
-   - C) Advanced ($199/mo — 20 keywords, full intelligence, API 5K/day)
-   - D) Not sure / haven't signed up yet
+   - A) Free ($0/mo — 1 keyword, Reddit only, daily alerts, basic analytics)
+   - B) Starter ($39/mo — 4 keywords, Reddit + LinkedIn + HN + GitHub, daily alerts, 5K mentions, ≤100 warm emails/mo)
+   - C) Pro ($99/mo — 10 keywords, all communities, Slack alerts, Share of Voice, REST API)
+   - D) Advanced ($199/mo — 20 keywords, full Community Intelligence, REST API, SoV exporter)
+   - E) Not sure / haven't signed up yet
 
 3. **What's your goal?**
    - A) Lead generation (find people looking for solutions like mine)
@@ -74,12 +75,13 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **API and Slack are Pro-only ($99/mo).** Starter users get daily email alerts only. If you need programmatic access at a lower price, Octolens (from $119/mo) or RedShip ($19/mo) both offer REST APIs.
-- **3-keyword limit on Starter is very tight.** Most users need at least brand name + competitor + problem phrase. If you hit the cap, consolidate with broader terms or upgrade to Pro (10 keywords).
+- **REST API and Slack alerts are Pro-only ($99/mo).** Free and Starter ($39/mo) get daily alerts only — API keys on those plans return `403 PLAN_NO_API_ACCESS`. For cheaper programmatic access, Octolens (from $119/mo) or RedShip ($19/mo) both offer REST APIs.
+- **Auth is the `X-API-Key` header, not `Authorization: Bearer`.** Keys are `ct_live_`-prefixed (generated in Settings → API). The endpoints are GET `/api-posts` and GET `/api-intelligence` — the older `/v1/mentions` path is deprecated.
+- **Starter's 4-keyword cap is tight.** Most users need brand + competitor + problem phrase. Consolidate with broader terms or upgrade to Pro (10 keywords).
 - **Slack/Discord monitoring requires the communities to be public or you to be a member.** CommunityTracker cannot monitor private Slack workspaces or Discord servers you haven't joined.
-- **Pricing discrepancies between homepage and blog.** The homepage lists 20 keywords / 5 communities on Starter; comparison blogs say 3 keywords. Verify current limits in your dashboard.
+- **Pricing changed (2026-06): a Free tier ($0, 1 keyword, Reddit only) now exists and Starter is $39 (was $29) with 4 keywords (was 3).** Some blog/comparison copy still shows the old figures; the live /pricing page is authoritative. Verify current limits in your dashboard.
 - **Intent scoring is AI-based and imperfect.** High-priority signals may include generic discussions. Always review before engaging — don't auto-act on every alert.
-- **Daily alerts on Starter means you miss time-sensitive conversations.** If real-time engagement matters, upgrade to Pro for instant alerts.
+- **Free and Starter get daily alerts only.** Pro/Advanced add Slack alerts. If faster engagement matters, upgrade to Pro — but note the live pricing page describes Pro/Advanced as "Daily Slack alerts," so confirm the actual alert cadence in-dashboard rather than assuming real-time.
 - **No native Zapier app.** Use webhooks to trigger Zapier/Make/n8n workflows.
 - **Share of voice only works with enough mention volume.** If your brand/competitors get <10 mentions/week in communities, the metric won't be statistically meaningful.
 
@@ -112,7 +114,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 1. Confirms Pro plan required for webhooks
 2. Reads platform guide for webhook payload format
 3. Sets up webhook URL pointing to a Make/n8n workflow
-4. Maps signal fields (platform, title, body, intent_score, url) to HubSpot contact properties
+4. Maps post fields (source, title, body, ai_score, intent, url) to HubSpot contact properties
 5. Adds a filter: only push high-priority intent signals
 **Result**: Automated pipeline from community signals to CRM
 
@@ -139,6 +141,6 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 **Solution**: Broaden keywords — use problem language ("how do I automate X") not just tool names. Check which platforms are active on your plan tier (Starter is Reddit + LinkedIn + HN + GitHub only). Add competitor names and "alternative to" phrases. If on Starter, upgrade to Pro for all community platforms.
 
 ### API rate limit exhausted
-**Symptom**: API calls returning 429 errors before you've processed all signals
-**Cause**: Pro plan limits to 1,000 calls/day, and polling-based integrations burn through limits quickly
-**Solution**: Switch from polling to webhooks — let CommunityTracker push signals to your endpoint instead of pulling. If you must poll, use larger page sizes to reduce call count. Cache results locally. If 1K/day isn't enough, upgrade to Advanced (5K/day) or batch-process during off-peak hours.
+**Symptom**: API calls returning HTTP 429 with code `RATE_LIMIT_EXCEEDED`
+**Cause**: The API enforces a single daily allowance of 5,000 requests with an hourly reset; polling-based integrations burn through it quickly
+**Solution**: Read the `X-RateLimit-Remaining` and `X-RateLimit-Reset` response headers and throttle as you approach the limit; on 429 wait until the reset time. Use larger page sizes (`limit` up to 100 on `/api-posts`) to cut call count and cache results locally. If the marketing-page webhook push is available on your plan, prefer it over polling.

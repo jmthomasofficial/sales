@@ -79,7 +79,7 @@ Single **ONE** plan — all features included on all tiers.
 | 500M | $6,074 | $0.01 |
 | 1B | $8,574 | $0.009 |
 
-CDN bandwidth: $0.03/GB (NA/EU), $0.07/GB (SA/Asia/Oceania). No contracts. 45-day free trial. No setup fees.
+Base plan: $299/mo includes 2M impressions; additional impressions beyond plan are billed at **$0.05 CPM** (the live pricing calculator now shows the base + overage CPM rather than fixed volume tiers — the table above is indicative). CDN bandwidth: $0.03/GB (NA/EU), $0.07/GB (SA/Asia/Oceania). No contracts. 45-day free trial. No setup fees.
 
 **All plans include**: API access, white-label, custom domains, HTTPS/SSL, CDN, contextual targeting, geo-targeting, weather targeting, VAST/VPAID, video streaming, IVT filtering.
 

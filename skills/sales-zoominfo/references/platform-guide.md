@@ -105,25 +105,31 @@ AI-powered sales assistant (Elite plan).
 
 ## API quick reference
 
-| Action | Method | Endpoint | Notes |
-|--------|--------|----------|-------|
-| Authenticate (PKI) | POST | `/authenticate` | Returns JWT; refresh every 60 min |
-| Search Contacts | POST | `/search/contact` | Filter by 300+ attributes |
-| Search Companies | POST | `/search/company` | Firmographic + technographic filters |
-| Enrich Contact | POST | `/enrich/contact` | Up to 25 records per call |
-| Enrich Company | POST | `/enrich/company` | Firmographic data |
-| Enrich Intent | POST | `/enrich/intent` | Intent signals for a company |
-| Lookup Contact | GET | `/lookup/contact/{personId}` | Full profile by ID |
-| Lookup Company | GET | `/lookup/company/{companyId}` | Full company profile |
-| Bulk Enrich | POST | `/bulk/enrich` | Async batch enrichment |
-| Usage | GET | `/usage` | Credit consumption tracking |
-| WebSights | POST | `/websights/search` | Anonymous visitor data |
-| Compliance | POST | `/compliance/optout` | Manage opt-out records |
+> **Verified 2026-06-13**: ZoomInfo's CURRENT developer API is the **GTM API** (`https://api.zoominfo.com/gtm`, OAuth 2.0). The older PKI/JWT Enterprise API is now labeled **"Legacy"** at [api-docs.zoominfo.com](https://api-docs.zoominfo.com/). Paths below are the GTM (current) paths.
 
-**Base URL**: `https://api.zoominfo.com`
-**Auth**: PKI (Client ID + Private Key → JWT) or username/password → JWT. Token expires every 60 minutes.
-**Rate limits**: Auth: 1 req/s · Standard APIs: 25 req/s · Scaling APIs: 33 req/s
-**Rate limit headers**: `X-RateLimit-Remaining`, `X-RateLimit-Reset`, `X-Usage-Record-Limit-Remaining`
+| Action | Method | Endpoint (GTM, current) | Notes |
+|--------|--------|----------|-------|
+| Get OAuth token | POST | `/gtm/oauth/v1/token` | Client Credentials; bearer token, ~1000 s lifetime |
+| Lookup search fields | GET | `/gtm/data/v1/lookup/search` | Resolve valid filter values |
+| Search Contacts | POST | `/gtm/data/v1/contacts/search` | Returns IDs/hints — no emails/phones |
+| Search Companies | POST | `/gtm/data/v1/companies/search` | Basic firmographics; enrich for the rest |
+| Enrich Contacts | POST | `/gtm/data/v1/contacts/enrich` | Up to 25 records per call |
+| Enrich Companies | POST | `/gtm/data/v1/companies/enrich` | Up to 25 records per call |
+| Enrich Intent | POST | `/gtm/data/v1/intent/enrich` | Intent signals for a company |
+| Search Intent/News/Scoops | POST | `/gtm/data/v1/{intent\|news\|scoops}/search` | New GTM search surfaces |
+| Contact Recommendations | GET | `/gtm/data/v1/contact-recommendations` | Recommended contacts |
+| Company Lookalikes | GET | `/gtm/data/v1/company-lookalikes` | Similar companies |
+| Usage | GET | `/gtm/data/v1/users/current/usage` | Credit consumption tracking |
+| Trigger automation/webhook run | POST | `/gtm/agent/v1/agent-teams/{id}/runs` | Agent Teams = webhook/event mechanism |
+
+**Base URL**: `https://api.zoominfo.com/gtm` (data under `/gtm/data/v1/`, OAuth under `/gtm/oauth/v1/`, agents under `/gtm/agent/v1/`)
+**Auth**: OAuth 2.0 — Client Credentials, Authorization Code w/ PKCE, or Refresh Token. Bearer access token, short-lived (~1000 s in the documented example). Register an app at [developer.zoominfo.com](https://developer.zoominfo.com).
+**Rate limits**: 25 req/s default · 30 req/s Premium add-on · 35 req/s Premium+ add-on (per tenant). **Rate-limit headers are NOT returned** — on `429`, back off (exponential backoff with jitter) and honor `Retry-After` if present.
+**Pagination**: `page[number]` + `page[size]` (max page size 100).
+**MCP server**: `https://mcp.zoominfo.com/mcp` (OAuth Authorization Code; works with Claude Code, Cursor, Windsurf, Claude Desktop).
+**Webhooks**: now documented via Agent Teams (job-complete / record-change / credit-threshold / new-signal events).
+
+**Legacy Enterprise API** (existing integrations only): `https://api.zoominfo.com` root, PKI/username-password `POST /authenticate` → JWT (60-min lifetime), singular paths (`/search/contact`, `/enrich/contact`, `/bulk/enrich`, `/usage`), `page`/`rpp` pagination.
 
 See `/sales-zoominfo/references/zoominfo-api-reference.md` for the full API reference.
 

@@ -45,12 +45,13 @@ Devi AI is a Chrome browser extension that monitors social media platforms for k
 | **Webhooks** | Native | Devi → External | Settings > Webhook. Push lead notifications. No documented payload schema. |
 | **ChatGPT** | Built-in | Internal | Powers OutreachAI drafts. Calls capped per plan. |
 | **Social posting** | Native | Devi → Facebook/X/LinkedIn | One-click scheduling to connected profiles. |
-| **Zapier** | Not available | — | No Zapier integration |
-| **Make** | Not available | — | No Make integration |
+| **Zapier** | Available | Devi → External | Published Zapier app. **Trigger-only** — one trigger: **New Posts** ("Triggers when lead found"). No actions (you can't write back into Devi). Use the trigger to fan out leads to 8,000+ Zapier apps (HubSpot, Slack, Gmail, Facebook Pages, etc.). Verified 2026-06-13. |
+| **Zapier MCP** | Available (via Zapier) | Devi → AI agent | Zapier auto-generates an MCP endpoint that exposes the Devi Zapier integration to MCP-capable assistants. This is Zapier's wrapper, not a native Devi MCP server. |
+| **Make** | Not available | — | No native Make integration (no evidence of a published Make app as of 2026-06-13) |
 | **REST API** | Not available | — | No public REST API |
-| **MCP** | Not available | — | No MCP server |
+| **MCP (native)** | Not available | — | No native Devi MCP server (reachable only via Zapier MCP, above) |
 
-**Workaround for automation:** Use webhooks with a middleware (n8n, Make webhook trigger, or custom endpoint) to route Devi leads to CRM, Slack, or other tools. The webhook fires when new leads are detected — connect a webhook relay to transform and forward the payload.
+**Workaround for automation:** Two paths now exist. (1) **Zapier** — connect the **New Posts** trigger ("Triggers when lead found") to any of Zapier's 8,000+ apps; trigger-only, so it's egress of leads only (no write-back to Devi). (2) **Webhooks** — use Settings > Webhook with a middleware (n8n, Make webhook trigger, or custom endpoint) to route Devi leads to CRM, Slack, or other tools. The webhook fires when new leads are detected — connect a webhook relay to transform and forward the payload. Prefer Zapier for no-code routing; prefer the raw webhook when you need full control over the payload or a self-hosted relay.
 
 ## Data model
 
@@ -103,7 +104,13 @@ Devi doesn't expose a formal data model via API. Based on the extension UI, lead
 2. In Devi extension: Settings > Webhook > paste the Slack webhook URL
 3. Devi pushes lead data to Slack when new matches are found
 
-**Alternative with n8n (for CRM routing):**
+**Alternative with Zapier (no-code, fastest):**
+1. In Zapier, create a Zap with the **Devi AI → New Posts** trigger ("Triggers when lead found")
+2. Add a Filter by Zapier step to keep only high-intent leads
+3. Add the action: Slack "Send Channel Message", or HubSpot "Create/Update Contact", etc.
+Note: Devi's Zapier app is trigger-only — there are no Devi actions, so this is one-way (Devi → other app).
+
+**Alternative with n8n (for CRM routing, full payload control):**
 1. Create an n8n webhook trigger node
 2. Copy the n8n webhook URL into Devi Settings > Webhook
 3. Add transformation nodes in n8n to map Devi payload to your CRM schema
@@ -134,7 +141,7 @@ Devi doesn't expose a formal data model via API. Based on the extension UI, lead
 
 ### Webhook listener pattern
 
-Devi's webhook is the only programmatic interface. Architecture:
+Devi has two egress paths: the native **webhook** (Settings > Webhook) and a **published Zapier app** (trigger-only: **New Posts** / "Triggers when lead found"). For no-code routing, Zapier is now the simplest option. The webhook remains the right choice when you need full payload control or a self-hosted relay. There is still no REST API and no write-back path — both options are one-way (Devi → external). Architecture for the raw-webhook path:
 
 ```
 Devi (Chrome extension)

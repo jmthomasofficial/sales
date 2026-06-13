@@ -15,7 +15,7 @@ AdSpeed is a hosted ad server established in 2000, serving publishers, advertise
 | Website management | Organize zones by website/property | API-accessible (`AS.Websites.*`, `AS.Website.*`) |
 | Channel management | Group zones into channels | API-accessible (`AS.Channels.*`) |
 | Ad targeting | Geo, time-of-day, keyword, competitive/companion | API-accessible (`AS.Ad.addRestriction`, `AS.Zone.addRestriction`) |
-| Ad optimization | Auto-optimize by CTR, revenue, conversion, or eCPM | API-accessible (`AS.Zone.edit` optimizer field) |
+| Ad optimization | Auto-optimize by click, CTR, revenue, or conversion | API-accessible (`AS.Zone.edit` optimizer: `none`/`click`/`revenue`/`conversion`/`CTR`) |
 | Reporting & analytics | Impressions, clicks, CTR, revenue, conversions, visitor demographics | API-accessible (`*.getStats`, `*.getVisitorStats`) |
 | Self-service advertising | Advertisers self-book campaigns | UI-only |
 | Invoice management | Generate invoices for advertisers | UI-only |

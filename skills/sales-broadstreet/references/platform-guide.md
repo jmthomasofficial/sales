@@ -206,7 +206,7 @@ try {
 
 ### API integration
 
-- **Auth**: Access token from my.broadstreetads.com/access-token
-- **Base URL**: api.broadstreetads.com/v1/ (inferred from PHP SDK and docs)
-- **SDKs**: PHP (broadstreet-api-php), Ruby (broadstreet-ruby) on GitHub
+- **Auth**: Access token from my.broadstreetads.com/access-token, sent as a `?access_token=` query parameter (NOT an Authorization header)
+- **Base URL**: `https://api.broadstreetads.com/api/0/` (PHP SDK) or `/api/1/` (Ruby SDK) — version is a digit, not `v1`
+- **SDKs**: PHP (broadstreet-api-php), Ruby (broadstreet-ruby) on GitHub — both expose full CRUD for advertisements, advertisers, campaigns, placements, networks, and zones, plus reporting (`/records`)
 - **Docs**: api.broadstreetads.com/docs/v1/ (JS-rendered — may need browser access)

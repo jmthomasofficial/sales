@@ -2,6 +2,9 @@
 <!-- Source: https://v3.developer.constantcontact.com/ -->
 <!-- Source: https://developer.constantcontact.com/api_guide/rate_limits.html -->
 <!-- Source: https://developer.constantcontact.com/api_guide/auth_overview.html -->
+<!-- Source: https://developer.constantcontact.com/api_guide/scopes.html -->
+<!-- Source: https://developer.constantcontact.com/api_guide/partner_webhook_overview.html -->
+<!-- Re-verified 2026-06-13 against live official docs -->
 
 # Constant Contact V3 API Reference
 
@@ -30,9 +33,13 @@ Device Auth:    https://authz.constantcontact.com/oauth2/default/v1/device/autho
 
 | Scope | Grants |
 |---|---|
-| `contact_data` | Read/write contacts, view contact reports |
-| `campaign_data` | Read/write email campaigns |
+| `account_read` | Read account data (`/account` endpoints) |
+| `account_update` | Update account data (`/account` endpoints) |
+| `contact_data` | Read/write contact data and read contact reports — covers `/contacts`, `/contact_lists`, `/contact_custom_fields`, `/segments`, `/activities` (bulk ops), `/reports/contact_reports` |
+| `campaign_data` | Read/write campaign data and read campaign reports — covers `/emails` and `/reports/email_reports` |
 | `offline_access` | Required for refresh tokens (Authorization Code + PKCE only) |
+
+Scope names must be space-delimited in the authorization request.
 
 ### Token Details
 
@@ -392,7 +399,7 @@ Field types: `text`, `date`, `datetime`, `currency`, `text_area`, `number`, `boo
 |---|---|---|
 | GET | `/activities` | Get all activities |
 | GET | `/activities/{activity_id}` | Get activity status |
-| POST | `/activities/contacts_json_import` | Import contacts via JSON (max 39,999) |
+| POST | `/activities/contacts_json_import` | Import contacts via JSON (max 40,000 contacts; JSON payload must be < 4 MB) |
 | POST | `/activities/contacts_file_import` | Import contacts via CSV |
 | POST | `/activities/contact_exports` | Export contacts |
 | POST | `/activities/add_list_memberships` | Add contacts to lists |
@@ -421,13 +428,13 @@ Bulk activities are asynchronous — poll `GET /activities/{activity_id}` for st
 
 ```json
 {
-  "url": "https://api.cc.email/v3/partner/accounts/{account_id}/plan",
+  "url": "https://api.constantcontact.com/v3/partner/accounts/{account_id}/plan",
   "api_key": "{api_key}",
   "event_type": "tier.increase"
 }
 ```
 
-The payload is a notification pointer — call the `url` for full event data. Retries every 60 seconds for up to 1 hour.
+The payload is a notification pointer (no full event data, no HMAC signing) — call the `url` for full event data. Note the `url` host is `api.constantcontact.com` (partner billing host), not the main `api.cc.email` API host. Constant Contact retries all failed webhook notification requests every minute for up to 1 hour (capped at 3600 seconds).
 
 For regular users, use **Zapier triggers** as webhook alternatives:
 - New Contact → webhook POST
@@ -436,9 +443,13 @@ For regular users, use **Zapier triggers** as webhook alternatives:
 
 ## SDKs
 
+Official V3 API client libraries (BSD 3-Clause, under the `constantcontact` GitHub org, repo pattern `constant-contact-v3api-client-{lang}`):
+
 - Ruby: [github.com/constantcontact/constant-contact-v3api-client-ruby](https://github.com/constantcontact/constant-contact-v3api-client-ruby)
 - C#: [github.com/constantcontact/constant-contact-v3api-client-csharp](https://github.com/constantcontact/constant-contact-v3api-client-csharp)
-- PHP: available (released September 2025)
+- PHP: [github.com/constantcontact/constant-contact-v3api-client-php](https://github.com/constantcontact/constant-contact-v3api-client-php)
+- Python: [github.com/constantcontact/constant-contact-v3api-client-python](https://github.com/constantcontact/constant-contact-v3api-client-python)
+- TypeScript: [github.com/constantcontact/constant-contact-v3api-client-typescript](https://github.com/constantcontact/constant-contact-v3api-client-typescript)
 - Interactive reference: [developer.constantcontact.com/api_reference/index.html](https://developer.constantcontact.com/api_reference/index.html)
 
 ## Gaps

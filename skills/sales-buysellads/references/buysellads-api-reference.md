@@ -137,7 +137,7 @@ GET https://srv.buysellads.com/ads/CVADC53U.json?ignore=yes&forwardedip=1.2.3.4&
 
 **Test zone key:** `CVADC53U`
 
-**Response:** Returns an `ads` array. Each ad object contains:
+**Response:** Returns an `ads` array. When no ad is available the response includes a top-level `zonekey` field (and the ad object omits `statlink`) — treat missing `statlink` / presence of `zonekey` as "no ad, show fallback." Each ad object contains:
 - `statlink` — click tracking URL (**check this exists before rendering; if missing, no ad available**)
 - `statimp` — impression tracking URL
 - `longlink` — email-safe click tracking path (prefix with `https://srv.buysellads.com/ads/long/x/`)
@@ -159,6 +159,51 @@ GET https://srv.buysellads.com/ads/get/ids/{zonekey}.json
 ```
 
 Returns the same structure but formatted for ESP template consumption.
+
+Multiple zones can be batched in one request, semicolon-separated:
+```
+GET https://srv.buysellads.com/ads/get/ids/ZONEID1;ZONEID2.json?ignore=yes
+```
+
+**Limitation:** This is **not** a per-email-sent integration. The ad is pulled once at send/runtime and the same ad fetched for each zone is displayed to all subscribers in that send — there is no per-recipient ad rotation through this endpoint.
+
+---
+
+## Optimize (JavaScript)
+
+Optimize is BuySellAds' programmatic/header-bidding publisher product. Beyond the dashboard it exposes a **client-side JS API** via the `window.optimize` global. (Docs: https://docs.buysellads.com/optimize)
+
+### Install
+
+A single async loader script is added once per page before `</head>`, then zone divs reference the zone ID:
+```html
+<div id="bsa-zone_[YOUR_ZONE_ID]"></div>
+```
+
+### Single-page apps
+
+Refresh ads on route change:
+```js
+window.optimize.queue.push(() => { window.optimize.pushAll() })
+```
+
+### Events
+
+Register with `window.optimize.addEventListener(eventType, eventListener)`:
+
+| Event | Fires when |
+|---|---|
+| `rewardedSlotReady` | A rewarded-slot ad is ready to be made visible (provides a function to display the ad) |
+| `rewardedSlotGranted` | A rewarded-slot reward has been granted (payload carries reward amount and type) |
+| `rewardedSlotClosed` | A rewarded-slot ad has been closed |
+
+### Advanced functions
+
+`push` / `pushAll` (push ads into containers on new page loads) and `refresh` (refresh ad containers otherwise) — only needed when you want manual control over loading.
+
+### Identifier (email hashing)
+
+Hashed email values are passed to the frontend via the `window.optimizeIdentityHashes` JS variable, using client-side hashing with the native Web Crypto API.
 
 ---
 
@@ -197,3 +242,4 @@ No Zapier actions documented (BSA is trigger-only).
 - **Make/n8n integration**: None found
 - **MCP server**: None found
 - **Publisher API**: No endpoints for publishers to manage zones, view revenue, or configure settings programmatically
+- **AI assistants**: The docs site publishes an `llms.txt` index for AI coding assistants (documentation index, not an API spec)

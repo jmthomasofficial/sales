@@ -1,4 +1,4 @@
-<!-- Source: https://information.broadstreetads.com/api-documentation/ and https://github.com/broadstreetads/broadstreet-api-php -->
+<!-- Source: https://information.broadstreetads.com/api-documentation/, https://github.com/broadstreetads/broadstreet-api-php (src/Broadstreet.php), and https://github.com/broadstreetads/broadstreet-ruby. Endpoint/auth/base-URL details re-verified 2026-06-13 from SDK source. -->
 
 # Broadstreet API Reference
 
@@ -7,16 +7,22 @@
 Broadstreet uses access token authentication. Obtain your token from:
 https://my.broadstreetads.com/access-token
 
-Pass the token in API requests (exact header format not documented in public sources — the PHP SDK accepts it as a constructor parameter).
+The access token is passed as a **query-string parameter** (`access_token={token}`), NOT as an HTTP header. Both official SDKs append it to the request URL/params — there is no Bearer/Authorization header. (Verified 2026-06-13 against the PHP and Ruby SDK source.)
 
-**PHP SDK auth:**
+**PHP SDK auth (token via constructor, sent as `?access_token=` on every request):**
 ```php
 $client = new Broadstreet('YOUR_ACCESS_TOKEN');
 ```
 
 ## Base URL
 
-`https://api.broadstreetads.com/v1/` (inferred from docs URL structure and SDK patterns)
+`https://api.broadstreetads.com/api/{version}/`
+
+The version segment is a single digit, not `v1`. The two official SDKs target different versions:
+- **PHP SDK** (`broadstreet-api-php`): `API_VERSION = '0'` → base `https://api.broadstreetads.com/api/0/`
+- **Ruby SDK** (`broadstreet-ruby`): paths prefixed `api/1/` → base `https://api.broadstreetads.com/api/1/`
+
+Verified 2026-06-13 from the SDK source (`_buildRequestURL()` in PHP, `Faraday.new(:url => 'https://api.broadstreetads.com')` + `api/1/...` paths in Ruby). The previously documented `https://api.broadstreetads.com/v1/` was an inferred guess and is incorrect — use `/api/0/` (PHP) or `/api/1/` (Ruby).
 
 Full interactive API documentation is available at:
 https://api.broadstreetads.com/docs/v1/
@@ -25,13 +31,63 @@ https://api.broadstreetads.com/docs/v1/
 
 ## Known Endpoints
 
-### From PHP SDK
+The PHP SDK README only documents `createAdvertisement()`, but the SDK source (`src/Broadstreet.php`) exposes a full REST surface. Endpoints below are verified from the PHP SDK source (2026-06-13). Paths are relative to the base URL (`/api/0/`).
 
-| Method | Description | Parameters |
-|--------|-------------|------------|
-| `createAdvertisement()` | Create a new advertisement | `$network_id`, `$advertiser_id`, `$name`, `$type`, `$options` |
+### Advertisements
+
+| Method | HTTP | Path |
+|--------|------|------|
+| `createAdvertisement()` | POST | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements` |
+| `getAdvertisement()` | GET | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}` |
+| `updateAdvertisement()` | PUT | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}` |
+| `deleteAdvertisement()` | DELETE | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}` |
+| `getAdvertisementSource()` | GET | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}/source` |
+| `setAdvertisementSource()` | POST | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}/source` |
+| `getAdvertisementReport()` | GET | `/networks/{network_id}/advertisers/{advertiser_id}/advertisements/{id}/records` (accepts `start_date`, `end_date`) |
+| `createProof()` | POST | `/advertisements/proof` |
+
+`createAdvertisement()` params: `$network_id`, `$advertiser_id`, `$name`, `$type`, `$params` (options array).
 
 **Advertisement types**: `image`, `text`, and others (full list in API docs)
+
+### Advertisers
+
+| Method | HTTP | Path |
+|--------|------|------|
+| `getAdvertisers()` | GET | `/networks/{network_id}/advertisers` |
+| `getAdvertiser()` | GET | `/networks/{network_id}/advertisers/{id}` |
+| `createAdvertiser()` | POST | `/networks/{network_id}/advertisers` |
+| `deleteAdvertiser()` | DELETE | `/networks/{network_id}/advertisers/{id}` |
+
+### Campaigns & Placements
+
+| Method | HTTP | Path |
+|--------|------|------|
+| `createCampaign()` | POST | `/networks/{network_id}/advertisers/{advertiser_id}/campaigns` |
+| `deleteCampaign()` | DELETE | `/networks/{network_id}/advertisers/{advertiser_id}/campaigns/{id}` |
+| `createPlacement()` | POST | `/networks/{network_id}/advertisers/{advertiser_id}/campaigns/{campaign_id}/placements` |
+
+### Networks & Zones
+
+| Method | HTTP | Path |
+|--------|------|------|
+| `getNetworks()` | GET | `/networks` |
+| `getNetwork()` | GET | `/networks/{id}` |
+| `createNetwork()` | POST | `/networks` |
+| `getNetworkZones()` | GET | `/networks/{network_id}/zones` |
+| `createZone()` | POST | `/networks/{network_id}/zones` |
+| `deleteZone()` | DELETE | `/networks/{network_id}/zones/{id}` |
+| `magicImport()` | GET | `/networks/{network_id}/import` |
+
+### Account / Misc
+
+| Method | HTTP | Path |
+|--------|------|------|
+| `login()` | POST | `/sessions` (returns an access token) |
+| `register()` | POST | `/users` |
+| `getFonts()` | GET | `/fonts` |
+
+**Note**: Ruby SDK paths can differ from PHP (e.g. Ruby exposes `api/1/advertisers/{id}` flat, while PHP nests advertisers under a network). Confirm the exact path against the SDK you use or the browser docs.
 
 **Example — Create image advertisement:**
 ```php
@@ -82,15 +138,13 @@ echo $ad->id;    // Advertisement ID
 
 ## Gaps
 
-The following information could not be determined from public sources:
+The endpoint list above is recovered from the open-source SDK source (PHP + Ruby). The browser-rendered docs at api.broadstreetads.com/docs/v1/ may list additional endpoints or params not surfaced in the SDKs. The following could not be determined from public sources:
 
-- **Full endpoint list** — API docs at api.broadstreetads.com/docs/v1/ are JS-rendered and unfetchable. Only `createAdvertisement()` is documented in the PHP SDK README.
 - **Request/response format** — JSON assumed from SDK patterns but not confirmed for all endpoints
-- **Pagination** — pattern unknown
-- **Rate limits** — not documented
+- **Pagination** — pattern unknown / not documented
+- **Rate limits** — not documented in official sources or SDKs
 - **Webhooks** — none documented
-- **Reporting API endpoints** — likely exist (for automated reports) but not publicly documented
-- **Zone management endpoints** — likely exist but not publicly documented
-- **Advertiser management endpoints** — likely exist but not publicly documented
+- **Exact field schemas** — request bodies and response objects are not fully documented per endpoint
+- **Version differences** — PHP SDK uses `/api/0/`, Ruby SDK uses `/api/1/`; whether `/api/0/` and `/api/1/` differ in payloads is not documented
 
 For complete API documentation, access https://api.broadstreetads.com/docs/v1/ in a browser or contact Broadstreet support.

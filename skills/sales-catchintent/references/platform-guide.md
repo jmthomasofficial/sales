@@ -2,66 +2,76 @@
 
 ## Overview
 
-CatchIntent is an AI-powered social listening platform that detects buyer intent signals across Reddit, X/Twitter, Hacker News, and Bluesky, then enriches matching leads with verified emails, LinkedIn profiles, and company data. Differentiator: AI intent classification goes beyond keyword matching — it distinguishes casual mentions from active solution-seeking and scores each signal 0-100 for relevance.
+> **2026-06-13 re-verification — major pivot.** As of v3.0.0 (2026-05-13) and v3.1.0 (2026-05-25), CatchIntent is now a **LinkedIn-exclusive B2B intent / outbound platform**. It has **sunset monitoring of Reddit, Hacker News, Bluesky, and X/Twitter for new customers** (changelog: Reddit/HN/Bluesky deprecated v3.0.0; X/Twitter "LinkedIn-only going forward" v3.1.0). Pricing also consolidated from seven tiers to three (Growth / Scale / Enterprise) priced by leads/month, with public dollar prices no longer shown on the page (trial/demo gated). Sections below have been updated; some older multi-platform / Basic-vs-Pro detail is retained only where still corroborated.
+
+CatchIntent is an AI-powered intent platform that detects B2B buyer intent signals on **LinkedIn**, then enriches matching leads (Bedrock-powered enrichment) with profile, company, and scoring data. Differentiator: AI agents detect signals like job changes, funding, hiring, competitor engagement, and ICP-fit, score each lead (Warmth / ICP Fit / Intent / Recency), and draft personalized openers for same-day outreach. Earlier versions also monitored Reddit, X/Twitter, Hacker News, and Bluesky; those surfaces have been deprecated for new buyers.
 
 ## Capabilities & automation surface
 
 | Module | What it does | Automation surface |
 |---|---|---|
-| **Social Listening** | Monitors Reddit, X, HN, Bluesky for buying signals via "listeners" (keyword + AI intent rules running 24/7) | MCP server (OAuth) |
-| **Relevance Scoring** | AI scores each captured signal 0-100, filtering out noise, jokes, spam | MCP server |
-| **AI Response Suggestions** | Drafts contextual replies for high-intent signals | UI-only (Pro+) |
-| **Lead Enrichment** | Adds verified email, LinkedIn profile, company data, ICP score, warmth score to each signal | UI + MCP server |
-| **LinkedIn Intelligence** | AI agents identify buyers engaging with competitors, detect job changes, hiring signals | UI-only (separate product) |
-| **CRM Push** | One-click push leads to HubSpot, Pipedrive, Close, Lemlist, Instantly, Apollo | UI-only (Pro+) |
-| **Alerts** | Email, Slack, Discord, Telegram notifications for new signals | UI config → push delivery |
-| **Webhooks** | Push signal data to external endpoints | Webhook-accessible (Pro+) |
-| **MCP Server** | Natural language access to signals, listeners, and lead data from Claude, Cursor, ChatGPT | MCP (OAuth, all plans) |
-| **CSV Export** | Bulk export signal and lead data | UI-only |
+| **LinkedIn Intent Monitoring** | AI agents watch LinkedIn for buying signals — 8 signal types: job changes, funding, hiring spikes, exec moves/promotions, acquisitions, competitor engagement, keyword/category discussions, ICP-fit | MCP server (OAuth) |
+| **Lead Scoring** | Scores each lead on Warmth, ICP Fit, Intent, and Recency | MCP server |
+| **Drafted Openers** | AI drafts personalized outreach openers for high-intent leads | UI + MCP (all plans per current pricing) |
+| **Lead Enrichment** | Bedrock-powered enrichment fills the profile (company, role, contact data, scores) | UI + MCP server |
+| **Browser Extension** | Send LinkedIn DMs / outreach from the extension | UI-only |
+| **CRM Push** | Push leads to CRM — **HubSpot live**; Pipedrive, Close, Zoho listed as coming soon | UI-only / all plans (current pricing lists "CRM push" on all tiers) |
+| **Alerts** | Email, Slack, Discord, Telegram notifications with temperature + interactive "Reached Out / Ignore" buttons (Slack, Telegram) | UI config → push delivery |
+| **MCP Server** | 27 typed tools (leads, agents, outreach, workspace) from Claude, Cursor, Codex, any MCP client | MCP (OAuth, all plans) at `https://engine.catchintent.com/mcp` |
+| **CSV Export** | Bulk export lead data | UI-only |
+
+<!-- HISTORICAL (deprecated 2026-05): earlier versions also offered multi-platform "listeners" across Reddit/X/HN/Bluesky, 0-100 relevance scoring, AI reply suggestions for forum threads, and CRM connectors to Lemlist/Instantly/Apollo. These are no longer the current product surface; retained only as context. Webhooks as a Pro+ delivery channel are NOT confirmed in current docs/changelog — treat as UNVERIFIED. -->
 
 ## Pricing, limits & plan gates
 
-*Best-effort — verify current pricing at catchintent.com/pricing.*
+*Re-verified 2026-06-13 against catchintent.com/pricing. Pricing was overhauled: consolidated from seven tiers to **three** (changelog v3.0.0, 2026-05-13), now priced by **leads/month** rather than signals/month. Public dollar prices for Growth and Scale are **no longer shown** on the page — they are gated behind "Start trial" / "Book a demo." Verify exact $ at catchintent.com/pricing.*
 
-| Feature | Basic ($49/mo) | Pro ($69/mo) | Enterprise (custom) |
+| Feature | Growth | Scale (Popular) | Enterprise |
 |---|---|---|---|
-| Listeners | 3 | 10 | 25+ |
-| Signals/month | 150 | 500 | 500+ |
-| Team members | 5 | 5 | Unlimited |
-| Platforms | Reddit, X, HN, Bluesky | Reddit, X, HN, Bluesky | All |
-| Signal retention | 90 days | 180 days | 365 days |
-| Email & Slack alerts | Yes | Yes | Yes |
-| Discord & Telegram alerts | Yes | Yes | Yes |
-| Webhooks | No | Yes | Yes |
-| AI response suggestions | No | Yes | Yes |
-| CRM integrations | No | Yes (HubSpot, Pipedrive, Close) | Yes |
-| MCP server | Yes | Yes | Yes |
-| Priority support | No | Yes | Dedicated |
+| Monthly price | Not publicly listed (trial/demo) | Not publicly listed (trial/demo) | Custom |
+| Leads/month | 1,000 (~50/day) | 4,000 (~200/day) | 25,000+ |
+| Products | 1 | 3 | 25 |
+| Outreach accounts | 1 | 3 | 25 |
+| Intent signals | All 8 | All 8 | All 8 (+ custom sources) |
+| Drafted openers | Yes | Yes | Yes |
+| Browser extension | Yes | Yes | Yes |
+| CRM push | Yes | Yes | Yes |
+| MCP server (27 tools) | Yes | Yes | Yes |
+| Email/Slack/Discord/Telegram alerts | Yes | Yes | Yes |
+| Support | Email | Email (priority) | Priority |
 
-**LinkedIn Intelligence** is a separate add-on starting at $69/mo, scaling by monthly lead volume (up to 18,000 leads/mo).
+**8 intent signal types** (shared across all plans): job changes, funding, hiring spikes, exec moves/promotions, acquisitions, competitor engagement, keyword/category discussions, ICP-fit. Enterprise adds custom signal sources.
 
-**Done-for-you service**: $1,499/mo, 3-month minimum.
+**Done-for-you service**: starting at **$1,999/mo**, 3-month minimum — includes product audit, audience setup, weekly signal tuning, drafted openers, weekly reporting.
 
-**Trial**: 7-day free trial, full feature access, card required, 14-day refund policy.
+**Trial**: 7 days, 50 trial leads, **card on file required**, cancel before day 7 to avoid charges (full refund policy in terms).
 
-No annual discount mentioned. No rollover of unused signals.
+<!-- HISTORICAL (deprecated 2026-05): older tier model was Basic $49 / Pro $69 / Enterprise, gated by signals/month (150/500) and listeners, with multi-platform monitoring, webhooks Pro+, AI reply suggestions Pro+, and a separate "LinkedIn Intelligence" add-on (~$69/mo, up to 18,000 leads/mo). The interim v2.0 model used a credits system (Basic 25/mo, Pro 50/mo + packs of 500–2,500). None of these reflect the current three-tier lead-volume pricing. -->
+
+No annual discount confirmed on the current page.
 
 ## Integrations
 
-| Integration | Direction | Plan required |
+*Re-verified 2026-06-13. HubSpot is the only CRM connector confirmed live (changelog v1.7.0, 2026-02-04). Pipedrive, Close, and Zoho are listed as "coming soon" and remained pending as of v3.1.0 (2026-05-25). Lemlist / Instantly / Apollo are no longer listed as connectors in current materials.*
+
+| Integration | Direction | Plan required / status |
 |---|---|---|
-| HubSpot | CatchIntent → HubSpot (push leads) | Pro+ |
-| Pipedrive | CatchIntent → Pipedrive (push leads) | Pro+ |
-| Close | CatchIntent → Close (push leads) | Pro+ |
-| Lemlist | CatchIntent → Lemlist (push to sequences) | Pro+ |
-| Instantly | CatchIntent → Instantly (push to campaigns) | Pro+ |
-| Apollo | CatchIntent → Apollo (push leads) | Pro+ |
-| Slack | CatchIntent → Slack (push alerts) | All plans |
-| Discord | CatchIntent → Discord (push alerts) | All plans |
-| Telegram | CatchIntent → Telegram (push alerts) | All plans |
-| Webhooks | CatchIntent → any endpoint (push signal data) | Pro+ |
-| MCP Server | Bidirectional (query signals, manage listeners) | All plans |
+| HubSpot | CatchIntent → HubSpot (push leads) | Live (current pricing lists CRM push on all tiers) |
+| Pipedrive | CatchIntent → Pipedrive (push leads) | Coming soon (pending) |
+| Close | CatchIntent → Close (push leads) | Coming soon (pending) |
+| Zoho | CatchIntent → Zoho (push leads) | Coming soon (pending) |
+| Slack | CatchIntent → Slack (alerts, interactive buttons) | All plans |
+| Discord | CatchIntent → Discord (alerts, one-click setup) | All plans |
+| Telegram | CatchIntent → Telegram (alerts, interactive buttons) | All plans |
+| Email | CatchIntent → email (alerts with temperature) | All plans |
+| MCP Server | Bidirectional — 27 typed tools, OAuth | All plans (`https://engine.catchintent.com/mcp`) |
 | CSV Export | CatchIntent → file (bulk export) | All plans |
+
+<!-- UNVERIFIED: "Webhooks → any endpoint (Pro+)" appeared in the earlier capture but is NOT confirmed in current changelog/docs/pricing (which list only Email/Slack/Discord/Telegram alert channels). Treat webhook delivery as unverified; do not rely on it without testing. Lemlist/Instantly/Apollo connectors also unverified in current materials. -->
+
+<!-- HISTORICAL: earlier captures listed Lemlist (push to sequences), Instantly (push to campaigns), and Apollo (push leads) as Pro+ connectors. Not corroborated in current materials. -->
+
+The author/attribution-free data model below predates the LinkedIn-only pivot; field names (e.g. relevance_score 0-100, intent_type, listener_id) reflect the older social-listening schema and may differ from the current LinkedIn lead schema. Retained as historical reference — verify against the 27 MCP tool schemas.
 
 ## Data model
 
@@ -168,11 +178,11 @@ def handle_signal():
 **Goal**: Access CatchIntent data from Claude or Cursor via natural language.
 
 **Setup**:
-1. In your MCP client (Claude Desktop, Cursor), add the CatchIntent MCP server
-2. Authentication uses OAuth — no API key needed, follow the browser-based auth flow
-3. Once connected, query naturally: "Show me today's high-intent signals from Reddit" or "How many signals did my PM listener capture this week?"
+1. In your MCP client (Claude, Cursor, Codex, any MCP client), add the CatchIntent MCP server at `https://engine.catchintent.com/mcp` (Streamable HTTP transport)
+2. Authentication uses OAuth — no API key needed; the server initiates an OAuth flow on first connect ("one command, one authorization, done")
+3. Once connected, you have **27 typed tools** spanning leads, agents, outreach, and workspace. Query naturally: "Show me today's high-intent LinkedIn leads" or "Draft an opener for this lead and push it to HubSpot."
 
-**Gotchas**: MCP server is available on all plans, but some data (AI response suggestions, enrichment details) may be limited on Basic.
+**Gotchas**: MCP server is on all plans with no add-on. Tools operate over LinkedIn leads/signals (the multi-platform Reddit/X/HN/Bluesky surfaces were sunset in 2026-05). Workspaces are multi-brand with OAuth-scoped access isolated per brand.
 
 ## Integration patterns
 
@@ -195,4 +205,4 @@ For automated push, use webhooks (Pro+) to build your own pipeline.
 
 ### MCP server interaction pattern
 
-The MCP server exposes CatchIntent's data through natural language queries. No endpoint documentation is published — the server handles query interpretation internally via OAuth session.
+The MCP server at `https://engine.catchintent.com/mcp` exposes **27 typed tools** (leads, agents, outreach, workspace) over Streamable HTTP, authorized via an OAuth flow on first connect (no API key). It is the primary programmatic surface and is included on every plan with no separate pricing. Use it to query LinkedIn intent signals/leads, draft and send outreach, manage pipeline, and operate multi-brand workspaces (OAuth-scoped, isolated per brand) — all in natural language from Claude, Cursor, Codex, or any MCP client.

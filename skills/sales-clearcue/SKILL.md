@@ -1,6 +1,6 @@
 ---
 name: sales-clearcue
-description: "Clearcue platform help — GTM signal engine for real-time buyer intent detection across LinkedIn, X, Reddit, news, jobs, podcasts, and events with signal stacking, AI qualification, dynamic audiences, MCP server for Claude/AI assistants, webhooks. Use when Clearcue signals surface too many false positives and you need to tune AI qualification sensitivity, signal stacking isn't combining signals the way you expected, you want to connect Clearcue to Claude Code via MCP for automated lead workflows, webhook notifications aren't firing on the Pro plan, CRM integration requires the Scale plan and you need workarounds on lower tiers, Audiences aren't matching the ICP you described in natural language, Researcher talking points feel generic, or you're comparing Clearcue vs Octolens vs Buska vs CatchIntent vs Trigify for intent-based prospecting. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
+description: "Clearcue platform help — GTM signal engine for real-time buyer intent detection across LinkedIn, X, Reddit, news, jobs, podcasts, and events with signal stacking, AI qualification, dynamic audiences, MCP server for Claude/AI assistants, webhooks. Use when Clearcue signals surface too many false positives and you need to tune AI qualification sensitivity, signal stacking isn't combining signals the way you expected, you want to connect Clearcue to Claude Code via MCP for automated lead workflows, webhook notifications aren't firing, CRM integration requires the Scale plan and you need workarounds on lower tiers, Audiences aren't matching the ICP you described in natural language, Researcher talking points feel generic, or you're comparing Clearcue vs Octolens vs Buska vs CatchIntent vs Trigify for intent-based prospecting. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe your Clearcue question — e.g., 'signal stacking not working' or 'how to set up MCP with Claude']"
 license: MIT
 version: 1.0.0
@@ -26,9 +26,9 @@ Ask the user:
    - H) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Starter (€79/mo, 7 signals)
-   - B) Pro (€199/mo, 25 signals, webhooks)
-   - C) Scale (€439/mo, 75 signals, CRM)
+   - A) Starter (€79/mo annual / €99 monthly, 7 signals — webhooks + MCP included)
+   - B) Pro (€199/mo annual / €249 monthly, 25 signals — adds Company AI qualification)
+   - C) Scale (€439/mo annual / €549 monthly, 75 signals — adds native CRM integrations)
    - D) Enterprise
    - E) Free trial / evaluating
 
@@ -69,13 +69,13 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **CRM integrations are Scale-only (€439/mo).** HubSpot, Salesforce, and Pipedrive native connectors require the Scale plan. On Starter/Pro, use webhooks (Pro+) or CSV export as workarounds.
-- **MCP is available on request, not automatic.** Contact Clearcue support to enable MCP access. Uses personal access tokens for authentication — not OAuth.
-- **Webhooks are Pro+ only.** Starter plan users can only export via CSV or use Slack notifications — no programmatic data push.
-- **Company AI qualification is Pro+ only.** Starter plan signals do keyword matching only without company-level AI filtering, which means more noise.
+- **CRM integrations are Scale-only (€439/mo).** HubSpot, Salesforce, and Pipedrive native connectors require the Scale plan. On Starter/Pro, use webhooks (any plan) or CSV export as workarounds.
+- **MCP is self-serve on all plans.** Publicly available since Feb 12, 2026 — no support request needed. Get your MCP URL from Settings > Integrations > Clearcue MCP and paste it into Custom Connectors (OAuth), or use personal access token auth (added Apr 30, 2026 as an OAuth alternative).
+- **Webhooks are available on every plan, including Starter.** Push-based programmatic data flow does not require an upgrade.
+- **Company AI qualification is Pro+ only.** This is the main Starter→Pro upgrade trigger — Starter plan signals do keyword matching only without company-level AI filtering, which means more noise.
 - **Signal limits are per active signal, not per mention.** 7 signals on Starter means 7 monitoring queries, not 7 results. Each signal can return unlimited leads.
 - **First signals take 24-48 hours.** Don't expect instant results after setup — Clearcue needs time to scan and index.
-- **No public REST API.** MCP is the only programmatic query interface. For push-based workflows, use webhooks.
+- **No public REST API.** MCP is the only programmatic query interface. For push-based workflows, use webhooks (available on every plan).
 - **No Zapier/Make support.** All automation runs through webhooks, MCP, or native integrations.
 
 ## Related skills
@@ -111,7 +111,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 3: Webhook pipeline to outreach tool
 **User says**: "I want Clearcue signals to automatically feed into my Lemlist campaigns"
 **Skill does**:
-1. Confirms user is on Pro+ plan (webhook required)
+1. Notes webhooks are available on every plan (including Starter) — no upgrade needed
 2. Reads platform guide for webhook setup
 3. Designs pipeline: Clearcue webhook → middleware (Clay/n8n) → Lemlist
 4. Notes that direct Lemlist integration may exist via native connectors

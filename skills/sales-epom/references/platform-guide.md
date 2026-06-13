@@ -2,7 +2,7 @@
 
 ## Overview
 
-Epom is a hosted ad server and white-label DSP founded in 2010, serving 350+ clients across 40+ countries. It manages direct ad deals and programmatic inventory across web, mobile, in-app, and CTV channels. Primary differentiator: API, RTB module, white-labeling, and support are included on all plans (competitors charge extra for these).
+Epom is a hosted ad server and white-label DSP founded in 2010, serving 350+ clients across 40+ countries. It manages direct ad deals and programmatic inventory across web, mobile, in-app, and CTV channels. Primary differentiator: the REST API and dedicated support are included on every plan, and pricing scales by impressions with full feature parity across tiers. Note (verified 2026-06-13): full white-label branding, premium support, advanced analytics, and the SSP module are **paid add-ons** on the Ad Server — they are not bundled into the base plans.
 
 ## Capabilities & automation surface
 
@@ -14,7 +14,7 @@ Epom is a hosted ad server and white-label DSP founded in 2010, serving 350+ cli
 | **Analytics** | 40+ real-time and historical metrics, custom reports | API-accessible (report generation, export) |
 | **Targeting** | Geo, device, browser, OS, channel, cookie, custom rules | API-accessible (rule CRUD) |
 | **Auto-optimization** | CPA, CTR, eCPM optimization with eCPM weighting | UI-only (configure optimization goals) |
-| **White-labeling** | Full brand customization — domain, logo, colors | UI-only (premium package) |
+| **White-labeling** | Full brand customization — domain, logo, colors | UI-only (paid add-on, $250/mo) |
 | **Referral program** | 13% revenue share for referred ad network clients | UI-only |
 | **Brand safety** | Pixalate integration for fraud protection | UI-only (toggle in settings) |
 | **Rich media templates** | 50+ pre-set templates for display, HTML5, native, video | UI-only (template library) |
@@ -23,14 +23,37 @@ Epom is a hosted ad server and white-label DSP founded in 2010, serving 350+ cli
 
 ### Ad Server
 
+**Tiered pricing (verified 2026-06-13 from epom.com/pricing).** All plans carry an identical core
+feature set and differ only by impression capacity. Annual billing saves ~15%.
+
+| Plan | Price | Display + mobile-web impressions/mo | Video + HTML5 impressions/mo |
+|------|-------|--------------------------------------|------------------------------|
+| Light | from $250/mo | 8.5M | 250K |
+| Growth | from $1000/mo | 40M | 2M |
+| Pro | from $2500/mo | 150M | 7M |
+| Enterprise | Custom ("Let's Talk") | Unlimited | Unlimited |
+
+**Paid add-ons (NOT included in base plans — verified 2026-06-13):**
+
+| Add-on | Price |
+|--------|-------|
+| White-label | $250/mo |
+| Premium Support | $250/mo |
+| Advanced Analytics | $500/mo |
+| SSP Module | $0.001 per 1,000 requests |
+
+> Correction (2026-06-13): white-labeling, premium support, advanced analytics, and the SSP module
+> are **paid add-ons**, not bundled on all plans. The REST API and basic dedicated support are
+> included in every plan; full white-label branding and premium support are billed separately.
+
 | Feature | Included |
 |---------|----------|
-| Starting price | $250/mo |
-| Cost per 10M impressions | ~$224/mo (from comparison data) |
+| Starting price | from $250/mo (Light) |
+| Cost per 10M impressions | ~$224/mo (legacy comparison data — Light tier covers 8.5M) |
 | API access | Included on all plans |
-| RTB module | Free for publishers |
-| White-labeling | Premium package only |
-| Support | Included on all plans (<24hr reply) |
+| RTB / SSP module | Paid add-on ($0.001 per 1,000 requests) |
+| White-labeling | Paid add-on ($250/mo) |
+| Support | Dedicated support included; Premium Support is a $250/mo add-on |
 | Free trial | 14 days, 30M monthly impressions |
 | Ad formats | Display, HTML5, native, video (VAST 4.3), rich media |
 | Compliance | IAB, TCF 2.3 |
@@ -51,10 +74,10 @@ One-time $500 setup fee may apply. Recommended minimum ad spend: $2,000/mo for o
 
 | Feature | Epom | AdButler | Kevel |
 |---------|------|----------|-------|
-| Price per 10M impressions | ~$224/mo | ~$682/mo | Custom (enterprise) |
+| Entry price | from $250/mo (Light, 8.5M impr) | ~$682/mo for 10M | Custom (enterprise) |
 | API access | Included | Paid add-on | Included |
-| RTB module | Free for publishers | Paid add-on | N/A (API-first) |
-| White-labeling | Premium package | Not explicitly offered | N/A |
+| RTB / SSP module | Paid add-on ($0.001/1k requests) | Paid add-on | N/A (API-first) |
+| White-labeling | Paid add-on ($250/mo) | Not explicitly offered | N/A |
 | Geo-targeting | Included | Paid add-on | Included |
 | Support | All plans | Paid add-on on some tiers | Included |
 | Self-serve portal | No | Yes | No (you build it) |
@@ -64,7 +87,7 @@ One-time $500 setup fee may apply. Recommended minimum ad spend: $2,000/mo for o
 ## Integrations
 
 - **CRM**: HubSpot, Salesforce (via API data export)
-- **BI tools**: Tableau, Looker (via Analytics API export — CSV, XLS, PDF, HTML, JSON)
+- **BI tools**: Tableau, Looker (via Analytics API export — HTML, CSV, PDF, XLSX, JSON)
 - **DSP connections**: 50+ SSPs on the DSP side
 - **Consent management**: TCF 2.3 compliant
 - **Brand safety**: Pixalate integration
@@ -160,6 +183,13 @@ Publisher (site owner selling inventory)
 
 **Use case**: Automate campaign setup when a new sponsor signs up.
 
+> Auth note (verified 2026-06-13): Epom auth is **MD5**, not HMAC — `hash = MD5(MD5(password) + timestamp)`,
+> the `timestamp` is UNIX **milliseconds**, and `username`/`hash`/`timestamp` are URL **path** segments on
+> `.do` endpoints (see the API reference). The JSON-body / query-string forms below are illustrative of the
+> payload fields only; substitute the verified path-parameter auth and a real MD5 hash (`epom_hash()` in the
+> Python helper). The exact advertiser/campaign management endpoint paths were not directly re-verified —
+> confirm against help.epom.com/reference before relying on them.
+
 **cURL**:
 ```bash
 # Step 1: Create advertiser
@@ -167,8 +197,8 @@ curl -X POST "https://your-adserver.epom.com/rest-api/advertisers-update" \
   -H "Content-Type: application/json" \
   -d '{
     "username": "your_username",
-    "hash": "HMAC_SHA256_HASH",
-    "timestamp": "1716000000",
+    "hash": "MD5_HASH",
+    "timestamp": "1716000000000",
     "name": "Acme Corp",
     "contactName": "Jane Smith",
     "email": "jane@acme.com"
@@ -179,8 +209,8 @@ curl -X POST "https://your-adserver.epom.com/rest-api/campaign-create" \
   -H "Content-Type: application/json" \
   -d '{
     "username": "your_username",
-    "hash": "HMAC_SHA256_HASH",
-    "timestamp": "1716000000",
+    "hash": "MD5_HASH",
+    "timestamp": "1716000000000",
     "advertiserId": 12345,
     "name": "Q1 Display Campaign",
     "pricingModel": "CPM",
@@ -192,68 +222,61 @@ curl -X POST "https://your-adserver.epom.com/rest-api/campaign-create" \
 
 **Python**:
 ```python
-import hashlib, hmac, time, requests
+import hashlib, time, requests
 
-BASE = "https://your-adserver.epom.com/rest-api"
+BASE = "https://n9999.epom.com/rest-api"   # your nXXXX subdomain or white-label domain
 USERNAME = "your_username"
 PASSWORD = "your_password"
 
-def epom_auth():
-    ts = str(int(time.time()))
-    h = hmac.new(PASSWORD.encode(), ts.encode(), hashlib.sha256).hexdigest()
-    return {"username": USERNAME, "hash": h, "timestamp": ts}
+def epom_hash():
+    # VERIFIED: timestamp is UNIX MILLISECONDS; hash = MD5(MD5(password) + timestamp)
+    ts = str(int(time.time() * 1000))
+    pwd_md5 = hashlib.md5(PASSWORD.encode()).hexdigest()
+    h = hashlib.md5((pwd_md5 + ts).encode()).hexdigest()
+    return USERNAME, h, ts
 
-# Create advertiser
-resp = requests.post(f"{BASE}/advertisers-update", json={
-    **epom_auth(),
-    "name": "Acme Corp",
-    "contactName": "Jane Smith",
-    "email": "jane@acme.com"
-})
-advertiser_id = resp.json()["id"]
-
-# Create campaign
-resp = requests.post(f"{BASE}/campaign-create", json={
-    **epom_auth(),
-    "advertiserId": advertiser_id,
-    "name": "Q1 Display Campaign",
-    "pricingModel": "CPM",
-    "price": 5.00,
-    "startDate": "2026-01-01",
-    "endDate": "2026-03-31"
-})
+# Auth credentials go in the URL PATH with a .do suffix (not the query string / not a header).
+u, h, ts = epom_hash()
+resp = requests.get(f"{BASE}/advertisers/{u}/{h}/{ts}.do")
 print(resp.json())
 ```
 
-**Gotcha**: The `hash` must be recomputed for every request — timestamps older than ~5 minutes are rejected.
+**Gotcha**: Auth is **MD5**, not HMAC. The `hash` and `timestamp` (UNIX **milliseconds**) go in the
+URL path and the endpoint ends in `.do`. Recompute the hash for every request; stale timestamps are
+rejected. (The exact path segments per resource come from help.epom.com/reference — analytics is the
+canonical example: `/rest-api/analytics/{format}/{username}/{hash}/{timestamp}.do`.)
 
 ### Recipe 2: Pull analytics report into a dashboard
 
 **Use case**: Export campaign metrics to Tableau, Looker, or a custom dashboard.
 
-**cURL**:
+**cURL** (verified path-param + `.do` form; auth in the path, not the query string):
 ```bash
-curl "https://your-adserver.epom.com/rest-api/analytics?\
-username=your_username&hash=HMAC_SHA256_HASH&timestamp=1716000000&\
-dateFrom=2026-01-01&dateTo=2026-01-31&\
-groupBy=campaign&\
-metrics=impressions,clicks,conversions,spend,eCPM,ctr"
+# range=CUSTOM uses customFrom/customTo (YYYY-MM-DD); format is one of HTML/CSV/PDF/XLSX/JSON
+curl "https://n9999.epom.com/rest-api/analytics/JSON/your_username/MD5_HASH/1716000000000.do?\
+range=CUSTOM&customFrom=2026-01-01&customTo=2026-01-31&\
+groupBy=CAMPAIGN&groupRange=DAY"
 ```
 
 **Python**:
 ```python
-resp = requests.get(f"{BASE}/analytics", params={
-    **epom_auth(),
-    "dateFrom": "2026-01-01",
-    "dateTo": "2026-01-31",
-    "groupBy": "campaign",
-    "metrics": "impressions,clicks,conversions,spend,eCPM,ctr"
-})
+u, h, ts = epom_hash()
+resp = requests.get(
+    f"{BASE}/analytics/JSON/{u}/{h}/{ts}.do",
+    params={
+        "range": "CUSTOM",
+        "customFrom": "2026-01-01",
+        "customTo": "2026-01-31",
+        "groupBy": "CAMPAIGN",     # SITE / ZONE / CAMPAIGN / COUNTRY / ...
+        "groupRange": "DAY",       # NONE / HOUR / DAY / MONTH / YEAR
+        # "statisticType": "IMPRESSIONS_LOG",  # optional: HADOOP_ADREQUESTS / IMPRESSIONS_LOG / CLICKS_LOG / CONVERSIONS_LOG
+    },
+)
 for row in resp.json()["data"]:
     print(f"Campaign {row['campaignId']}: {row['impressions']} impr, {row['clicks']} clicks, ${row['spend']:.2f}")
 ```
 
-**Gotcha**: Analytics API returns up to 40+ metric columns. Only request the ones you need to keep response size manageable.
+**Gotcha**: Use `range`/`customFrom`/`customTo`/`groupBy` (verified param names) — not `dateFrom`/`dateTo`/`metrics`. The report returns 40+ metric columns; `groupBy` and `statisticType` shape it. Use `limit`/`offset` to paginate.
 
 ### Recipe 3: Serve an ad via placement API (email/web)
 
@@ -288,13 +311,13 @@ print(ad)
 ### CRM/BI sync architecture
 
 1. **Pull pattern**: Schedule Analytics API calls (hourly/daily) to export metrics. Filter by campaign, advertiser, geo, device, or date range.
-2. **Export formats**: CSV, XLS, PDF, HTML, JSON — choose based on your BI tool's import capabilities.
+2. **Export formats**: HTML, CSV, PDF, XLSX, JSON (verified — note XLSX, not XLS) — choose based on your BI tool's import capabilities.
 3. **Field mapping**: Map Epom's `advertiserId` to your CRM's company record. Map `campaignId` to deal or opportunity.
 4. **No webhooks**: Epom doesn't support push-based notifications. All integrations must poll the API.
 
 ### Batch pipeline pattern
 
-1. **Pagination**: API responses may be paginated for large datasets. Check response for pagination metadata.
+1. **Pagination**: The Analytics report endpoint supports `limit` and `offset` query parameters (verified) — page through large datasets with these.
 2. **Rate limits**: "High-frequency usage with generous rate thresholds" — specific limits adjustable per use case. Contact Epom support if you hit limits.
 3. **Error handling**: 401 = auth error (recompute hash), 403 = permissions (check role), 200 = success.
-4. **Retry strategy**: On 5xx errors, retry with exponential backoff (1s, 2s, 4s). On 401, recompute HMAC with fresh timestamp.
+4. **Retry strategy**: On 5xx errors, retry with exponential backoff (1s, 2s, 4s). On 401, recompute the MD5 hash with a fresh UNIX-milliseconds timestamp.

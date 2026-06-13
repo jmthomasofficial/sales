@@ -14,7 +14,7 @@ BuySellAds is a contextual advertising marketplace connecting advertisers with 2
 | **Advertiser API** | Pull campaign stats (line items, daily stats, creatives) | **API-accessible** (read-only) |
 | **Carbon Ads** | Developer/designer/creator-focused ad sub-network | UI-only (publisher applies) |
 | **Coin.Network** | Crypto-focused ad sub-network | UI-only |
-| **Optimize** | Programmatic publisher solution (header bidding, 25+ demand sources) | UI-only |
+| **Optimize** | Programmatic publisher solution (header bidding, 25+ demand sources) | **JS API** (`window.optimize` — events, advanced functions, identity hashing) |
 | **Zapier** | Triggers for deal events and spot sales | **Zapier triggers** |
 | **Publisher Dashboard** | Revenue tracking, performance reports, ad approval | UI-only |
 | **Advertiser Dashboard** | Campaign management, creative upload, reporting | UI-only |
@@ -31,10 +31,11 @@ BuySellAds is a contextual advertising marketplace connecting advertisers with 2
 - Upfront payment required before campaigns run
 - CPM varies by niche: B2B/finance $50-100+, general interest $10-25
 
-**Payout:**
-- PayPal: available, standard PayPal fees apply
-- Wire transfer: **$500 minimum**, **$35 fee** per transfer
-- Payment schedule: monthly (specific day not documented)
+**Payout (per official Cashing Out support doc):**
+- PayPal: **$20 minimum**, processed every 2-3 days, up to 2 cashouts/month
+- Bank check: **$50 minimum**, 1 cashout/month
+- Wire transfer: **$500 minimum**, **$35 fee** per transfer, processed weekly
+- Funds become available to cash out **30 days after** an ad is purchased
 
 **API rate limits:** Not documented. The Advertiser API returns all matching records per request (no pagination) — use `startDate`/`endDate` to scope queries.
 
@@ -77,7 +78,7 @@ No native Make, n8n, or webhook integrations found.
 ```
 
 **Key fields:**
-- `statlink` — click tracking URL. **Always check this exists before rendering.** If missing, no ad is available.
+- `statlink` — click tracking URL. **Always check this exists before rendering.** If missing, no ad is available. (When empty, the response carries a top-level `zonekey` field instead of a populated ad.)
 - `statimp` — impression tracking URL. Render as invisible `<img>`.
 - `longlink` / `longimp` — used in email templates (prefix with `https://srv.buysellads.com/ads/long/x/`)
 - `pixel` — third-party tracking pixels, separated by `||`. Replace `[timestamp]` with current epoch time.
@@ -270,6 +271,15 @@ The JS Monetization Framework provides a `_bsa` global object:
 - `_bsa.reload('#containerId')` — refresh a specific ad
 - `_bsa.close('containerId', timeInMs)` — hide ad for duration (default 6 hours)
 
+### Optimize integration (programmatic, JS)
+
+Optimize (header bidding / 25+ demand sources) also has a client-side JS surface via `window.optimize`:
+- Install a single async loader before `</head>`; place `<div id="bsa-zone_[YOUR_ZONE_ID]"></div>` where ads should render.
+- SPAs: refresh on route change with `window.optimize.queue.push(() => { window.optimize.pushAll() })`.
+- Rewarded-ad events via `window.optimize.addEventListener(type, fn)`: `rewardedSlotReady`, `rewardedSlotGranted` (payload: reward amount/type), `rewardedSlotClosed`.
+- Identity: hashed emails passed to the frontend as `window.optimizeIdentityHashes` (client-side Web Crypto hashing).
+- See `references/buysellads-api-reference.md` → Optimize section.
+
 ### Email integration (generic ESP)
 
 For ESPs without native BSA integration, use the Ad Serving API server-side:
@@ -280,6 +290,10 @@ For ESPs without native BSA integration, use the Ad Serving API server-side:
 4. Render impression pixel as `<img src="..." width="1" height="1" style="display:none">`
 
 **Important:** Pass subscriber IP as `forwardedip` for geo-targeting accuracy. Pass a representative user agent as `useragent`.
+
+**Multi-zone batching:** request several zones at once with the email endpoint, semicolon-separated: `GET https://srv.buysellads.com/ads/get/ids/ZONEID1;ZONEID2.json?ignore=yes`.
+
+**Caveat:** The email/`get/ids` endpoint is **not** per-email-sent — the ad is fetched once at send/runtime and the same creative is shown to every subscriber in that send. There is no per-recipient rotation through this path; rotate by re-fetching per send.
 
 ### Advertiser reporting pipeline
 

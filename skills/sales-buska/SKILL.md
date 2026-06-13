@@ -27,11 +27,12 @@ Ask the user:
    - I) Something else — describe it
 
 2. **Which plan are you on?**
-   - A) Starter ($49/mo — 3 keywords, 50 leads/week, 16+ sources)
-   - B) Growth ($99/mo — 10 keywords, 150 leads/week, API 500 req/mo, webhooks, Reply Studio)
-   - C) Scale ($249/mo — 30 keywords, unlimited leads, full API, analytics)
+   - A) Starter ($49/mo — 5 signals, 16+ sources, daily updates, 1 seat)
+   - B) Growth ($99/mo — 15 signals, 28+ sources, API 500 req/mo, webhooks, Reply Studio, 5 seats)
+   - C) Scale ($249/mo — 30 signals, 33+ sources, full API 2,500 req/mo, MCP, analytics)
    - D) Agency (custom — multi-brand)
-   - E) Not sure / haven't signed up yet
+   - E) API Credit Plan (à-la-carte API access — from $50 for 1,000 calls, credits never expire)
+   - F) Not sure / haven't signed up yet
 
 3. **What's your goal?**
    - A) Lead generation (find people looking for solutions like mine)
@@ -65,7 +66,7 @@ Focus on the user's specific situation:
 1. **Noise reduction** — tighten ICP profiles with industry/company size/role filters, add negative keywords, raise the intent score threshold to 70+, focus on "active demand" and "pain signal" intent types
 2. **Quota management** — consolidate overlapping keywords, disable low-converting keywords, use broader terms with ICP filters instead of many narrow keywords
 3. **Reply quality** — switch tone presets (Peer for communities, Expert for technical threads, Thought Leader for LinkedIn), customize the AI context with your product value props, always review before posting
-4. **Integration** — webhooks and API require Growth ($99/mo). For cheaper API access, consider Octolens (API on all plans from $25/mo) or RedShip ($19/mo)
+4. **Integration** — webhooks require Growth ($99/mo) or higher. The REST API has two doors: bundled in Growth/Scale (500 / 2,500 req/mo), or à-la-carte **API Credit Plans** (pay-as-you-go, from $50 for 1,000 calls, credits never expire) which give API/MCP query access without a Growth subscription. For cheaper bundled API access, Octolens (API on all plans from $25/mo) or RedShip ($19/mo) are alternatives
 5. **MCP setup** — connect as MCP server so Claude/Cursor can query leads and trigger actions autonomously
 
 If you discover a gotcha or tip not covered in `references/learnings.md`, append it there.
@@ -74,8 +75,8 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **API and webhooks are Growth-only ($99/mo).** Starter users have no programmatic access. If you need API at a lower price, Octolens (from $25/mo) or RedShip ($19/mo) both offer REST APIs on all plans.
-- **50 leads/week cap on Starter.** If your keywords are broad, you'll hit this quickly. Growth bumps to 150/week, Scale is unlimited.
+- **Webhooks are Growth-only ($99/mo); the API has a second à-la-carte door.** Webhooks still require a Growth subscription. But the REST API is now also sold as standalone **API Credit Plans** (pay-as-you-go: Developer $50/1,000, Production $500/50,000, Business $3,000/500,000 calls; 1 credit = 1 successful call; credits never expire), so you can hit the API/MCP query surface without a Growth subscription. Bundled API stays at Growth 500 req/mo and Scale 2,500 req/mo. If you need cheaper bundled API, Octolens (from $25/mo) or RedShip ($19/mo) offer REST APIs on all plans.
+- **The pricing page now gates by "signals," not "keywords."** Per-tier quota is 5 (Starter) / 15 (Growth) / 30 (Scale) "signals monitored." A signal is effectively a keyword/topic. Published per-week lead caps are no longer shown on the pricing page — it leads with signals + update frequency (daily / every 3h / hourly) + sources instead.
 - **Reply Studio needs human review.** AI-generated replies can sound promotional. Always edit tone for the specific community norms — what works on LinkedIn won't work on Reddit.
 - **ICP matching only works if you define it well.** Vague ICPs ("SaaS companies") return noise. Use specific industry, company size, role, and pain-point filters.
 - **Prospect Finder is limited on Growth (20 searches/mo).** Scale gives 250/mo. If enrichment is your primary need, consider Clay or Apollo for higher volume.

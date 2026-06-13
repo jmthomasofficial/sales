@@ -3,7 +3,11 @@
 <!-- Source: https://www.advertserve.com/docs/latest/html/manual/api_campaigns_create.html -->
 <!-- Source: https://www.advertserve.com/docs/latest/html/manual/api_zones_query.html -->
 <!-- Source: https://www.advertserve.com/docs/latest/html/manual/api_advertisers_create.html -->
+<!-- Source: https://www.advertserve.com/docs/latest/html/manual/api_reports.html -->
+<!-- Source: https://www.advertserve.com/docs/latest/html/manual/api_code_banner.html -->
 <!-- Source: https://www.advertserve.com/developers.html -->
+<!-- Re-verified 2026-06-13 against v5.0 docs -->
+
 
 # AdvertServe API v5.0 Reference
 
@@ -42,9 +46,16 @@ https://{your-server}.advertserve.com/servlet/control/api/{module}/{action}
 { "id": 123 }
 ```
 
-**Error responses** return HTTP 500:
+**Error responses** return HTTP 500. The format follows the requested `output`:
+
+XML (default):
 ```xml
 <error>The <i>Name</i> field must contain a unique value.</error>
+```
+
+JSON (`output=json`):
+```json
+{ "error": "The <i>Name</i> field must contain a unique value." }
 ```
 
 ## API Modules
@@ -91,12 +102,14 @@ https://{your-server}.advertserve.com/servlet/control/api/{module}/{action}
 - `size` (Integer): Required for banner type; existing size ID
 - `desktop` (Boolean): Default true
 - `phone`, `tablet` (Integer): Responsive zone overrides (0 or existing zone ID)
-- `targeting` (CSV Integer): Targeting codes 1-11
+- `targeting` (CSV Integer): Targeting codes 1-11 — 1=CUSTOM, 2=DATETIME, 3=GEOGRAPHY, 4=KEYWORDS, 5=NETWORK, 6=REFERRERS, 7=SOFTWARE, 8=THEMES, 9=RETARGETING, 10=LANGUAGES, 11=WEATHER
 - `browsers` (CSV Integer): Browser type codes 0-28
 - `view_limit`, `view_timeout` (Integer): Frequency capping
 - `refresh`, `refresh_interval`, `refresh_limit` (Boolean/Integer): Auto-refresh settings
-- `bidding_header` (Boolean): Enable Prebid.js header bidding
+- `bidding_header` (Boolean): Enable Prebid.js header bidding (default false)
 - `bidding_category` (String): IAB OpenRTB category
+- `bidding_consent_api` (String): empty or `iab` (IAB consent framework)
+- `bidding_coppa`, `bidding_privacy`, `bidding_ssl` (Boolean): default false
 - `status` (Boolean): Default true
 - `notes` (String): Max 65,535 characters
 - `publishers` (CSV Integer): Existing publisher IDs

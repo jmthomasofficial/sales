@@ -16,18 +16,23 @@ Content intelligence platform (owned by Cision) that analyzes 8B+ articles to su
 | **Projects** | Batch URL upload for performance tracking | API-accessible (Account API) |
 | **Influencer Search** | Find sharers by topic on Facebook, X, YouTube, TikTok | API-accessible (Search API) |
 | **YouTube Analyzer** | Video performance metrics (views, likes, comments) | API-accessible (Search API) |
-| **Backlinks** | Backlink data for articles/domains | API-accessible (Backlinks API) |
+| **Backlinks** | Backlink counts for articles/domains | API-accessible (via Search API — not a separate API) |
 | **Chrome Extension** | Real-time content analysis while browsing | UI-only |
 | **Coverage Reports** | Aggregated media mention data | UI-only (PR & Comms+) |
 
 ## Pricing, limits & plan gates
 
-| Plan | Monthly (annual -20%) | Users | Searches/mo | Alerts | Key gates |
+| Plan | Monthly (annual) | Users | Searches/mo | Alerts | Key gates |
 |---|---|---|---|---|---|
 | **Content Creation** | $199 | 1 | Unlimited | 2 | No media database, no Slack, no journalist access |
-| **PR & Comms** | $299 | 5 | Unlimited | 10 | Media database, Coverage Reports, Slack integration |
-| **Suite** | $499 | 10 | Unlimited | 25 | YouTube Analyzer, Advanced Chrome Extension, Article Uploads |
-| **Enterprise** | $999 | 30 | Unlimited | 50 | RSS Feed Sync, Location Search, Beta Access |
+| **PR & Comms** | $299 | 5 | Unlimited | 5 | Media database & outreach, Coverage Reports, Slack integration |
+| **Suite** | $499 | 10 | Unlimited | 10 | YouTube Analyzer, Advanced Chrome Extension, Article Uploads |
+| **Enterprise** | $999 | 30 | Unlimited | 50 | RSS Feed Sync, Granular Location Search, Early Access to Beta Features |
+
+<!-- Alert counts verified against buzzsumo.com/pricing 2026-06-13: Content Creation 2, PR & Comms 5, Suite 10, Enterprise 50. -->
+<!-- All prices billed annually; Enterprise is annual billing only. -->
+
+> Pricing verified against [buzzsumo.com/pricing](https://buzzsumo.com/pricing/) on 2026-06-13.
 
 **API limits (free key included with all plans):**
 - Search API: 100 calls/month
@@ -44,7 +49,7 @@ Content intelligence platform (owned by Cision) that analyzes 8B+ articles to su
 | **Slack** | BuzzSumo → Slack | Alert notifications (PR & Comms+ only) |
 | **RSS** | BuzzSumo → any RSS reader | From Monitoring Alerts and Trending Feeds (Enterprise for Feed Sync) |
 | **Zapier/IFTTT** | BuzzSumo → third-party | Via RSS feeds from alerts/trending — not native Zapier triggers |
-| **API** | Bidirectional | Read content data (Search), manage alerts/projects (Account), backlinks (Backlinks) |
+| **API** | Bidirectional | Two REST APIs — Search API (content, influencers, trending, sharers, backlink counts) and Account API (alerts, projects) |
 | **Chrome Extension** | N/A | In-browser content analysis |
 
 No native CRM connectors. No Make modules. No webhooks. No MCP server.

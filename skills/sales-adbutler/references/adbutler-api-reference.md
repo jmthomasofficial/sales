@@ -73,23 +73,29 @@ The full endpoint list is rendered via Redoc (JS) and could not be fully extract
     {
       "id": 12345,
       "name": "Zone Name",
+      "responses": 46100,
       "impressions": 45200,
       "clicks": 892,
       "ctr": 1.97,
       "ecpm": 12.50,
+      "ecpc": 0.63,
+      "ecpa": 37.67,
       "conversions": 15,
       "revenue": 565.00
     }
   ],
   "meta": {
     "total": 1
-  }
+  },
+  "has_more": false
 }
 ```
 
+Verified 2026-06-13: data rows can include `responses`, `eCPC`, and `eCPA` in addition to the impressions/clicks/eCPM/revenue metrics; `meta` carries report `type`, `period`, date range, and `timezone`.
+
 ### Pagination
 
-Offset-based: use `limit` and `offset` parameters.
+Offset-based: use `limit` and `offset` parameters. Default `limit` is **10** records per request. The response includes a top-level `has_more` boolean that is `true` when more filtered records exist beyond the current page (verified 2026-06-13).
 
 ```
 GET /v2/reports?type=zone&limit=25&offset=50
@@ -151,9 +157,9 @@ curl -X POST https://servedbyadbutler.com/adserve \
 | `spr` | No | Screen pixel ratio |
 | `rf` | No | Include `is_redirectable` (use `;rf=1`) |
 | `click` | No | Click tracking macro (must be last param) |
-| `_abdk[]` | No | Data keys for targeting (GET) |
-| `_abdk_json` | No | Data keys for targeting (POST, JSON object) |
-| `clickmode` | No | Set to `callback` for callback-based click tracking |
+| `_abdk[]` | No | Data keys for targeting (GET, named keys, e.g. `_abdk[bird]=duck;_abdk[bug]=ant`) |
+| `_abdk_json` | No | Data keys for targeting (POST, JSON object, e.g. `"_abdk_json": {"bird": "duck"}`) |
+| `click_mode` | No | Set to `click_mode=callback` for callback-based click tracking (verified 2026-06-13: the parameter name uses an underscore — `click_mode`, not `clickmode`) |
 
 ### Response format
 
@@ -183,7 +189,7 @@ curl -X POST https://servedbyadbutler.com/adserve \
 **Key fields:**
 - `image_url` + `redirect_url` — for basic clickable image ad
 - `body` — contains markup for Rich Media or Custom HTML ads
-- `accupixel_url` — **MUST be called** before AdButler records an impression
+- `accupixel_url` — **only present when AccuPixel is enabled** in your AdButler settings. When this field is present it **must** be rendered/called as a pixel for AdButler to track the impression. If AccuPixel is disabled, AdButler tracks the impression when it sends the JSON response and this field is omitted. (Verified 2026-06-13.)
 - `tracking_pixel` — optional additional tracking
 - `refresh_url` — URL to request next ad (for rotation)
 
@@ -206,7 +212,7 @@ Full Self-Serve API rendered via Redoc — endpoints could not be fully extracte
 ## MCP Server
 
 **Package:** `@adbutler/mcp-server`
-**GitHub:** https://github.com/adbutler/mcp-server
+**GitHub:** https://github.com/adbutler/mcp-server (the org repo is described as "MCP server for the AdButler ad management API — 36 tools for AI assistants", verified 2026-06-13)
 
 ### Setup
 
@@ -247,7 +253,7 @@ Claude Code, Cursor, CLI tools, custom AI agents, internal LLM platforms.
 
 | SDK | Repository | Notes |
 |---|---|---|
-| PHP | `github.com/adbutler/adbutler-php` | Management API bindings |
+| PHP | `github.com/adbutler/adbutler-php` | Management API bindings (repo **archived** as of 2026-06-13) |
 | Node.js | `github.com/adbutler/adbutler-node` | Management API bindings |
 | iOS (MRAID) | `github.com/adbutler/adbutler-ios-mraid-sdk` | Mobile ad rendering |
 | Android (MRAID) | `github.com/adbutler/adbutler-android-mraid-sdk` | Mobile ad rendering |

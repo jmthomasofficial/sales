@@ -108,6 +108,7 @@ Return the list of zones.
 
 | Parameter | Required | Description |
 |---|---|---|
+| `status` | No (default: empty) | Filter zones by status: `active`, `pending`, `archived` |
 | `perpage` | No (default: 10) | Items per page (max 100) |
 | `page` | No (default: 1) | Page number |
 
@@ -124,8 +125,8 @@ Create a new zone. Submit via POST. Limit 50 calls/day.
 |---|---|---|
 | `name` | Yes | Zone name (max 50 chars) |
 | `secondary` | No | Secondary zone ID |
-| `description` | No | Zone description |
-| `type` | No | `display`, `email`, `video` |
+| `descr` | No | Zone description |
+| `type` | No (default: `display`) | `display`, `email`, `video` |
 
 ### AS.Zone.getInfo
 Return linked ads for this zone.
@@ -152,8 +153,8 @@ Modify zone settings. Submit via POST.
 | `token` | Yes | MD5 of `[Zone ID][Zone Name]` |
 | `name` | No | New name |
 | `secondary` | No | Secondary zone ID |
-| `optimizer` | No | `none`, `click`, `revenue`, `conversion`, `ctr` |
-| `description` | No | Description |
+| `optimizer` | No (default: `none`) | `none`, `click`, `revenue`, `conversion`, `CTR` |
+| `descr` | No | Description |
 
 ### AS.Zone.setRate
 Set/edit zone rates. BETA. Submit via POST.
@@ -162,11 +163,15 @@ Set/edit zone rates. BETA. Submit via POST.
 |---|---|---|
 | `zone` | Yes | Zone ID |
 | `token` | Yes | MD5 of `[Zone ID][Zone Name]` |
-| `dimensions` | Yes | Ad dimensions (e.g., `728x90`) |
-| `ratetype` | Yes | `grosscpm`, `uniquecpm`, `grosscpc`, `uniquecpc`, `perday`, `perweek`, `permonth`, `peryear` |
+| `existing` | No | Existing rate ID to replace |
+| `width` | Yes | Ad width (e.g., `728`) |
+| `height` | Yes | Ad height (e.g., `90`) |
+| `type` | Yes | `grosscpm`, `uniquecpm`, `grosscpc`, `uniquecpc`, `perday`, `perweek`, `permonth`, `peryear` |
 | `from` | Yes | Quantity range start |
 | `to` | Yes | Quantity range end |
 | `rate` | Yes | Rate value |
+| `notes` | No | Rate notes |
+| `condition` | No | Rate condition |
 
 ### AS.Zone.addRestriction
 Add geo/time/keyword restriction.
@@ -175,8 +180,10 @@ Add geo/time/keyword restriction.
 |---|---|---|
 | `zone` | Yes | Zone ID |
 | `token` | Yes | MD5 of `[Zone ID][Zone Name]` |
-| `logic` | Yes | `and`, `or` |
-| `comparison` | Yes | `show`, `hide` |
+| `logic` | No (default: `and`) | `and`, `or` |
+| `type` | Yes | `continent`, `country`, `region`, `metro`, `city`, `startend`, `keyword`, `totalimp`, `monthimp` |
+| `compare` | No (default: `show`) | `show`, `hide` |
+| `value` | Yes | Restriction value |
 
 ### AS.Zone.getAdTag
 Return static ad serving code.
@@ -199,14 +206,15 @@ Return stats for this zone. Limit 50 calls/day.
 | `range` | No | `YYYY.MM.DD|YYYY.MM.DD` |
 
 ### AS.Zone.getBreakdownStats
-Breakdown stats by linked ads.
+Breakdown stats by linked ads. Limit 50 calls/day.
 
 | Parameter | Required | Description |
 |---|---|---|
 | `zone` | Yes | Zone ID |
 | `token` | Yes | MD5 of `[Zone ID][Zone Name]` |
-| `metric` | Yes | Same as `getStats` |
-| `range` | No | `today`, `yesterday`, `last7days`, `thismo`, `lastmo` |
+| `subcategory` | Yes | Currently supports `ad` |
+| `metric` | Yes | `impressions`, `clicks`, `events`, `impclkctr`, `uniqueimpressions`, `uniqueclicks`, `uniqueimpclkctr` |
+| `range` | Yes | `today`, `yesterday`, `last7days`, `lastmonsun`, `lastmonfri`, `last31days`, `thismo`, `lastmo` |
 
 ### AS.Zone.getVisitorStats
 Visitor demographics by zone.
@@ -239,23 +247,55 @@ Create a banner ad. Submit via POST. Limit 50 calls/day.
 
 | Parameter | Required | Description |
 |---|---|---|
-| `name` | Yes | Ad name |
+| `name` | Yes | Ad name (max 50 chars) |
+| `clickurl` | Yes | Destination URL on click |
 | `imageurl` | Yes | URL to banner image |
-| `clickurl` | No | Destination URL on click |
-| `width` | No | Width in pixels |
-| `height` | No | Height in pixels |
+| `weight` | No | Rotation weight |
 
 ### AS.Ads.createVideo
 Create a VAST video ad. Submit via POST. Limit 50 calls/day.
 
+| Parameter | Required | Description |
+|---|---|---|
+| `name` | Yes | Ad name (max 50 chars) |
+| `videourl` | Yes | URL to video file |
+| `clickurl` | No | Destination URL on click |
+| `weight` | No | Rotation weight |
+| `skippable` | No | Whether the video is skippable |
+
 ### AS.Ads.createVASTWrapper
 Create a VAST wrapper video ad. Submit via POST. Limit 50 calls/day.
+
+| Parameter | Required | Description |
+|---|---|---|
+| `name` | Yes | Ad name (max 50 chars) |
+| `wrapperurl` | Yes | URL to the VAST wrapper/tag |
+| `weight` | No | Rotation weight |
+| `skippable` | No | Whether the video is skippable |
+| `descr` | No | Description |
+| `pixelurl` | No | Tracking pixel URL |
 
 ### AS.Ads.createHTML
 Create a rich-media/HTML ad. Submit via POST. Limit 50 calls/day.
 
+| Parameter | Required | Description |
+|---|---|---|
+| `name` | Yes | Ad name (max 50 chars) |
+| `htmlbase64` | Yes | Base64-encoded HTML creative |
+| `width` | Yes | Width in pixels |
+| `height` | Yes | Height in pixels |
+| `weight` | No | Rotation weight |
+
 ### AS.Ads.createText
 Create a text-link ad. Submit via POST. Limit 50 calls/day.
+
+| Parameter | Required | Description |
+|---|---|---|
+| `name` | Yes | Ad name |
+| `first` | Yes | First line / headline text |
+| `next` | Yes | Body / description text |
+| `clickurl` | Yes | Destination URL on click |
+| `weight` | No | Rotation weight |
 
 ### AS.Ad.edit
 Edit ad settings. Submit via POST.
@@ -351,17 +391,25 @@ Return counts of active, pending, deleted, and total advertisers.
 ### AS.Advertisers.getList
 Return list of linked advertisers.
 
+| Parameter | Required | Description |
+|---|---|---|
+| `status` | No | Filter by `active`, `pending`, `archived` |
+| `perpage` | No (default: 10) | Items per page (max 100) |
+| `page` | No (default: 1) | Page number |
+
 ### AS.Advertisers.create
 Create new advertiser. Submit via POST. Limit 50 calls/day.
 
 | Parameter | Required | Description |
 |---|---|---|
 | `username` | Yes | Advertiser username |
-| `password` | Yes | Password |
+| `password` | Yes | Password — min 8 chars, at least one letter and one number |
 | `fullname` | Yes | Full name |
 | `email` | Yes | Email address |
 | `company` | Yes | Company name |
 | `companyurl` | Yes | Company website |
+| `sendwelcome` | No | Send welcome email to the advertiser |
+| `address`, `address2`, `city`, `state`, `country`, `postal`, `phone` | No | Contact details |
 
 ### AS.Advertisers.checkUsernamePassword
 Validate advertiser credentials.

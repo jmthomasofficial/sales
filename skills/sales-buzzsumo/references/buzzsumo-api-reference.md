@@ -1,4 +1,5 @@
-<!-- Source: https://developers.buzzsumo.com/reference, https://api.buzzsumo.com, community repos -->
+<!-- Source: https://developers.buzzsumo.com/reference, https://api.buzzsumo.com, https://help.buzzsumo.com/en/articles/3883145-api-access-for-paid-web-app-subscriptions, community repos. Re-verified 2026-06-13. -->
+<!-- Note: the dev docs are hosted on ReadMe and JS-rendered. For AI-agent consumption, BuzzSumo publishes an index at https://developers.buzzsumo.com/llms.txt (pages in Markdown + endpoints in OpenAPI) per the reference page header. -->
 
 # BuzzSumo API Reference
 
@@ -22,11 +23,12 @@ curl "https://api.buzzsumo.com/search/articles.json?q=test&api_key=YOUR_API_KEY"
 
 ## API Specifications
 
-Three API specifications are documented:
+BuzzSumo officially offers **two REST APIs** (per developers.buzzsumo.com, re-verified 2026-06-13: "We offer two REST APIs which allow you to access BuzzSumo data in a structured format and manage the creation of Alerts and Projects in your account"):
 
-1. **search-api.json** — Content search, trending, influencer discovery
-2. **account-api.json** — Alerts, projects, account management
-3. **backlinks-api.json** — Backlink data for articles/domains
+1. **Search API** — Content search, trending, influencer discovery, sharers, and backlink counts. Free key: 100 calls/month.
+2. **Account API** — Alerts and Projects management. Free key: 100,000 calls/month.
+
+Backlink data is **part of the Search API**, not a separate API — the official API page states backlink counts are accessible via the Search API. (An earlier version of this reference listed a standalone "Backlinks API"; the live docs do not describe it as a distinct API.)
 
 ## Search API Endpoints
 
@@ -164,9 +166,11 @@ List all projects.
 
 Create a project with batch URL upload.
 
-## Backlinks API
+## Backlinks (part of the Search API)
 
-### GET /search/backlinks.json
+Backlink counts are returned via the Search API (e.g. in the `num_linking_domains` field of article results and via a backlinks-style query), not via a separate "Backlinks API". The endpoint path below is constructed from community sources and was NOT confirmed against the live JS-rendered reference — verify the exact path before relying on it.
+
+### GET /search/backlinks.json (unverified path)
 
 Get backlink data for a URL or domain.
 
@@ -196,7 +200,10 @@ Response includes `total_results` for calculating total pages.
 |---|---|---|
 | Search API | 100 calls/month | Apply via form (case-by-case) |
 | Account API | 100,000 calls/month | Apply via form |
-| Backlinks API | Included in Search quota | — |
+
+Backlink data is served by the Search API, so backlink queries count against the 100 Search calls/month quota.
+
+Official help-center wording (re-verified 2026-06-13): "Each free API key offers 100 calls to our Search API and 100K calls to our Account API." Higher limits: "apply using this form" and a member of the team responds.
 
 No documented per-minute/per-second rate limiting. No rate limit headers documented.
 
@@ -204,9 +211,9 @@ No documented per-minute/per-second rate limiting. No rate limit headers documen
 
 ## Gaps
 
-- Full parameter list for Search API not accessible (docs are JS-rendered at developers.buzzsumo.com)
+- Full parameter list for Search API not accessible via WebFetch (docs are JS-rendered on ReadMe at developers.buzzsumo.com; per-endpoint OpenAPI detail is behind the rendered "Try It" UI). An OpenAPI/Markdown index for AI agents is referenced at https://developers.buzzsumo.com/llms.txt but returns only a header to non-rendering clients.
 - Response pagination metadata shape not fully documented
 - Error response schema not documented
-- Backlinks API parameter details not accessible
-- No webhook support documented
-- No SDK provided (community wrappers: PHP at github.com/F2KLabs/buzzsumo, R package at github.com/mhairi/buzzsumo)
+- Exact backlinks query path/parameters not confirmed against live docs (backlinks are part of the Search API)
+- No webhook support documented (re-confirmed 2026-06-13: API help collection covers only "Does BuzzSumo have an API?" and "API access for paid web app subscriptions" — no webhooks, MCP, or SDK articles)
+- No official SDK provided (community wrappers: PHP at github.com/F2KLabs/buzzsumo, R package at github.com/mhairi/buzzsumo)
