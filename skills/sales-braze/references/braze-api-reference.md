@@ -2,14 +2,14 @@
 
 ## Overview
 
-- **Base URL**: `https://rest.{instance}.braze.com` — instance-specific (e.g., `iad-01`, `iad-02`, `fra-01`, `fra-02`)
+- **Base URL**: `https://rest.{instance}.braze.com` — instance-specific. **US/APAC instances use `.braze.com`; EU instances use `.braze.eu`.** Verified instance→endpoint map (2026-06-13): US-01 `rest.iad-01.braze.com`, US-02 `rest.iad-02`, US-03 `rest.iad-03`, US-04 `rest.iad-04`, US-05 `rest.iad-05`, US-06 `rest.iad-06`, US-07 `rest.iad-07`, US-08 `rest.iad-08`, US-10 `rest.us-10.braze.com`, EU-01 `rest.fra-01.braze.eu`, EU-02 `rest.fra-02.braze.eu`, AU-01 `rest.au-01.braze.com`, ID-01 `rest.id-01.braze.com`, JP-01 `rest.jp-01.braze.com`, KR-01 `rest.kr-01.braze.com`. (No US-09; always confirm yours in Settings → APIs and Identifiers.)
 - **Protocol**: REST over HTTPS
 - **Auth**: Bearer token — `Authorization: Bearer YOUR_REST_API_KEY`
 - **Format**: JSON request and response bodies
 - **Content-Type**: `application/json`
-- **Rate limit**: 250,000 requests/hour default (some endpoints have custom limits)
-- **Pagination**: Cursor-based using `page` parameter or `next_uri` in response
-- **SDKs**: iOS (Swift/Obj-C), Android (Kotlin/Java), Web (JS), React Native, Flutter, Unity, Roku, Unreal Engine
+- **Rate limit**: Default **250,000 requests/hour** for most APIs, but many endpoints have their own limits (see Rate Limits section) — resets on the clock hour, not a rolling window.
+- **Pagination**: Cursor-based using `page` parameter or `next_uri` in response; some newer list endpoints (e.g. CDI) page via the `Link` response header.
+- **SDKs**: iOS (Swift), Android (Kotlin/Java), Web (JS), React Native, Flutter, Cordova, Unity, Unreal Engine, Roku, .NET MAUI/Xamarin, Expo (legacy: iOS Obj-C, macOS, tvOS)
 
 ## Authentication
 
@@ -55,7 +55,7 @@ curl -X POST "https://rest.iad-01.braze.com/users/track" \
 ### Track users (attributes, events, purchases)
 `POST /users/track`
 
-The primary endpoint for ingesting user data. Supports up to 75 attributes, 75 events, and 75 purchases per request.
+The primary endpoint for ingesting user data. Each request can contain up to **75 total objects combined** across `attributes`, `events`, and `purchases` (the per-array 75-each / 225-combined structure is now a *legacy* limit for older contracts only). Base speed limit: **3,000 requests per 3 seconds**. For larger batches use `POST /users/track/bulk` (payload limit 2 MB, up to 1,000 objects total per request, max 100 objects per user profile).
 
 ```json
 {
@@ -210,6 +210,10 @@ Trigger a pre-built campaign via API with dynamic properties.
 `POST /canvas/trigger/schedule/create`
 `POST /canvas/trigger/schedule/update`
 `POST /canvas/trigger/schedule/delete`
+
+### iOS Live Activities (remote start/update)
+`POST /messages/live_activity/start` — Remotely start an iOS Live Activity for a segment, connected audience, or external user IDs (requires `messages.live_activity.start` permission; uses default 250,000/hour limit).
+`POST /messages/live_activity/update` — Push updates to an already-running Live Activity.
 
 ### Transactional email
 `POST /transactional/v1/campaigns/{campaign_id}/send`
@@ -369,16 +373,60 @@ Same endpoints — subscription groups support both email and SMS types.
 
 ## SDK Authentication
 
-`POST /app_group/sdk_authentication/create` — Create SDK auth key
+`POST /app_group/sdk_authentication/create` — Create SDK auth key (requires `sdk_authentication.create`)
+`PUT /app_group/sdk_authentication/primary` — Set the primary SDK auth key (requires `sdk_authentication.primary`)
+`GET /app_group/sdk_authentication/keys` — List SDK auth keys (requires `sdk_authentication.keys`)
+
+Up to 3 SDK Authentication keys per app, enabling zero-downtime key rotation.
+
+---
+
+## Email Lists and Addresses
+
+Bi-directional sync of email subscription/suppression state between Braze and external systems.
+
+`GET /email/hard_bounces` — List hard-bounced email addresses (path may also be documented as `GET /lists/hard_bounces`)
+`GET /email/unsubscribes` — Query unsubscribed email addresses
+`POST /email/status` — Change an email address's subscription status
+`POST /email/bounce/remove` — Remove email addresses from the hard-bounce list
+`POST /email/spam/remove` — Remove email addresses from the spam list
+`POST /email/blacklist` — Blocklist email addresses (also documented as `POST /email/blocklist`)
+
+---
+
+## Cloud Data Ingestion (CDI)
+
+Manage warehouse→Braze sync integrations (Snowflake, Redshift, BigQuery, Databricks, Microsoft Fabric, S3) via API.
+
+`GET /cdi/integrations` — List integrations (requires `cdi.integration_list`; 50 req/min; pages via `Link` header, 10 items/page)
+`POST /cdi/integrations/{integration_id}/sync` — Trigger a sync (requires `cdi.integration_sync`; 20 req/min; returns 202 `{"message":"success"}`)
+`GET /cdi/integrations/{integration_id}/job_sync_status` — List past sync statuses for an integration
 
 ---
 
 ## Rate Limits
 
-- **Default**: 250,000 requests/hour across all endpoints
-- **`/users/track`**: Custom higher limits available (contact Braze)
+Default for *most* APIs is **250,000 requests/hour**, but many endpoints have their own limits. Resets on the clock hour (not a rolling window). Documented per-endpoint limits (2026-06-13):
+
+| Endpoint(s) | Limit |
+|---|---|
+| `/users/track` | 3,000 requests / 3 seconds; ≤75 objects total/request |
+| `/users/track/bulk` | account-specific bulk policy; ≤1,000 objects, 2 MB/request |
+| `/users/export/ids` | 250 or 2,500 req/min (depends on onboarding date) |
+| `/users/delete`, `/identify`, `/merge`, `/alias/new`, `/alias/update` | 20,000 req/min **shared** across these |
+| `/users/external_id/rename`, `/users/external_id/remove` | 1,000 req/min each |
+| `/messages/send`, `/campaigns/trigger/send`, `/canvas/trigger/send` | 250 req/min broadcast; 10 req/min per unique audience; 250,000/hour non-broadcast |
+| `/sends/id/create` | 100 requests/day |
+| `/campaigns/data_series` | 50,000 req/min |
+| `/events/list`, `/purchases/product_list` | 1,000 req/hour **shared** |
+| `/subscription/status/set` | 5,000 req/min |
+| Catalog management endpoints | 50 req/min |
+| Catalog bulk item endpoints | 16,000 req/min |
+| `/cdi/integrations` (list) | 50 req/min |
+| `/cdi/integrations/{id}/sync` | 20 req/min |
+| Media library | 100 req/hour |
+
 - **`/users/export/segment`**: Async — limited concurrent exports
-- **Batch sizes**: `/users/track` supports 75 attributes + 75 events + 75 purchases per request
 - **Headers**: Check `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` response headers
 
 ---
@@ -418,8 +466,8 @@ Dashboard → Data Settings → Currents → Create New Current
 
 ## Notes
 
-- API documentation: https://www.braze.com/docs/api
-- Postman collection available: https://documenter.getpostman.com/view/4689407/SVYrsdsG
+- API documentation home: https://www.braze.com/docs/api/home (rate limits: https://www.braze.com/docs/api/api_limits)
+- Postman collection (Braze public workspace): https://www.postman.com/braze-inc/braze-public-workspace/collection/d7cw9d5/braze-endpoints
 - Braze was formerly known as Appboy — some SDK packages may use old naming
 - Connected Content (in-message API calls) is separate from the REST API — it executes at send time
 - Always use your instance-specific REST endpoint, not the SDK endpoint

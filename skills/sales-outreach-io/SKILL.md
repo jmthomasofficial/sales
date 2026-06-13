@@ -1,6 +1,6 @@
 ---
 name: sales-outreach-io
-description: "Outreach platform help — sales engagement sequences, Kaia conversation intelligence, deal management, forecasting, and coaching. Use when sequences not getting replies in Outreach, Kaia not recording or transcribing correctly, deals stuck in pipeline and need Outreach deal insights, reps not following cadence steps, Outreach API integration or webhook setup, Outreach CRM sync issues with Salesforce or HubSpot, forecasting inaccurate in Outreach, or coaching reps using Kaia call recordings. Do NOT use for general cold email writing (use /sales-outreach) or Salesloft-specific questions (use /sales-salesloft)."
+description: "Outreach platform help — sales engagement sequences, Kaia conversation intelligence, deal management, forecasting, and coaching. Use when sequences not getting replies in Outreach, Kaia not recording or transcribing correctly, deals stuck in pipeline and need Outreach deal insights, reps not following cadence steps, Outreach API integration or webhook setup, Outreach CRM sync issues with Salesforce or HubSpot, forecasting inaccurate in Outreach, or coaching reps using Kaia call recordings. Do NOT use for general cold email writing (use /sales-cadence) or Salesloft-specific questions (use /sales-salesloft)."
 argument-hint: "[describe what you need help with in Outreach]"
 license: MIT
 version: 1.0.0

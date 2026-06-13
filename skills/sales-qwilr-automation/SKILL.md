@@ -2,6 +2,7 @@
 name: sales-qwilr-automation
 description: "Builds automations connecting Qwilr to CRM and other tools via API, Zapier, or native integrations. Use when reps manually copy deal data into proposals, Qwilr and your CRM are out of sync, proposal status isn't updating in Salesforce or HubSpot, you want proposals auto-created when deals hit a stage, or webhooks aren't triggering on proposal views or acceptance."
 argument-hint: "[describe what you want to automate — e.g., 'auto-create proposals when a deal hits Stage 3 in HubSpot']"
+license: MIT
 version: 1.0.0
 tags: [sales, proposal, automation, crm, qwilr]
 ---
@@ -76,10 +77,10 @@ Based on the user's answers, recommend the right approach with trade-offs:
 The build process follows four stages. For curl examples, JSON payloads, and token mapping details, consult `references/qwilr-api-reference.md`.
 
 ### 3a. Discover available blocks
-List saved blocks via `GET /blocks/saved` to find the `savedBlockId` values for page creation.
+List saved blocks via `GET /blocks/saved` to find the block `id` values for page creation.
 
 ### 3b. Create pages from CRM data
-Use `POST /pages` with saved block IDs, token substitutions (CRM fields → `{{token}}` values), and quote sections for interactive pricing.
+Use `POST /pages` with either a `templateId` or a `blocks` array. Pass CRM field values in a single top-level `substitutions` object (the API calls variables "substitutions", not "tokens"), set `published` (not `isPublished`), and put quote sections INSIDE a saved block for interactive pricing. See `references/qwilr-api-reference.md` for the exact field names.
 
 ### 3c. Subscribe to webhook events
 Subscribe to `pageFirstViewed`, `pageViewed`, `pageAccepted`, and `pagePartiallyAccepted` events to get real-time engagement signals.
@@ -114,7 +115,11 @@ Three common patterns (detailed implementation in `references/qwilr-api-referenc
 - **Don't overcomplicate with custom API when Zapier works.** If the user's automation is a simple trigger-action (deal hits stage → create proposal), Zapier or the native integration is faster to set up and maintain. Reserve direct API work for custom logic, high volume, or complex conditional workflows.
 - **Don't forget webhook retry and deduplication.** Qwilr webhooks may retry on failure, sending the same event multiple times. Any webhook handler must be idempotent — check for duplicate event IDs before processing. Claude often generates webhook handlers without this.
 - **Don't assume CRM field names without checking.** Salesforce custom fields end in `__c`, HubSpot uses internal property names that differ from display names, and Pipedrive uses custom field keys. Always tell the user to verify their actual field names/IDs before building the mapping.
-- **Don't skip testing with sandbox/test data.** Claude tends to generate API code that goes straight to production. Always recommend creating test pages with `isPublished: false` first, using test deals in the CRM, and verifying token substitutions render correctly before going live.
+- **Don't skip testing with sandbox/test data.** Claude tends to generate API code that goes straight to production. Always recommend creating test pages with `published: false` first, using test deals in the CRM, and verifying substitutions render correctly before going live.
+
+- **Substitutions are strings only.** Qwilr applies no formatting to variable values — dates and numbers must be passed as the exact final string (e.g. `"$48,000"`, `"March 30, 2026"`). Format CRM values before sending; omitted variables render as empty strings.
+
+- **API is plan-gated and paid.** Per Qwilr's docs and API page, API access requires an Enterprise account with API access enabled and extra fees apply (contact Qwilr sales). Confirm the user has API access before recommending a direct-API build; otherwise steer to native integrations or Zapier.
 - **Don't hardcode API tokens in scripts.** Use environment variables (`$QWILR_TOKEN`) for authentication. Claude sometimes generates examples with placeholder tokens inline — make sure the user knows to use env vars or a secrets manager.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

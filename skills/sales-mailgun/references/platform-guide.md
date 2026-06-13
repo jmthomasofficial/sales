@@ -56,9 +56,11 @@
 
 ## Webhooks
 - **8 event types**: accepted, delivered, opened, clicked, permanent_fail, temporary_fail, complained, unsubscribed
-- **Configuration**: `POST /v3/domains/{domain}/webhooks` to create, set the URL for each event type
-- **Payload**: JSON object with event-specific fields (message headers, recipient, tags, custom variables, timestamps, geolocation for opens/clicks)
-- **Signing**: Webhooks are signed with your API key — verify the signature to authenticate that the webhook came from Mailgun
+- **Configuration (v3)**: `POST /v3/domains/{domain}/webhooks` to create, set the URL for each event type; `GET/PUT/DELETE /v3/domains/{domain}/webhooks/{webhook_name}` to manage
+- **Configuration (v4)**: Newer `POST/PUT/DELETE /v4/domains/{domain}/webhooks` endpoints exist alongside v3 — the v4 endpoints support setting multiple URLs per event type (up to 3 endpoints)
+- **Account-level webhooks**: `GET/POST/DELETE /v1/webhooks` and `GET/PUT/DELETE /v1/webhooks/{webhook_id}` for account-scoped notifications
+- **Payload**: JSON object (Webhooks 2.0) with a `signature` object plus an `event-data` object (message headers, recipient, tags, custom variables, timestamps, geolocation for opens/clicks)
+- **Signing**: HMAC-SHA256 of `timestamp` + `token` using your webhook signing key — verify the `signature` to authenticate that the webhook came from Mailgun
 - **Retry schedule**: Mailgun retries failed webhook deliveries with exponential backoff
 - **Batch delivery**: Webhooks may be batched — your endpoint should handle arrays of events
 
@@ -75,7 +77,7 @@
 - **Impact**: Email validation lowered bounce rates 21% and increased open rates 65% based on Mailgun data
 - **Sender reputation monitoring**: Track your IP and domain reputation across major blocklists
 - **Blocklist alerts**: Get notified when your sending IP or domain appears on a blocklist
-- **Pricing**: Separate paid add-on starting at $49/mo (Optimize Pilot) — NOT included in any Send plan
+- **Pricing**: Separate paid add-on starting at $49/mo (Optimize Pilot: 2,500 validations, 25 inbox tests, 500 previews) or $99/mo (Optimize Starter: 5,000 validations, 50 inbox tests, 1,000 previews, spam-trap + blocklist monitoring, Google Postmaster Tools) — NOT included in any Send plan
 
 ## Data model
 
@@ -111,9 +113,10 @@
   - `GET /v3/lists` — list mailing lists
   - `POST /v3/lists` — create mailing list
   - `POST /v3/{domain}/templates` — create template
-  - `POST /v3/domains/{domain}/webhooks` — create webhook
+  - `POST /v3/domains/{domain}/webhooks` — create webhook (v3); newer `POST/PUT/DELETE /v4/domains/{domain}/webhooks` support up to 3 URLs per event
+  - `POST /v1/analytics/metrics` — query sending metrics; `POST /v1/analytics/usage/metrics` — query account usage metrics
   - `GET /v4/address/validate` — email validation (Optimize add-on)
-- **SDKs**: Official and community libraries for Ruby, Python, PHP, Node.js, Java, Go, C#
+- **SDKs**: Official libraries for Ruby, Python, PHP, Node.js (`mailgun.js`), Java, Go, C#
 - **Docs**: documentation.mailgun.com
 
 ## Integrations
@@ -127,18 +130,22 @@
 
 Mailgun is an API-first platform — integrations are built via the REST API or SMTP relay rather than pre-built native connectors.
 
-## Pricing (USD, as of March 2026 — verify current pricing at mailgun.com)
+## Pricing (USD, re-verified 2026-06-13 against mailgun.com/pricing — verify current pricing before quoting)
 
 | Plan | Price | Volume | Key gated features |
 |------|-------|--------|-------------------|
 | **Free** | $0/mo | 100 emails/day | Basic API access, limited features |
-| **Foundation** | $35/mo | 50,000 emails/mo | 1,000 custom domains, email logs, 24/7 ticket support |
-| **Scale** | $90/mo | 100,000 emails/mo | Dedicated IP support ($59/mo each), SAML SSO, priority support |
-| **Enterprise** | Custom | 2.5M+ emails/mo | Custom volume, SLA, dedicated CSM, phone support |
+| **Basic** | from $15/mo | 10,000 emails/mo | No daily limit, webhooks, 1 custom domain, 2 API keys; overage from $1.80/1,000 |
+| **Foundation** | $35/mo (free 1st month) | 50,000 emails/mo | One dedicated IP included (50K+ tier per official pricing page), email logs, 24/7 ticket support; overage from $1.30/1,000 |
+| **Scale** | $90/mo (free 1st month) | 100,000 emails/mo | One dedicated IP included, send time optimization, live chat, 30-day log retention; overage from $1.10/1,000 |
+| **Enterprise** | Custom | High volume | Custom volume, SLA, dedicated CSM, phone support |
+
+Foundation and Scale are advertised as "Free for 1 month, then $35/mo / $90/mo."
 
 **Add-ons:**
-- Dedicated IP: $59/mo each (requires warmup period)
-- Optimize Pilot: $49/mo (2,500 email validations, 25 inbox placement tests)
-- Optimize Starter: $99/mo (expanded validation and testing quotas)
+- Additional dedicated IPs: $59/IP/month (beyond the one included on Foundation 50K+ / Scale; requires warmup period)
+- Optimize Pilot: $49/mo (2,500 email validations, 25 inbox placement tests, 500 email previews)
+- Optimize Starter: $99/mo (5,000 validations, 50 inbox tests, 1,000 previews, spam trap + blocklist monitoring, Google Postmaster Tools)
+- Optimize Contract: custom (large teams, multiple domains/IPs, dedicated TAM)
 
-**Key pricing note**: The Free plan is 100 emails per DAY (not month) — very limited for testing at scale. Mailgun Optimize (inbox placement, email validation, reputation monitoring) is a separate paid add-on not included in any Send plan. Dedicated IPs require warmup and cost $59/mo each on top of the base plan.
+**Key pricing note**: The Free plan is 100 emails per DAY (not month) — very limited for testing at scale. A Basic plan (from $15/mo, 10,000 emails/mo, no daily limit) sits between Free and Foundation. Mailgun Optimize (inbox placement, email validation, reputation monitoring) is a separate paid add-on not included in any Send plan. The official pricing page lists one dedicated IP as included on Foundation (50K+) and Scale; additional dedicated IPs cost $59/IP/month and require warmup. (Some third-party comparisons describe dedicated IPs as Scale-only — defer to the live mailgun.com/pricing page.)

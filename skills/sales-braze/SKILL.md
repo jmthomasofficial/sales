@@ -113,7 +113,7 @@ Based on the user's area, provide:
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Instance-specific endpoints**: Braze has 10+ regional instances (US-01 through US-10, EU-01/02, AU-01, etc.). Using the wrong instance URL for your API calls will silently fail. Always check your dashboard for the correct REST endpoint.
+1. **Instance-specific endpoints**: Braze has many regional instances (US-01 to US-08 and US-10 — there is no US-09 — plus EU-01/02, AU-01, ID-01, JP-01, KR-01). **US and APAC instances use `.braze.com`; EU instances use `.braze.eu`.** Using the wrong instance URL (or wrong domain for EU) for your API calls will silently fail. Always check Settings → APIs and Identifiers for the correct REST endpoint.
 2. **Canvas vs Campaign confusion**: Braze has both "Campaigns" (single-step) and "Canvas" (multi-step). Users asking about "sequences" or "journeys" want Canvas, not Campaign. Users asking about "blasts" or "one-time sends" want Campaign.
 3. **MAU-based pricing can spike unexpectedly**: Braze charges by Monthly Active Users, not contacts. If you run a reactivation campaign that wakes up dormant users, your MAU count (and bill) will increase. Warn users about this when designing win-back campaigns.
 4. **Liquid vs Handlebars**: Braze uses Liquid templating (like Shopify), NOT Handlebars (like SendGrid/Postmark). Syntax is `{{${first_name}}}` not `{{first_name}}`. The double-dollar-sign wrapping is Braze-specific Liquid.

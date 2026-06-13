@@ -1,40 +1,38 @@
-### Skrapp.io APIs — Comprehensive Reference
+### Skrapp.io APIs — Comprehensive Reference (API v2 / verifier v3)
 
-Skrapp.io provides a REST API for email finding, email verification, company enrichment, bulk operations, and lead list management.
+Skrapp.io provides a REST API for email finding, email verification, bulk operations, account/credit data, and lead list management.
 
-> **Note**: Best-effort from publicly available documentation. Some endpoints may have changed. Official docs: https://skrapp.io/api. Help center articles were behind 403 at time of research. Verify endpoints and parameters against the official documentation before use.
+> **Verified 2026-06-13** against the official API reference at https://skrapp.io/api. Endpoint paths, HTTP methods, auth scheme, parameters, bulk caps, and response field names below match the current published docs.
 
-> **Access**: The Skrapp API requires a premium plan (Professional or Enterprise). Free-tier accounts do not have API access.
+> **Access**: API features are only available to paid accounts. Per the Skrapp pricing page, "API Integration" is listed as an Enterprise-plan feature — the Professional plan does not include API access. (The API docs phrase this generically as "paid accounts"; the pricing page is the authoritative gate.)
 
 ---
 
 ## Base URL
 
 ```
-https://skrapp.io/api
+https://api.skrapp.io
 ```
+
+All endpoints are HTTPS-secured — plain HTTP requests are rejected. Note the versioned paths differ by service: the finder/account/list endpoints live under `/api/v2/...`, while the verifier endpoints live under `/v3/...` (no `/api/` segment).
 
 ---
 
 ### Authentication
 
-API key passed via the `X-Access-Key` header on every request.
+Authentication uses HTTP Basic Auth: the per-account API Access Key is passed via the `X-Access-Key` HTTP request header on every request. Find/manage your key in the Skrapp dashboard under Settings -> Integrations.
 
 ```bash
-curl --request POST \
-  --url "https://skrapp.io/api/emailFinder" \
-  --header "X-Access-Key: YOUR_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{"domain": "example.com", "name": "John Doe"}'
+curl "https://api.skrapp.io/api/v2/account" \
+  -H "X-Access-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json"
 ```
-
-> **Alternative auth**: Some third-party sources reference Bearer token authentication (`Authorization: Bearer YOUR_API_KEY`). The official method is `X-Access-Key`. If one method fails, try the other.
 
 ---
 
 ### Rate Limits
 
-> **GAP**: Rate limits are not publicly documented. Monitor usage through your Skrapp account dashboard. Contact Skrapp support for rate limit details.
+> **GAP**: Rate limits are not published in the official API docs. The docs state responses "follow standard HTTP response codes for success or failure." Monitor usage through your Skrapp account dashboard and contact Skrapp support for rate-limit details.
 
 ---
 
@@ -70,7 +68,9 @@ All responses return JSON.
 
 ### Pagination
 
-> **GAP**: Pagination behavior is not publicly documented. Bulk and list endpoints may return paginated results — inspect response headers and payload for pagination fields.
+The List Leads endpoint (`GET /api/v2/list/:listId/leads`) uses cursor pagination: pass `start` and `size` (default 25, max 500) as query parameters; the response returns `count_results` and a `next_start` cursor to fetch the following page.
+
+> Other endpoints (find/verify/bulk) are not paginated; the bulk endpoints instead cap the per-request batch (100 for find_bulk, 50 for verify_bulk).
 
 ---
 
@@ -84,20 +84,31 @@ Find the most likely email address for a person at a given company domain.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/emailFinder` | Find a person's email from their name and company domain |
+| GET | `/api/v2/find` | Find a person's email from their name + company/domain |
 
-**`POST /emailFinder` parameters** (JSON body):
+**`GET /api/v2/find` query parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `domain` | string | Yes | Company domain to search (e.g., `example.com`) |
-| `name` | string | Yes | Full name of the person (e.g., `John Doe`) |
+| `firstName` | string | conditional | First name (pair with `lastName`) |
+| `lastName` | string | conditional | Last name (pair with `firstName`) |
+| `fullName` | string | conditional | Full name (alternative to `firstName`+`lastName`) |
+| `company` | string | conditional | Company name (provide `company` or `domain`) |
+| `domain` | string | conditional | Company domain, e.g. `example.com` (provide `company` or `domain`) |
+| `country` | string | No | Country hint to improve matching |
+| `includeCompanyData` | boolean | No | Include company firmographics in the response |
 
-**Response fields** (inferred):
+**Rules**: provide either `firstName`+`lastName` OR `fullName`; AND provide either `company` OR `domain`.
+
+**Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
-| `email` | string | Most likely email address for the person |
+| `email` | string | Most likely email address |
+| `pattern` | string | Detected email pattern for the domain |
+| `quality` | object | Verification quality object |
+| `quality.status` | string | Email status (e.g. `valid`, `catch-all`) |
+| `quality.status_message` | string | Human-readable status message |
 
 ---
 
@@ -107,134 +118,131 @@ Verify whether an email address is valid and deliverable.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/emailVerifier` | Verify an email address |
+| GET | `/v3/verify` | Verify a single email address |
 
-**`POST /emailVerifier` parameters** (JSON body):
+> Note: the verifier lives on the **v3** path with **no `/api/` segment** — `https://api.skrapp.io/v3/verify`.
+
+**`GET /v3/verify` query parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `email` | string | Yes | Email address to verify |
+| `enrich` | boolean | No | Return additional enrichment data |
 
-**Response fields** (inferred):
-
-| Field | Type | Description |
-|---|---|---|
-| `validity` | string | Overall validity status |
-| `syntax` | boolean | Whether the email syntax is valid |
-| `format` | boolean | Whether the email format is correct |
-| `mailbox_type` | string | Type of mailbox (e.g., corporate, webmail) |
-| `personal` | boolean | Whether the email is a personal address |
-| `disposable` | boolean | Whether the email is from a disposable provider |
-
----
-
-#### 3. Company Info
-
-Retrieve company enrichment data from a domain.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/companyInfo` | Get company details by domain |
-
-**`POST /companyInfo` parameters** (JSON body):
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `domain` | string | Yes | Company domain to look up (e.g., `example.com`) |
-
-**Response fields** (inferred):
+**Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
-| `industry` | string | Company industry |
-| `location` | string | Headquarters location |
-| `revenue` | string | Estimated revenue |
-| `headcount` | int | Estimated number of employees |
+| `email` | string | The verified email address |
+| `domain` | string | Email domain |
+| `email_status` | string | Overall status (`valid`, `catch-all`, `invalid`, ...) |
+| `message` | string | Status message |
+| `format` | string | Format check result (e.g. `valid`) |
+| `mailbox_status` | string | Mailbox-level status |
+| `mailbox_type` | string | Mailbox type (`professional`, `webmail`, `temporary`/disposable) |
+| `mailbox_exchange` | string | Mail exchange (MX) server |
 
 ---
 
-#### 4. Bulk Email Finder
+#### 3. Bulk Email Finder
 
 Find email addresses for multiple people in a single request.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | *unknown* | Bulk email finding |
+| POST | `/api/v2/find_bulk` | Bulk email finding (JSON array payload) |
 
-> **GAP**: The exact endpoint path for bulk email finding is not documented. It may be `/bulk/emailFinder`, `/emailFinder/bulk`, or a separate path. Check official docs or contact Skrapp support.
+**Limit**: max **100** entries per request. Each entry accepts:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `tId` | string | No | Caller-supplied tracking ID, echoed back in the response |
+| `firstName` | string | conditional | First name (pair with `lastName`) |
+| `lastName` | string | conditional | Last name (pair with `firstName`) |
+| `name` | string | conditional | Full name (alternative to `firstName`+`lastName`) |
+| `company` | string | conditional | Company name (provide `company` or `domain`) |
+| `domain` | string | conditional | Company domain (provide `company` or `domain`) |
+| `country` | string | No | Country hint |
+
+**Response**: array of objects with `tId`, `firstName`, `lastName`, `name`, `company`, `domain`, `email`, and `quality`.
 
 ---
 
-#### 5. Bulk Email Verifier
+#### 4. Bulk Email Verifier
 
 Verify multiple email addresses in a single request.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | *unknown* | Bulk email verification |
+| GET | `/v3/verify_bulk` | Bulk email verification |
 
-> **GAP**: The exact endpoint path for bulk email verification is not documented. It may be `/bulk/emailVerifier`, `/emailVerifier/bulk`, or a separate path. Check official docs or contact Skrapp support.
+**Limit**: max **50** emails per request, passed as an `email` array query parameter. **Response**: array of verification objects with the same fields as the single `/v3/verify` endpoint.
 
 ---
 
-#### 6. Account Data
+#### 5. Account Data
 
-Retrieve account information including credits remaining.
+Retrieve account information including the credit balance.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | *path unconfirmed* | Retrieve account details |
+| GET | `/api/v2/account` | Retrieve account details and credit quota |
 
-**Response fields** (inferred):
+**Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | string | Account holder name |
-| `email` | string | Account email address |
-| `created_at` | string | Account creation date |
-| `credits` | int | Remaining API credits |
-
-> **GAP**: The exact endpoint path and HTTP method are not confirmed in public documentation.
+| `package` | string | Current plan name |
+| `packageRDate` | timestamp | Plan renewal date |
+| `credit` | object | Credit object, e.g. `{ "quota": 10000, "used": 4991 }` (email quota and used) |
+| `lists` | array | Array of the account's saved lists |
 
 ---
 
-#### 7. List Data
+#### 6. List Data
 
 Retrieve metadata about a saved lead list.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | *path unconfirmed* | Get list metadata |
+| GET | `/api/v2/list/:listId` | Get list metadata by list ID |
 
-**Response fields** (inferred):
+**Path parameter**: `listId` (required, in the URL path).
+
+**Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
+| `list_id` | string | List identifier |
 | `name` | string | List name |
-| `size` | int | Number of leads in the list |
-| `created_at` | string | List creation date |
-
-> **GAP**: The exact endpoint path and HTTP method are not confirmed in public documentation.
+| `creation_date` | string | List creation date |
+| `count_leads` | int | Number of leads in the list |
 
 ---
 
-#### 8. List Leads
+#### 7. List Leads
 
 Access lead details from a specific list.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | *path unconfirmed* | Get leads from a list |
+| GET | `/api/v2/list/:listId/leads` | Get leads from a list |
 
-**Response fields** (inferred):
+**Query parameters**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `start` | int | No | Pagination cursor (default: most recent) |
+| `size` | int | No | Page size (default 25, max 500) |
+| `kw` | string | No | Keyword text filter |
+
+**Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
-| `leads` | array | Array of lead objects |
-| `leads[].name` | string | Lead full name |
-| `leads[].email` | string | Lead email address |
-
-> **GAP**: The exact endpoint path, HTTP method, and list identifier parameter are not confirmed in public documentation.
+| `count_results` | int | Total matching leads |
+| `next_start` | int | Cursor for the next page |
+| `data` | array | Lead objects with `id`, `name`, `first_n`, `last_n`, `email`, `email_status`, `linkedin_url`, `location`, `domain`, and `company` fields |
 
 ---
 
@@ -248,57 +256,55 @@ Access lead details from a specific list.
 
 ### Find an email address by name and domain
 ```bash
-curl --request POST \
-  --url "https://skrapp.io/api/emailFinder" \
-  --header "X-Access-Key: YOUR_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{"domain": "example.com", "name": "John Doe"}'
+curl "https://api.skrapp.io/api/v2/find?firstName=John&lastName=Doe&domain=example.com" \
+  -H "X-Access-Key: YOUR_API_KEY"
 ```
 
-**Response** (200 OK, inferred):
+**Response** (200 OK):
 ```json
 {
-  "email": "john.doe@example.com"
+  "email": "john.doe@example.com",
+  "pattern": "{first}.{last}",
+  "quality": {
+    "status": "valid",
+    "status_message": "Verified deliverable"
+  }
 }
 ```
 
 ### Verify an email address
 ```bash
-curl --request POST \
-  --url "https://skrapp.io/api/emailVerifier" \
-  --header "X-Access-Key: YOUR_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{"email": "john.doe@example.com"}'
+curl "https://api.skrapp.io/v3/verify?email=john.doe@example.com" \
+  -H "X-Access-Key: YOUR_API_KEY"
 ```
 
-**Response** (200 OK, inferred):
+**Response** (200 OK):
 ```json
 {
-  "validity": "valid",
-  "syntax": true,
-  "format": true,
-  "mailbox_type": "corporate",
-  "personal": false,
-  "disposable": false
+  "email": "john.doe@example.com",
+  "domain": "example.com",
+  "email_status": "valid",
+  "message": "Deliverable",
+  "format": "valid",
+  "mailbox_status": "valid",
+  "mailbox_type": "professional",
+  "mailbox_exchange": "aspmx.l.google.com"
 }
 ```
 
-### Look up company information
+### Check account credit balance
 ```bash
-curl --request POST \
-  --url "https://skrapp.io/api/companyInfo" \
-  --header "X-Access-Key: YOUR_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{"domain": "example.com"}'
+curl "https://api.skrapp.io/api/v2/account" \
+  -H "X-Access-Key: YOUR_API_KEY"
 ```
 
-**Response** (200 OK, inferred):
+**Response** (200 OK):
 ```json
 {
-  "industry": "Technology",
-  "location": "San Francisco, CA",
-  "revenue": "$10M-$50M",
-  "headcount": 250
+  "package": "Enterprise",
+  "packageRDate": 1750000000,
+  "credit": { "quota": 50000, "used": 4991 },
+  "lists": []
 }
 ```
 
@@ -308,13 +314,13 @@ curl --request POST \
 
 | Area | Status |
 |---|---|
-| Rate limits | Not documented |
-| Error codes / error response format | Not documented |
-| Pagination | Not documented |
-| Webhooks | Not documented |
-| Bulk Email Finder endpoint path | Not documented |
-| Bulk Email Verifier endpoint path | Not documented |
-| Account Data endpoint path | Not documented |
-| List Data endpoint path | Not documented |
-| List Leads endpoint path | Not documented |
-| Response field names (all endpoints) | Inferred — verify against live responses |
+| Endpoint paths / methods / params | **Verified 2026-06-13** against https://skrapp.io/api |
+| Bulk caps (find_bulk 100, verify_bulk 50) | Verified |
+| Account / list / list-leads endpoints | Verified (`/api/v2/account`, `/api/v2/list/:listId`, `/api/v2/list/:listId/leads`) |
+| Pagination (List Leads) | Verified — `start`/`size`/`next_start` cursor |
+| Rate limits | Not documented in official API reference |
+| Error codes / error response format | Not enumerated — docs say "standard HTTP response codes" |
+| Webhooks | Not documented / no webhook support shown |
+| Response field names | Verified against the published API reference |
+
+> **Note**: The earlier `GET /api/companyInfo` company-enrichment endpoint is not present in the current v2 API reference. Company firmographics are instead returned inline via the Email Finder's `includeCompanyData=true` parameter. The standalone company endpoint is unverified in current docs — treat as removed/unconfirmed.

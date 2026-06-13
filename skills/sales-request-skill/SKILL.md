@@ -2,6 +2,7 @@
 name: sales-request-skill
 description: "Requests or contribute a new sales/marketing/GTM skill that doesn't exist yet, or share learnings discovered during skill usage back to the community. Use when no existing skill covers the user's need — helps them build the skill and submit a PR, or file an issue requesting it. Also use when the user says 'there should be a skill for this', 'can we make a skill', 'I want to contribute a skill', 'none of the sales skills cover my use case', 'share my learnings', 'contribute learnings', 'share what I learned', or 'push learnings upstream'."
 argument-hint: "[describe the missing capability]"
+license: MIT
 version: 1.0.0
 tags: [sales, meta, skill-request]
 ---
@@ -93,9 +94,8 @@ name: <skill-name>
 description: "<What problem it solves>. Use when <trigger phrases the user would say>. Do NOT use for <X> (use /alternative)."
 argument-hint: "[brief hint about expected arguments]"
 license: MIT
-metadata:
-  author: sales-skills
-  version: 1.0.0
+version: 1.0.0
+tags: [sales, <category>]
 ---
 ```
 

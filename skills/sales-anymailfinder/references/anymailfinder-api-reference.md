@@ -2,7 +2,7 @@
 
 Anymail Finder provides a REST API for finding verified professional email addresses by person name, company domain, decision-maker role, or LinkedIn URL, plus email verification and bulk search capabilities.
 
-> **Note**: Best-effort from research — several endpoints had incomplete or missing documentation at the time of writing. Full API docs at https://anymailfinder.com/api. Verify endpoints and parameters against the official documentation.
+> **Note**: Re-verified 2026-06-13 against the live official docs at https://anymailfinder.com/email-finder-api/docs — endpoint paths, parameters, and the GeoLead/account/domain/report endpoints (previously documentation gaps) are now confirmed. Full API docs index: https://anymailfinder.com/email-finder-api/docs.
 
 ---
 
@@ -103,8 +103,9 @@ Find a specific person's professional email address by name and company.
 | `first_name` | string | See note | Person's first name |
 | `last_name` | string | See note | Person's last name |
 | `full_name` | string | See note | Person's full name |
+| `linkedin_url` | string | See note | Person's LinkedIn profile URL — used as a fallback (name + company is attempted first, LinkedIn second) |
 
-> **Note**: Provide either `full_name` or both `first_name` and `last_name`. At least one of `domain` or `company_name` is also required.
+> **Note**: Provide name + company (either `full_name` or both `first_name`/`last_name`, plus at least one of `domain`/`company_name`), OR a `linkedin_url` alone, OR both (name/company tried first, LinkedIn as fallback). This endpoint supersedes the standalone LinkedIn endpoint.
 
 **Headers**:
 
@@ -119,9 +120,12 @@ Find a specific person's professional email address by name and company.
 | Field | Type | Description |
 |---|---|---|
 | `credits_charged` | number | Credits consumed (1 if valid, 0 otherwise) |
-| `email` | string | Discovered email address |
+| `email` | string | Discovered email address (or null) |
 | `email_status` | string | Status: `valid`, `risky`, `not_found`, `blacklisted` |
 | `valid_email` | string | The verified email (present when status is `valid`) |
+| `person_full_name` | string | Full name (populated only when matched via LinkedIn) |
+| `person_company_name` | string | Company name (populated only when matched via LinkedIn) |
+| `person_job_title` | string | Job title (populated only when matched via LinkedIn) |
 
 ---
 
@@ -160,17 +164,29 @@ Find the email of a decision maker at a company by role category.
 
 #### 3. Find Company Emails
 
-> **Documentation gap**: Exact endpoint path not confirmed (docs page returned 404). Likely `POST /find-email/company` or similar. Verify against official docs.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/find-email/company` | Find up to 20 email addresses at a company |
 
-Find up to 20 email addresses at a given domain or company. Costs 1 credit.
+Find up to 20 email addresses at a given domain or company. Costs 1 credit (charged only when at least one valid email is found; free if all results are risky/blacklisted/not_found, and free on repeat within 30 days).
+
+**Body parameters**: `domain` or `company_name` (at least one required). Optional `x-webhook-url` header for async delivery.
 
 ---
 
 #### 4. Find Email by LinkedIn URL
 
-> **Documentation gap**: Endpoint details not fully fetched. Likely `POST /find-email/linkedin`.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/find-email/linkedin-url` | Find a person's email from their LinkedIn profile URL |
 
-Find a person's email from their LinkedIn profile URL. Costs 1 credit if valid.
+Find a person's email from their LinkedIn profile URL. Costs 1 credit if valid (free otherwise; free on repeat within 30 days).
+
+**Body parameter**: `linkedin_url` (string, required). Optional `x-webhook-url` header.
+
+**Response fields**: `credits_charged`, `email`, `email_status` (`valid`/`risky`/`not_found`/`blacklisted`), `valid_email`, `person_full_name`, `person_company_name`, `person_job_title`.
+
+> **Note**: This endpoint is superseded by Find Person Email (which now accepts `linkedin_url` directly) but remains functional in v5.1.
 
 ---
 
@@ -207,57 +223,93 @@ Verify whether an email address is valid and deliverable.
 
 #### 6. Bulk Email Search — Create with JSON
 
-> **Documentation gap**: Exact endpoint path not confirmed. Likely `POST /bulk/create-json`. Verify against official docs.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/bulk/json` | Create a bulk email search from JSON rows |
 
-Submit up to 100,000 rows for async bulk email search. Processing speed is approximately 1,000 rows in 5 minutes. Supports webhook notification on completion. Credits are charged on download, not on creation.
+Submit up to 100,000 rows for async bulk email search. The search type per row (person/company/decision-maker/linkedin) is inferred from the fields you map. Processing speed is approximately 1,000 rows in 5 minutes. Supports webhook notification on completion via `x-webhook-url`. **Free to create — credits are charged the first time results are downloaded.**
 
 ---
 
 #### 7. Bulk Email Search — Create with File
 
-> **Documentation gap**: Exact endpoint not confirmed. Upload a CSV or Excel file for bulk processing.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/bulk/multipart` | Create a bulk email search by uploading a CSV or Excel file (multipart form data) |
+
+Upload a CSV or Excel file for bulk processing. Same credit/charging model as the JSON variant (charged on first download).
 
 ---
 
 #### 8. Bulk Email Search — Get Info
 
-> **Documentation gap**: Exact endpoint not confirmed. Check the status of an async bulk search job.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/bulk/{searchId}` | Retrieve status/info for a bulk search job |
+
+Check the status of an async bulk search job by its `searchId`.
 
 ---
 
 #### 9. Bulk Email Search — Download Results
 
-> **Documentation gap**: Exact endpoint not confirmed. Download completed bulk search results. Credits are charged at download time.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/bulk/{searchId}/download` | Download completed bulk search results |
+
+Download completed bulk search results. Credits are charged the first time results are downloaded (1 credit/valid row for person/company/linkedin, 2 credits/valid row for decision-maker; risky/blacklisted/not-found and 30-day duplicates are free).
 
 ---
 
 #### 10. GeoLead Finder
 
-> **Documentation gap**: No endpoint details found. Supports creating location-based lead searches, checking status, and downloading results.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/geo-lead` | Create a location-based lead search |
+
+Create a GeoLead search around a geographic point. **Free to create — credits charged on first download.** Status/download follow the same pattern as bulk jobs.
+
+**Body parameters**: `query` (business type/search term), `latitude`, `longitude`, `radius_km`, `find_company_emails` (bool), `find_decision_maker_categories` (string[] — pass `[]` to disable), optional `result_limit` and `file_name`. Optional `x-webhook-url` header.
 
 ---
 
 #### 11. Get Account Details
 
-> **Documentation gap**: Exact endpoint not confirmed. Returns account information and remaining credit balance.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/account` | Return account info and remaining credit balance |
+
+Free to call (no credits consumed). **Response fields**: `credits_left` (integer), `email` (string).
 
 ---
 
 #### 12. Domain Email Count / Order / Download
 
-> **Documentation gap**: Exact endpoints not confirmed. Count emails at a domain, order the full list, and download results.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/domain/{domain}/email` | Count known emails at a domain + credits required to download the full list |
+| POST | `/domain/{domain}/email/order` | Pay for / order the full email file for a domain |
+| GET | `/domain/{domain}/email/download` | Download the ordered domain email file |
+
+The count endpoint is free; response includes `domain`, `email_count`, `credits_required`, and `status` (`null`/`queued`/`ready`). **The ordered file's emails are NOT verified** — validate before use.
 
 ---
 
 #### 13. Report Bad Email
 
-> **Documentation gap**: Exact endpoint not confirmed. Feedback mechanism for reporting incorrect email results.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/report/bad-email` | Report an incorrect/bounced email result |
+
+Free to call. **Body parameters**: `email` (string, required), `additional_info` (string, required — why the email is bad), `bounce_message` (string, optional).
 
 ---
 
 ### Webhook Support
 
-Anymail Finder supports async delivery via webhooks. Add the `x-webhook-url` header to any request, and results will be POSTed to your URL when processing is complete.
+Anymail Finder supports async delivery via webhooks. Add the `x-webhook-url` header to a request, and results will be POSTed to your URL when processing is complete. Per the official webhook docs, this is supported on five endpoints: Find Person Email, Find Company Emails, Find Decision Maker Email, Find Email by LinkedIn URL, and Email Verification. (Bulk and GeoLead jobs also accept `x-webhook-url` for completion notification.)
+
+> **No request signing**: The official docs do not document any HMAC/signature header on webhook deliveries — validate by using an unguessable callback URL and treating the payload as untrusted.
 
 ```bash
 curl --request POST \

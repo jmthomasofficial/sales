@@ -1,6 +1,6 @@
 ---
 name: sales-account-map
-description: "Maps the buying committee at a target account — identify decision-makers, influencers, champions, and blockers, then recommend a multi-threading strategy. Use when stuck single-threaded in a deal, don't know who the real decision-maker is, can't figure out the right entry point at a target account, deal stalled because you're not talking to enough people, or unsure how to map the buying committee. Do NOT use for building prospect lists across many accounts (use /sales-prospect-list), general account research (use /sales-research), deal health assessment (use /sales-deal-inspect), or ZoomInfo-specific org chart config (use /sales-zoominfo)."
+description: "Maps the buying committee at a target account — identify decision-makers, influencers, champions, and blockers, then recommend a multi-threading strategy. Use when stuck single-threaded in a deal, don't know who the real decision-maker is, can't figure out the right entry point at a target account, deal stalled because you're not talking to enough people, or unsure how to map the buying committee. Do NOT use for building prospect lists across many accounts or general account research (use /sales-prospect-list), deal health assessment (use /sales-deal-inspect), or ZoomInfo-specific org chart config (use /sales-zoominfo)."
 argument-hint: "[name the target account and what you're selling]"
 license: MIT
 version: 1.0.0
@@ -177,7 +177,6 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related skills for execution
 
 - `/sales-cadence` — Design the multi-channel sequence for each committee member
-- `/sales-discovery` — Prep discovery questions tailored to each role
 - `/sales-deal-inspect` — Assess deal health once the committee is mapped
 - `/sales-enrich` — Enrich all committee members with verified contact info
 - `/sales-intent` — Check for buying signals at the account level

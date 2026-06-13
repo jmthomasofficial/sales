@@ -65,7 +65,7 @@
 ## Advanced KDP
 - **Reverse ETL**: Sync Klaviyo segments and profile data back to your data warehouse or other tools
 - **Custom objects**: Define custom data models beyond profiles and events (e.g., subscriptions, loyalty tiers, support tickets)
-- **Advanced webhooks**: System-level event-driven webhooks with HMAC-SHA256 signing — fire on any event (email received, clicked, spam complaint, review events, consent events). Distinct from flow webhooks
+- **Advanced webhooks**: System-level event-driven webhooks (max 10 per account) with HMAC-SHA256 signing — fire on any subscribed topic (e.g. `event:klaviyo.opened_email`, `event:klaviyo.clicked_email`, `event:klaviyo.bounced_email`, review and consent events). Signature is sent in the `Klaviyo-Signature` header (plus `Klaviyo-Timestamp` and `Klaviyo-Webhook-Id`); secret key must be ≥16 chars. Distinct from flow webhooks
 - **Data transforms**: Transform incoming data before it reaches profiles
 - **Warehouse sync**: Bidirectional sync with data warehouses (Snowflake, BigQuery, Redshift)
 - **Pricing**: Enterprise-only — custom pricing, not available on standard Email or Email + SMS plans
@@ -128,7 +128,7 @@
   - OAuth: For tech partner integrations — scoped access tokens
   - Public API key: Query parameter `company_id={public_key}` — used for client-side endpoints only (forms, client events)
 - **Format**: JSON:API spec — resources have `type`, `id`, `attributes`, and `relationships`. Supports filtering (`?filter`), sparse fieldsets (`?fields[TYPE]`), includes (`?include`), and cursor-based pagination (`?page[cursor]`)
-- **Rate limits**: Fixed-window burst limit (per second) + steady limit (per minute), per-account. OAuth apps get separate quota. Exceeding limits returns HTTP 429
+- **Rate limits**: Fixed-window burst limit (per second) + steady limit (per minute), assigned per-endpoint across five tiers — XS (1/s, 15/m), S (3/s, 60/m), M (10/s, 150/m), L (75/s, 700/m), XL (350/s, 3,500/m). Per-account. OAuth apps get separate quota. Exceeding limits returns HTTP 429 with a `Retry-After` header
 - **Key endpoints**:
   - `POST /api/profiles/` — create or update a profile (upsert by email or phone)
   - `POST /api/events/` — track a custom event

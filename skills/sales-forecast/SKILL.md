@@ -1,6 +1,6 @@
 ---
 name: sales-forecast
-description: "Builds and validate revenue forecasts with pipeline coverage and gap analysis. Use when you're not confident in your commit number, pipeline coverage looks thin, a forecast call is coming and you need to tighten the number, weighted pipeline doesn't match gut feel, or there's a gap between target and what's realistic. Do NOT use for individual deal analysis (use /sales-deal-inspect), portfolio pipeline management (use /sales-pipeline), or building outbound cadences (use /sales-cadence)."
+description: "Builds and validate revenue forecasts with pipeline coverage and gap analysis. Use when you're not confident in your commit number, pipeline coverage looks thin, a forecast call is coming and you need to tighten the number, weighted pipeline doesn't match gut feel, or there's a gap between target and what's realistic. Do NOT use for individual deal analysis (use /sales-deal-inspect) or building outbound cadences (use /sales-cadence)."
 argument-hint: "[describe scope, time period, known numbers, and primary concern]"
 license: MIT
 version: 1.0.0
@@ -170,9 +170,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-gong` — Gong platform help (Gong Forecast module — widely considered weak, ~40% of customers stack Clari)
 - `/sales-salesloft` — Salesloft Forecast module for submission workflows and AI-assisted predictions
 - `/sales-deal-inspect` — Deep-dive on individual deals in your forecast
-- `/sales-pipeline` — Portfolio-level pipeline management and deal prioritization
 - `/sales-cadence` — Build outbound cadences for gap-plan pipeline generation
-- `/sales-close` — Closing strategies for commit deals
 - `/sales-clari-copilot` — Clari Copilot platform help — conversation intelligence tightly integrated with Clari's forecasting engine, deal scoring from call signals
 - `/sales-revenue-io` — Revenue.io platform help — Revenue Intelligence dashboards and deal scoring for Salesforce-native teams
 - `/sales-momentum` — Momentum platform help — AI revenue orchestration with automated CRM updates, MEDDIC Autopilot, AI coaching, churn signals, executive briefs (acquired by Salesforce Feb 2026)

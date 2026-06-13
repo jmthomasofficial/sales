@@ -1,6 +1,6 @@
 ---
 name: sales-minelead
-description: "Minelead platform help — B2B email finder, verifier, and lead generation with 500M+ emails and 100M+ business profiles. Use when you can't find email addresses for a company, need to verify if emails are valid before sending, leads from keyword searches aren't relevant, Gmail campaigns in Minelead aren't delivering, disposable emails are polluting your list, or the Minelead API isn't returning results. Do NOT use for cross-platform enrichment strategy (use /sales-enrich), email deliverability/verification strategy (use /sales-deliverability), prospect list building strategy (use /sales-prospect-list), or outbound sequence/cadence strategy (use /sales-cadence)."
+description: "Minelead platform help — B2B email finder, verifier, lead enrichment, social email finder, buying intent, and lead generation with 500M+ emails and 100M+ business profiles. Use when you can't find email addresses for a company, need to verify if emails are valid before sending, want to enrich a contact or detect buying intent, leads from keyword searches aren't relevant, Gmail campaigns in Minelead aren't delivering, disposable emails are polluting your list, or the Minelead API isn't returning results. Do NOT use for cross-platform enrichment strategy (use /sales-enrich), email deliverability/verification strategy (use /sales-deliverability), prospect list building strategy (use /sales-prospect-list), or outbound sequence/cadence strategy (use /sales-cadence)."
 argument-hint: "[describe what you need help with in Minelead]"
 license: MIT
 version: 1.0.0
@@ -82,7 +82,7 @@ Based on the user's specific question:
    7. Export your verified lead collection to HubSpot, Zoho CRM, or Google Sheets via integrations
 
 2. **Finding a specific person's email**:
-   1. Use the Email Finder: `GET /v1/find?first_name=Jane&last_name=Doe&domain=example.com&key=<your-key>`
+   1. Use the Email Finder: `GET /v1/find?firstname=Jane&lastname=Doe&domain=example.com&key=<your-key>` (API param names have no underscore)
    2. Minelead returns the most likely professional email address with confidence indicators
    3. Verify the found email immediately: `GET /v1/validate?email=<found-email>&key=<your-key>`
    4. Check the quality score — above 70% is safe for outreach, below 50% warrants caution
@@ -90,7 +90,7 @@ Based on the user's specific question:
    6. For batch lookups (e.g., a list of 50 decision-makers), prepare a CSV with first_name, last_name, domain columns and use Bulk Operations
 
 3. **Building a prospect list from keywords and locations**:
-   1. Use Lead Finder / Tags: `GET /v1/tags?keyword=saas+marketing&location=London&key=<your-key>`
+   1. Use Lead Finder / Tags: `POST /v1/tags?key=<your-key>` with JSON body `{ "tags": ["saas marketing", "london"] }` (location and category are both tag strings; there is no `location` query param)
    2. Minelead returns companies matching your keyword and geographic criteria
    3. For each discovered company, run Company Email Search to find contacts at the domain
    4. Verify discovered emails with the Email Verifier — filter out low-quality scores and disposable addresses
@@ -114,7 +114,9 @@ Based on the user's specific question:
 
 6. **HubSpot, Zoho CRM, and Google Sheets integrations may require a Pro plan or higher — Free and Starter plans have limited integration access.** Verify your plan includes the integrations you need before building workflows that depend on them. Zapier connectivity may also require a paid Minelead plan for certain triggers/actions.
 
-7. **The Free plan is throttled and limited to 25 credits/month — expect slower response times and rate limiting.** The Free tier is suitable for evaluation only. API calls may be rate-limited more aggressively than paid plans. If you are building an integration, test on a paid plan to get realistic performance characteristics.
+7. **The Free plan is throttled and limited to 25 credits/month — expect slower response times and rate limiting.** The Free tier is suitable for evaluation only. The official documented rate limit is "8 calls per second, or 2400 per 5 minutes" (per minelead.io/pricing), but the Free tier is throttled more aggressively in practice. If you are building an integration, test on a paid plan to get realistic performance characteristics.
+
+8. **Premium endpoints cost more than 1 credit — budget accordingly.** Most operations are 1 credit, but `/enrich` costs 2 credits, `/social-email-finder` costs 2 credits (only charged when emails are found — free if none), and `/buying-intent` costs 5 credits per request. Factor these into credit planning when building enrichment or intent pipelines.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -159,11 +161,11 @@ Based on the user's specific question:
 ### Example 3: Keyword-based lead generation for a new market
 **User says**: "We're expanding into the fintech space in Berlin. How do I find companies and their contact emails using Minelead?"
 **Skill does**:
-1. Uses Lead Finder / Tags: `GET /v1/tags?keyword=fintech&location=Berlin&key=<key>` to discover fintech companies in Berlin
+1. Uses Lead Finder / Tags: `POST /v1/tags?key=<key>` with JSON body `{ "tags": ["fintech", "berlin"] }` to discover fintech companies in Berlin (tags is a POST with a `tags` array, not query params)
 2. Reviews returned companies — each result includes company name, domain, location, and category
 3. For top-priority target accounts, runs Company Email Search on each domain to find all known email addresses
 4. Verifies discovered emails with the Email Verifier — filters for quality scores above 70%
-5. Uses Email Finder for specific decision-makers: `GET /v1/find?first_name=&last_name=&domain=<target-domain>&key=<key>` when the user has named contacts in mind
+5. Uses Email Finder for specific decision-makers: `GET /v1/find?firstname=&lastname=&domain=<target-domain>&key=<key>` when the user has named contacts in mind
 6. Saves all qualified leads to a "Berlin Fintech" collection in Minelead's Leads/CRM
 7. Exports the collection to Google Sheets or Zoho CRM for the sales team to begin outreach
 **Result**: User has a targeted list of fintech companies in Berlin with verified contact emails, organized in a lead collection and ready for export to CRM

@@ -102,7 +102,7 @@ Core objects — understand these to navigate the platform and work with the API
 
 For detailed API documentation including all endpoints, authentication, rate limits, and webhook event payloads, consult `references/seismic-api-reference.md`.
 
-**Quick reference**: Developer portal at developer.seismic.com, OAuth 2.0 authentication (multiple flows), rate limit ~100 req/min (varies by endpoint). Key capabilities: content management, engagement tracking, reporting, user/group management (SCIM), LiveDocs generation, search, webhooks.
+**Quick reference** (re-verified 2026-06-13): Developer portal at developer.seismic.com/seismicsoftware/. Three API families — Authentication, Integration (real-time, `https://api.seismic.com/integration/v2/...`), and Reporting (ETL/bulk, ≥24h refresh). OAuth 2.0 / OIDC, token endpoint `https://auth.seismic.com/tenants/{tenant}/connect/token`. **Tiered rate limits per 60s**: LiveDoc gen 10, LiveSend creation 30, library/workspace listing 60, everything else 600 — track `X-Seismic-Remaining-Calls` (no `Retry-After`). Sandbox host `https://api-sandbox.seismic.com`. Webhooks use PascalCase `...V1`/`...V2` event names, `x-seismic-signature` HMAC-SHA256, 10s/2xx response, 26-attempt retry. Key capabilities: content management, engagement tracking, reporting, user/group management (SCIM), LiveDocs/Document Generator, search, webhooks.
 
 **Always reference `references/seismic-api-reference.md`** when answering API questions — point the user to it for the full endpoint catalog, authentication details, and rate limit specifics.
 
@@ -122,10 +122,12 @@ For detailed API documentation including all endpoints, authentication, rate lim
 | **Snowflake** | Native | Data warehouse for advanced reporting |
 | **Tray.io / Workato** | iPaaS | Custom workflow automation |
 
-## Pricing (as of March 2026 — verify current pricing)
+## Pricing (re-verified 2026-06-13 — still custom-quote/enterprise-only; figures corroborated by current third-party sources, treat as directional)
 
-- Enterprise-only, custom quotes — no self-serve pricing
-- Typically $30-60/user/month, $20K-$120K+/year depending on modules and team size
-- Multi-year contracts unlock 45-78% discounts
-- ~4-month average onboarding with professional services included
+- Enterprise-only, custom quotes — no public plans, no fixed tiers, no self-serve checkout
+- Negotiated ~$30-60/user/month; published list rates run higher (e.g. Content Professional ~$630/user/yr list, Enterprise Premier ~$494/user/yr list)
+- Common total spend $20K-$120K+/year; mid-market $20-60K/yr, enterprise often $100K+/yr
+- Multi-year contracts unlock significant discounts
+- ~4-month average onboarding; professional services range from a few thousand (small) to six figures (enterprise)
 - Features like Meeting Intelligence, Digital Sales Rooms, and LiveDocs may be separate add-ons or bundled depending on the contract
+- Note: Seismic and Highspot announced an intent-to-merge on 2026-02-12 (combined company keeps the Seismic name); packaging/pricing may shift post-close

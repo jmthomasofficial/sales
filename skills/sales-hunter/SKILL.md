@@ -67,7 +67,7 @@ Provide module-by-module guidance based on the user's area:
 ### Domain Search
 - **What it is**: Find all email addresses associated with a domain — returns names, titles, departments, email type (personal vs generic), confidence score, and verification status
 - **Key features**: Filter by department (executive, IT, finance, HR, etc.) and seniority. Returns the email pattern used by the company (e.g., `{first}.{last}@domain.com`).
-- **Credit cost**: 1 credit per 10 results. Free searches return up to 10 results.
+- **Credit cost**: Hunter uses a unified credit pool — 1 credit per email found (Domain Search / Email Finder), 0.5 credit per email verified. (Older docs said "1 credit per 10 results"; the current model charges per email found.)
 - **Best practices**: Use department filters to narrow to decision-makers. Check the email pattern to predict addresses for people not in the database. Always verify results before sending.
 
 ### Email Finder
@@ -79,7 +79,7 @@ Provide module-by-module guidance based on the user's area:
 ### Email Verifier
 - **What it is**: Verify whether an email address is deliverable — checks format, domain, MX records, and SMTP response
 - **Verification statuses**: valid (safe to send), invalid (don't send), accept_all (use with caution — the server accepts everything), webmail (personal address), disposable (temporary address), unknown (couldn't determine)
-- **Credit cost**: 1 credit per verification
+- **Credit cost**: 0.5 credit per verification (current unified-credit model: 0.5 credit = 1 email verified)
 - **Bulk verification**: Upload a CSV list for batch verification. Async processing — results available when complete.
 - **Best practices**: Verify all emails before cold campaigns. Remove invalid and disposable addresses. Monitor accept_all addresses for bounces after sending.
 
@@ -142,9 +142,9 @@ Core entities — understand these to navigate the UI and work with the API:
 
 **For detailed API documentation including all endpoints, authentication, rate limits, and webhook event payloads, always consult `references/hunter-api-reference.md`.** Point the user to this file for the full endpoint catalog, request/response schemas, and rate limit details. Any API question should include a pointer to this reference file.
 
-**Quick reference**: Base URL `https://api.hunter.io/v2/`, auth via `api_key` query parameter, `X-API-KEY` header, or `Authorization: Bearer` header. Rate limits: 150 req/min (Starter), 300 req/min (Growth), 600 req/min (Scale). Key capabilities: Domain Search, Email Finder, Email Verifier, Leads/Lists management, Campaigns management, TechLookup.
+**Quick reference**: Base URL `https://api.hunter.io/v2/`, auth via `api_key` query parameter, `X-API-KEY` header, or `Authorization: Bearer` header. Rate limits are **per endpoint** (not per plan): Domain Search & Email Finder 15 req/sec & 500 req/min, Email Verifier 10 req/sec & 300 req/min, Discover 5 req/sec & 50 req/min. Email Verifier can return HTTP 202 (still processing) — poll the same endpoint. Discover is a **POST** (`POST /discover`). Key capabilities: Domain Search, Email Finder, Email Verifier, Email Count, Enrichment (`/people/find`, `/companies/find`, `/combined/find`), Leads/Lists management, Campaigns (Sequences API), Discover.
 
-**MCP Server**: Hunter.io provides an official MCP server (`hunter-mcp`) for AI agent integration. Install via pip and configure with your API key. This allows AI agents to search for emails, verify addresses, and manage leads through the Model Context Protocol.
+**MCP Server**: Hunter.io provides an official **Remote MCP Server** at `https://mcp.hunter.io/mcp` (Streamable HTTP) or `https://mcp.hunter.io/sse` (SSE), authenticated with your API key via `Authorization: Bearer` or `X-API-KEY` header. The older local `hunter-mcp` pip package is **deprecated and unmaintained** — use the remote server. See `hunter.io/api-documentation#mcp`.
 
 For broader integration architecture help beyond Hunter's native connectors (e.g., building multi-tool workflows, Zapier/Make recipes, or webhook pipelines), use `/sales-integration`.
 
@@ -198,7 +198,7 @@ Based on the user's specific question:
 **User says**: "I need to find the email addresses of the engineering team at Stripe."
 **Skill does**:
 1. Recommends Domain Search on `stripe.com` with department filter set to "engineering"
-2. Explains the credit cost (1 per 10 results) and how to paginate for more
+2. Explains the credit cost (1 credit per email found) and how to paginate for more
 3. Advises checking the email pattern (e.g., `first@stripe.com`) to predict emails for people not in the database
 4. Recommends verifying all found emails before outreach
 5. Suggests saving results to a Lead List for organized follow-up
@@ -221,7 +221,7 @@ Based on the user's specific question:
 1. Points to `references/hunter-api-reference.md` for full API docs
 2. Explains the Domain Search endpoint (`GET /domain-search`) — pass domain, get emails
 3. Shows authentication (api_key parameter or X-API-KEY header)
-4. Warns about rate limits (150-600 req/min depending on plan) and recommends batching
+4. Warns about per-endpoint rate limits (Domain Search 15 req/sec & 500 req/min; Email Verifier 10 req/sec & 300 req/min) and recommends batching within those limits
 5. Suggests using Email Verifier endpoint on results before sending
 6. Calculates credit cost: ~50-100 credits for domain search + verification credits per email
 **Result**: User knows the endpoints, auth method, rate limits, and credit planning for bulk automation
@@ -240,5 +240,5 @@ Based on the user's specific question:
 
 ### Credits running out mid-month
 **Symptom**: Credit balance depleted before the billing cycle resets
-**Cause**: Domain Search on large companies consuming many credits (1 per 10 results), or verifying large lists
+**Cause**: Domain Search on large companies consuming many credits (1 credit per email found), or verifying large lists
 **Solution**: Use department and seniority filters on Domain Search to reduce results. Only verify emails you'll actually contact. Use the `limit` parameter in API calls to cap results. Consider upgrading plan if consistently hitting limits.

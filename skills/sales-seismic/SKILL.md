@@ -81,7 +81,7 @@ Based on the user's specific question:
 - **Don't confuse LiveDocs Express with LiveDocs Process.** Express is for quick, single-step document generation (one API call). Process is for multi-step workflows with review/approval stages. Claude tends to recommend Process for simple use cases where Express is sufficient.
 - **Don't recommend Seismic for small teams or startups.** Seismic is enterprise-focused with $20K+ annual contracts and 4-month onboarding. For teams under 50 reps, suggest lighter alternatives (Guru, Google Drive with structure, Notion).
 - **Don't forget that Seismic Learning was formerly Lessonly.** Older documentation, blog posts, and API references may still use the Lessonly name. The Learning API endpoint may differ from the main Seismic API.
-- **Don't overlook the Seismic-Highspot merger.** Announced in late 2025, this merger may significantly change the platform's feature set, pricing, and integrations. Flag any Seismic recommendations as potentially affected by this consolidation.
+- **Don't overlook the Seismic-Highspot merger.** A definitive intent-to-merge was announced **February 12, 2026** (the combined company keeps the Seismic name, led by Seismic's CEO; Permira stays controlling shareholder). It is subject to regulatory approval, and **both platforms keep operating/being supported until the deal closes** — so today's Seismic features, pricing, and API remain current. Flag that post-close consolidation may later change feature set, pricing, and integrations.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 

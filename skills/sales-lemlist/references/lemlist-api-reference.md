@@ -8,16 +8,17 @@
 
 ## Authentication
 
-Two methods supported:
+**BASIC authentication only — NOT Bearer.** The official docs state verbatim: "We use BASIC authentication NOT bearer." There is no Bearer token method.
 
-### Basic Auth (recommended)
-Encode `:YOUR_API_KEY` (colon + API key) as Base64 and pass in the Authorization header.
+### Basic Auth
+Encode `:YOUR_API_KEY` (empty username + colon + API key) as Base64 and pass in the Authorization header.
 
 | Detail | Value |
 |---|---|
-| Method | Basic Auth |
+| Method | HTTP Basic Auth (only supported method) |
 | Format | `Authorization: Basic base64(:YOUR_API_KEY)` |
-| Where to find | Lemlist app > Settings > Integrations > API |
+| Username portion | Empty — only the colon and API key are encoded |
+| Where to find | Lemlist app > profile picture > Settings > Integrations tab > Generate a new API key |
 | Note | API key is shown once — save it. Generate a new one if lost. |
 
 **Example**:
@@ -25,15 +26,7 @@ Encode `:YOUR_API_KEY` (colon + API key) as Base64 and pass in the Authorization
 Authorization: Basic OllvdXJBcGlLZXk=
 ```
 
-### Bearer Token
-Pass the API key directly as a Bearer token.
-
-| Detail | Value |
-|---|---|
-| Method | Bearer token |
-| Format | `Authorization: Bearer YOUR_API_KEY` |
-
-**Important**: Do not pass the API key in query parameters, JSON body, or custom headers like `Api-Key` or `x-api-key`.
+**Important**: Bearer token auth is explicitly NOT supported. Do not pass the API key in query parameters, JSON body, or custom headers like `Api-Key` or `x-api-key`.
 
 ---
 
@@ -42,10 +35,19 @@ Pass the API key directly as a Bearer token.
 | Detail | Value |
 |---|---|
 | Model | Fixed-window |
-| Limit | 20 requests per 2 seconds |
-| Scope | Per API key |
+| Limit | 20 requests per 2 seconds (applies to all routes) |
+| Scope | Per API key (tracked separately for each key) |
 | When exceeded | HTTP 429 |
-| Retry strategy | Wait 2 seconds before retrying |
+| Retry strategy | Wait 2 seconds before retrying; respect `Retry-After` |
+
+**Rate-limit response headers** (returned on all responses per the official rate-limits docs):
+
+| Header | Meaning |
+|---|---|
+| `X-RateLimit-Limit` | Max requests permitted in the window |
+| `X-RateLimit-Remaining` | Requests left before hitting the limit |
+| `X-RateLimit-Reset` | Timestamp when the limit resets |
+| `Retry-After` | Seconds to wait before retrying |
 
 ---
 
@@ -297,6 +299,29 @@ All paths are relative to `https://api.lemlist.com/api`.
 | DELETE | `/webhooks/{id}` | Delete webhook subscription |
 | GET | `/webhooks` | List all webhook subscriptions |
 
+**Create webhook parameters** (POST `/webhooks`):
+
+| Param | Where | Required | Notes |
+|---|---|---|---|
+| `targetUrl` | body | Yes | URL that receives webhook POST requests |
+| `type` | body | No | Specific event to subscribe to; omit to receive **all** events |
+| `secret` | body | No | Shared secret — sent back to your endpoint as a `secret` field in the JSON body for verification |
+| `campaignId` | query | No | Scope the webhook to a single campaign |
+| `isFirst` | query | No | Fire only on the first activity |
+| `zapId` | query | No | Zapier tracking identifier |
+
+**Verification model**: lemlist does **not** use HMAC signatures. Verification is a shared-secret approach — the optional `secret` you set at creation is echoed back in the webhook payload's `secret` field. Compare it on your endpoint.
+
+**Webhook event types** (full categorized list from the Add Webhook reference; omit `type` to receive all):
+
+- **Lead-state groups**: `contacted`, `hooked`, `attracted`, `warmed`, `interested`, `notInterested`
+- **Email**: `emailsSent`, `emailsOpened`, `emailsClicked`, `emailsReplied`, `emailsBounced`, `emailsFailed`, `emailsInterested`, `emailsNotInterested`, `emailsUnsubscribed`
+- **LinkedIn**: `linkedinSent`, `linkedinOpened`, `linkedinReplied`, `linkedinInterested`, `linkedinNotInterested`, `linkedinSendFailed`, `linkedinVisitDone`, `linkedinVisitFailed`, `linkedinFollowDone`, `linkedinFollowFailed`, `linkedinFollowSkipped`, `linkedinInviteDone`, `linkedinInviteFailed`, `linkedinInviteAccepted`, `linkedinEndorseDone`, `linkedinEndorseFailed`, `linkedinEndorseSkipped`, `linkedinVoiceNoteDone`, `linkedinVoiceNoteFailed`, `linkedinLikeLastPostDone`, `linkedinLikeLastPostNoPost`, `linkedinLikeLastPostFailed`, `linkedinWithdrawInvitationDone`, `linkedinWithdrawInvitationFailed`
+- **WhatsApp**: `whatsappMessageSent`, `whatsappMessageDelivered`, `whatsappMessageOpened`, `whatsappReplied`, `whatsappMessageFailed`
+- **SMS**: `smsSent`, `smsDelivered`, `smsReplied`, `smsFailed`
+- **Calls**: `aircallCreated`, `aircallEnded`, `aircallDone`, `aircallInterested`, `aircallNotInterested`, `callRecordingDone`, `callTranscriptDone`
+- **API / manual / task / workspace / other**: `apiDone`, `apiInterested`, `apiNotInterested`, `apiFailed`, `manualInterested`, `manualNotInterested`, `annotated`, `paused`, `resumed`, `stopped`, `campaignComplete`, `customDomainErrors`, `connectionIssue`, `sendLimitReached`, `lemwarmPaused`, `enrichmentDone`, `enrichmentError`, `inboxLabelUpdated`, `signalRegistered`, `deliverabilityAlertTriggered`
+
 ---
 
 ## Data Models (25+ objects)
@@ -338,14 +363,14 @@ All paths are relative to `https://api.lemlist.com/api`.
 
 | Feature | Lemlist Behavior |
 |---|---|
-| Authentication | **Basic Auth** (`:apiKey` base64) or **Bearer token** — not a query param |
+| Authentication | **Basic Auth only** (`:apiKey` base64) — Bearer is explicitly NOT supported, not a query param |
 | Rate limits | **20 req / 2 seconds** — stricter than Mailshake (100/min) but per-second not per-minute |
 | Terminology | "Sequence" in UI, "Campaign" in API — watch for confusion |
 | Multichannel | API supports email, LinkedIn, WhatsApp, and call steps natively |
 | Enrichment | Built-in waterfall enrichment via API — no external tool needed |
-| People Database | Built-in lead database searchable via API (600M+ contacts) |
+| People Database | Built-in lead database searchable via API (650M+ contacts) |
 | Lemwarm | Warmup controllable via API — start/pause/configure per email account |
-| Webhooks | Create/delete/list — event types not fully documented in public docs |
+| Webhooks | Create/delete/list — 80+ documented event types across email/LinkedIn/WhatsApp/SMS/calls; shared-`secret` verification (NO HMAC); omit `type` for all events |
 | Inbox | Unified inbox API — send emails, LinkedIn messages, WhatsApp from API |
 
 ---
@@ -354,6 +379,10 @@ All paths are relative to `https://api.lemlist.com/api`.
 
 - API Documentation: https://developer.lemlist.com/
 - LLM-friendly docs: https://developer.lemlist.com/llms.txt
+- Authentication: https://developer.lemlist.com/api-reference/getting-started/authentication
+- Rate limits: https://developer.lemlist.com/api-reference/getting-started/rate-limits
+- Webhooks (object + Add Webhook event list): https://developer.lemlist.com/api-reference/objects-definitions/webhook , https://developer.lemlist.com/api-reference/endpoints/webhooks/add-webhook
+- Pricing: https://www.lemlist.com/pricing
 - Help Center: https://help.lemlist.com/
 - Integrations: https://www.lemlist.com/integrations
 - Lemwarm: https://www.lemlist.com/lemwarm

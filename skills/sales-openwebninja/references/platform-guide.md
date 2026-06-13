@@ -1,7 +1,8 @@
 # OpenWeb Ninja Platform Guide
 
 ## Website Contacts Scraper
-- **What it does**: Extracts emails, phone numbers, and social profile links (Facebook, Instagram, Twitter, LinkedIn) from any website domain. Supports keyword/name-based website lookup with batching.
+- **What it does**: Extracts emails, phone numbers, and social profile links (Facebook, Instagram, TikTok, Snapchat, Twitter/X, LinkedIn, GitHub, YouTube, Pinterest) from any website domain. The `query` parameter accepts up to 20 domains in a single comma-separated request (batching).
+- **Endpoint** (verified 2026-06-13): `GET https://api.openwebninja.com/website-contacts-scraper/scrape-contacts?query={domain}` with `x-api-key` header.
 - **Response time**: 0.5-3 seconds per request
 - **Key behavior**: Crawls the target domain in real time to discover publicly listed contact information — this is live scraping, not a pre-built database. Results vary based on what the website publicly exposes.
 - **Use cases**: Enriching a list of target company domains with contact info, finding all publicly listed contact channels for a prospect, building outreach lists from website data
@@ -67,8 +68,8 @@
 
 | Object | Description | Key fields |
 |--------|-------------|------------|
-| **Business** | Google Maps business record | business_id, place_id, name, phone, website, address, latitude, longitude, ratings, review_count, opening_hours, email, social_links, photos, category |
-| **Contact** | Scraped website contact info | email, phone, facebook, instagram, twitter, linkedin, domain |
+| **Business** | Google Maps business record | business_id, place_id, google_mid, name, phone_number, website, full_address, latitude, longitude, rating, review_count, opening_hours, email, facebook, instagram, twitter, linkedin, photos, reviews, posts |
+| **Contact** | Scraped website contact info (Website Contacts Scraper) | domain, query, emails[{value,sources}], phone_numbers[{value,sources}], facebook, instagram, tiktok, snapchat, twitter, linkedin, github, youtube, pinterest |
 | **Email** | Discovered email address | email, source, query, domain |
 | **Review** | Business review | review_id, business_id, author, rating, text, date, language |
 | **Photo** | Business photo | photo_id, business_id, url, caption |
@@ -80,17 +81,19 @@
 ## API quick reference
 
 - **Access**: REST APIs via app.openwebninja.com portal or RapidAPI marketplace
-- **Authentication**: API key header (exact header name depends on access method — RapidAPI uses `X-RapidAPI-Key`, direct portal may differ)
+- **Base URL** (direct portal, verified 2026-06-13): `https://api.openwebninja.com/{api-name}/{endpoint}` — each API has its own path segment (e.g. `/website-contacts-scraper/scrape-contacts`, `/local-business-data/search`, `/realtime-web-search/search`, `/jsearch/search-v2`)
+- **Authentication** (verified 2026-06-13): direct portal uses the `x-api-key: YOUR_API_KEY` header; RapidAPI uses its own `X-RapidAPI-Key` header
 - **Format**: JSON responses
 - **Key note**: Each API is a separate product with its own subscription, endpoints, and rate limits. You subscribe to each API individually.
 - **Code samples available**: JavaScript/Node.js, Python, Java, Ruby, cURL
-- **Key endpoints** (representative — each API has its own endpoint structure):
-  - Website Contacts Scraper: domain-based contact extraction
-  - Email Search: query-based email discovery with optional domain filter
-  - Local Business Data: search, details, reviews, photos, posts, autocomplete
-  - Real-Time Web Search: query with region/language localization, up to 500 results
-  - JSearch: job search with filters, salary data
-  - Web Unblocker: URL-based HTML fetching with JS rendering
+- **Key endpoints** (verified 2026-06-13 from individual API pages):
+  - Website Contacts Scraper: `GET /website-contacts-scraper/scrape-contacts?query=` — `query` accepts up to 20 comma-separated domains
+  - Email Search: `GET /email-search/search-emails?query=&email_domain=` — returns a JSON array of email strings
+  - Local Business Data: `GET /local-business-data/search` (+ nearby, reviews, photos, posts, autocomplete) — billed per object returned
+  - Real-Time Web Search: `GET /realtime-web-search/search?q=` — up to 500 results, max 100 per request (paginate)
+  - Social Links Search: `GET /social-links-search/search-social-links?query=` — Facebook/Instagram/TikTok/LinkedIn/Twitter/GitHub/YouTube/Pinterest/Snapchat
+  - JSearch: `GET /jsearch/search-v2` — job search with filters, salary data
+  - Web Unblocker: `/web-unblocker/request` — HTML fetch with `render_js`, `wait_for_selector`, `wait_until`; JS-rendered requests cost 5 credits
 
 ## Integrations
 
@@ -101,19 +104,22 @@
 | **Languages** | Code samples for JavaScript/Node.js, Python, Java, Ruby, cURL |
 | **CRM/Tools** | No native CRM integrations — API-only, requires custom integration or middleware (Zapier, Make, n8n) to connect to CRM, spreadsheets, or other tools |
 
-## Pricing (USD, as of March 2026 — verify current pricing at openwebninja.com; each API has its own subscription)
+## Pricing (USD, verified 2026-06-13 against individual API pages at openwebninja.com/api/{api-name}; each API has its own subscription)
 
 | Plan | Price | Requests/mo | Rate limit | Key notes |
 |------|-------|-------------|------------|-----------|
-| **Free** | $0 | 50-500 (varies by API) | 1/sec | No credit card required, evaluation only |
-| **Pro** | $25/mo | 10,000-20,000 | 5-10/sec | Per API subscription |
-| **Ultra** | $75/mo | 50,000-100,000 | 10-20/sec | Per API subscription |
-| **Mega** | $150/mo | 200,000-300,000 | 20-30/sec | Per API subscription |
-| **Pay-as-you-go** | $0.001-0.005/req | — | 5/sec | Per-request billing |
-| **Custom** | Contact sales | Custom | Custom | Higher volumes |
+| **Free** | $0 | 50-500 (varies by API) | 1/sec or 1,000/hr | No credit card required, evaluation only |
+| **Pro** | $25/mo | 10,000-20,000 (+ ~$0.003/extra) | 5-10/sec | Per API subscription |
+| **Ultra** | $75/mo | 50,000-100,000 (+ ~$0.002/extra) | 8-20/sec | Per API subscription |
+| **Mega** | $150/mo | 200,000-300,000 (+ ~$0.001/extra) | 10-30/sec | Per API subscription |
+| **Pay-as-you-go** | $0.001-0.005/req | — | 5-10/sec | Per-request billing |
+| **Custom** | Contact sales (support@openwebninja.com) | Custom | Custom | Higher volumes |
 
 **Key pricing notes**:
 - **Each API is a separate subscription** — subscribing to Local Business Data does not give you access to Email Search or Web Unblocker. Plan your budget across all the APIs you need.
-- **Request limits and rate limits vary by API** — the Free tier for one API might offer 500 requests while another offers only 50. Always check the specific API's pricing page.
-- **Pay-as-you-go is available per API** at $0.001-0.005 per request, offering flexibility for variable usage without committing to a monthly plan.
+- **Request limits and rate limits vary by API** — Free tiers range from 50 (Website Contacts, Email Search, Social Links) to 100 (Real-Time Web Search, Web Unblocker), 200 (JSearch), or 500 (Local Business Data). Always check the specific API's pricing page.
+- **Overage is metered per request above the monthly quota** at roughly $0.003 (Pro) / $0.002 (Ultra) / $0.001 (Mega), so monthly plans don't hard-stop — they bill overflow.
+- **Web Unblocker is the pricing exception** — same $25/$75/$150 prices but far higher quotas (Free 100, Pro 50K, Ultra 250K, Mega 1,000,000), PAYG $0.001/use, and JS-rendered requests cost 5 credits each.
+- **Local Business Data bills per object returned** (business/review/photo), not per request — a 20-result search costs 20 credits.
+- **Pay-as-you-go is available per API** at ~$0.005 per request (Local Business Data $0.004/business; Web Unblocker $0.001/use), for variable usage without a monthly commitment.
 - **Costs can add up quickly** if you subscribe to multiple APIs — e.g., subscribing to Pro on 4 APIs = $100/mo.

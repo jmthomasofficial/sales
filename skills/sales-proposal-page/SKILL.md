@@ -2,6 +2,7 @@
 name: sales-proposal-page
 description: "Writes and structure a Qwilr proposal page that closes deals. Use when your proposals look generic and aren't closing, you don't know what sections to include, the pricing table confuses buyers, your proposal doesn't stand out from competitors, or you're staring at a blank Qwilr page and need a structure that sells."
 argument-hint: "[describe what you're proposing, to whom, and any Qwilr features to use]"
+license: MIT
 version: 1.0.0
 tags: [sales, proposal, copywriting, qwilr]
 ---
@@ -125,5 +126,4 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-qwilr-automation` — Automate proposal creation from CRM data via the Qwilr API
 - `/sales-deal-room` — For complex multi-stakeholder deals that need multiple pages
 - `/sales-proposal-template` — Design reusable templates for your whole team
-- `/sales-proposal` — For general (non-Qwilr) proposal strategy and pricing
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

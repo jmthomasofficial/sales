@@ -2,7 +2,7 @@
 
 Mailgun provides a REST API for email sending, domain management, event tracking, inbound routing, mailing lists, templates, webhooks, suppressions, email validation, and IP management.
 
-> **Note**: Best-effort from research — Mailgun's documentation site rendered poorly via WebFetch. Verify endpoints and parameters against https://documentation.mailgun.com
+> **Note**: Core endpoints, auth, webhooks, and pricing re-verified against live official docs on 2026-06-13 (see references/learnings.md). Verify request/response field-level details against https://documentation.mailgun.com/docs/mailgun/api-reference/
 
 ---
 
@@ -306,9 +306,11 @@ View and manage message tags and their statistics.
 
 ---
 
-#### 8. Webhooks API — `/v3/domains/{domain}/webhooks`
+#### 8. Webhooks API — `/v3/domains/{domain}/webhooks` (v3) and `/v4/domains/{domain}/webhooks` (v4)
 
-Configure webhook endpoints for real-time event notifications.
+Configure webhook endpoints for real-time event notifications. Both a v3 and a newer v4 surface exist.
+
+**v3 domain webhooks:**
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -317,6 +319,24 @@ Configure webhook endpoints for real-time event notifications.
 | GET | `/v3/domains/{domain}/webhooks/{webhookname}` | Get a webhook |
 | PUT | `/v3/domains/{domain}/webhooks/{webhookname}` | Update a webhook |
 | DELETE | `/v3/domains/{domain}/webhooks/{webhookname}` | Delete a webhook |
+
+**v4 domain webhooks** (newer — support multiple URLs per event type, up to 3 endpoints):
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v4/domains/{domain}/webhooks` | Create a webhook (multiple URLs supported) |
+| PUT | `/v4/domains/{domain}/webhooks` | Update domain webhooks |
+| DELETE | `/v4/domains/{domain}/webhooks` | Delete domain webhooks |
+
+**Account-level webhooks** — `/v1/webhooks`:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/v1/webhooks` | List account webhooks |
+| POST | `/v1/webhooks` | Create an account webhook |
+| GET | `/v1/webhooks/{webhook_id}` | Get an account webhook |
+| PUT | `/v1/webhooks/{webhook_id}` | Update an account webhook |
+| DELETE | `/v1/webhooks/{webhook_id}` | Delete an account webhook |
 
 **Webhook names** (map to event types): `accepted`, `delivered`, `opened`, `clicked`, `permanent_fail`, `temporary_fail`, `complained`, `unsubscribed`.
 
@@ -414,6 +434,7 @@ curl --request GET \
 | `risk` | string | Risk level: `low`, `medium`, `high`, `unknown` |
 | `reason` | array | Reasons for the result (e.g., `mailbox_does_not_exist`) |
 | `did_you_mean` | string | Suggested correction if a typo is detected (e.g., `gmail.com` for `gmial.com`) |
+| `engagement` | object | Engagement data for the address (e.g., behavior, engaging, is_bot) when available |
 
 ---
 
@@ -424,6 +445,7 @@ Query aggregated sending metrics across domains and tags.
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/v1/analytics/metrics` | Query sending metrics |
+| POST | `/v1/analytics/usage/metrics` | Query account usage metrics |
 
 **Request body fields** (JSON):
 

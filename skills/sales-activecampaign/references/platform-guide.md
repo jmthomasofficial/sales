@@ -120,16 +120,16 @@
 
 ## API quick reference
 
-- **Base URL**: `https://{account}.api-us1.com/api/3/` (unique per account — replace `{account}` with your account name)
+- **Base URL**: `https://{account}.api-us1.com/api/3/` (unique per account — replace `{account}` with your account name; ActiveCampaign warns `api-us1.com` is not guaranteed for every account, so read the actual Base URL from the Developer tab)
 - **Authentication**:
-  - API key: `Api-Token` HTTP header with your API key — used for all endpoints
-  - OAuth 2.0: Available for third-party integrations — scoped access tokens
+  - API key: `Api-Token` HTTP header with your API key — the **only** auth method for the v3 REST API
+  - OAuth 2.0 is NOT used to call the v3 API — it appears only in App Studio, where a CX App's config (`auth.type = "oauth2"`) defines how ActiveCampaign authenticates to *your* external service
 - **Format**: RESTful JSON — resources returned as objects with nested relationships
 - **Rate limits**: 5 requests per second per account — significantly lower than most competitors. Custom limits available on request for high-volume accounts
 - **Webhooks**: 25+ event types with at-least-once delivery (may fire more than once — implement idempotency)
   - Contact events: subscribe, unsubscribe, update
   - Email events: open, click, bounce, reply, sent, forward, share
-  - Deal events: deal_add, deal_update, deal_stage_add, deal_pipeline_add, deal_task_add, deal_task_complete, deal_note_add
+  - Deal events: deal_add, deal_update, deal_stage_add, deal_pipeline_add, deal_task_add, deal_task_complete, deal_tasktype_add, deal_note_add
   - Tag events: contact_tag_added, contact_tag_removed
   - SMS events: sms_sent, sms_reply, sms_unsub
   - List events: list_add
@@ -137,7 +137,7 @@
 - **Key endpoints**:
   - `POST /api/3/contacts` — create a contact
   - `PUT /api/3/contacts/{id}` — update a contact
-  - `POST /api/3/contactSync` — create or update (upsert) a contact by email
+  - `POST /api/3/contact/sync` — create or update (upsert) a contact by email
   - `GET /api/3/contacts` — list contacts (supports search and filtering)
   - `POST /api/3/contactTags` — add a tag to a contact
   - `GET /api/3/deals` — list deals

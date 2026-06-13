@@ -1,6 +1,6 @@
 ---
 name: sales-skrapp
-description: "Skrapp.io platform help — B2B email finder and datan enrichment with 200M+ contacts and 20M+ company profiles. Use when you can't find a prospect's email, LinkedIn profiles don't show contact info, your CSV of leads is missing emails and firmographics, email verification is bouncing too many contacts, the Chrome extension isn't pulling data from LinkedIn, or the Skrapp API isn't returning results. Do NOT use for general enrichment strategy (use /sales-enrich), deliverability/warmup (use /sales-deliverability), or building prospect lists strategy (use /sales-prospect-list)."
+description: "Skrapp.io platform help — B2B email finder and datan enrichment with 200M+ contacts and 40M+ company profiles. Use when you can't find a prospect's email, LinkedIn profiles don't show contact info, your CSV of leads is missing emails and firmographics, email verification is bouncing too many contacts, the Chrome extension isn't pulling data from LinkedIn, or the Skrapp API isn't returning results. Do NOT use for general enrichment strategy (use /sales-enrich), deliverability/warmup (use /sales-deliverability), or building prospect lists strategy (use /sales-prospect-list)."
 argument-hint: "[describe what you need help with in Skrapp.io]"
 license: MIT
 version: 1.0.0
@@ -25,7 +25,7 @@ Ask the user:
    - D) AI Fields — ML-powered attributes: buying role, seniority, function, gender — auto-populated during enrichment
    - E) Email Verifier — single + bulk verification (97% accuracy), syntax/format/mailbox checks, disposable detection
    - F) Chrome Extension — LinkedIn & Sales Navigator email extraction (25 profiles/sec), multi-page enrichment on Pro+
-   - G) Company Search — find all professionals at a company by domain (20M+ company profiles)
+   - G) Company Search — find all professionals at a company by domain (40M+ company profiles)
    - H) CRM Integrations — HubSpot, Salesforce, Zoho, Pipedrive, Outreach, Zapier
    - I) API — REST API setup, endpoints, authentication
    - J) Account / Billing — plans, pricing, credits
@@ -74,10 +74,10 @@ Otherwise, answer directly from platform knowledge using the reference below.
 Based on the user's specific question:
 
 1. **Finding a specific person's email**:
-   1. Use the Email Finder: `GET /api/emailFinder?name=Jane+Doe&domain=example.com` with your `X-Access-Key` header
-   2. Skrapp returns the most likely professional email with verification status — 92% success rate
-   3. If the email is returned as "accept-all", the domain accepts all addresses so deliverability is uncertain — verify separately or proceed with caution
-   4. For batch lookups, prepare a CSV with name and domain columns and use the bulk Email Finder (`POST /api/bulk/emailFinder`)
+   1. Use the Email Finder: `GET /api/v2/find?firstName=Jane&lastName=Doe&domain=example.com` (base `https://api.skrapp.io`) with your `X-Access-Key` header
+   2. Skrapp returns the most likely professional email plus a `quality` object (status/status_message) — 92% success rate
+   3. If the email returns a `catch-all` status, the domain accepts all addresses so deliverability is uncertain — verify separately or proceed with caution
+   4. For batch lookups, use the bulk Email Finder (`POST /api/v2/find_bulk`, max 100 entries per request)
    5. No credit is charged if Skrapp cannot find a result or the contact was already looked up — budget only for successful finds
    6. Save found contacts to a Skrapp list for organization and CRM sync
 
@@ -111,7 +111,7 @@ Based on the user's specific question:
 
 > *Best-effort from research — review these, especially items about plan-gated features and credit behavior that may have changed since last verified.*
 
-1. **API access requires Enterprise plan (€262/mo) — Professional plan does not include API access.** If you need programmatic access to Skrapp's email finder, verifier, or company info endpoints, you must be on the Enterprise plan. Professional plan users are limited to the web UI, Chrome extension, and CRM integrations. Budget accordingly if you are planning to build an integration or automated workflow that depends on the API.
+1. **API access requires the Enterprise plan ($262/mo annual, $349/mo monthly) — Professional plan does not include API access.** "API Integration" is listed only on the Enterprise tier of the pricing page; the API docs phrase the gate generically as "paid accounts," but the pricing page is the authoritative source. If you need programmatic access to Skrapp's email finder or verifier endpoints, you must be on Enterprise. Professional plan users are limited to the web UI, Chrome extension, and CRM integrations. Budget accordingly if you are planning to build an integration or automated workflow that depends on the API.
 
 2. **Credits are not charged for duplicates or invalid results — but this only applies to exact duplicates within your account.** If you look up the same person+domain combination twice, the second lookup is free. Similarly, if Skrapp cannot find an email for a contact, no credit is deducted. However, looking up the same person at a different domain, or re-verifying a previously verified email, may still consume a credit. Track your credit usage in the account dashboard to avoid surprises.
 
@@ -119,15 +119,15 @@ Based on the user's specific question:
 
 4. **LinkedIn Chrome extension is subject to LinkedIn's rate limits, not just Skrapp's.** While Skrapp can extract up to 25 profiles per second, LinkedIn may throttle or temporarily restrict your account if it detects aggressive scraping behavior. Keep extraction volume reasonable — spread large extraction sessions across multiple days, use Sales Navigator for higher extraction allowances, and avoid running the extension during off-peak hours when unusual activity is more visible. A temporary LinkedIn restriction is unrelated to Skrapp and must be resolved with LinkedIn directly.
 
-5. **Multi-page LinkedIn enrichment is only available on Professional plan and above.** Free plan users can extract emails from individual LinkedIn profiles but cannot bulk-extract from LinkedIn search result pages. If you need to enrich entire search result pages or process multiple pages of Sales Navigator results, you must upgrade to Professional (€30/mo) or Enterprise (€262/mo).
+5. **Multi-page LinkedIn enrichment is only available on Professional plan and above.** Free plan users can extract emails from individual LinkedIn profiles but cannot bulk-extract from LinkedIn search result pages. If you need to enrich entire search result pages or process multiple pages of Sales Navigator results, you must upgrade to Professional ($29/mo annual, $39/mo monthly) or Enterprise ($262/mo annual, $349/mo monthly).
 
 6. **CRM sync operates at the list level, not the individual contact level.** When you sync a Skrapp list to HubSpot, Salesforce, Zoho, Pipedrive, or Outreach, the sync applies to the entire list — you cannot selectively sync individual contacts from a list. To control what gets synced, organize your contacts into purpose-specific lists before initiating a sync. Changes to the list after sync may require a re-sync depending on the CRM integration.
 
 7. **Bulk enrichment auto-mapping may misidentify columns with non-standard names.** Skrapp's Data Enrichment auto-maps CSV/Excel columns based on common field names (e.g., "first_name", "company", "domain"). If your file uses non-standard headers (e.g., "org" instead of "company", or "website" instead of "domain"), the auto-mapping may assign them incorrectly or skip them entirely. Always review the column mapping preview before starting an enrichment job — incorrect mapping wastes credits on bad matches.
 
-8. **Email Verifier confirms the mailbox exists but does not guarantee inbox delivery.** A "valid" verification result means the email address exists and the mailbox accepts mail — it does not mean your email will land in the inbox rather than spam. Deliverability depends on your sender reputation, email content, authentication (SPF/DKIM/DMARC), and sending volume. For deliverability strategy beyond verification, use `/sales-deliverability`. Accept-all domains are particularly tricky — verification will return "accept-all" status even for non-existent mailboxes at those domains.
+8. **Email Verifier confirms the mailbox exists but does not guarantee inbox delivery.** A "valid" verification result means the email address exists and the mailbox accepts mail — it does not mean your email will land in the inbox rather than spam. Deliverability depends on your sender reputation, email content, authentication (SPF/DKIM/DMARC), and sending volume. For deliverability strategy beyond verification, use `/sales-deliverability`. Catch-all domains are particularly tricky — verification will return a `catch-all` status even for non-existent mailboxes at those domains.
 
-9. **SSO (Single Sign-On) is only available on Enterprise plan.** If your organization requires SSO for security compliance, you must be on the Enterprise plan (€262/mo). Professional plan teams manage access through individual email/password accounts. This can be a blocker for organizations with strict IT security policies that mandate SSO for all SaaS tools.
+9. **SSO (Single Sign-On) is only available on Enterprise plan.** If your organization requires SSO for security compliance, you must be on the Enterprise plan ($262/mo annual, $349/mo monthly). Professional plan teams manage access through individual email/password accounts. This can be a blocker for organizations with strict IT security policies that mandate SSO for all SaaS tools.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -152,11 +152,11 @@ Based on the user's specific question:
 ### Example 1: Finding decision-maker emails for account-based outreach
 **User says**: "I need to find the VP of Sales email at three target companies: acmecorp.com, globaltech.io, and newera.co."
 **Skill does**:
-1. Uses Email Finder for each: `GET /api/emailFinder?name=VP+Sales&domain=acmecorp.com` with `X-Access-Key` header — repeats for each domain
-2. If the user has specific names, refines the search: `GET /api/emailFinder?name=Jane+Doe&domain=acmecorp.com` for higher accuracy (92% success rate with full name)
+1. Uses Email Finder for each (base `https://api.skrapp.io`): `GET /api/v2/find?fullName=VP+Sales&domain=acmecorp.com` with `X-Access-Key` header — repeats for each domain
+2. If the user has specific names, refines the search: `GET /api/v2/find?firstName=Jane&lastName=Doe&domain=acmecorp.com` for higher accuracy (92% success rate with full name)
 3. Alternatively, uses Company Search on each domain to find all contacts and filter by title containing "VP" or "Sales"
-4. Verifies each found email: `GET /api/emailVerifier?email=<found-email>` — checks for valid/invalid/accept-all status
-5. Notes that accept-all domains will return a positive result even for non-existent mailboxes — flags these for extra caution
+4. Verifies each found email: `GET /v3/verify?email=<found-email>` — returns `email_status` (valid/catch-all/invalid)
+5. Notes that catch-all domains will return a positive result even for non-existent mailboxes — flags these for extra caution
 6. Saves verified contacts to a Skrapp list and syncs to the user's CRM via native integration
 7. Credits used: 1 per successful find + 1 per verification — no charge if Skrapp cannot find an email
 **Result**: User has verified VP of Sales emails for three target accounts, saved to a list and synced to CRM for outreach
@@ -182,7 +182,7 @@ Based on the user's specific question:
 3. Uses multi-page enrichment to process the search results — Skrapp extracts emails at up to 25 profiles/sec across multiple pages
 4. Contacts are saved directly to a Skrapp list using the List Saver feature — no need to leave LinkedIn
 5. Warns about LinkedIn rate limits: even though Skrapp can process quickly, spreading extraction across multiple sessions reduces the risk of LinkedIn throttling
-6. After extraction, runs Email Verifier on the list to validate deliverability — flags accept-all and invalid addresses
+6. After extraction, runs Email Verifier on the list to validate deliverability — flags catch-all and invalid addresses
 7. Syncs the verified list to CRM (e.g., HubSpot or Salesforce) via native list-level integration
 8. Credits used: 1 per successful email extraction + 1 per verification
 **Result**: User has 500 marketing director emails extracted from Sales Navigator, verified, and synced to CRM — ready for outbound cadence

@@ -90,7 +90,7 @@ Based on the user's specific question:
 
 3. **De-anonymizing website visitors with IP to Company**:
    1. Capture visitor IP addresses from your web server logs or analytics platform
-   2. Call `GET /v1/api/ip-to-company` with each IP address
+   2. Call `GET /v1/api/ip-to-company-lookup` with each IP address (param `ip`)
    3. Enrich.so returns the associated company name, domain, industry, size, and LinkedIn URL — works for remote workers too
    4. Match returned companies against your ICP criteria (industry, size, revenue) to prioritize follow-up
    5. Use Company Data Lookup to get full firmographic details on high-priority matches
@@ -108,8 +108,8 @@ Based on the user's specific question:
 5. **Setting up Enrich.so API integration**:
    1. Sign up at enrich.so and retrieve your API token from the dashboard
    2. Set the Authorization header on all requests: `Authorization: Bearer <your-token>`
-   3. Test with a single lookup: `GET https://api.enrich.so/v1/api/reverse-email-lookup?email=test@example.com`
-   4. Handle responses: check the HTTP status code — 200 for success, 404 for no match (no credit charged), 401 for auth errors, 429 for rate limits
+   3. Test with a single lookup: `GET https://api.enrich.so/v1/api/person?email=test@example.com` (reverse email lookup; add `&in_realtime=false` to allow cached results)
+   4. Handle responses: check the HTTP status code — 200 for success, 404 for no match (no credit charged), 401 for auth errors, 429 for rate limits (limit is 300 req/min, bursting to 1500 per 5-min window)
    5. For bulk workflows, use the async bulk enrichment endpoint rather than looping individual calls — more efficient and avoids rate limits
    6. Set up webhook callbacks for bulk jobs to avoid polling: include `webhookUrl` in the bulk request body
    7. Monitor credit usage in the Enrich.so dashboard — set up alerts to avoid unexpected depletion
@@ -182,6 +182,6 @@ Based on the user's specific question:
 **Solution**: Verify the email is spelled correctly and is the person's primary business email. If using a free provider email, try the person's work email instead — business domains have significantly higher match rates. As an alternative path, if you know the person's name and company, use the Email Finder endpoint to find their business email, then try the reverse lookup with that address. If you have their LinkedIn URL, use LinkedIn Profile Enrichment directly instead of the reverse lookup.
 
 ### API returning 401 Unauthorized despite valid token
-**Symptom**: API requests return HTTP 401 even though the API token appears correct in the dashboard.
+**Symptom**: API requests return HTTP 401 even though the API token appears correct in the dashboard. (Note: the reverse email lookup endpoint is `GET /v1/api/person`, not `/v1/api/reverse-email-lookup`.)
 **Cause**: Common causes include: the token has leading/trailing whitespace when copied, the Authorization header format is wrong (must be `Bearer <token>`, not `Basic` or just the token), the token was regenerated and the old one is being used, or the account has been suspended due to billing issues.
-**Solution**: Copy the token fresh from the Enrich.so dashboard — watch for trailing spaces or newline characters. Verify the header format is exactly `Authorization: Bearer <token>` with a single space after "Bearer". Check that you are using the current active token (regenerating a token invalidates the previous one). Verify your account is in good standing — check for billing alerts or suspension notices in the dashboard. Test with a simple cURL command to isolate whether the issue is in your code or the token itself: `curl -H "Authorization: Bearer <token>" "https://api.enrich.so/v1/api/reverse-email-lookup?email=test@example.com"`.
+**Solution**: Copy the token fresh from the Enrich.so dashboard — watch for trailing spaces or newline characters. Verify the header format is exactly `Authorization: Bearer <token>` with a single space after "Bearer". Check that you are using the current active token (regenerating a token invalidates the previous one). Verify your account is in good standing — check for billing alerts or suspension notices in the dashboard. Test with a simple cURL command to isolate whether the issue is in your code or the token itself: `curl -H "Authorization: Bearer <token>" "https://api.enrich.so/v1/api/person?email=test@example.com"`.

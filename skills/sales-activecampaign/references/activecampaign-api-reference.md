@@ -12,7 +12,7 @@ ActiveCampaign provides a REST API for managing contacts, lists, tags, deals (CR
 https://{account}.api-us1.com/api/3/
 ```
 
-The `{account}` portion is unique per account — find yours in Settings > Developer. All endpoints below are relative to this base URL.
+The `{account}` portion is unique per account — find yours in Settings > Developer. All endpoints below are relative to this base URL. Note: ActiveCampaign's docs explicitly warn that `api-us1.com` is **not guaranteed** to be the correct Base URL for all current/future accounts — always read the actual Base URL from the account's Developer tab rather than assuming the `api-us1` region.
 
 ---
 
@@ -26,15 +26,20 @@ curl --request GET \
   --header "Api-Token: YOUR_API_KEY"
 ```
 
-**OAuth 2.0** — Also supported for integrations that require delegated access. Use standard OAuth 2.0 bearer tokens after completing the authorization flow.
+The official authentication docs document **only** the `Api-Token` header — "All requests to the API are authenticated by providing your API key. The API key should be provided as an HTTP header named `Api-Token`." There is **no OAuth flow for the v3 REST API itself**.
+
+**OAuth 2.0 (App Studio / CX Apps only)** — OAuth 2.0 appears only in **App Studio**, where a CX App's config declares how ActiveCampaign authenticates to *your* external service (`auth.type = "oauth2"` with `authorization_base`, `client_id`, scopes). It is not a way to authenticate calls *to* the ActiveCampaign v3 API — those still use `Api-Token`. (Re-verified 2026-06-13.)
 
 ---
 
 ### Rate Limits
 
 - **5 requests per second** per account
-- Exceeding the limit returns HTTP `429 Too Many Requests` with a `Retry-After` header
-- Custom rate limits are available for high-volume accounts
+- Exceeding the limit returns HTTP `429 Too Many Requests`. The response includes these headers (per current official docs):
+  - `Retry-After` — seconds to wait before retrying (e.g. `Retry-After: 30`)
+  - `RateLimit-Limit` — total requests allowed in the window (e.g. `5`)
+  - `RateLimit-Remaining` — requests remaining in the current window (e.g. `3`)
+- Custom rate limits are available for high-volume accounts (contact ActiveCampaign support)
 - Implement exponential backoff and honor the `Retry-After` value
 
 ---
@@ -380,6 +385,7 @@ Subscribe to real-time event notifications via webhooks.
 - `deal_pipeline_add` — deal added to pipeline
 - `deal_task_add` — task added to deal
 - `deal_task_complete` — deal task completed
+- `deal_tasktype_add` — deal task type added
 - `deal_note_add` — note added to deal
 - `contact_tag_added` — tag added to contact
 - `contact_tag_removed` — tag removed from contact

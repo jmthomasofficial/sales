@@ -6,9 +6,9 @@
 - **SDKs**: Official libraries for Node.js (`@sendgrid/mail`), Python (`sendgrid`), PHP, Java, C#, Go, Ruby
 - **Personalizations**: Send to multiple recipients with per-recipient substitutions, headers, and categories in a single API call (up to 1,000 personalizations per request)
 - **Scheduling**: Schedule emails up to 72 hours in advance via the `send_at` parameter (Unix timestamp)
-- **Attachments**: Up to 20MB total message size including attachments
+- **Attachments**: Up to 30MB total message size including headers, body, and attachments (older docs recommended ≤20MB to avoid downstream mail-server limits)
 - **Categories**: Tag emails with up to 10 categories for filtering in statistics
-- **Rate limits**: General API 600 req/min; mail/send endpoint supports up to 10,000 req/sec on high-volume plans
+- **Rate limits**: General API 600 req/min default; mail/send endpoint has no rate limit; Email Activity API (`/messages`) is limited to ~6 req/min
 
 ## Marketing Campaigns
 - **Single Sends**: One-time email broadcasts to a list or segment — drag-and-drop editor or code editor
@@ -43,11 +43,13 @@
 - **IP access management**: Restrict API access to specific IP addresses for security
 
 ## Event Webhooks
-- **Delivery events**: processed, dropped, delivered, deferred, bounce
+- **Delivery events**: processed, dropped, delivered, deferred, bounce (bounce events carry a `bounce_classification`)
 - **Engagement events**: open, click, spam report, unsubscribe, group unsubscribe, group resubscribe
+- **Account event**: account_status_change (compliance-related account status changes)
+- **Multiple webhooks**: SendGrid supports multiple Event Webhooks per account, each with its own `id`, URL, and event selection — managed via full CRUD (`POST/GET .../settings`, `GET .../settings/all`, `GET/PATCH/DELETE .../settings/{id}`)
 - **Configuration**: Set a webhook URL in Settings > Mail Settings > Event Webhook — select which events to receive
 - **Payload**: JSON array of event objects with email, timestamp, event type, and metadata (categories, custom args)
-- **Signed webhooks**: Verify webhook authenticity using the Event Webhook signature verification (OAuth public key)
+- **Signed webhooks**: Verify authenticity with ECDSA signatures — headers `X-Twilio-Email-Event-Webhook-Signature` and `X-Twilio-Email-Event-Webhook-Timestamp`, verified against the webhook's public key using the raw request body bytes
 - **Retry logic**: SendGrid retries failed webhook deliveries for up to 24 hours
 
 ## Inbound Parse
@@ -100,10 +102,10 @@
 
 ## API quick reference
 
-- **Base URL**: `https://api.sendgrid.com/v3/`
+- **Base URL**: `https://api.sendgrid.com/v3/` (global) or `https://api.eu.sendgrid.com/v3/` (EU data residency)
 - **Authentication**: Bearer token — `Authorization: Bearer <API_KEY>`
-- **Rate limits**: 600 req/min general; mail/send up to 10,000 req/sec on high-volume plans
-- **Message size**: 20MB maximum (including attachments)
+- **Rate limits**: 600 req/min default general; mail/send has no rate limit; Email Activity API ~6 req/min
+- **Message size**: 30MB maximum (including headers, body, and attachments)
 - **Personalizations**: Up to 1,000 per mail/send request
 - **Key endpoints**:
   - `POST /v3/mail/send` — send email
@@ -114,7 +116,7 @@
   - `POST /v3/marketing/singlesends` — create single send
   - `POST /v3/validations/email` — validate email address
 - **SDKs**: Node.js (`@sendgrid/mail`, `@sendgrid/client`), Python, PHP, Java, C#, Go, Ruby
-- **Docs**: docs.sendgrid.com
+- **Docs**: www.twilio.com/docs/sendgrid (docs.sendgrid.com now redirects here)
 
 ## Integrations
 
@@ -129,24 +131,26 @@
 
 SendGrid is primarily an API-driven platform — most integrations are built via the REST API or SMTP relay rather than pre-built native connectors.
 
-## Pricing (USD, as of March 2026 — verify current pricing at sendgrid.com)
+## Pricing (USD, verified 2026-06-13 against twilio.com/en-us/products/email-api/pricing and .../marketing-campaigns/pricing — verify current pricing before quoting)
 
-**Email API Plans** (transactional email):
+**Email API Plans** (transactional email; priced by email volume, not contacts):
 
 | Plan | Price | Volume | Key gated features |
 |------|-------|--------|-------------------|
-| **Free Trial** | $0 (60 days) | 100/day | Basic API access, limited features |
-| **Essentials** | From $19.95/mo | 50,000/mo | Ticket support, no dedicated IP |
-| **Pro** | From $89.95/mo | 1,500,000/mo | Dedicated IP, 2,500 email validations/mo, subuser management, webhook |
-| **Premier** | Custom pricing | 2,500,000+/mo | SSO, 5,000+ validations, priority support |
+| **Free Trial** | $0 (60 days) | 100/day | Analytics, 1 teammate, 1 event webhook, dynamic templates |
+| **Essentials** | From $19.95/mo | 50,000–100,000/mo (tiered) | 1 teammate, 2 event webhooks, no dedicated IP; email validation available for purchase |
+| **Pro** | From $89.95/mo | 100,000–2,500,000/mo (tiered) | Dedicated IP, SSO, subuser management, 1,000 teammates, 5 event webhooks, 2,500 email validations/mo |
+| **Premier** | Custom pricing | 5,000,000+/mo | All Pro features + dedicated IP pooling, automated IP warm-up, advanced support |
 
-**Marketing Campaigns Plans** (email marketing):
+Overage: sending above your plan volume incurs a small per-email overage fee.
+
+**Marketing Campaigns Plans** (email marketing; priced by contact count):
 
 | Plan | Price | Contacts | Key gated features |
 |------|-------|----------|-------------------|
-| **Free Trial** | $0 (60 days) | 100 contacts | Basic single sends, limited testing |
-| **Basic** | From $15/mo | 5,000 contacts | Drag-and-drop editor, segmentation, A/B testing |
-| **Advanced** | From $60/mo | 100,000 contacts | Dedicated IP, automations, email testing, signup forms |
-| **Custom** | Custom pricing | 100K+ contacts | Custom volume and support |
+| **Free Trial** | $0 (60 days) | 100 contacts | Design/code editors, segmentation, A/B testing, 3 testing credits, 1 signup form |
+| **Basic** | From $15/mo | 5,000–100,000 (tiered) | Drag-and-drop editor, segmentation, A/B testing, 10 testing credits, 5 signup forms; NO automation, NO dedicated IP |
+| **Advanced** | From $60/mo | 10,000–200,000 (tiered) | Automations, dedicated IP, 60 testing credits, 15 signup forms, 1,000 teammates |
+| **Custom** | Custom pricing | Unlimited | Unlimited contacts/email, enterprise support with guaranteed response times |
 
 **IMPORTANT**: Email API and Marketing Campaigns are **separate subscriptions**. If you need both transactional and marketing email, you will have two bills.

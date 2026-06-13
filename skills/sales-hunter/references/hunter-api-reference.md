@@ -7,13 +7,17 @@
   - Query parameter: `?api_key=YOUR_API_KEY`
   - Header: `X-API-KEY: YOUR_API_KEY`
   - Header: `Authorization: Bearer YOUR_API_KEY`
-- **Rate limits**: Vary by plan:
-  - Starter: 150 requests/minute
-  - Growth: 300 requests/minute
-  - Scale: 600 requests/minute
-  - Enterprise: Custom
-- **Response format**: JSON
-- **Credit system**: Domain Search, Email Finder, and Email Verifier share a monthly credit pool. Credits reset on billing date. Searches that return no results are not charged.
+- **Rate limits**: Limits are **per endpoint** (requests/second AND requests/minute), NOT per plan. Verified against live docs 2026-06-13:
+  - Domain Search: 15 req/sec, 500 req/min
+  - Email Finder: 15 req/sec, 500 req/min
+  - Email Verifier: 10 req/sec, 300 req/min
+  - Email Count: 15 req/sec
+  - Enrichment (`/people/find`, `/companies/find`, `/combined/find`): 15 req/sec, 500 req/min
+  - Discover: 5 req/sec, 50 req/min
+  - (Earlier per-plan numbers of 150/300/600 req/min were not confirmed by current official docs; the docs publish per-endpoint limits as above.)
+- **Test key**: `test-api-key` validates parameters and returns a fixed dummy response without consuming credits (works on Domain Search, Email Finder, Email Verifier).
+- **Response format**: JSON. Responses use `data`, `meta`, and optional `errors` fields.
+- **Credit system**: Hunter uses a single monthly **credit pool** (no separate search vs verification pools). 1 credit = 1 email found (Domain Search / Email Finder); 0.5 credit = 1 email verified (Email Verifier). Credits reset on billing date. Searches that return no results are not charged.
 
 ## Endpoints
 
@@ -69,7 +73,9 @@ Find all email addresses associated with a domain.
 }
 ```
 
-**Credit cost**: 1 credit per 10 results returned.
+**Credit cost**: 1 credit per email returned (live docs 2026-06-13 describe the credit model as 1 credit = 1 email found). Note: older Hunter documentation described "1 credit per 10 results" — the current unified-credit model charges per email found.
+
+> Domain Search also accepts **POST** in addition to GET (current docs list `GET/POST /domain-search`), which is useful when you need to pass a long parameter set in the body.
 
 ---
 
@@ -144,7 +150,39 @@ Verify deliverability of an email address.
 
 **Verification statuses**: `valid`, `invalid`, `accept_all`, `webmail`, `disposable`, `unknown`
 
-**Credit cost**: 1 credit per verification.
+**Async behavior (verified 2026-06-13)**: If the verifier cannot finish within ~20 seconds it returns HTTP **202** instead of 200. Poll the same `GET /email-verifier?email=...` endpoint until it returns 200 with the final result. Build retry/polling into any integration that verifies in real time.
+
+**Credit cost**: 0.5 credit per verification (current unified-credit model: 0.5 credit = 1 email verified).
+
+---
+
+### Email Count
+
+Get the number of email addresses Hunter knows for a domain or company. Free (no credits) and does not require authentication for the public count.
+
+**`GET /email-count`**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `domain` | string | Yes (or `company`) | Target domain |
+| `company` | string | Yes (or `domain`) | Company name |
+| `type` | string | No | `personal` or `generic` to count a single type |
+
+**Rate limit**: 15 req/sec.
+
+---
+
+### Enrichment (People / Company / Combined)
+
+Retrieve enriched data about a person and/or their company. (Verified present in current API docs 2026-06-13.)
+
+**`GET /people/find`** — Email Enrichment: pass an `email` to retrieve person information (name, role, social profiles, etc.).
+
+**`GET /companies/find`** — Company Enrichment: pass a `domain` to retrieve company information (size, industry, location, tech stack, etc.).
+
+**`GET /combined/find`** — Combined Enrichment: pass an `email` to retrieve both the person and their company in one call.
+
+**Rate limit**: 15 req/sec, 500 req/min for each enrichment endpoint.
 
 ---
 
@@ -208,78 +246,80 @@ Manage lead list collections.
 
 ---
 
-### Campaigns
+### Campaigns (Sequences API)
 
-Manage cold email campaigns.
+Manage cold email campaigns. In the current docs this is the **Sequences API** ("campaigns" and "sequences" are used interchangeably; the path is still `/campaigns`). The documented capabilities are: list sequences, check status/targeting, list recipients, add a recipient, cancel scheduled emails to a recipient, and start a sequence.
 
-**`GET /campaigns`** — List all campaigns
-
-**`POST /campaigns`** — Create a campaign
+**`GET /campaigns`** — List all campaigns/sequences (verified 2026-06-13)
 
 **`GET /campaigns/{id}`** — Get campaign details
 
-**`PUT /campaigns/{id}`** — Update a campaign
-
-**`DELETE /campaigns/{id}`** — Delete a campaign
+> **UNVERIFIED (2026-06-13)**: `POST /campaigns` (create), `PUT /campaigns/{id}` (update), and `DELETE /campaigns/{id}` (delete) are not confirmed in current official docs — the documented Sequences API exposes read + recipient management + start, but not full CRUD on the campaign object itself. Treat campaign creation/editing as a UI operation unless Hunter confirms an endpoint.
 
 #### Campaign Recipients
 
-**`GET /campaigns/{campaign_id}/recipients`** — List recipients
+**`GET /campaigns/{campaign_id}/recipients`** — List recipients (verified 2026-06-13). Each recipient includes `email`, `first_name`, `last_name`, `position`, `company`, `website`, `sending_status`, and `lead_id`.
 
-**`POST /campaigns/{campaign_id}/recipients`** — Add recipients
+**`POST /campaigns/{campaign_id}/recipients`** — Add a recipient to the sequence (verified 2026-06-13)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `emails` | array | Yes | Array of email objects with optional fields (first_name, last_name, company, etc.) |
 
-**`DELETE /campaigns/{campaign_id}/recipients/{id}`** — Remove a recipient
+**`DELETE /campaigns/{campaign_id}/recipients/{id}`** — Cancel scheduled emails to a recipient (verified 2026-06-13)
 
-#### Campaign Sends
+#### Start a sequence
 
-**`GET /campaigns/{campaign_id}/sends`** — List all sends for a campaign
+**`POST /campaigns/{campaign_id}/start`** — Start the sequence so scheduled emails begin sending (the docs list "Start a sequence" as an available method).
 
-Returns send history with open/click/reply tracking data per recipient.
+> **UNVERIFIED (2026-06-13)**: `GET /campaigns/{campaign_id}/sends` (send history with open/click/reply tracking) is not confirmed in current official docs. Recipient `sending_status` (from the recipients endpoint) is the confirmed way to read per-recipient send state.
 
 ---
 
 ### Discover
 
-Search for companies matching specific criteria.
+Search for companies matching specific criteria. Accepts a natural-language `query` plus structured filter objects.
 
-**`GET /discover`**
+**`POST /discover`** (verified 2026-06-13 — this endpoint is a **POST**, not GET; parameters are sent in the JSON body, including filter objects such as `headquarters_location` and `industry`)
 
-| Parameter | Type | Required | Description |
+Example body:
+```json
+{
+  "query": "US-based Software companies",
+  "headquarters_location": { ... },
+  "industry": { ... }
+}
+```
+
+| Field | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | No | Free-text search |
-| `industry` | string | No | Industry filter |
-| `country` | string | No | Country code |
-| `city` | string | No | City name |
-| `size` | string | No | Employee count range (e.g., `1-10`, `11-50`, `51-200`) |
-| `technology` | string | No | Technology name |
-| `limit` | integer | No | Max results |
-| `offset` | integer | No | Pagination offset |
+| `query` | string | No | Natural-language search (e.g., "US-based Software companies") |
+| `headquarters_location` | object | No | Location filter |
+| `industry` | object | No | Industry filter |
+| `size` | object/string | No | Employee count range |
+| `technology` | object/string | No | Technology stack filter (Hunter now extracts tech from job postings; 1,800+ technologies) |
+
+**Rate limit**: 5 req/sec, 50 req/min.
 
 **Response**: Returns company objects with domain, description, industry, size, location, and social profiles.
 
-**Credit cost**: Free to search. Credits consumed only when using Domain Search or Email Finder on results.
+**Credit cost**: Credits consumed per company returned (Discover is part of the unified credit model). Domain Search / Email Finder on results consume additional credits for emails.
 
 ---
 
-### TechLookup
+### TechLookup / technology filtering
 
 Find companies using a specific technology.
 
-**`GET /technology-lookup`**
+> **UNVERIFIED (2026-06-13)**: A dedicated `GET /technology-lookup` REST endpoint is **not confirmed** in current official API docs. As of 2026, Hunter exposes technographic data primarily as a **filter inside Discover** (`POST /discover`, `technology` filter) and as company tech-stack data in **Domain Search** results (Hunter extracts technologies from job postings; 1,800+ technologies covered). TechLookup also exists as a standalone web tool at `hunter.io/techlookup` with free CSV downloads. Prefer the Discover `technology` filter for programmatic technographic prospecting; leave the standalone endpoint below unused unless Hunter documents it.
+
+**`GET /technology-lookup`** (unverified — may not exist as a public API endpoint)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `technology` | string | Yes | Technology name (e.g., "Salesforce", "React", "Shopify") |
 | `limit` | integer | No | Max results |
 | `offset` | integer | No | Pagination offset |
-
-**Response**: Returns list of domains using the specified technology with company details.
-
-**Credit cost**: Free to search.
 
 ---
 
@@ -290,6 +330,8 @@ Find companies using a specific technology.
 ---
 
 ### Bulk Operations
+
+> **UNVERIFIED (2026-06-13)**: The dedicated bulk REST endpoints below (`/domain-search/bulk`, `/email-finder/bulk`, `/email-verifier/bulk`) are **not confirmed** in current official API docs. Hunter offers Bulk tasks (Bulk Domain Search, Bulk Email Finder, Bulk Email Verifier — up to 25,000 domains/items per bulk) primarily through the **Bulk section of the dashboard** and the **Data Platform**; the dashboard processes them asynchronously. If you need programmatic bulk, confirm endpoint availability with Hunter or loop the single-record endpoints within the per-endpoint rate limits. Endpoint shapes below are retained from prior research and may not match a real API.
 
 #### Bulk Domain Search
 
@@ -325,14 +367,16 @@ Find companies using a specific technology.
 
 ## Webhooks
 
-Hunter supports webhooks for campaign events. Configure webhook URLs in campaign settings to receive real-time notifications for:
+> **UNVERIFIED (2026-06-13)**: The current official Hunter API reference does **not** document a webhooks system or event payload signing. The campaign-event list below is retained from prior research and could not be confirmed against live docs — do not rely on it without verifying in Hunter's docs/settings. For real-time campaign events, check the campaign/sequence settings in the Hunter dashboard.
+
+Previously documented (unconfirmed) campaign events:
 - Email sent
 - Email opened
 - Link clicked
 - Reply received
 - Bounce detected
 
-Webhook payloads include campaign ID, recipient details, and event-specific data.
+Webhook payloads were said to include campaign ID, recipient details, and event-specific data.
 
 ---
 
@@ -344,25 +388,34 @@ Webhook payloads include campaign ID, recipient details, and event-specific data
 
 ## Error Handling
 
-Standard HTTP status codes:
+Standard HTTP status codes (verified 2026-06-13):
 - `200` — Success
+- `201` — Created (e.g., a resource was created)
+- `202` — Accepted but not complete (Email Verifier still processing — poll the same endpoint)
+- `204` — No Content (e.g., successful delete)
 - `400` — Bad request (invalid parameters)
 - `401` — Unauthorized (invalid API key)
 - `403` — Forbidden (insufficient credits or plan)
 - `404` — Not found
-- `429` — Rate limit exceeded
-- `500` — Server error
+- `422` — Unprocessable Entity (validation failed)
+- `429` — Too Many Requests (rate limit exceeded)
+- `451` — Unavailable for Legal Reasons
+- `5XX` — Server error
 
-Error responses include a `errors` array with descriptive messages.
+Error responses include an `errors` array with descriptive messages.
 
 ## MCP Server
 
-Hunter.io provides an official MCP server for AI agent integration:
-- **Repository**: `hunter-io/hunter-mcp`
-- **Language**: Python
-- **Install**: `pip install hunter-mcp`
-- **Configuration**: Set `HUNTER_API_KEY` environment variable
-- **Capabilities**: Exposes Domain Search, Email Finder, Email Verifier, and Lead management as MCP tools
+Hunter.io provides an official **Remote MCP Server** for AI agent integration (verified 2026-06-13).
+
+> **DEPRECATED**: The old local Python package (`hunter-io/hunter-mcp`, `pip install hunter-mcp`) is **no longer maintained**. The GitHub README states: "⚠️ Deprecated - Please Switch to Hunter's Remote MCP Server ⚠️ This repository is no longer maintained. All functionality has moved to Hunter's Remote MCP Server." Do not recommend the pip install path.
+
+**Remote MCP Server (current):**
+- **Streamable HTTP endpoint**: `https://mcp.hunter.io/mcp` (recommended for OpenAI Responses API and modern MCP clients)
+- **SSE endpoint**: `https://mcp.hunter.io/sse` (for clients using Server-Sent Events, e.g. Claude Desktop via `mcp-remote`)
+- **Authentication**: pass your Hunter API key in request headers — either `Authorization: Bearer HUNTER_API_KEY` or `X-API-KEY: HUNTER_API_KEY`
+- **Docs**: `https://hunter.io/api-documentation#mcp`
+- **Capabilities**: exposes Hunter's B2B data tools (email finding, verification, enrichment, company insights) to MCP clients; integrates with OpenAI, Anthropic, and Google platforms.
 
 ## Rate Limit Headers
 

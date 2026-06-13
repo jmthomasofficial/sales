@@ -770,7 +770,7 @@ Bulk jobs allow asynchronous, large-scale data operations. They bypass per-reque
 | `/webhook_subscriptions/{id}` | PATCH | Update a webhook subscription |
 | `/webhook_subscriptions/{id}` | DELETE | Delete a webhook subscription (irreversible) |
 
-### All Webhook Event Types (38 total)
+### All Webhook Event Types (37 total)
 
 | Event Type | Description | Required Scope |
 |---|---|---|
@@ -814,6 +814,21 @@ Bulk jobs allow asynchronous, large-scale data operations. They bypass per-reque
 
 **Special**: The `link_swap` event is unique — Salesloft POSTs to your URL and waits for a response (synchronous), unlike all other events which are fire-and-forget.
 
+### Delivery Headers & Signature Verification
+
+Every webhook POST includes these special headers:
+
+| Header | Description |
+|---|---|
+| `x-salesloft-event` | Name of the event type that triggered the delivery |
+| `x-salesloft-signature` | HMAC hex digest of the request body, generated with the `sha1` hash function using the subscription's `callback_token` as the HMAC key |
+
+**Verify** by computing `HMAC-SHA1(callback_token, raw_request_body)` and comparing the hex digest (constant-time) against `x-salesloft-signature`. The `callback_token` is set/returned when creating the webhook subscription (`POST /webhook_subscriptions`) and is the shared signing secret. Note: the digest is SHA1, not SHA256.
+
+### Retry Policy
+
+A failing webhook delivery is retried **three additional times, spaced 15 seconds apart**, before being marked as failed. Your endpoint should return a 2xx promptly and process asynchronously to avoid retries.
+
 ---
 
 ## Common Automation Patterns
@@ -844,4 +859,6 @@ Bulk jobs allow asynchronous, large-scale data operations. They bypass per-reque
 - Rate Limits: https://developers.salesloft.com/docs/platform/api-basics/rate-limits/
 - Bulk Jobs: https://developers.salesloft.com/docs/platform/bulk-jobs/intro/
 - Webhooks: https://developers.salesloft.com/docs/platform/webhooks/
+- Webhook Introduction (retry policy): https://developers.salesloft.com/docs/platform/webhooks/introduction/
+- Webhook Delivery Headers (signature): https://developers.salesloft.com/docs/platform/webhooks/delivery-headers/
 - Webhook Event Types: https://developers.salesloft.com/docs/platform/webhooks/event-types/

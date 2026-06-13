@@ -44,6 +44,26 @@ Rate limits are per-plan and tracked via response headers:
 | `x-minute-rate-limit` | Total minute limit |
 | `x-second-rate-limit` | Total per-second limit |
 
+**Per-plan rate limits** (from prospeo.io/api-docs/rate-limits, verified 2026-06-13). Enrich endpoints (`/enrich-person`, `/enrich-company`, `/bulk-enrich-person`, `/bulk-enrich-company`) and Search endpoints (`/search-person`, `/search-company`) have separate, lower limits for search because it is more resource-intensive:
+
+**Enrich endpoints**
+
+| Plan | Per second | Per minute | Per day |
+|---|---|---|---|
+| Starter | 5 | 300 | 2,000 |
+| Growth | 5 | 300 | 5,000 |
+| Pro | 30 | 1,800 | 500,000 |
+
+**Search endpoints**
+
+| Plan | Per second | Per minute | Per day |
+|---|---|---|---|
+| Starter | 1 | 30 | 1,000 |
+| Growth | 2 | 60 | 4,000 |
+| Pro | 5 | 180 | 250,000 |
+
+Exceeding a limit returns HTTP 429. Monitor remaining quota via the response headers above.
+
 Enrich endpoints count 1 per request (bulk: 1 per submitted record). Search endpoints count 1 per request.
 
 ---
@@ -72,7 +92,7 @@ Enrich a lead with their verified email, mobile, and B2B profile data.
 - `email` (standalone — reverse lookup)
 - `person_id` (from Search Person results)
 
-**Credits**: 1 credit (standard), 10 credits (with mobile). Free if no match or duplicate.
+**Credits**: 1 credit per email found (standard), 10 credits per mobile found (email included free). Free if no match, or if the same record is re-enriched within 90 days (after 90 days it uses credits again).
 
 **Response**:
 
@@ -178,7 +198,7 @@ Enrich a company with firmographic data — 50+ fields.
 - `company_name` — e.g., "Intercom" (less precise when used alone)
 - `company_id` — from previous enrichment
 
-**Credits**: 1 credit per match. Free for no match or duplicate.
+**Credits**: 1 credit per matched company. Free for no match, or for re-enriching the same record within 90 days (after 90 days it uses credits again).
 
 **Response**: Company object with name, website, domain, description, type, industry, employee count, location, SIC/NAICS codes, social URLs, funding history, technology stack, job postings, revenue range, and company attributes (B2B, free trial, pricing indicators).
 
@@ -234,7 +254,7 @@ Search through 200M+ contacts with 30+ filters.
 
 Filters support `include` and `exclude` arrays. Exclude-only searches are not allowed (at least one include filter required).
 
-**Credits**: 1 credit per request that returns results.
+**Credits**: 1 credit per search request that returns at least one person (up to 25 results covered per credit). Duplicate search requests within 30 days are free.
 
 **Response**:
 
@@ -331,8 +351,10 @@ The following endpoints were **removed on March 1, 2026**. Use the Enrich Person
 
 *The following details were not fully captured during research — verify with Prospeo documentation:*
 
-- Exact rate limit thresholds per plan tier
 - Search Suggestions endpoint parameters and response format
 - Chrome extension feature details and limitations
-- Webhook support (not documented — Prospeo may not support webhooks)
+- Webhook support — no native webhook/callback events are documented in the REST API (as of 2026-06-13). Push-style automation is via Zapier/Make, not first-party webhooks.
 - Detailed field-level documentation for all 50+ company enrichment fields
+- Exact monthly dollar prices per plan (pricing page is JS-rendered and was not machine-verifiable; plan names and per-user credit allotments are confirmed via help.prospeo.io)
+
+*Per-plan rate limit thresholds are now documented — see the Rate limits section above (verified 2026-06-13).*

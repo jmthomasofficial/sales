@@ -5,7 +5,7 @@ argument-hint: "[describe what you need help with in SafetyMails]"
 license: MIT
 version: 1.0.0
 tags: [sales, email-verification, deliverability, platform]
-github: "https://github.com/SafetyMails"
+github: "https://github.com/SafetyMails-Team/safetymails-sdk"
 ---
 # SafetyMails Platform Help
 
@@ -64,14 +64,24 @@ Provide guidance based on the user's area:
 - **Output**: Downloadable results with per-email status and overall list health summary
 - **Best practices**: Remove duplicate emails before uploading to save credits. Segment results by verification status before importing into your campaign tool. Re-verify lists older than 3 months — email addresses decay over time.
 
-### Real-Time API (JavaScript Embed)
-- **What it is**: A JavaScript snippet you embed in forms and landing pages to validate email addresses as users type them, before they enter your database
-- **Response time**: Under 1 second
-- **How it works**: Add the JavaScript embed code to your form page. Configure with your API key (generated at panel.safetymails.com). Customize error messages for invalid emails.
-- **Use cases**: Landing page forms, newsletter signups, registration flows, checkout forms
-- **Best practices**: Always customize error messages to match your brand voice. Use the API to prevent invalid emails from entering your CRM/ESP in the first place — this is cheaper than cleaning lists after the fact.
+### Real-Time API (two modes)
+SafetyMails offers the real-time validator two ways:
 
-> **API documentation note**: SafetyMails API docs at docs.safetymails.com are help-center style guides, not a formal REST API reference. There is no comprehensive endpoint-by-endpoint reference with request/response schemas. The primary API surface is the JavaScript embed for form validation. For programmatic bulk verification, use the web panel at panel.safetymails.com or integrations. If the user needs detailed REST API documentation, flag that it may be incomplete and recommend contacting SafetyMails support.
+**1. Standard script (no-code):** a JavaScript `<script>` embed you drop into forms/landing pages to validate emails before they enter your database.
+- **How it works**: In the panel, Real-time API → Create a new source → Standard installation; set the domain, choose which statuses to allow/block, then paste the generated script into the page footer: `<script src='https://optin.safetymails.com/main/safetyscript/<TICKET>/safetyoptin.js'></script>`
+- **Use cases**: Landing page forms, newsletter signups, registration flows, checkout forms; works with WordPress (Forminator/Smart Forms/Form Maker), Google Tag Manager, RD Station, Unbounce, Instapage, Landingi, E-goi
+
+**2. Custom HTTP REST API (developer):** a direct server-side call for full control.
+- **Endpoint**: `POST https://<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>`
+- **Auth**: HMAC-SHA256 in the `Sf-Hmac` header — `hash = HMAC_SHA256(email, API_Key)`
+- **Body**: form-data, field named `email`
+- **Response (JSON)**: `{"Success": true, "Email": "...", "Status": "valid", "Score": 97}`; errors return `{"Success": false, "ErrorCode": "401", "Message": "Invalid API Key"}`
+- **SDK**: official examples in JS, PHP, Python, Java, Go at github.com/SafetyMails-Team/safetymails-sdk
+
+- **Response time**: Under 1 second
+- **Best practices**: Customize error messages to match your brand voice. Use the API to keep invalid emails out of your CRM/ESP in the first place — cheaper than cleaning lists after the fact.
+
+> **API note**: For programmatic BULK verification, SafetyMails has a batch validation API documented via Swagger at panel.safetymails.com/swagger_api2.html — access requires credentials issued by SafetyMails support (contact via the support address on safetymails.com). Rate limits and Email Finder API access are not publicly documented; flag those as needing confirmation from support.
 
 ### Email Finder
 - **What it is**: B2B corporate email lookup — provide a first name, last name, and company domain, and SafetyMails returns the corporate email address
@@ -106,12 +116,14 @@ Provide guidance based on the user's area:
 
 | Feature | Details |
 |---|---|
-| **Primary API surface** | JavaScript embed for real-time form validation |
-| **Auth** | API key generated at panel.safetymails.com |
-| **Docs** | docs.safetymails.com (help-center style guides, not REST reference) |
+| **Real-time API surface** | Standard `<script>` embed OR custom HTTP REST: `POST https://<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>` |
+| **Auth** | HMAC-SHA256 in `Sf-Hmac` header — `HMAC_SHA256(email, API_Key)`; key/ticket from panel.safetymails.com |
+| **Response** | JSON: `{Success, Email, Status, Score}` (success) / `{Success, ErrorCode, Message}` (error) |
+| **Docs / SDK** | docs.safetymails.com + official SDK (JS/PHP/Python/Java/Go) at github.com/SafetyMails-Team/safetymails-sdk |
 | **Response time** | <1 second for real-time validation |
-| **Bulk verification** | Via web panel upload or integrations (not a documented REST endpoint) |
-| **Trial** | 1,000 API credits free for 15 days on signup |
+| **Bulk verification** | Panel upload OR batch validation API (Swagger: panel.safetymails.com/swagger_api2.html, support-issued credentials) |
+| **Rate limits** | Not publicly documented — confirm with support |
+| **Trial** | 100 free credits on signup + 1,000 real-time-API credits free for 15 days |
 | **API access requirement** | Monthly subscription plan required (not available on pay-as-you-go) |
 
 ### Integrations
@@ -184,7 +196,7 @@ Based on the user's specific question, provide step-by-step instructions:
 
 - **Don't assume API access comes with every plan.** The real-time JavaScript API requires a monthly subscription plan. Pay-as-you-go credits do not include API access. If you only need bulk verification, pay-as-you-go works. If you need form validation or real-time checks, you must subscribe.
 - **Don't underestimate Email Finder credit cost.** At 7 credits per found email, a batch of 500 lookups can cost up to 3,500 credits. Budget accordingly. The upside: you pay 0 credits when an email is not found, and only 1 credit for risky domains.
-- **Don't expect a full REST API reference.** SafetyMails documentation at docs.safetymails.com is help-center style (guides, FAQs, how-tos), not a formal REST API reference with endpoint schemas. The primary programmatic interface is the JavaScript embed for form validation. For bulk verification, use the web panel or integrations rather than trying to build custom REST calls.
+- **There IS a REST API — use HMAC, not a raw key.** SafetyMails has a custom HTTP REST API for real-time validation (`POST https://<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>`) and a separate batch validation API (Swagger at panel.safetymails.com/swagger_api2.html). Auth is HMAC-SHA256: sign the email with your API Key and send the signature in the `Sf-Hmac` header — passing the raw API key as a token will fail. Official code examples (JS/PHP/Python/Java/Go) live at github.com/SafetyMails-Team/safetymails-sdk. The batch API needs support-issued credentials. Rate limits aren't published — confirm with support before high-volume use.
 - **Don't send to Catch-All addresses without monitoring.** Catch-All/Accept-All domains accept all emails at the SMTP level — SafetyMails cannot confirm individual mailbox existence. Including these in campaigns is a judgment call: they may be fine, or they may bounce. Monitor bounce rates closely if you include them.
 - **Don't ignore spamtrap results.** If SafetyMails flags addresses in your list as spamtraps, take it seriously. Even a single spamtrap hit can get your sending domain blocklisted. A high spamtrap rate in your list likely means the list was purchased, scraped, or hasn't been cleaned in a very long time — consider the source.
 
@@ -237,10 +249,10 @@ Based on the user's specific question, provide step-by-step instructions:
 **Cause**: Many corporate domains configure catch-all mail servers that accept all addresses — SafetyMails (and any verification tool) cannot confirm individual mailbox existence on these domains
 **Solution**: Segment catch-all results separately. For high-value prospects on catch-all domains, include them in campaigns but monitor bounce rates per-send. For bulk campaigns, consider excluding catch-all addresses to protect sender reputation. If most of your list is catch-all, the list may skew toward large enterprises — this is normal.
 
-### API key not working / "Unauthorized" errors
-**Symptom**: JavaScript embed or API calls return authentication errors
-**Cause**: API key may be invalid, expired, or your account may be on a pay-as-you-go plan (which does not include API access)
-**Solution**: Verify your API key at panel.safetymails.com → API settings. Confirm you are on a monthly subscription plan — pay-as-you-go does not include API access. Regenerate the key if needed. Check that the key is correctly embedded in your JavaScript snippet without extra spaces or line breaks.
+### API key not working / "Unauthorized" / `{"Success": false, "ErrorCode": "401"}`
+**Symptom**: Script embed or REST API calls return authentication errors
+**Cause**: Most often the HMAC signature is wrong (signing the wrong value, wrong key, or wrong header), or the key is invalid/expired, or your account is on a pay-as-you-go plan (which does not include API access)
+**Solution**: For the custom REST API, send the signature in the `Sf-Hmac` header computed as `HMAC_SHA256(value=email, key=API Key)` — do NOT send the raw API key as the auth value. Confirm the `<TICKET_ORIGEM>` subdomain and `<CODE_TICKET>` path match the source created in the Real-time API panel, and that the body field is named exactly `email`. Verify your key at panel.safetymails.com → Real-time API. Confirm you are on a monthly subscription plan — pay-as-you-go does not include API access. For the script embed, check the ticket in the script URL has no extra spaces or line breaks. Cross-check against the language examples at github.com/SafetyMails-Team/safetymails-sdk.
 
 ### Credits consumed faster than expected
 **Symptom**: Credit balance dropping faster than anticipated, especially when using Email Finder

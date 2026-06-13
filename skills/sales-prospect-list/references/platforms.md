@@ -222,7 +222,7 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Data Enrichment (bulk)**: Upload CSV/Excel of names + companies. Skrapp auto-maps columns, enriches with verified emails, job titles, and firmographic data. AI Fields add buying role, seniority, function, and gender.
 - **List management**: Save contacts into lists, export as CSV/XLSX, or sync directly to CRM (HubSpot, Salesforce, Pipedrive, Zoho, Outreach).
 - **Best for**: Finding verified B2B emails by name/domain, building lists from LinkedIn at scale, enriching existing contact spreadsheets with AI-powered segmentation fields.
-- **Pricing**: Free (100 credits/mo, 1 user). Professional €30/mo (1,000 credits, 2 users). Enterprise €262/mo (50,000 credits, 15 users). No charge for duplicates or invalid results.
+- **Pricing**: Free (50 credits/mo, 1 user). Professional ~$29/mo (2,000 credits/mo, 2 users). Enterprise $262/mo (50,000 credits/mo, 15 users). No charge for duplicates or invalid results. Pricing is in USD ($), not EUR. Verified 2026-06-13 against skrapp.io/pricing.
 
 ### Building lists from OpenWeb Ninja (Google Maps + web scraping APIs)
 - **Local Business Data API**: Search and retrieve businesses directly from Google Maps. 40+ fields per business — name, phone, email, website, address, coordinates, ratings, review count, opening hours, social links, photos, reviews, posts. Supports nearby search, keyword search, bulk search, and autocomplete.
@@ -239,7 +239,7 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Bulk Email Search**: Upload CSV/Excel of up to 100K names + companies for batch email finding. Async processing (~1K rows in 5 min). Credits charged only when you download results.
 - **Domain Email Count**: Check how many emails are available at a domain before committing credits. Order and download full domain email lists.
 - **Best for**: Building targeted lists by decision maker role, bulk email finding from name+company lists, geographic prospecting via GeoLead Finder.
-- **Pricing**: Starter €14/mo (50 credits), Standard €39/mo (1K), Scale €129/mo (5K), Ultimate €259/mo (25K). Pay only for verified emails.
+- **Pricing**: Plans are now labeled by monthly credit count (the old named Starter/Standard/Scale/Ultimate tiers are gone). Monthly: 400 credits €26/mo, 1K €39/mo, 2K €69/mo, 5K €129/mo, 10K €179/mo (best value), 25K €259/mo, 50K €449/mo, 100K €719/mo. Free trial = 100 credits. Yearly billing saves ~33%. Pay only for verified emails. Verified 2026-06-13 against anymailfinder.com/pricing.
 
 ### Building lists from Snov.io (all-in-one prospecting)
 - **Domain Search**: Find all emails and prospect profiles at a company domain. Filter by position/role to find decision-makers. 1 credit per unique domain request.
@@ -251,7 +251,7 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Prospect Management**: Built-in list management with custom fields. Create lists, add prospects, and move directly into campaigns — no CSV export/import needed.
 - **Email Verifier**: Verify prospect emails inline (98% accuracy, 7-tier). Send only to verified addresses.
 - **Best for**: End-to-end prospecting workflow — find → verify → warm up → campaign in one platform. LinkedIn enrichment and domain search are the standout features for list building.
-- **Pricing**: Trial Free (50 credits), Starter $39/mo (1K credits), Pro S $99/mo (5K), Pro M $149/mo (20K), Pro L $249/mo (50K).
+- **Pricing**: Trial Free (50 credits), Starter $39/mo (1K credits), Pro S $99/mo (5K), Pro M $189/mo (20K), Pro L $369/mo (50K), Ultra $738/mo (100K). Verified 2026-06-13 against snov.io/pricing.
 
 ### Building lists from ZeroBounce (email finder + validation)
 - **Email Finder**: Find B2B email addresses by name + domain. Each found email is validated automatically. 20 credits per successful find. 10 free queries/month on the free plan.

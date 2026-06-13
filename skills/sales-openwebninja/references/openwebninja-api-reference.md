@@ -2,41 +2,49 @@
 
 OpenWeb Ninja provides 30+ REST APIs for real-time public web data extraction, including contact scraping, email search, local business data, web search, and social profile discovery.
 
-> **Note**: Best-effort from publicly available pages. OpenWeb Ninja docs are JS-rendered and couldn't be fully extracted. Official docs: https://www.openwebninja.com/documentation. Individual API pages: https://www.openwebninja.com/api/{api-name}. Also available on the RapidAPI marketplace.
+> **Note**: API base URL, auth header, and per-API endpoint paths were re-verified against the live official API pages on 2026-06-13. Official docs: https://www.openwebninja.com/documentation. Individual API pages: https://www.openwebninja.com/api/{api-name}. Also available on the RapidAPI marketplace (RapidAPI uses its own `X-RapidAPI-Key` auth).
 
 ---
 
 ## Base URL
 
 ```
-Not confirmed — OpenWeb Ninja docs are JS-rendered and the exact base URL could not be extracted.
-Check official documentation or your RapidAPI dashboard for the correct base URL.
+https://api.openwebninja.com/{api-name}/{endpoint}
 ```
+
+Each API has its own path segment under `api.openwebninja.com`, e.g.:
+- `https://api.openwebninja.com/website-contacts-scraper/scrape-contacts`
+- `https://api.openwebninja.com/email-search/search-emails`
+- `https://api.openwebninja.com/local-business-data/search`
+- `https://api.openwebninja.com/realtime-web-search/search`
+- `https://api.openwebninja.com/social-links-search/search-social-links`
+- `https://api.openwebninja.com/jsearch/search-v2`
+- `https://api.openwebninja.com/web-unblocker/request`
+
+(Verified 2026-06-13 from the individual API pages at openwebninja.com/api/{api-name}.)
 
 ---
 
 ### Authentication
 
-**Gap**: The exact authentication header format is not confirmed from public docs. Most likely either:
-
-- **RapidAPI**: `X-RapidAPI-Key` header (standard RapidAPI auth)
-- **Portal (app.openwebninja.com)**: Likely a custom API key header
-
-Check your account dashboard at https://app.openwebninja.com or your RapidAPI subscription for the correct auth method.
+- **Direct portal (api.openwebninja.com)**: API key in the `x-api-key` header — `x-api-key: YOUR_API_KEY`. Get your key from the developer portal at https://app.openwebninja.com (no credit card required for the free tier). Confirmed across the Website Contacts Scraper, Email Search, Local Business Data, Real-Time Web Search, Social Links Search, JSearch, and Web Unblocker API pages on 2026-06-13.
+- **RapidAPI**: `X-RapidAPI-Key` header (standard RapidAPI auth) when subscribed via the RapidAPI marketplace.
 
 ---
 
 ### Pricing Tiers
 
-Most APIs share similar pricing tiers (exact allocations vary per API — see individual endpoints below):
+Most APIs share the same four-tier ladder plus pay-as-you-go (exact allocations and overage rates vary per API — see individual endpoints below). Prices below verified 2026-06-13:
 
 | Tier | Price | Typical Allocation |
 |---|---|---|
-| Free | $0/mo | 50–500 requests/mo |
-| Pro | $25/mo | 10K–20K requests/mo |
-| Ultra | $75/mo | 50K–100K requests/mo |
-| Mega | $150/mo | 200K–300K requests/mo |
-| Pay-As-You-Go | Varies | Per-request pricing |
+| Free | $0/mo | 50–500 requests/mo (e.g. Website Contacts/Email/Social Links 50, Real-Time Web Search & Web Unblocker 100, JSearch 200, Local Business Data 500) |
+| Pro | $25/mo | 10K–20K requests/mo (+ ~$0.003/extra) |
+| Ultra | $75/mo | 50K–100K requests/mo (+ ~$0.002/extra) |
+| Mega | $150/mo | 200K–300K requests/mo (+ ~$0.001/extra) |
+| Pay-As-You-Go | ~$0.005/req | Per-request pricing (varies by API) |
+
+**Exception — Web Unblocker has higher quotas at the same prices**: Free 100, Pro $25/50K, Ultra $75/250K, Mega $150/1,000,000, PAYG $0.001/use; JS-rendered requests cost 5 credits each.
 
 ---
 
@@ -54,24 +62,31 @@ Not documented in publicly available content. Standard HTTP status codes are exp
 
 Extract emails, phone numbers, and social media links from any domain.
 
+**Endpoint**: `GET https://api.openwebninja.com/website-contacts-scraper/scrape-contacts`
+
 **Parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `domain` | string | Yes | Website domain to scrape |
-| `query` | string | No | Keyword or name for targeted lookup |
+| `query` | string | Yes | Domain name(s) to scrape — supports up to 20 domains in a single request, comma-separated |
 
 **Response fields**:
 
 | Field | Type | Description |
 |---|---|---|
 | `domain` | string | The scraped domain |
+| `query` | string | The submitted query |
 | `emails` | array | List of email objects with `value` and `sources` |
 | `phone_numbers` | array | List of phone number objects with `value` and `sources` |
 | `facebook` | string | Facebook profile URL |
 | `instagram` | string | Instagram profile URL |
+| `tiktok` | string | TikTok profile URL |
+| `snapchat` | string | Snapchat profile URL |
 | `twitter` | string | Twitter/X profile URL |
 | `linkedin` | string | LinkedIn profile URL |
+| `github` | string | GitHub profile URL |
+| `youtube` | string | YouTube profile URL |
+| `pinterest` | string | Pinterest profile URL |
 
 **Rate limits**:
 
@@ -82,7 +97,7 @@ Extract emails, phone numbers, and social media links from any domain.
 | Ultra | 10 req/sec |
 | Mega | 20 req/sec |
 
-**Pricing**: Free 50/mo, Pro $25 (10K), Ultra $75 (50K), Mega $150 (200K), PAYG $0.005/req
+**Pricing** (verified 2026-06-13): Free $0 (50/mo), Pro $25 (10K + $0.003/extra), Ultra $75 (50K + $0.002/extra), Mega $150 (200K + $0.001/extra), PAYG $0.005/req. Batch up to 20 domains per request.
 
 ---
 
@@ -90,30 +105,34 @@ Extract emails, phone numbers, and social media links from any domain.
 
 Real-time web search for publicly available email addresses associated with a company or person.
 
+**Endpoint**: `GET https://api.openwebninja.com/email-search/search-emails`
+
 **Parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | Yes | Company name or person name to search |
-| email domain filter | string | No | Filter results to a specific email domain |
+| `query` | string | Yes | Search query, e.g. "Car Dealer California USA" |
+| `email_domain` | string | No | Filter results to a specific email domain (e.g. `gmail.com`) |
 
-**Response**: Array of email strings.
+**Response**: JSON array of email address strings.
 
 ```json
-["email1@domain.com", "email2@domain.com"]
+["usaautodealers@gmail.com", "catanosautosales@gmail.com"]
 ```
 
 **Response time**: 1–2 seconds
 
-**Rate limits**: Same as Website Contacts Scraper (Free 1/sec, Pro 5/sec, Ultra 10/sec, Mega 20/sec)
+**Rate limits**: Free 1,000 req/hr, Pro 5/sec, Ultra 10/sec, Mega 20/sec, PAYG 5/sec
 
-**Pricing**: Free 50/mo, Pro $25 (10K), Ultra $75 (50K), Mega $150 (200K), PAYG $0.005/req
+**Pricing** (verified 2026-06-13): Free $0 (50/mo), Pro $25 (10K + $0.003/extra), Ultra $75 (50K + $0.002/extra), Mega $150 (200K + $0.001/extra), PAYG $0.005/req
 
 ---
 
 #### 3. Local Business Data (Google Maps)
 
 Search and retrieve detailed business information from Google Maps. Multiple endpoints for different data types.
+
+**Base path**: `https://api.openwebninja.com/local-business-data/` (e.g. business search at `/local-business-data/search`).
 
 **Endpoints**:
 
@@ -160,17 +179,21 @@ Search and retrieve detailed business information from Google Maps. Multiple end
 | Ultra | 8 req/sec |
 | Mega | 10 req/sec |
 
-**Pricing**: Free 500 businesses/mo, Pro $25 (20K), Ultra $75 (100K), Mega $150 (300K), PAYG $0.004/business
+**Billing**: per business, review, or photo OBJECT returned — not per API request. A search returning 20 businesses consumes 20 credits; extracting 100 reviews uses 100 credits.
+
+**Pricing** (verified 2026-06-13): Free $0 (500 businesses/mo), Pro $25 (20K + $0.002/extra), Ultra $75 (100K + $0.001/extra), Mega $150 (300K + $0.0005/extra), PAYG $0.004/business
 
 ---
 
 #### 4. Real-Time Web Search
 
-Google SERP results including organic results, knowledge graph, AI overviews, AI Mode, videos, places, news, People Also Ask, and related searches.
+Google SERP results including organic results, knowledge graph, AI overviews, AI Mode (Gemini-powered), videos, places, news, People Also Ask, and related searches.
+
+**Endpoint**: `GET https://api.openwebninja.com/realtime-web-search/search` (primary query param is `q`).
 
 **Capabilities**:
 
-- Up to 500 organic results per query
+- Up to 500 organic results per query, but a maximum of 100 results in a single request (paginate to reach 500)
 - Localized by region and language
 - Bulk search support
 
@@ -188,7 +211,7 @@ Google SERP results including organic results, knowledge graph, AI overviews, AI
 | People Also Ask | Related questions and answers |
 | Related Searches | Suggested related queries |
 
-**Response time**: 0.5–2 seconds
+**Response time**: 0.5–8 seconds depending on endpoint and parameters
 
 **Rate limits**:
 
@@ -199,7 +222,7 @@ Google SERP results including organic results, knowledge graph, AI overviews, AI
 | Ultra | 20 req/sec |
 | Mega | 30 req/sec |
 
-**Pricing**: Free 100/mo, Pro $25 (10K), Ultra $75 (50K), Mega $150 (200K), PAYG $0.005/req
+**Pricing** (verified 2026-06-13): Free $0 (100/mo), Pro $25 (10K + $0.003/extra), Ultra $75 (50K + $0.002/extra), Mega $150 (200K + $0.001/extra), PAYG $0.005/req
 
 ---
 
@@ -207,7 +230,17 @@ Google SERP results including organic results, knowledge graph, AI overviews, AI
 
 Find social media profiles for companies or people.
 
-> **Gap**: Exact endpoint, parameters, and response format could not be confirmed from publicly available documentation. Check official docs at https://www.openwebninja.com/documentation for details.
+**Endpoint**: `GET https://api.openwebninja.com/social-links-search/search-social-links` (query param `query`, e.g. `query=John Smith`).
+
+**Supported networks**: Facebook, Instagram, TikTok, LinkedIn, Twitter/X, GitHub, YouTube, Pinterest, Snapchat.
+
+**Response fields**: results organized by platform, each a URL array — `facebook`, `instagram`, `twitter`, `linkedin`, `github`, `youtube`, `pinterest`, `tiktok`, `snapchat`.
+
+**Response time**: 0.5–3 seconds.
+
+**Rate limits**: Free 1/sec, Pro 5/sec, Ultra 10/sec, Mega 20/sec, PAYG 5/sec.
+
+**Pricing** (verified 2026-06-13): Free $0 (50/mo), Pro $25 (10K + $0.003/extra), Ultra $75 (50K + $0.002/extra), Mega $150 (200K + $0.001/extra), PAYG $0.005/req.
 
 ---
 
@@ -215,24 +248,33 @@ Find social media profiles for companies or people.
 
 Fetch complete HTML from any webpage with JavaScript rendering, rotating proxies, and smart retries. Useful for scraping pages that block direct requests.
 
-**Capabilities**:
+**Endpoint**: `https://api.openwebninja.com/web-unblocker/request` (supports all major HTTP methods — GET, POST, PUT, DELETE, PATCH).
 
-- Full JavaScript rendering
-- Rotating proxy infrastructure
-- Smart retry logic
-- Anti-bot bypass
+**Parameters**: `render_js` (run JS), `wait_for_selector` (CSS selector to wait on), `wait_for_timeout` (fixed delay), `wait_until` (`domloaded` | `load` | `networkidle`), `extra_retries`, plus custom headers and cookies.
+
+**Response**: status code, HTML body, final URL, response headers, and cookies array.
+
+**Capabilities**: full JavaScript rendering, rotating proxy infrastructure, smart retry logic, anti-bot bypass.
+
+**Pricing** (verified 2026-06-13 — note these quotas DIFFER from the other APIs): Free $0 (100/mo), Pro $25 (50K), Ultra $75 (250K), Mega $150 (1,000,000), PAYG $0.001/use. **JS-rendered requests cost 5 request credits each** across all tiers. Rate limits: Free 1,000/hr, Pro 10/sec, Ultra 20/sec, Mega 30/sec, PAYG 10/sec.
 
 ---
 
 #### 7. JSearch (Jobs API)
 
-Access 200M+ job postings aggregated from LinkedIn, Indeed, Glassdoor, ZipRecruiter, and other major job boards. Companion Job Salary Data API available for compensation intelligence.
+Access job postings aggregated from Google for Jobs and the public web — including LinkedIn, Indeed, Glassdoor, ZipRecruiter, and other major job boards. Companion Job Salary Data API available for compensation intelligence.
+
+**Endpoint**: `GET https://api.openwebninja.com/jsearch/search-v2`
+
+**Pricing** (verified 2026-06-13): Free $0 (200 requests/mo), Pro $25 (10K + $0.003/extra), Ultra $75 (50K + $0.002/extra), Mega $150 (200K + $0.001/extra), PAYG $0.005/use. Rate limits: Free 1,000/hr, Pro 5/sec, Ultra 10/sec, Mega 20/sec, PAYG 5/sec.
+
+> Note: the official JSearch page sources from "Google for Jobs and the Public Web" and does NOT state an aggregate listing count. The "200M+ listings" figure used elsewhere in this skill is not confirmed on the current API page — treat it as marketing/approximate.
 
 ---
 
 ### Webhook Support
 
-Not documented. No webhook or callback support found in publicly available content.
+Not documented. No webhook or callback support found in publicly available content (re-checked 2026-06-13) — these are synchronous request/response REST APIs only.
 
 ---
 
@@ -240,12 +282,12 @@ Not documented. No webhook or callback support found in publicly available conte
 
 | Gap | Details |
 |---|---|
-| Base URL | Exact format not confirmed (JS-rendered docs) |
-| Authentication | Header format not confirmed from public docs |
-| Social Links Search | Endpoint details not found |
-| Pagination | Format not documented in fetched content |
-| Error codes | Not documented in fetched content |
-| Webhook support | None documented |
+| Error codes | Specific error response format / codes not documented on public pages (standard HTTP statuses expected; custom plans via support@openwebninja.com) |
+| Rate-limit headers | Whether `X-RateLimit-*` style headers are returned is not documented |
+| Webhook support | None documented (request/response only) |
+| JSearch listing count | Current API page does not state an aggregate job-listing total |
+
+> Base URL (`api.openwebninja.com/{api-name}/...`), `x-api-key` auth, per-API endpoint paths, the Social Links Search endpoint, and pagination (Real-Time Web Search: 100 results/request, 500 max) were all CONFIRMED against the live API pages on 2026-06-13 and are no longer gaps.
 
 ---
 
@@ -253,11 +295,10 @@ Not documented. No webhook or callback support found in publicly available conte
 
 ### Scrape contacts from a domain
 ```bash
-# Exact URL format not confirmed — illustrative example
-# Replace {base_url} and auth header with values from your dashboard
+# Direct portal auth: x-api-key header. `query` accepts up to 20 comma-separated domains.
 curl --request GET \
-  --url "{base_url}/website-contacts?domain=example.com" \
-  --header "X-RapidAPI-Key: yourApiKey"
+  --url "https://api.openwebninja.com/website-contacts-scraper/scrape-contacts?query=example.com" \
+  --header "x-api-key: yourApiKey"
 ```
 
 **Response** (expected):
@@ -281,8 +322,8 @@ curl --request GET \
 ### Search for email addresses
 ```bash
 curl --request GET \
-  --url "{base_url}/email-search?query=Acme%20Corp" \
-  --header "X-RapidAPI-Key: yourApiKey"
+  --url "https://api.openwebninja.com/email-search/search-emails?query=Acme%20Corp&email_domain=acme.com" \
+  --header "x-api-key: yourApiKey"
 ```
 
 **Response** (expected):
@@ -293,8 +334,8 @@ curl --request GET \
 ### Search local businesses
 ```bash
 curl --request GET \
-  --url "{base_url}/local-business-search?query=coffee+shops&location=San+Francisco" \
-  --header "X-RapidAPI-Key: yourApiKey"
+  --url "https://api.openwebninja.com/local-business-data/search?query=coffee+shops&location=San+Francisco" \
+  --header "x-api-key: yourApiKey"
 ```
 
 **Response** (expected — partial):
@@ -317,7 +358,8 @@ curl --request GET \
 
 ### Real-time web search
 ```bash
+# Primary query param is `q`. Max 100 results per request; paginate to reach the 500 cap.
 curl --request GET \
-  --url "{base_url}/web-search?query=enterprise+SaaS+companies+Series+B&num=20" \
-  --header "X-RapidAPI-Key: yourApiKey"
+  --url "https://api.openwebninja.com/realtime-web-search/search?q=enterprise+SaaS+companies+Series+B&limit=20" \
+  --header "x-api-key: yourApiKey"
 ```

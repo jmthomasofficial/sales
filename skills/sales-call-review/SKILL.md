@@ -1,6 +1,6 @@
 ---
 name: sales-call-review
-description: "Reviews sales calls, extract coaching insights, and score against MEDDPICC/SPIN/Challenger. Use when a rep lost a deal and you want to understand why, call went sideways and need to debrief, not sure if rep is qualifying properly, need to pull action items from a recorded call, rep talking too much and not listening, or need to give structured feedback on a call. Do NOT use for prepping discovery questions (use /sales-discovery), general objection handling strategy (use /sales-objection), or deal-level risk analysis (use /sales-deal-inspect)."
+description: "Reviews sales calls, extract coaching insights, and score against MEDDPICC/SPIN/Challenger. Use when a rep lost a deal and you want to understand why, call went sideways and need to debrief, not sure if rep is qualifying properly, need to pull action items from a recorded call, rep talking too much and not listening, or need to give structured feedback on a call. Do NOT use for deal-level risk analysis (use /sales-deal-inspect)."
 argument-hint: "[paste transcript or describe the call — type, participants, outcome]"
 license: MIT
 version: 1.0.0
@@ -180,9 +180,7 @@ For platform-specific call review guidance (Revenue.io, Seismic, ZoomInfo Chorus
 - `/sales-gong` — Gong platform help (Smart Trackers, coaching scorecards, deal boards, transcript API)
 - `/sales-note-taker` — Picking an AI note-taker (Fathom, Fireflies, Avoma, Gong, etc.) or wiring its API into CRM/warehouse for transcripts and summaries
 - `/sales-salesloft` — Salesloft Conversations settings, coaching playlists, recording configuration
-- `/sales-discovery` — Prep for the next discovery call with better questions
 - `/sales-deal-inspect` — Assess overall deal health beyond just the call
-- `/sales-objection` — Deep-dive on objection handling strategies
 - `/sales-cadence` — Optimize outbound cadences based on call learnings
 - `/sales-seismic` — Seismic platform help including Meeting Intelligence and content management
 - `/sales-zoominfo` — ZoomInfo platform help (Chorus conversation intelligence, Momentum deal insights)

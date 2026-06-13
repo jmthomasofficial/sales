@@ -1,6 +1,6 @@
 ---
 name: sales-compete
-description: "Runs competitive displacement campaigns — find competitor customers, identify those ready to switch, and build targeted outreach with displacement-specific messaging. Use when you know prospects are using a competitor and want to win them over, need to find companies likely to switch, losing deals to a specific competitor, or displacement outreach isn't landing. Do NOT use for general prospect list building (use /sales-prospect-list), competitive positioning/messaging frameworks (use /sales-positioning), or general outreach writing (use /sales-outreach)."
+description: "Runs competitive displacement campaigns — find competitor customers, identify those ready to switch, and build targeted outreach with displacement-specific messaging. Use when you know prospects are using a competitor and want to win them over, need to find companies likely to switch, losing deals to a specific competitor, or displacement outreach isn't landing. Do NOT use for general prospect list building (use /sales-prospect-list) or general outreach writing (use /sales-cadence)."
 argument-hint: "[name the competitor and your product/value prop]"
 license: MIT
 version: 1.0.0
@@ -187,9 +187,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 - `/sales-prospect-list` — Build general prospect lists (non-competitive)
 - `/sales-cadence` — Design the multi-channel sequence for displacement outreach
-- `/sales-objection` — Handle "we're happy with [competitor]" and loyalty objections
 - `/sales-intent` — Interpret buying signals beyond competitive displacement
-- `/sales-positioning` — Develop competitive messaging frameworks
 - `/sales-leadmagic` — LeadMagic competitive ad intelligence, technographics, and company enrichment
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
@@ -243,4 +241,4 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ### Competitor customers say "we're happy"
 **Cause**: They may genuinely be happy, or they're brushing you off because the pitch wasn't relevant
-**Solution**: Shift from displacement to education — share thought leadership that makes them question whether "happy" means "optimal." Use `/sales-objection` for handling the loyalty objection specifically.
+**Solution**: Shift from displacement to education — share thought leadership that makes them question whether "happy" means "optimal," then address the loyalty objection specifically.

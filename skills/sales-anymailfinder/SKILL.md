@@ -75,7 +75,7 @@ Otherwise, answer directly from platform knowledge using the reference below.
 Based on the user's specific question:
 
 1. **Finding a specific person's email by name and company**:
-   1. Call `POST /v5.1/search/person.json` with `full_name` and `company_name` or `domain` in the request body, with `Authorization: <your-api-key>` header
+   1. Call `POST /v5.1/find-email/person` with `full_name` and `company_name` or `domain` in the request body, with `Authorization: <your-api-key>` header (no Bearer prefix). This endpoint also accepts `linkedin_url` as a fallback
    2. Set your HTTP client timeout to at least 180 seconds — real-time searches can take up to 3 minutes as the system checks multiple data sources
    3. Check the response status: `valid` means the email is verified with 97%+ delivery guarantee, `risky` means unverified (returned free but less reliable), `not_found` means no result (also free)
    4. For valid results, use the email directly for outreach — the 97%+ guarantee means very low bounce risk
@@ -83,7 +83,7 @@ Based on the user's specific question:
    6. Re-searching the same person within 30 days is free — safe to retry if you need to check again
 
 2. **Finding decision-maker emails by role at a company**:
-   1. Call `POST /v5.1/search/decision_maker.json` with `domain` and `category` (one of: ceo, engineering, finance, hr, it, logistics, marketing, operations, buyer, sales)
+   1. Call `POST /v5.1/find-email/decision-maker` with `domain` (or `company_name`) and `decision_maker_category` as a string array (one or more of: ceo, engineering, finance, hr, it, logistics, marketing, operations, buyer, sales)
    2. Note that this costs 2 credits per valid result (double the person search) — budget accordingly for large lists
    3. The response includes name, title, LinkedIn URL, and email — useful for building account maps without knowing specific names
    4. For multiple roles at the same company, make separate requests per category
@@ -91,14 +91,14 @@ Based on the user's specific question:
 
 3. **Running a bulk email search for a large prospect list**:
    1. Prepare your data as JSON (up to 100,000 rows) or as a CSV/Excel file
-   2. Submit via `POST /v5.1/bulk/search.json` (JSON) or `POST /v5.1/bulk/upload.json` (file upload)
+   2. Submit via `POST /v5.1/bulk/json` (JSON rows) or `POST /v5.1/bulk/multipart` (CSV/Excel file upload); poll status with `GET /v5.1/bulk/{searchId}` and fetch via `GET /v5.1/bulk/{searchId}/download`
    3. Include `x-webhook-url` header if you want to be notified when processing completes
    4. Processing is async — expect approximately 1,000 rows every 5 minutes
    5. Credits are charged only when you download results, not when you submit the job — you can review the output before committing credits
    6. Download results when the job completes and filter by status: prioritize `valid` emails, handle `risky` results with caution
 
 4. **Verifying an existing email list**:
-   1. For individual emails: `POST /v5.1/verify.json` with `email_address` — returns valid, risky, or invalid status at 0.2 credits each
+   1. For individual emails: `POST /v5.1/verify-email` with `email` — returns valid, risky, or invalid status at 0.2 credits each
    2. Repeated verifications of the same email within 30 days are free
    3. For large lists, use bulk operations to process efficiently
    4. Filter results: use `valid` emails for outreach, flag `risky` for manual review, discard `invalid`
@@ -124,7 +124,7 @@ Based on the user's specific question:
 
 8. **Chrome Extension requires an active login to anymailfinder.com in the same browser.** The extension will not work if you are logged out of the Anymail Finder website. If the extension stops finding emails, check that your session has not expired. Credits are deducted from your account the same as API usage.
 
-9. **Credit accumulation is capped at 2x your plan size.** Unused credits roll over month to month, but only up to twice your monthly allocation. For example, the Standard plan (1,000 credits/mo) can accumulate a maximum of 2,000 credits. Any credits beyond the cap are forfeited. If you consistently under-use your plan, consider downgrading rather than assuming credits will bank indefinitely.
+9. **Unused credits roll over with no cap while you stay subscribed (re-verified 2026-06-13).** The current pricing page states credits keep accumulating with no cap as long as the subscription is active; if you cancel, unused credits expire at the end of the current billing cycle. (An older "capped at 2x your plan size" rule is no longer stated — if you relied on it, re-confirm your balance behavior in-app.)
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -149,17 +149,17 @@ Based on the user's specific question:
 ### Example 1: Finding a decision-maker's email by role
 **User says**: "I need to reach the head of marketing at acme.com but I don't know their name."
 **Skill does**:
-1. Uses Decision Maker search: `POST /v5.1/search/decision_maker.json` with `domain: "acme.com"` and `category: "marketing"` — returns name, title, LinkedIn URL, and email
+1. Uses Decision Maker search: `POST /v5.1/find-email/decision-maker` with `domain: "acme.com"` and `decision_maker_category: ["marketing"]` — returns name, title, LinkedIn URL, and email
 2. Checks the response status: `valid` means the email is verified with 97%+ delivery guarantee
 3. Notes the cost: 2 credits for a valid decision maker result (vs 1 credit for a standard person search)
-4. If the result is `risky`, recommends verifying separately with `POST /v5.1/verify.json` (0.2 credits) or cross-referencing the LinkedIn URL to confirm the person is still in-role
+4. If the result is `risky`, recommends verifying separately with `POST /v5.1/verify-email` (0.2 credits) or cross-referencing the LinkedIn URL to confirm the person is still in-role
 5. Provides the user with the contact's name, title, LinkedIn profile, and verified email for outreach
 **Result**: User has a verified marketing decision-maker contact at acme.com with LinkedIn profile for context, ready for personalized outreach
 
 ### Example 2: Bulk email search with webhook notification
 **User says**: "I have a CSV of 5,000 prospects with names and companies. I need to find their emails in bulk."
 **Skill does**:
-1. Uploads the CSV via `POST /v5.1/bulk/upload.json` with `Authorization: <api-key>` and `x-webhook-url: https://myapp.com/webhook` headers
+1. Uploads the CSV via `POST /v5.1/bulk/multipart` with `Authorization: <api-key>` and `x-webhook-url: https://myapp.com/webhook` headers
 2. Explains async processing: ~1,000 rows every 5 minutes, so 5,000 rows will take approximately 25 minutes
 3. Notes that credits are not charged until the user downloads results — the user can review the job summary first
 4. When the webhook fires (or the user polls for status), the results are ready for download
@@ -170,9 +170,9 @@ Based on the user's specific question:
 ### Example 3: Verifying and cleaning an existing email list
 **User says**: "I have 200 email addresses from a trade show. How do I verify them before adding to my CRM?"
 **Skill does**:
-1. For individual verification: `POST /v5.1/verify.json` with `email_address` — returns valid, risky, or invalid (0.2 credits each)
-2. For 200 emails, recommends bulk approach for efficiency — submit as JSON via `POST /v5.1/bulk/search.json` or upload as CSV
-3. Estimates credit cost: 200 x 0.2 = 40 credits for verification — fits within even the Starter plan (50 credits/mo)
+1. For individual verification: `POST /v5.1/verify-email` with `email` — returns valid, risky, or invalid (0.2 credits each)
+2. For 200 emails, recommends bulk approach for efficiency — submit as JSON via `POST /v5.1/bulk/json` or upload as CSV via `POST /v5.1/bulk/multipart`
+3. Estimates credit cost: 200 x 0.2 = 40 credits for verification — well within the entry tier (400 credits/mo at EUR 26)
 4. Explains status meanings: `valid` = safe to add to CRM and email (97%+ delivery guarantee), `risky` = may work but unverified (common for catch-all domains), `invalid` = do not email
 5. Recommends segmenting: add `valid` to CRM immediately, hold `risky` for manual review or secondary verification, discard `invalid`
 6. Notes that re-verifying any of these emails within 30 days is free — safe to re-check before a campaign launch
@@ -181,9 +181,9 @@ Based on the user's specific question:
 ## Troubleshooting
 
 ### Person search returning not_found for a known contact
-**Symptom**: Calling `POST /v5.1/search/person.json` with a correct name and domain returns `not_found` even though you know the person works at that company.
+**Symptom**: Calling `POST /v5.1/find-email/person` with a correct name and domain returns `not_found` even though you know the person works at that company.
 **Cause**: The person may not be indexed in Anymail Finder's database, the domain provided may not be the company's primary email domain, or the person may use a different name variation (e.g., "Bill" vs "William", maiden name vs married name).
-**Solution**: Try alternate name spellings or variations. Try the company's primary domain vs subdomains or regional domains. Try the LinkedIn URL search instead (`POST /v5.1/search/linkedin.json`) if you have their LinkedIn profile — this uses a different lookup mechanism. If the company is small or the person is new to their role, they may not yet be indexed.
+**Solution**: Try alternate name spellings or variations. Try the company's primary domain vs subdomains or regional domains. Try passing their `linkedin_url` to `POST /v5.1/find-email/person` (or the legacy `POST /v5.1/find-email/linkedin-url`) if you have their LinkedIn profile — this uses a different lookup mechanism. If the company is small or the person is new to their role, they may not yet be indexed.
 
 ### Bulk job taking longer than expected
 **Symptom**: A bulk search job with 10,000 rows has been processing for over an hour with no completion notification.

@@ -76,7 +76,7 @@ Based on the user's specific question:
 - **Don't confuse Search with Enrichment.** Person Search and Company Search return profile data but NOT emails or phones. You must call Enrich Person/Company separately to get contact info. This is a two-step process and each step costs credits.
 - **Don't forget mobile enrichment costs 10x.** A standard enrichment is 1 credit, but adding `enrich_mobile: true` makes it 10 credits. At scale this adds up fast. Only enable mobile for contacts you'll actually call.
 - **Don't use deprecated endpoints.** The old Email Finder, Mobile Finder, Email Verifier, Domain Search, and Social URL Enrichment endpoints were removed March 1, 2026. Use the new Enrich Person/Company endpoints instead.
-- **Don't ignore the lifetime dedup.** Prospeo doesn't charge for re-enriching the same record. If you need updated data on someone you've already enriched, re-run the enrichment for free. But note this is per-account, not per-team-member.
+- **Don't ignore the 90-day dedup.** Prospeo doesn't charge for re-enriching the same record within 90 days. If you need updated data on someone you've already enriched in that window, re-run the enrichment for free. After 90 days, re-enriching the same record uses credits again. This dedup is per-account, not per-team-member.
 - **Don't search by company name alone.** Company name matching is fuzzy and can return wrong results. Always use website/domain or LinkedIn URL as the company identifier when possible.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

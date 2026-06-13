@@ -157,12 +157,10 @@ Based on the user's specific question:
 ## Step 5 — Related skills
 
 Point to related skills based on what they asked about:
-- `/sales-cadence` — Design and optimize multi-channel outbound cadences
+- `/sales-cadence` — Design and optimize multi-channel outbound cadences, plus general outreach message writing (not Salesloft-specific)
 - `/sales-call-review` — Review sales calls and extract coaching insights
 - `/sales-deal-inspect` — Inspect individual deal health and identify risks
-- `/sales-forecast` — Build and validate revenue forecasts
-- `/sales-outreach` — General outreach message writing (not Salesloft-specific)
-- `/sales-pipeline` — Portfolio-level pipeline management and deal prioritization
+- `/sales-forecast` — Build and validate revenue forecasts, plus portfolio-level pipeline management and deal prioritization
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Gotchas
@@ -198,7 +196,7 @@ Point to related skills based on what they asked about:
 ### Salesloft MCP not connecting
 If using the Membrane Salesloft skill and connections fail:
 1. Verify your OAuth token is valid and not expired
-2. Check API rate limits — 600 requests/minute per user
+2. Check API rate limits — 600 cost/minute at the team level (shared across all integrations, not per user)
 3. Ensure the Membrane CLI is authenticated: `membrane login --tenant`
 
 ### CRM sync conflicts

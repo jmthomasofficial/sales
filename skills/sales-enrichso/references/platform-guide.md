@@ -2,7 +2,7 @@
 
 ## Reverse Email Lookup
 - **What it does**: Takes an email address and returns the associated LinkedIn profile, job title, company, location, and 50+ data points
-- **Endpoint**: `GET /v1/api/reverse-email-lookup` with `email` parameter
+- **Endpoint**: `GET /v1/api/person` with `email` parameter (optional `in_realtime`; docs page titled "Email to Profile data" — **not** `/v1/api/reverse-email-lookup`)
 - **Data returned**: LinkedIn URL, full name, headline, job title, company name, company domain, location, profile picture, and additional enriched fields
 - **Use cases**: Enrich CRM contacts, identify anonymous leads, append LinkedIn data to email lists, verify contact identity
 - **Credit cost**: 1 credit per successful lookup (no charge if no match found — success-based model)
@@ -15,7 +15,7 @@
 
 ## LinkedIn to Email
 - **What it does**: Finds the email address associated with a LinkedIn profile URL
-- **Endpoint**: Dedicated endpoint accepting LinkedIn profile URL
+- **Endpoint**: `GET /v2/api/linkedin-to-email` (Profile URL to Work Email V2); a separate Profile URL to Personal Email endpoint also exists
 - **Use cases**: Outbound prospecting when you have a LinkedIn profile but need email for outreach
 
 ## Email Finder
@@ -59,7 +59,7 @@
 
 ## IP to Company
 - **What it does**: Identifies the company associated with an IP address — works even for remote workers via ISP-to-company mapping
-- **Endpoint**: Accepts IP address
+- **Endpoint**: `GET /v1/api/ip-to-company-lookup` with `ip` parameter
 - **Data returned**: Company name, domain, industry, size, location, LinkedIn URL
 - **Use cases**: De-anonymizing website visitors, personalizing website content by company, intent-based outbound triggers
 
@@ -74,10 +74,12 @@
 
 ## Reverse Email Append
 - **What it does**: Converts email hashes (MD5, SHA256) to actual email addresses
+- **Endpoint**: `GET /v1/api/reverse-hash-lookup` with `hash` parameter
 - **Use cases**: Matching hashed audience data to real contacts, data partnerships, identity resolution
 
 ## Email Validation
 - **What it does**: Verifies email deliverability — checks MX records, mailbox existence, catch-all detection, role-based detection
+- **Endpoint**: `GET /v1/api/verify-email` with `email` parameter (1 credit per check)
 - **Data returned**: Validation result (valid/invalid/risky), catch-all flag, role-based flag, disposable flag, free provider flag
 - **Use cases**: Cleaning email lists before outreach, reducing bounce rates, protecting sender reputation
 - **Free tool**: Basic email validation available without credits
@@ -110,26 +112,26 @@
 - **Base URL**: `https://api.enrich.so`
 - **Authentication**: Bearer token — `Authorization: Bearer <token>` header on all requests
 - **Format**: JSON request and response bodies
-- **Key endpoints**:
-  - `GET /v1/api/reverse-email-lookup` — reverse email lookup (50+ data points)
-  - `GET /v1/api/linkedin-by-url` — LinkedIn profile enrichment by URL
-  - `POST /v1/api/find-email` — find email from name + company
-  - `POST /v1/api/mobile-finder` — find phone number from profile
-  - `POST /v1/api/linkedin-to-email` — find email from LinkedIn URL
-  - `POST /v1/api/email-to-phone` — find phone from email
-  - `GET /v1/api/company-lookup` — company data by name/domain/LinkedIn URL
-  - `GET /v1/api/company-funding` — funding rounds and investors
-  - `GET /v1/api/company-traffic` — web traffic estimates
+- **Key endpoints** (verified 2026-06-13 against docs.enrich.so/reference/*):
+  - `GET /v1/api/person` — reverse email lookup / email-to-profile (50+ data points; params `email`, `in_realtime`)
+  - `GET /v1/api/linkedin-by-url` — LinkedIn profile enrichment by URL (`url`, `type`)
+  - `GET /v1/api/find-email` — find email from `fullName` + `companyDomain`
+  - `GET /v1/api/mobile-finder` — find phone number from `linkedin_profile` (async, may return 202)
+  - `GET /v2/api/linkedin-to-email` — find work email from LinkedIn URL (v2)
+  - `GET /v1/api/email-to-phone-number` — find phone from email
+  - `GET /v1/api/company` — company data by `name`/`domain` (or LinkedIn URL)
+  - `GET /v1/api/company-funding-and-traffic` — funding rounds, investors, and web traffic
   - `POST /v1/api/similar-companies` — find lookalike companies
-  - `POST /v1/api/company-employees` — search employees by company and role
-  - `GET /v1/api/ip-to-company` — identify company from IP address
-  - `GET /v1/api/job-listings` — real-time job postings for a company
-  - `GET /v1/api/disposable-email` — check if email is disposable
-  - `POST /v1/api/reverse-email-append` — convert email hash to address
-  - `GET /v1/api/email-validation` — verify email deliverability
-  - `POST /v1/api/bulk-enrichment` — submit bulk enrichment job (async, returns uid)
+  - Search Company / Search People — discover companies or employees by filters
+  - `GET /v1/api/ip-to-company-lookup` — identify company from IP address (`ip`)
+  - Search Jobs — real-time job postings for a company
+  - Disposable/Spam Email Check — check if email is disposable (`email`)
+  - `GET /v1/api/reverse-hash-lookup` — reverse email append: convert a `hash` to an address
+  - `GET /v1/api/verify-email` — verify email deliverability (`email`)
+  - `POST /v1/api/bulk-enrichment` — submit bulk enrichment job (async, 202, returns uid)
   - `GET /v1/api/bulk-enrichment-results` — retrieve bulk job results by uid
-- **Rate limits**: Vary by plan — higher tiers get higher throughput
+  - Check Credit Usage — poll remaining credits for the account
+- **Rate limits**: 300 requests/minute, with bursts up to 1500 per 5-minute window; may tighten under high load (docs.enrich.so/introduction/rate-limit)
 - **SDKs / examples**: cURL, JavaScript, Python, Java, Ruby, PHP code examples in docs
 - **Docs**: docs.enrich.so
 
@@ -141,18 +143,27 @@
 | **API** | REST API with Bearer token auth — integrate with any system that can make HTTP requests |
 | **Free tools** | Company Logo Finder (get company logo by domain), Email Validation (free basic checks) |
 
-## Pricing (USD, as of March 2026 — verify current pricing at enrich.so)
+## Pricing (USD, re-verified 2026-06-13 — confirm current pricing at enrich.so/pricing)
 
-| Plan | Price | Key features |
-|------|-------|-------------|
-| **Free** | $0 | 25 credits to trial all endpoints |
-| **Starter** | $59/mo | Basic API access, email verification, up to 10 team members |
-| **Professional** | $99/mo | Higher credit volumes, all endpoints |
-| **Scale** | $149/mo | Highest standard tier, priority support |
-| **Enterprise / Custom** | Custom pricing | Volume discounts, dedicated support, custom integrations |
-| **Pay-as-you-go** | From $20/100 credits | Top up credits without a monthly plan |
+Enrich.so uses a **credit-pack** model with team-shared credits (no per-seat fees, no minimums). Plans:
+
+| Plan | Price | Credits | Notes |
+|------|-------|---------|-------|
+| **Free / Trial** | $0 | 100 free credits | Sign up at dash.enrich.so to trial all endpoints |
+| **Growth Pack** | $49/mo ($588/yr) | 100,000 credits/mo | Team-shared credits, no per-seat cost; positioned as the main plan |
+| **Scale Pack** | $149/mo | 500,000 credits/mo | Higher volume |
+| **Pro Pack** | $499/mo | 2,500,000 credits/mo | Highest standard tier |
+| **Pay-as-you-go** | From $20 / 100 credits | — | Top up without a monthly plan, for infrequent usage |
+
+> **Pricing change (2026-06-13)**: The prior $59 Starter / $99 Professional / 25-free-credit structure is no longer current. Current public pricing is the Growth/Scale/Pro credit-pack model above (corroborated across enrich.so/compare/* and /blog/* pages). Re-confirm exact pack credit counts on the live pricing page before quoting to a customer.
+
+**Per-endpoint credit costs** (from docs.enrich.so/introduction/credit-usage — verify before budgeting):
+- Email Validation — **1 credit**
+- Email Finder — **10 credits**
+- Reverse Email Lookup (`/v1/api/person`) — **10 credits**
+- Phone Finder (`/v1/api/mobile-finder`) — **500 credits** (most expensive — budget carefully)
 
 **Key pricing notes**:
 - **Success-based credit model** — credits are only consumed when Enrich.so returns successfully verified data. No charge for lookups that return no results.
-- Credit costs vary by endpoint — person enrichment, company lookup, email finder, and phone finder may consume different credit amounts.
-- Bulk enrichment uses the same credits as individual lookups — no separate pricing.
+- Credit costs vary widely by endpoint (1 credit for validation vs 500 for phone). Plan credit allocation around your endpoint mix, not raw lookup count.
+- Bulk enrichment uses the same per-record credits as individual lookups — no separate pricing.

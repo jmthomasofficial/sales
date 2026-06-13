@@ -139,11 +139,11 @@
 | Feature Flag | id, name, enabled, properties | Controlled feature rollout |
 
 ## API quick reference
-- **Base URL**: `https://rest.{instance}.braze.com` (instance-specific — check dashboard for yours)
+- **Base URL**: `https://rest.{instance}.braze.com` for US/APAC, `https://rest.{instance}.braze.eu` for EU (instance-specific — check Settings → APIs and Identifiers for yours)
 - **Auth**: `Authorization: Bearer YOUR_REST_API_KEY`
-- **Rate limit**: 250,000 requests/hour default
-- **Key endpoints**: `/users/track`, `/users/export/ids`, `/messages/send`, `/campaigns/trigger/send`, `/canvas/trigger/send`, `/catalogs`, `/templates/email/create`, `/segments/list`
-- **SDKs**: iOS, Android, Web (JS), React Native, Flutter, Unity, Roku, Unreal Engine
+- **Rate limit**: 250,000 requests/hour default for most APIs, but many endpoints have their own limits (`/users/track` = 3,000 req/3s; broadcast sends = 250 req/min, etc.) — resets on the clock hour
+- **Key endpoints**: `/users/track`, `/users/track/bulk`, `/users/export/ids`, `/messages/send`, `/campaigns/trigger/send`, `/canvas/trigger/send`, `/messages/live_activity/start`, `/catalogs`, `/cdi/integrations/{id}/sync`, `/email/status`, `/templates/email/create`, `/segments/list`
+- **SDKs**: iOS, Android, Web (JS), React Native, Flutter, Cordova, Unity, Unreal Engine, Roku, .NET MAUI/Xamarin, Expo
 - **Full reference**: See `references/braze-api-reference.md`
 
 ## Integrations (Braze Alloys)

@@ -2,6 +2,7 @@
 name: sales-deal-room
 description: "Designs a Qwilr deal room for complex multi-stakeholder B2B deals. Use when a deal has too many stakeholders to manage over email, buyers keep losing track of materials, there's no single source of truth for a complex deal, you need a mutual action plan to keep procurement on track, or an enterprise deal needs a polished hub for all parties."
 argument-hint: "[describe the deal — type, stakeholders, stage, and what materials are needed]"
+license: MIT
 version: 1.0.0
 tags: [sales, proposal, deal-room, qwilr]
 ---
@@ -196,6 +197,5 @@ For full webhook and CRM automation setup, use `/sales-qwilr-automation`.
 - `/sales-proposal-analytics` — Interpret engagement signals from deal room pages
 - `/sales-qwilr-automation` — Automate deal room creation and CRM sync
 - `/sales-proposal-template` — Create reusable deal room templates
-- `/sales-close` — Closing strategies and mutual action plan tactics
 - `/sales-seismic` — Seismic platform help including Digital Sales Rooms and content management
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

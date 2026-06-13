@@ -82,11 +82,14 @@ GET /campaigns?api_key=YOUR_API_KEY&offset=0&limit=50
 
 | Detail | Value |
 |---|---|
-| Model | Per-minute throttle |
-| Limit | Varies by plan — Basic: 60 req/min, Pro: 120 req/min, Custom: higher |
-| Scope | Per API key |
-| When exceeded | HTTP 429 |
-| Retry strategy | Wait 60 seconds before retrying |
+| Model | Per-minute throttle, applied across all endpoints combined |
+| Default limit | **60 requests per minute per API key** (this is the documented default; client-level API keys are also 60/min by default and adjustable). Higher-tier plans may have higher allowances — contact support for plan-specific limits. |
+| Burst | A short-window burst limit also applies (~10 requests / 2 seconds). |
+| Scope | Per API key (account-level or client-level) |
+| When exceeded | HTTP `429 Too Many Requests`. Error body includes a `retry_after` value (commonly 30 seconds). |
+| Retry strategy | On `429`, wait at least ~2 seconds before retrying; honor the `retry_after` value / `Retry-After` header when present, otherwise use **exponential backoff with jitter** (1s, 2s, 4s, 8s, 16s…). Set client-side throttle to ~80% of the limit (e.g. 50/min when the limit is 60) to avoid edge-case 429s. |
+
+> Plan names referenced for rate tiers are now **Base, Pro, Unlimited Smart, Unlimited Prime** (the older "Basic/Custom" tier names are retired). The 60/min default applies broadly; do not assume a fixed 120/min "Pro" cap without confirming against support.
 
 ---
 
@@ -146,23 +149,31 @@ All paths are relative to `https://server.smartlead.ai/api/v1/`.
 
 ---
 
-### Leads (7 endpoints)
+### Leads
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/campaigns/{id}/leads` | Add leads to a campaign. Accepts an array of lead objects. |
-| GET | `/campaigns/{id}/leads` | List leads in a campaign with status filters. |
+| POST | `/campaigns/{campaign_id}/leads` | Add leads to a campaign. Accepts an array of lead objects in `lead_list`. **Max 400 leads per request.** Validates against block lists and duplicates. |
+| GET | `/campaigns/{campaign_id}/leads` | List leads in a campaign (paginated). |
 | GET | `/leads/{id}` | Get a single lead by ID with full activity history. |
-| POST | `/leads/{id}/status` | Update a lead's status (interested, not interested, etc.). |
-| GET | `/campaigns/{id}/leads/export` | Export campaign leads as CSV. |
-| DELETE | `/leads/{id}` | Remove a lead from a campaign. |
-| POST | `/leads/bulk-status` | Update status for multiple leads at once. |
+| POST | `/campaigns/{campaign_id}/leads/{lead_id}/category` | Update a lead's **category** (Interested, Not Interested, etc.) for the campaign they belong to. Body: `category_id` (number; `null` to remove), `pause_lead` (boolean, default `false`). |
+| GET | `/campaigns/{campaign_id}/leads-export` | Export campaign leads as CSV. |
+| DELETE | `/campaigns/{campaign_id}/leads/{lead_id}` | Remove a lead from a campaign. |
 
-**`POST /campaigns/{id}/leads` — Body**:
+> **Lead "statuses" are actually categories.** Smartlead organizes leads with **lead categories** (e.g. Interested, Not Interested, Meeting Booked), not a fixed status enum. Categories are customizable and referenced by numeric `category_id`. Fetch the campaign's categories via `GET /campaigns/{campaign_id}/leads/fetch-categories` (a.k.a. fetch lead categories) to map names → IDs before updating. The category-update endpoint takes `category_id`, **not** a string like `INTERESTED`.
+
+**`POST /campaigns/{campaign_id}/leads/{lead_id}/category` — Body**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `lead_list` | array | Yes | Array of lead objects (see below) |
+| `category_id` | number | Yes | Category ID to assign. Use `null` to remove the category. |
+| `pause_lead` | boolean | No | Pause the lead after categorizing (default `false`). |
+
+**`POST /campaigns/{campaign_id}/leads` — Body**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `lead_list` | array | Yes | Array of lead objects (see below). **Max 400 per request.** |
 
 **Lead object in `lead_list` array**:
 
@@ -200,14 +211,15 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 }
 ```
 
-**`GET /campaigns/{id}/leads` — Parameters**:
+**`GET /campaigns/{campaign_id}/leads` — Parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `api_key` | string | Yes | Your API key |
-| `status` | string | No | Filter by status: `INTERESTED`, `NOT_INTERESTED`, `NOT_CONTACTED`, `DO_NOT_CONTACT`, `WRONG_PERSON`, `COMPLETED` |
 | `offset` | integer | No | Pagination offset |
 | `limit` | integer | No | Results per page (max 100) |
+
+To filter by category, fetch the campaign's lead categories first (each has a numeric `category_id` and a display name) and filter/segment client-side or via the category-specific endpoints. The default category names are **Interested**, **Not Interested**, **Meeting Booked** (plus any user-created categories); these are customizable, so do not hardcode a fixed enum.
 
 **Response**:
 ```json
@@ -218,7 +230,7 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
     "first_name": "Jane",
     "last_name": "Doe",
     "company": "Acme Corp",
-    "status": "INTERESTED",
+    "lead_category_id": 1,
     "campaign_id": 12345,
     "custom_fields": {
       "title": "VP of Sales"
@@ -233,7 +245,7 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 ]
 ```
 
-**Lead statuses**: `INTERESTED`, `NOT_INTERESTED`, `NOT_CONTACTED`, `DO_NOT_CONTACT`, `WRONG_PERSON`, `COMPLETED`
+**Lead categories**: Leads are organized by **category** (referenced by `category_id`), not a fixed status enum. Default categories include **Interested**, **Not Interested**, and **Meeting Booked**; additional categories can be created in the app. Map names → IDs via the fetch-categories endpoint before filtering or updating.
 
 ---
 
@@ -305,48 +317,62 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 
 ---
 
-### Webhooks (3 endpoints)
+### Webhooks (campaign-scoped)
+
+**Webhooks are configured per campaign**, not globally. Use the campaign webhook endpoints:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/webhooks` | Create a webhook subscription. |
-| GET | `/webhooks` | List all webhook subscriptions. |
-| DELETE | `/webhooks/{id}` | Delete a webhook subscription. |
+| GET | `/campaigns/{campaign_id}/webhooks` | List all webhooks configured for a campaign. |
+| POST | `/campaigns/{campaign_id}/webhooks` | Create or upsert a webhook for a campaign (save webhooks). |
+| DELETE | `/campaigns/{campaign_id}/webhooks` | Delete a campaign webhook (by webhook id in the body/path). |
 
-**`POST /webhooks` — Body**:
+**`POST /campaigns/{campaign_id}/webhooks` — Body** (typical fields):
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `url` | string | Yes | The URL to receive webhook payloads |
-| `event_type` | string | Yes | The event to subscribe to (see below) |
+| `name` | string | Yes | A label for the webhook |
+| `webhook_url` | string | Yes | The URL to receive webhook payloads |
+| `event_types` | array | Yes | One or more event types to subscribe to (see below) |
+| `categories` | array | No | For category-update events, the lead categories that should trigger it |
 
-**Supported webhook events**:
+**Supported webhook event types** (exact identifiers, from the official API reference):
 
 | Event | Description |
 |---|---|
-| `LEAD_REPLIED` | Lead replied to a campaign email |
-| `LEAD_INTERESTED` | Lead marked as interested |
-| `LEAD_UNSUBSCRIBED` | Lead unsubscribed |
-| `EMAIL_SENT` | Campaign email was sent |
-| `EMAIL_OPENED` | Lead opened a campaign email |
-| `EMAIL_CLICKED` | Lead clicked a link |
-| `EMAIL_BOUNCED` | Email bounced |
+| `EMAIL_SENT` | An email was successfully sent to a lead |
+| `FIRST_EMAIL_SENT` | Fires only when the initial sequence email is sent |
+| `EMAIL_OPEN` | A lead opened your email (tracking pixel loaded) |
+| `EMAIL_LINK_CLICK` | A lead clicked a tracked link |
+| `EMAIL_REPLY` | A lead replied to your email |
+| `EMAIL_BOUNCE` | An email bounced (delivery failed; payload includes bounce type/reason) |
+| `LEAD_UNSUBSCRIBED` | A lead clicked the unsubscribe link |
+| `LEAD_CATEGORY_UPDATED` | A lead's category changed |
+| `CAMPAIGN_STATUS_CHANGED` | A campaign's status changed |
+| `UNTRACKED_REPLIES` | An untracked reply was received |
+| `MANUAL_STEP_REACHED` | A lead reached a manual step in the sequence |
+| `EMAIL_ACCOUNT_DISCONNECTED` | A sending email account was disconnected |
+| `LINKEDIN_DISCONNECTED` | A LinkedIn cookie became invalid |
 
-**Webhook payload format**:
+> The older event names `LEAD_REPLIED`, `LEAD_INTERESTED`, `EMAIL_OPENED`, `EMAIL_CLICKED`, `EMAIL_BOUNCED` are **not** valid identifiers — use `EMAIL_REPLY`, `EMAIL_OPEN`, `EMAIL_LINK_CLICK`, `EMAIL_BOUNCE`. There is no dedicated "interested" event; interest is surfaced via `LEAD_CATEGORY_UPDATED` (filter on the Interested category).
+
+**Webhook payload format** (illustrative; fields vary by event):
 ```json
 {
-  "event_type": "LEAD_REPLIED",
-  "timestamp": "2024-01-15T14:00:00Z",
-  "data": {
-    "lead_id": 67890,
-    "campaign_id": 12345,
-    "email": "prospect@example.com",
-    "first_name": "Jane",
-    "last_name": "Doe",
-    "reply_text": "Thanks for reaching out, I'd love to learn more..."
+  "event_type": "EMAIL_REPLY",
+  "campaign_id": 12345,
+  "lead_id": 67890,
+  "to_email": "prospect@example.com",
+  "sequence_number": 2,
+  "time_replied": "2024-01-15T14:00:00Z",
+  "reply": {
+    "subject": "Re: quick question",
+    "body": "Thanks for reaching out, I'd love to learn more..."
   }
 }
 ```
+
+**Webhook signature / verification**: Smartlead's help center references signing webhooks (an `X-Smartlead-Signature` HMAC-SHA256 header over the raw body, plus an `X-Request-Id` for idempotency), but this is **not confirmed in the current API reference** — treat the exact header name and algorithm as UNVERIFIED. As a baseline, serve your endpoint over HTTPS and validate a shared secret/token before acting on payloads. Confirm signature specifics in-app or with support before relying on them.
 
 ---
 
@@ -390,7 +416,7 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 | `first_name` | string | Lead's first name |
 | `last_name` | string | Lead's last name |
 | `company` | string | Company name |
-| `status` | string | Lead status: `INTERESTED`, `NOT_INTERESTED`, `NOT_CONTACTED`, `DO_NOT_CONTACT`, `WRONG_PERSON`, `COMPLETED` |
+| `lead_category_id` | integer | The lead's category ID (customizable categories such as Interested / Not Interested / Meeting Booked — not a fixed status enum). |
 | `campaign_id` | integer | Parent campaign ID |
 | `custom_fields` | object | Custom merge field key-value pairs |
 | `activity` | object | Activity stats — `sent`, `opened`, `clicked`, `replied` |
@@ -421,13 +447,13 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 
 ## Common Automation Patterns
 
-**Campaign lifecycle**: Create a campaign via `POST /campaigns` → add leads via `POST /campaigns/{id}/leads` → connect sender accounts → enable warmup → activate campaign → monitor via `/campaigns/{id}/statistics` → manage leads via `/leads/{id}/status`.
+**Campaign lifecycle**: Create a campaign via `POST /campaigns` → add leads via `POST /campaigns/{campaign_id}/leads` → connect sender accounts → enable warmup → activate campaign → monitor via `/campaigns/{id}/statistics` → manage leads via `POST /campaigns/{campaign_id}/leads/{lead_id}/category`.
 
 **Lead import from CRM**: Query your CRM for new leads → build `lead_list` array with email, name, company, and custom fields → POST to `/campaigns/{id}/leads` → leads are automatically enrolled in the campaign sequence.
 
-**Lead management**: Poll `/campaigns/{id}/leads` filtered by status → review interested leads → update status via `/leads/{id}/status` → sync interested leads to your CRM for pipeline management.
+**Lead management**: Poll `/campaigns/{campaign_id}/leads` → review leads → set a lead's category via `POST /campaigns/{campaign_id}/leads/{lead_id}/category` (`category_id`) → sync Interested-category leads to your CRM for pipeline management.
 
-**Webhook pipeline**: Create webhook subscriptions for `LEAD_REPLIED` and `LEAD_INTERESTED` events → receive payloads at your endpoint → route to CRM, Slack, or other systems in real time.
+**Webhook pipeline**: Create campaign webhooks (`POST /campaigns/{campaign_id}/webhooks`) for `EMAIL_REPLY` and `LEAD_CATEGORY_UPDATED` events → receive payloads at your endpoint → route to CRM, Slack, or other systems in real time. (Use `LEAD_CATEGORY_UPDATED` filtered on the Interested category instead of a non-existent "interested" event.)
 
 **Multi-client management (agency)**: Create client workspaces via `POST /clients` → create campaigns scoped to client_id → connect client-specific sender accounts → run campaigns per workspace → aggregate reporting via per-campaign statistics.
 
@@ -443,8 +469,8 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 | Pagination | **Offset-based** (`offset` + `limit`), not cursor-based |
 | Authentication | API key as **query parameter** (`api_key=`), not a header |
 | Campaigns | "Campaign" includes email steps/sequences — not a separate concept |
-| Lead statuses | Interest-based: `INTERESTED`, `NOT_INTERESTED`, etc. (not pipeline stages) |
-| Rate limits | **Plan-based** rate tiers (60-120+ req/min) |
+| Lead statuses | Customizable **categories** (Interested, Not Interested, Meeting Booked…) referenced by `category_id` — not a fixed status enum and not pipeline stages |
+| Rate limits | **60 requests/min per API key** by default (account- and client-level keys), adjustable on higher plans; short burst cap ~10 req/2s |
 | Sender warmup | Built-in Ultra Premium Warmup with reputation scoring — no third-party needed |
 | Agency/multi-client | Native client workspaces with `client_id` scoping on campaigns |
 | Lead import | Accepts `custom_fields` object for arbitrary merge variables |
@@ -453,7 +479,11 @@ POST /campaigns/12345/leads?api_key=YOUR_API_KEY
 
 ## Source URLs
 
-- API Documentation: https://api.smartlead.ai/
-- Help Center: https://help.smartlead.ai/
-- SmartSenders: https://help.smartlead.ai/category/smart-senders
-- SmartAgents: https://help.smartlead.ai/category/smart-agents
+- API Reference (developer docs): https://api.smartlead.ai/reference/authentication
+- Webhook events reference: https://api.smartlead.ai/api-reference/webhooks/events
+- Add leads to a campaign: https://api.smartlead.ai/reference/add-leads-to-a-campaign-by-id
+- Update lead category: https://api.smartlead.ai/reference/update-a-leads-category-based-on-their-campaign
+- Fetch campaign webhooks: https://api.smartlead.ai/reference/fetch-webhooks-by-campaign-id
+- Full API documentation (help center): https://helpcenter.smartlead.ai/en/articles/125-full-api-documentation
+- Client-level API keys & rate limit: https://helpcenter.smartlead.ai/en/articles/430-how-client-level-api-keys-work-in-smartlead
+- Pricing: https://www.smartlead.ai/pricing

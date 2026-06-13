@@ -2,7 +2,9 @@
 
 Outscraper provides a REST API for scraping Google Maps, Google Search, reviews from multiple platforms (Yelp, Trustpilot, G2, Glassdoor, Capterra, Tripadvisor), Amazon products, app store reviews, contact/email enrichment, geocoding, and more.
 
-> **Note**: Best-effort from research — Outscraper's API docs are at https://app.outscraper.com/api-docs. Verify endpoints and parameters against the official documentation.
+> **Note**: Re-verified 2026-06-13 against the official Python SDK source and the live pricing page. The interactive API docs are at https://app.outscraper.com/api-docs (JS-rendered; backend host is app.outscraper.cloud) and the reference index is at https://docs.outscraper.com. Verify edge-case params against the live docs.
+>
+> **Official Python SDK**: `pip install outscraper`, then `from outscraper import OutscraperClient; client = OutscraperClient(api_key='YOUR_KEY')`. The legacy `ApiClient` name is kept as an alias (`ApiClient = OutscraperClient`) for backward compatibility. Email validation method is `client.validate_emails([...])` (→ `GET /email-validator`); contacts enrichment is `client.contacts_and_leads([...])`. SDKs also exist for Node.js, PHP, Ruby, Go, and Java.
 
 ---
 
@@ -71,7 +73,7 @@ Most scraping endpoints are asynchronous by default for large requests. The flow
 2. **Poll for results** — Call `GET /requests/{id}` to check status and retrieve results
 3. **Or use a webhook** — Pass a `webhook` URL parameter to receive results via POST when the task completes
 
-Set `async_request=false` on supported endpoints to get synchronous (blocking) results for small queries.
+The raw REST query parameter that toggles this is `async` (default `true`). Set `async=false` on supported endpoints to get synchronous (blocking) results for small queries. The Python SDK exposes this as the `async_request` kwarg (which it sends as `async` on the wire); `ui=true` forces async mode regardless. Completed async results stay retrievable via `GET /requests/{id}` for ~2 hours.
 
 ---
 
@@ -81,10 +83,10 @@ These parameters are available across all scraping endpoints:
 
 | Parameter | Type | Description |
 |---|---|---|
-| `async_request` | bool | Return immediately with request ID instead of waiting |
-| `webhook` | string | URL to POST results to when async task completes |
+| `async` | bool | Wire-level param (default `true`): return immediately with request ID instead of waiting. Python SDK kwarg is `async_request`, sent as `async`. |
+| `webhook` | string | URL to POST results to when async task completes (overrides any webhook set in integrations) |
 | `fields` | string[] | Specify which fields to return in the response |
-| `ui` | bool | Tag request as a UI task |
+| `ui` | bool | Run as a UI/platform task; forces async mode (overrides `async`) |
 | `tag` | string | Tag for organizing requests |
 
 ---

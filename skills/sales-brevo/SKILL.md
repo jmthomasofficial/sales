@@ -82,7 +82,7 @@ Otherwise, answer directly from platform knowledge using the reference below.
 
 1. **Sendinblue → Brevo migration confusion**: API base URL changed from `api.sendinblue.com` to `api.brevo.com`. Old SDKs may still reference Sendinblue namespaces. The GitHub org is still `sendinblue`. If a user mentions Sendinblue, treat it as Brevo.
 2. **Volume-based vs contact-based pricing**: Brevo charges by email volume, not contacts (unlike Mailchimp/HubSpot). Unlimited contacts on all plans. Don't confuse the user by mentioning contact limits.
-3. **Free plan daily limit**: 300 emails/day on the free plan — this is a daily cap, not monthly. Users hitting this limit need Starter plan ($25/mo for 20K emails/mo).
+3. **Free plan daily limit**: 300 emails/day on the free plan — this is a daily cap, not monthly. Users hitting this limit can move to Starter (from $9/mo for 5,000 emails/mo, stepping up to $69/mo for 100K) which removes the daily cap; the automation / A-B testing / landing-page / send-time-optimization features live on the Standard plan (from $18/mo). (Marketing Platform tiers verified 2026-06-13: Free / Starter / Standard / Professional / Enterprise.)
 4. **WhatsApp template approval delay**: WhatsApp campaigns require Meta-approved templates. Approval takes 24-48 hours. Don't tell users they can send WhatsApp immediately.
 5. **Automation ≠ campaigns**: In Brevo, "Campaign" = single send, "Automation/Journey" = multi-step workflow. Don't confuse these — users asking about "drip sequences" want Automation, not Campaigns.
 

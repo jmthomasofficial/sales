@@ -71,30 +71,31 @@
 ## API quick reference
 
 - **Base URL**: `https://api.getprospect.com`
-- **Authentication**: API key passed in the `apiKey` header — get your key from app.getprospect.com/settings/api
+- **Authentication**: API key passed in the `apiKey` **header** (OpenAPI: `in: header`, `name: apiKey`) — get your key from your account Integration/API settings
 - **Format**: JSON responses
-- **Status**: API is marked "still under development" — endpoints may change
-- **Key endpoints**:
-  - `POST /api/v2/email-finder` — find email by name and domain (V2)
-  - `POST /api/v2/email-verifier` — verify email deliverability (V2)
-  - `GET /api/v1/lookup-email?email=` — reverse email lookup (find person/company from email)
-  - `GET /api/v1/leads/search?query=` — search leads in your account
-  - `GET /api/v1/companies/search?query=` — search companies in your account
-  - `POST /api/v1/search-by-linkedin` — find contact by LinkedIn URL
-  - `POST /api/v1/fast-search` — fast contact search
-  - `GET /api/v1/contacts` — list contacts
-  - `POST /api/v1/contacts` — create contact
-  - `PUT /api/v1/contacts/:id` — update contact
-  - `DELETE /api/v1/contacts/:id` — delete contact
-  - `GET /api/v1/companies` — list companies
-  - `POST /api/v1/companies` — create company
-  - `PUT /api/v1/companies/:id` — update company
-  - `DELETE /api/v1/companies/:id` — delete company
-  - `GET /api/v1/lists` — list management
-  - `POST /api/v1/lists` — create list
-  - `GET /api/v1/health` — API health check
-- **Rate limits**: Not publicly documented — monitor for 429 responses and implement exponential backoff
-- **Docs**: API documentation available at getprospect.com; API is still under development so verify endpoints before building production integrations
+- **Key endpoints** (paths re-verified 2026-06-13; see `getprospect-api-reference.md` for params):
+  - `GET /v2/email-finder` — find email by name + domain/company (V2)
+  - `GET /v2/email-verifier` — verify email deliverability (V2)
+  - `GET /public/v1/email/find` — find email (V1, params `name` + `company`)
+  - `GET /public/v1/email/verify` — verify email (V1)
+  - `GET /public/v1/email/lookup` — reverse email lookup (find person/company from email)
+  - `POST /public/v1/insights/contacts` — search the B2B leads database (filters in body)
+  - `POST /public/v1/insights/companies` — search the B2B companies database
+  - `GET /public/v1/insights/contact?linkedinUrl=` — find contact by LinkedIn URL
+  - `GET /api/v1/insights/search/fast-search/{search}` — fast contact/company search
+  - `POST /api/v1/contacts/contact` — create contact (body: `properties` array)
+  - `GET|PATCH|DELETE /api/v1/contacts/contact/{contactId}` — read/update/delete contact
+  - `POST /api/v1/contacts/contact/search` — search saved contacts
+  - `POST /api/v1/companies/company` — create company
+  - `GET|PATCH|DELETE /api/v1/companies/company/{companyId}` — read/update/delete company
+  - `GET /api/v1/companies/company/search/query?name=` — search saved companies
+  - `GET|POST|DELETE /api/v1/contacts/lists` — list management
+  - `POST /api/v1/contacts/lists/{list}/add` — add contacts to a list (body: `contactsIds`)
+  - `GET /api/v1/properties` — custom property definitions
+  - `GET /api/v1/health/test` — API health check
+- **Rate limits**: Not numerically documented in the API reference — handle `429` (enumerated in the error schema) with exponential backoff
+- **Webhooks**: none documented — use polling or Zapier/Make for event-driven flows
+- **Docs**: https://getprospect.readme.io (index at /llms.txt); verify params against the live OpenAPI before building production integrations
 
 ## Integrations
 
@@ -108,7 +109,7 @@
 | **Browser** | Chrome Extension (LinkedIn Email Finder) |
 | **API** | REST API with API key auth — integrate with any system that can make HTTP requests |
 
-## Pricing (USD, as of March 2026 — verify current pricing at getprospect.com)
+## Pricing (USD — plan structure unchanged from baseline; official /pricing page is JS-rendered and could not be re-fetched on 2026-06-13, so verify live at getprospect.com before quoting exact figures)
 
 | Plan | Price | Emails/mo | Verifications/mo | Phone credits/mo | Key features |
 |------|-------|-----------|-------------------|------------------|--------------|

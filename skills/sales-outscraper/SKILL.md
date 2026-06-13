@@ -115,10 +115,10 @@ Based on the user's specific question:
 
 6. **Using the Python SDK**:
    1. Install: `pip install outscraper`
-   2. Initialize: `from outscraper import ApiClient; client = ApiClient(api_key='YOUR_KEY')`
+   2. Initialize: `from outscraper import OutscraperClient; client = OutscraperClient(api_key='YOUR_KEY')` (the old `ApiClient` name still works as a backward-compatible alias, but `OutscraperClient` is current)
    3. Google Maps search: `results = client.google_maps_search('restaurants, NYC', limit=100)`
    4. Reviews: `reviews = client.google_maps_reviews('place_id_here', reviews_limit=50, sort='newest')`
-   5. Email validation: `results = client.emails_validator(['email@example.com'])`
+   5. Email validation: `results = client.validate_emails(['email@example.com'])`
    6. All SDK methods support batching — pass lists of queries for efficient processing
 
 ## Gotchas

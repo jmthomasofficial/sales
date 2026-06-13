@@ -28,7 +28,7 @@ curl --request GET \
 
 ### Rate Limits
 
-Not publicly documented. Monitor `credits_remaining` in responses to track usage. Contact Enrich.so support for rate limit details.
+Documented at https://docs.enrich.so/introduction/rate-limit — **300 requests per minute**, with a 5-minute window allowing bursts up to **1500 requests per 5 minutes**. During periods of high load the system may temporarily tighten limits for all accounts. Also monitor `credits_remaining` in responses to track credit consumption.
 
 ---
 
@@ -80,12 +80,36 @@ Find and enrich individual profiles from LinkedIn URLs, emails, names, or phone 
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/v1/api/person` | Reverse Email Lookup — LinkedIn profile + 50+ data points from email (params `email`, optional `in_realtime`) |
 | GET | `/v1/api/linkedin-by-url` | LinkedIn profile enrichment by URL |
-| GET | `/v2/api/linkedin-to-email` | Find email from LinkedIn profile URL |
-| — | Email Finder | Find business email from name + company |
-| — | Phone Number Finder | Find phone number from profile |
-| — | Email to Phone | Find phone number from email address |
-| — | Reverse Email Lookup | Find LinkedIn profile + 50+ data points from email |
+| GET | `/v2/api/linkedin-to-email` | Find work email from LinkedIn profile URL (v2) |
+| GET | `/v1/api/find-email` | Email Finder — find business email from `fullName` + `companyDomain` |
+| GET | `/v1/api/mobile-finder` | Phone Number Finder — find phone from `linkedin_profile` (async, may return 202) |
+| GET | `/v1/api/email-to-phone-number` | Email to Phone — find phone number from email address |
+
+> **Verified 2026-06-13**: The reverse email lookup endpoint is `/v1/api/person` (docs page also titled "Email to Profile data"), **not** `/v1/api/reverse-email-lookup`. The docs route `docs.enrich.so/reference/reverse-email-lookup` documents the `/v1/api/person` path.
+
+**`GET /v1/api/person` (Reverse Email Lookup) parameters**:
+
+| Parameter | Type | Description |
+|---|---|---|
+| `email` | string | Email address to look up |
+| `in_realtime` | boolean | Set `false` to allow cached results; real-time fetch otherwise |
+
+**`GET /v1/api/find-email` (Email Finder) parameters**:
+
+| Parameter | Type | Description |
+|---|---|---|
+| `fullName` | string | First and last name of the individual |
+| `companyDomain` | string | Company domain (e.g. `example.com`) |
+
+**`GET /v1/api/mobile-finder` (Phone Number Finder) parameters**:
+
+| Parameter | Type | Description |
+|---|---|---|
+| `linkedin_profile` | string | LinkedIn profile URL |
+
+> Phone Number Finder is asynchronous — it may return HTTP 202; retry the same request after a short delay to get the result.
 
 **`GET /v1/api/linkedin-by-url` parameters**:
 
@@ -126,10 +150,12 @@ Look up company details, funding data, traffic metrics, similar companies, and e
 
 | Method | Endpoint | Description |
 |---|---|---|
-| — | Company Data Lookup | Company details by name, domain, or LinkedIn URL |
-| — | Company Funding & Traffic | Funding rounds, investors, amounts, web traffic |
+| GET | `/v1/api/company` | Company Data Lookup — details by `name` and/or `domain` (or LinkedIn URL) |
+| GET | Company Funding & Traffic | Funding rounds, investors, amounts, web traffic |
 | POST | `/v1/api/similar-companies` | Find lookalike companies |
-| — | Search Company Employees | Find decision-makers by company and role |
+| GET | Search Company / Search People | Find companies or decision-makers by filters |
+
+> **Verified 2026-06-13**: Company data lookup is at `/v1/api/company` (not `/v1/api/company-lookup`). Employee/company discovery is exposed via the **Search Company** and **Search People** endpoints (docs.enrich.so/reference/search-company, /reference/search-people).
 
 **`POST /v1/api/similar-companies` body**:
 
@@ -160,9 +186,11 @@ Validate emails and detect disposable or temporary addresses.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| — | Email Validation | Verify deliverability, catch-all detection |
-| — | Disposable Email Check | Detect temporary/spam email addresses |
-| — | Reverse Email Append | Convert email hashes to addresses |
+| GET | `/v1/api/verify-email` | Email Verification — deliverability + catch-all detection (param `email`) |
+| GET | Disposable/Spam Email Check | Detect temporary/spam email addresses (param `email`) |
+| GET | `/v1/api/reverse-hash-lookup` | Reverse Email Append — convert an email `hash` to an address |
+
+> **Verified 2026-06-13**: Email verification is at `/v1/api/verify-email` (not `/v1/api/email-validation`), and reverse-email-append is at `/v1/api/reverse-hash-lookup` (param `hash`).
 
 ---
 
@@ -170,7 +198,9 @@ Validate emails and detect disposable or temporary addresses.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| — | IP to Company | Identify company from IP address (supports remote workers) |
+| GET | `/v1/api/ip-to-company-lookup` | Identify company from IP address (param `ip`; supports remote workers) |
+
+> **Verified 2026-06-13**: The IP-to-company endpoint is `/v1/api/ip-to-company-lookup` (not `/v1/api/ip-to-company`).
 
 ---
 
@@ -233,6 +263,19 @@ General-purpose search endpoints across web, news, maps, and media.
 | — | Places Search | Search places |
 | — | Video Search | Search videos |
 | — | Image Search | Search images |
+| — | Serp / Shopping Search | SERP and shopping result search |
+
+> The Search family also includes LinkedIn-data search endpoints: **Search People**, **Search Company**, **Search Posts**, **Search People Activities**, **Search Post Reactions by URL**, and **Find Post Details by URL** (docs.enrich.so/reference/*).
+
+---
+
+#### 8. Account / Credits
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | Check Credit Usage | Returns remaining credits and usage for the account (docs.enrich.so/reference/check-credit-usage) |
+
+> **Added 2026-06-13**: A dedicated **Check Credit Usage** endpoint exists for polling remaining credits programmatically (see also docs.enrich.so/introduction/credit-usage for per-endpoint credit costs).
 
 ---
 

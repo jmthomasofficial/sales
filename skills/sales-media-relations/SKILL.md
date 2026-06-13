@@ -1,6 +1,6 @@
 ---
 name: sales-media-relations
-description: "Media relations and PR outreach strategy across platforms — journalist databases, media list building, pitch writing, outreach sequences, press coverage tracking, and earned media measurement. Covers platform comparison (Meltwater, Cision, Muck Rack, Prowly, Agility PR, BuzzStream), journalist research, media list segmentation and tiering, pitch writing (subject lines, personalization, angles, timing), outreach sequences (initial pitch, follow-ups, exclusives, embargoes), coverage tracking, and PR measurement (earned media value, share of voice, sentiment). Use when journalists aren't responding to pitches, you're unsure which reporters cover your beat, press outreach isn't landing coverage, you can't measure PR impact, or you don't know which media database to pick. Do NOT use for platform-specific config (use /sales-meltwater), influencer outreach (use /sales-influencer-marketing), cold sales email outreach (use /sales-outreach or /sales-cadence), or social listening (use /sales-social-listening)."
+description: "Media relations and PR outreach strategy across platforms — journalist databases, media list building, pitch writing, outreach sequences, press coverage tracking, and earned media measurement. Covers platform comparison (Meltwater, Cision, Muck Rack, Prowly, Agility PR, BuzzStream), journalist research, media list segmentation and tiering, pitch writing (subject lines, personalization, angles, timing), outreach sequences (initial pitch, follow-ups, exclusives, embargoes), coverage tracking, and PR measurement (earned media value, share of voice, sentiment). Use when journalists aren't responding to pitches, you're unsure which reporters cover your beat, press outreach isn't landing coverage, you can't measure PR impact, or you don't know which media database to pick. Do NOT use for platform-specific config (use /sales-meltwater), influencer outreach (use /sales-influencer-marketing), cold sales email outreach (use /sales-cadence), or social listening (use /sales-social-listening)."
 argument-hint: "[describe your media relations question — e.g., 'how do I pitch tech journalists for our launch' or 'which journalist database should I use']"
 license: MIT
 version: 1.0.0
@@ -55,7 +55,7 @@ Ask the user:
 If the request maps to a specialized skill, route:
 - Meltwater platform setup/config → `/sales-meltwater`
 - Influencer outreach (not journalist) → `/sales-influencer-marketing`
-- Cold sales email outreach → `/sales-outreach` or `/sales-cadence`
+- Cold sales email outreach → `/sales-cadence`
 - Social listening / brand monitoring → `/sales-social-listening`
 - Email deliverability for outreach → `/sales-deliverability`
 

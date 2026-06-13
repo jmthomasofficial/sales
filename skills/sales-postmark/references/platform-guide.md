@@ -10,9 +10,9 @@
 - **Test token**: Use `POSTMARK_API_TEST` as the server token to test API calls without sending real email — returns a success response but does not deliver
 
 ## SMTP relay
-- **Host**: `smtp.postmarkapp.com`
-- **Port**: 587 (STARTTLS) or 2525 (alternative)
-- **Authentication**: Username and password are both your server API token
+- **Host**: `smtp.postmarkapp.com` for transactional messages; `smtp-broadcasts.postmarkapp.com` for broadcast messages (use the broadcast host to send through a broadcast stream over SMTP)
+- **Port**: 25, 2525, or 587 (STARTTLS / TLS)
+- **Authentication**: Two options — (1) use your **Server API Token** as both the username and password, or (2) use a dedicated **SMTP Token** where the Access Key is the username and the Secret Key is the password
 - **Use case**: Drop-in replacement for frameworks and applications that only support SMTP (WordPress, legacy apps, etc.)
 - **Headers**: Use custom headers (`X-PM-Message-Stream`, `X-PM-Tag`, `X-PM-Metadata-*`) to control stream, tagging, and metadata via SMTP
 
@@ -45,7 +45,8 @@
 - **7 webhook types**: Bounce, Delivery, Open, Click, Spam Complaint, Subscription Change, Inbound
 - **Configuration**: Set webhook URLs per server in the Postmark UI — select which event types to receive
 - **Payload**: JSON object with event-specific fields (message ID, recipient, metadata, timestamps)
-- **Retry schedule**: Postmark retries failed webhook deliveries with increasing backoff — retry schedule varies by webhook type
+- **Security**: Postmark does **not** sign webhooks with HMAC. Secure your endpoint with (1) **Basic HTTP authentication** embedded in the webhook URL (`https://user:pass@host/hook`), (2) **IP allowlisting** restricting to Postmark's published IP ranges, and/or (3) **HTTPS** for transport encryption. Do not look for an `X-Postmark-Signature`-style header — there isn't one
+- **Retry schedule**: Postmark retries on any non-200 response. Bounce and Inbound webhooks retry at 1 min, 5 mins, 10 mins (×3), 15 mins, 30 mins, 1 hour, 2 hours, 6 hours. Click, Open, Delivery, and Subscription Change webhooks retry at 1 min, 5 mins, 15 mins. **A 403 response stops all retries**
 - **Message Stream filtering**: Configure webhooks to fire for specific message streams (e.g., only transactional, only broadcast)
 - **Open/Click tracking**: Must be enabled per server for Open and Click webhooks to fire
 
@@ -67,7 +68,7 @@
 - **Automatic suppression**: Addresses that hard-bounce or file spam complaints are automatically suppressed
 - **Manual suppression**: Add addresses to the suppression list manually via the API or UI
 - **Per-stream suppressions**: Suppression lists are maintained per message stream — a suppression in the broadcast stream does not affect the transactional stream
-- **Reactivation**: Remove suppressions via the API (`DELETE /message-streams/{stream}/suppressions/delete`) or UI when the underlying issue is resolved
+- **Reactivation**: Remove suppressions via the API (`POST /message-streams/{stream}/suppressions/delete` — note this is a POST, not a DELETE) or UI when the underlying issue is resolved
 - **Dump endpoint**: Export the full suppression list via the API
 
 ## Statistics
@@ -136,17 +137,20 @@
 
 Postmark is an API-first platform — integrations are built via the REST API or SMTP relay rather than pre-built native connectors.
 
-## Pricing (USD, as of March 2026 — verify current pricing at postmarkapp.com)
+## Pricing (USD, re-verified 2026-06-13 at postmarkapp.com/pricing)
 
 | Plan | Price | Volume | Key gated features |
 |------|-------|--------|-------------------|
-| **Developer (Free)** | $0/mo | 100 emails/mo | Never expires, basic API access, single server |
-| **Basic** | $15/mo | 10,000 emails/mo | $1.80/1K overage, 5 custom domains, 45-day message retention |
-| **Pro** | $16.50/mo | 10,000 emails/mo | $1.30/1K overage, 10 custom domains, inbound email, customizable retention (up to 365 days) |
-| **Platform** | $18/mo | 10,000 emails/mo | $1.20/1K overage, unlimited domains/users/streams |
+| **Free** | $0/mo | 100 emails/mo | Never expires, full REST API/SMTP access, up to 10 custom domains, 45-day retention, no overages allowed (hard cap at 100) |
+| **Basic** | $15/mo | Starting at 10,000 emails/mo | $1.80/1K overage, up to 5 custom domains, 45-day message retention, no inbound email |
+| **Pro** | $16.50/mo | Starting at 10,000 emails/mo | $1.30/1K overage, 10 custom domains, **inbound email processing**, customizable retention (up to 365 days), dedicated IP eligibility |
+| **Platform** | $18/mo | Starting at 10,000 emails/mo | $1.20/1K overage, unlimited custom domains/users/streams, inbound email, customizable retention |
+
+In early 2026 Postmark moved features like inbound email processing, unlimited team collaboration, and additional message streams down to the 10K-email tier so they no longer require a high-volume plan. Inbound email starts at **Pro** ($16.50/mo); the Free and Basic plans do not include it.
 
 **Add-ons:**
-- Dedicated IP: $50/mo (requires 300K+ emails/mo sending volume)
-- DMARC Monitoring: $14/mo per domain (detailed daily reports at dmarc.postmarkapp.com)
+- Dedicated IP: starts at $50/mo per IP (requires Pro tier or above **and** 300K+ emails/mo sending volume)
+- Custom Activity Retention: starts at $5/mo
+- DMARC Monitoring (DMARC Digests): starts at $14/mo per domain (dashboard + extended retention at dmarc.postmarkapp.com; a free weekly digest is available to anyone)
 
 **Key pricing note**: Unlike SendGrid, Postmark does not separate transactional and marketing billing — all email (transactional and broadcast streams) is billed under a single plan. The Developer free tier never expires, unlike SendGrid's 60-day trial.

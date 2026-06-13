@@ -11,7 +11,8 @@
 | **Content-Type** | `application/json` (all POST requests) |
 | **Rate limits** | 30,000 calls / 10 min, 80 calls/sec, max 10 simultaneous requests |
 | **Key expiry** | API keys expire after 90 days of inactivity |
-| **MAX header** | MAX users must include `X-Domain: {client-domain}` header |
+| **MAX header** | MAX users must include `X-Domain: {client-domain}` header (domain only, no protocol) |
+| **Multi-account header** | `X-Parent-Login` — for users in multiple parent accounts, restricts the request to a specific account |
 
 ## Authentication
 
@@ -314,13 +315,15 @@ E-commerce endpoints enable abandoned cart tracking, product recommendations, an
 
 ---
 
-## Webhooks / Callbacks
+## Real-time notifications: Callbacks vs Webhooks
 
-GetResponse supports webhook callbacks for real-time event notifications.
+GetResponse has **two distinct** real-time notification mechanisms. They are not the same surface — use the one that matches your needs.
 
-### Supported Events
+### Callbacks (legacy URL action callbacks)
 
-| Event | Trigger |
+Per-action callback URLs managed at the account level. Managed via API **GET / POST / DELETE `/v3/accounts/callbacks`** (NOT `/v3/callbacks`) or in the UI.
+
+| Action | Trigger |
 |---|---|
 | `subscribe` | Contact subscribes to a list |
 | `open` | Contact opens an email |
@@ -329,25 +332,33 @@ GetResponse supports webhook callbacks for real-time event notifications.
 | `survey` | Contact responds to a survey |
 | `unsubscribe` | Contact unsubscribes |
 
-### Callback Setup
+Callbacks deliver the event as a query string (e.g. `action=open&ACCOUNT_ID=A1&account_login=myaccount&CAMPAIGN_ID=C1&campaign_name=mycampaign&MESSAGE_ID=M1`), not a JSON body.
 
-Configure callbacks via the API or in the GetResponse UI under Integrations > API & Webhooks.
+### Webhooks (current event-payload feature)
 
-```json
-POST /v3/callbacks
-{
-  "url": "https://yourapp.com/webhook",
-  "actions": {
-    "subscribe": true,
-    "open": true,
-    "click": true,
-    "goal": true,
-    "unsubscribe": true
-  }
-}
-```
+Configured in the GetResponse UI by selecting an event type and providing an HTTPS webhook URL (valid SSL required). The endpoint must respond within the timeout and return a 2xx status. Multiple events can be batched into one request as an array of objects.
 
-Callbacks send POST requests to your URL with event payload including contact data, campaign info, and message details.
+Webhook event types (verbatim from the official payloads docs):
+
+| Event type | Meaning |
+|---|---|
+| `contact_added` | Contact subscribed |
+| `contact_opened_message` | Message opened |
+| `contact_clicked_message_link` | Email link clicked |
+| `contact_clicked_sms_link` | SMS link clicked |
+| `contact_copied` | Contact copied to another list |
+| `contact_moved` | Contact moved between lists |
+| `contact_removed_link` | Contact unsubscribed |
+| `contact_removed_bounce` | Bounced contact removed |
+| `contact_custom_field_changed` | Custom field value changed |
+| `contact_email_changed` | Contact email address changed |
+| `contacts_import_finished` | Contact import finished |
+| `contact_rejected` | Contact rejected |
+| `custom_reports_file_status_changed` | Custom report file status changed |
+
+**Payload shape** — JSON with top-level fields `type`, `account` (containing `accountId`), and `event` (containing `occurredAt`, an ISO8601/RFC3339 timestamp); event-specific fields vary by type.
+
+**Webhook authenticity**: GetResponse does **not** sign webhooks with HMAC or any cryptographic signature. The documented verification method is to append your own secret query-string parameter to the webhook URL and check it on receipt. Do not assume HMAC verification exists.
 
 ---
 
@@ -372,6 +383,8 @@ For all other languages, use the REST API directly with any HTTP client.
 5. **Rate limits are per-account** — 30K calls/10 min is shared across all API keys on the account.
 6. **Batch contacts are async** — `POST /v3/contacts/batch` returns 202 and processes in the background.
 7. **Search-contacts = segments** — The API uses "search-contacts" where the UI shows "segments."
+8. **Callbacks live at `/v3/accounts/callbacks`** — not `/v3/callbacks`. Legacy callbacks send query-string payloads; the newer Webhooks feature sends JSON event payloads but is UI-configured.
+9. **No webhook signing** — GetResponse does not HMAC-sign webhooks/callbacks. Verify authenticity with a secret query-string parameter you add to the URL, and validate the payload against the API.
 
 ---
 

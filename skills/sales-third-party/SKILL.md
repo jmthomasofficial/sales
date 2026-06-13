@@ -1,6 +1,8 @@
 ---
 name: sales-third-party
 description: "Browses and install third-party marketing, research, and creative skills. Use when: 'install skills', 'available skills', 'third party skills', 'marketing skills', 'opc skills', 'what skills are available', 'list skills', 'browse skills', 'show me skills'."
+argument-hint: "[optional: a category or keyword to filter the catalog, e.g. 'research' or 'cold email']"
+license: MIT
 version: 1.0.0
 tags: [sales, catalog, third-party, skill-discovery]
 ---

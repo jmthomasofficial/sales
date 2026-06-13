@@ -166,7 +166,7 @@ Before building any bidirectional sync, decide which tool is the source of truth
 ## Gotchas
 
 - **Check native integrations first.** Don't build a Zapier workflow for something the tools already handle natively. Native integrations are more reliable, handle edge cases better, and don't cost extra. Check Settings > Integrations in both tools before going custom.
-- **Respect API rate limits.** Every tool has rate limits — Mailshake (100/min), Apollo (~200/min on Pro), Salesforce (varies), HubSpot (100/10s). High-volume syncs that ignore rate limits will get throttled or blocked. Always implement batching and backoff.
+- **Respect API rate limits.** Every tool has rate limits — Mailshake (100/min), Apollo (~200/min on paid plans), Salesforce (varies), HubSpot (100 requests/10s on Free/Starter, 190/10s on Pro/Enterprise; marketplace OAuth apps 110/10s per installed account; plus daily caps of 250K Free/Starter, 625K Pro, 1M Enterprise). High-volume syncs that ignore rate limits will get throttled or blocked. Always implement batching and backoff.
 - **Define source of truth before bidirectional sync.** Bidirectional sync without clear field-level ownership creates data ping-pong (A updates B, B updates A, loop). For every field that syncs bidirectionally, document which tool wins on conflict.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.

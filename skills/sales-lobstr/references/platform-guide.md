@@ -6,8 +6,10 @@
 |------|---------|
 | **Squid** | A scraper configuration — the template that defines what to scrape and how |
 | **Task** | A URL or set of parameters to feed into a squid (the input) |
-| **Run** | An execution of a squid with its tasks (the job) |
-| **Credit** | 1 unique result = 1 credit (the billing unit) |
+| **Run** | An execution of a squid with its tasks (the job). Status lifecycle: `pending` → `running` → `uploading` → `done`, or `paused` / `aborted` / `error` |
+| **Crawler** | A pre-built scraper module for a specific site (Google Maps, LinkedIn, etc.). A squid binds one crawler to your config |
+| **Account** | Linked platform credentials (LinkedIn, Instagram…) holding session cookies for login-walled crawlers; cookies expire and need refresh |
+| **Credit** | The billing unit. Cost is **variable** — base scraping plus each optional enrichment function (e.g. email collection/validation) is billed separately per the crawler. Not a flat 1-per-result |
 
 ## Ready-Made Scrapers (50+)
 - **What it does**: Pre-built scraper configurations for popular platforms — no coding required, just configure inputs and run
@@ -46,10 +48,11 @@
 ## Webhooks
 - **What it does**: Receive HTTP POST notifications when run status changes
 - **Events**: `run.running` (run started), `run.paused` (run paused), `run.done` (run completed), `run.error` (run failed)
-- **Configuration**: `POST /v1/delivery?squid={id}` to set up webhook endpoint for a squid
-- **Payload**: JSON with run ID, squid info, and timestamp
+- **Configuration**: `POST /v1/delivery?squid={id}` to set up webhook endpoint for a squid (same endpoint also configures email/Google Sheet/S3/SFTP delivery)
+- **Payload**: JSON with `id` (32-char hex run hash), `object: "run"`, `event`, `squid` (id + name), and `timestamp` in `YYYY/MM/DD HH:MM:SS` UTC format
+- **Signing**: no HMAC/signature header documented (2026-06-13) — validate `squid.id` against an allowlist
 - **Retry policy**: 3 attempts with 15-minute delay between retries
-- **Response requirement**: Your endpoint must respond with 200, 201, or 202 within 30 seconds
+- **Response requirement**: Your endpoint should respond with 200, 201, or 202 within 30 seconds
 
 ## Gmail Notifications
 - **What it does**: Email alerts on run completion or failure
@@ -83,8 +86,8 @@
 |--------|-------------|------------|
 | **Squid** | Scraper configuration template | id, name, description, parameters, status, created_at |
 | **Task** | Input URL or parameters for a squid | id, squid_id, url, parameters, status |
-| **Run** | Execution of a squid with its tasks | id, squid_id, status (running/paused/done/error), started_at, completed_at, credits_used, results_count |
-| **Result** | Single scraped data record (1 credit) | id, run_id, data (varies by scraper), scraped_at |
+| **Run** | Execution of a squid with its tasks | id, squid_id, status (pending/running/uploading/done/paused/aborted/error), started_at, completed_at, credits_used, results_count |
+| **Result** | Single scraped data record (credit cost varies by crawler + enrichment functions) | id, run_id, data (varies by scraper), scraped_at |
 | **Delivery/Webhook** | Webhook configuration for a squid | id, squid_id, url, events, retry_count, created_at |
 
 ## API quick reference
@@ -99,19 +102,17 @@
   - `/results` — 2 requests/sec
 - **Async workflow**: Create squid -> configure parameters -> add tasks -> start run -> poll status -> retrieve results as JSON
 - **Webhook setup**: `POST /v1/delivery?squid={id}` — configure endpoint URL and events
-- **Key endpoints**:
-  - `GET /squids` — List your squids
-  - `POST /squids` — Create a new squid
-  - `GET /squids/{id}` — Get squid details
-  - `POST /tasks` — Add tasks to a squid
-  - `GET /tasks` — List tasks for a squid
-  - `POST /runs` — Start a run
-  - `GET /runs` — List runs
-  - `GET /runs/{id}` — Get run status
+- **Key endpoints** (see `lobstr-api-reference.md` for the full surface):
+  - `GET|POST /squids`, `GET|POST|DELETE /squids/{id}`, `POST /squids/{id}/empty`, `…/chain`
+  - `GET|POST /tasks`, `GET|DELETE /tasks/{id}`, `POST /tasks/upload`
+  - `GET|POST /runs`, `GET /runs/{id}`, `POST /runs/{id}/abort`, `GET /runs/{id}/stats|credits|download`
   - `GET /results` — Retrieve results for a run
-  - `POST /delivery?squid={id}` — Configure webhooks
-- **SDKs**: Python SDK, CLI, MCP Server
-- **Docs**: lobstr.io
+  - `GET|DELETE /accounts/{id}`, `POST /accounts/{id}/refresh`, `POST /synchronize` — cookie-login accounts
+  - `GET /crawlers`, `GET /crawlers/{id}/parameters|attributes` — scraper catalog
+  - `GET /me`, `GET /credits/balance`, `GET /credits/modules`
+  - `POST /delivery?squid={id}` — Configure webhooks / email / Google Sheet / S3 / SFTP
+- **SDKs**: Python SDK (`pip install lobstrio-sdk`), CLI (`pip install lobstrio`), MCP Server
+- **Docs**: docs.lobstr.io (re-verified 2026-06-13)
 
 ## Integrations
 
@@ -128,17 +129,19 @@
 | **Automation** | Zapier | Coming soon |
 | **Database** | Airtable | Coming soon |
 
-## Pricing (as of March 2026 — verify current pricing at lobstr.io)
+## Pricing (re-checked 2026-06-13 — exact paid-tier prices NOT independently confirmed)
+
+> The official `lobstr.io/pricing` table is JS-rendered and could not be quoted verbatim on 2026-06-13. Third-party listings (Capterra) and search snippets of the official page indicate named paid tiers **Starter ~$10/mo, Basic ~$30/mo, Growth ~$50/mo (USD)** — i.e. lower entry price and USD rather than the EUR figures below. Treat the paid-tier prices/currency in the table as UNVERIFIED until confirmed against the live page. The Free-plan limits, no-rollover, and retention figures below ARE confirmed on the official pricing page.
 
 | Tier | Price | Credits | Export limit | Scheduling | Premium scrapers | Data retention |
 |------|-------|---------|-------------|------------|------------------|----------------|
-| **Free** | EUR0/mo | 100 credits | 30 rows/export | No | No | 7 days |
-| **Paid** | From EUR50/mo | More credits | Full exports | Yes | Yes | Up to 28 days |
+| **Free** | $0/mo | 100 credits/mo | 30 rows/export | No | No | 7 days |
+| **Paid** (Starter/Basic/Growth — prices unverified, ~$10–$50/mo USD) | see note | More credits | Full exports | Yes | Yes | Up to 28 days |
 | **Enterprise** | Custom | Custom | Full exports | Yes | Yes | Custom |
 
 **Key pricing notes**:
-- 1 credit = 1 unique result — credits are the universal billing unit
-- Credits refresh monthly and do not roll over to the next month
+- Credits are the universal billing unit, but cost is **variable**: base scraping plus each optional enrichment function (email collection, validation, etc.) is billed separately per the crawler. A plain data row is ~1 credit; enrichment adds more. (As of a May 2026 update, credits are "tracked and reported per function.") Use `GET /v1/credits/modules` and `GET /v1/runs/{id}/credits` to see actual cost.
+- Credits refresh monthly and do not roll over to the next month ("you always start fresh")
 - Premium scrapers are only available on paid plans
 - Scheduling/automation requires a paid plan
 - Free plan is limited to 30 rows per export and 7-day data retention

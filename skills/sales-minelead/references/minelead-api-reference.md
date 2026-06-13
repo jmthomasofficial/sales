@@ -27,7 +27,7 @@ curl --request GET \
 
 ### Rate Limits
 
-Not publicly documented. Monitor usage through your Minelead account dashboard. Contact Minelead support for rate limit details.
+Per the official pricing page: **"Guaranteed rate usage is 8 calls per seconds, or 2400 per 5 mins."** (verified 2026-06-13 at https://minelead.io/pricing/). Monitor usage through your Minelead account dashboard. The Free tier is more aggressively throttled in practice.
 
 ---
 
@@ -75,11 +75,12 @@ Find company email addresses by domain or company name.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `domain` | string | One of `domain`/`name` | Company domain to search |
-| `name` | string | One of `domain`/`name` | Company name to search |
+| `name` | string | One of `domain`/`name` | Company name to search (used if `domain` absent) |
 | `key` | string | Yes | API key |
-| `max-emails` | int | No | Maximum number of emails to return |
-| `generic` | boolean | No | Include generic/role-based emails (e.g., info@, support@) |
-| `light-mode` | boolean | No | Return lighter response payload |
+| `max-emails` | int | No | Display a maximum of 4 emails for a domain (capped at 4 per the spec) |
+| `generic` | boolean | No | Display **only** generic/role-based emails (e.g., info@, support@) |
+| `light-mode` | boolean | No | Return lighter response payload (pre-found emails only) |
+| `enrich` | boolean | No | Add professional profile data to returned results |
 
 **Response fields**:
 
@@ -177,7 +178,68 @@ Check if an email address belongs to a disposable/temporary email provider.
 
 ---
 
-#### 5. Lead Management
+#### 5. Lead Enrichment
+
+Add professional profile data (job title, location, gender, industry, summary) for a known email.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/enrich` | Enrich a contact from their email address |
+
+**`GET /enrich` parameters**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `email` | string | Yes | Email address to enrich |
+| `name` | string | No | Person's name for additional matching |
+| `company` | string | No | Company name for additional matching |
+| `key` | string | Yes | API key |
+
+**Credit cost**: 2 credits per request.
+
+---
+
+#### 6. Social Email Finder
+
+Extract verified email addresses from a YouTube or Twitter/X profile URL.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/social-email-finder` | Find emails from a social media profile URL |
+
+**`GET /social-email-finder` parameters**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | Yes | YouTube or Twitter/X profile URL |
+| `key` | string | Yes | API key |
+
+**Credit cost**: 2 credits per successful request (emails found). No charge if no emails are found.
+
+---
+
+#### 7. Buying Intent
+
+Analyze a company's purchase signals from news, jobs, and LinkedIn; returns an intent score (0–100).
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/buying-intent` | Detect real-time B2B buying signals for a company |
+
+**`GET /buying-intent` parameters**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `company` | string | Yes | Company name |
+| `domain` | string | Yes | Company domain |
+| `level` | int | No | Filter signal sources — `1` = news only, `2` = site/LinkedIn only |
+| `key` | string | Yes | API key |
+
+**Credit cost**: 5 credits per request.
+
+---
+
+#### 8. Lead Management
 
 CRUD operations for managing your saved leads collection.
 
@@ -190,7 +252,7 @@ CRUD operations for managing your saved leads collection.
 
 ---
 
-#### 6. Campaign Management
+#### 9. Campaign Management
 
 Manage email campaigns and recipient lists.
 
@@ -203,27 +265,37 @@ Manage email campaigns and recipient lists.
 
 ---
 
-#### 7. Tag-Based Prospecting
+#### 10. Tag-Based Prospecting
 
-Generate lead prospects by submitting keyword tags.
+Generate lead prospects by submitting keyword tags (e.g., a location and a business category).
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/tags` | Generate lead prospects from keyword tags |
 
+**`POST /tags`**: send the API key as the `key` query parameter and a JSON body with a `tags` array, e.g. `{ "tags": ["new york", "hotel"] }`. There is no separate `location` query parameter — location is just another tag string in the array.
+
 ---
 
-#### 8. Search History
+#### 11. Search History
 
-Retrieve your past search activity.
+Retrieve your past search activity. Pagination via `start` (offset) and `limit` is required.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/history` | Retrieve search activity timeline (supports pagination) |
+| GET | `/history` | Retrieve search activity timeline (paginated) |
+
+**`GET /history` parameters**:
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `key` | string | Yes | API key |
+| `start` | int | Yes | Pagination offset |
+| `limit` | int | Yes | Number of records to return |
 
 ---
 
-#### 9. Account
+#### 12. Account
 
 Fetch account details and subscription information.
 
@@ -325,4 +397,22 @@ curl --request GET \
     "dmarc": false
   }
 }
+```
+
+### Enrich a contact (2 credits)
+```bash
+curl --request GET \
+  --url "https://api.minelead.io/v1/enrich?email=john.doe@example.com&key=yourApiKey"
+```
+
+### Find emails from a social profile (2 credits if found, free if none)
+```bash
+curl --request GET \
+  --url "https://api.minelead.io/v1/social-email-finder?url=https://twitter.com/someprofile&key=yourApiKey"
+```
+
+### Detect buying intent for a company (5 credits)
+```bash
+curl --request GET \
+  --url "https://api.minelead.io/v1/buying-intent?company=Acme&domain=example.com&key=yourApiKey"
 ```

@@ -65,13 +65,13 @@ Provide module-by-module guidance based on the user's area:
 ### Sequences (Multichannel Campaigns)
 - **What it is**: A sequence in Lemlist is a multichannel outreach campaign — email steps, LinkedIn actions, phone calls, and WhatsApp messages on an automated schedule
 - **Key concepts**: Sequence = multichannel campaign, steps = touchpoints across channels, leads = enrolled contacts
-- **Channels available**: Email, LinkedIn (connection requests, profile visits, messages), phone (in-app dialer), WhatsApp (paid add-on at $20/seat/month)
+- **Channels available**: Email, LinkedIn (connection requests, profile visits, messages), phone (in-app dialer / VoIP integrations), SMS (Multichannel plan), WhatsApp (paid add-on at $20/seat/month)
 - **A/B testing**: Test subject lines, email body content, and entire step variants
 - **Lead statuses**: interested, not interested, contacted, not contacted
 - **Best practices**: Keep initial emails under 125 words, mix channels (don't do 3+ email steps in a row), use AI personalization for Level 3+ at scale
 
 ### Lead Database (People Database)
-- **What it is**: Built-in B2B lead database with 600M+ contacts and smart filtering
+- **What it is**: Built-in B2B lead database with 650M+ contacts and smart filtering
 - **Key features**: Search by title, seniority, industry, company size, location, tech stack
 - **Intent signals**: Identifies prospects actively researching relevant topics (newer feature)
 - **Credit model**: Pay per lead revealed — credits deducted on export/use
@@ -105,13 +105,13 @@ Provide module-by-module guidance based on the user's area:
 - **What it is**: Automated LinkedIn steps within sequences — profile visits, connection requests, and messages
 - **Step types**: Visit profile, send connection request (with note, under 300 chars), send message (to existing connections)
 - **Limits**: LinkedIn has daily action limits — Lemlist respects these but monitor your LinkedIn account for warnings
-- **Plan requirement**: Multichannel Expert plan ($99/user/month) required for LinkedIn steps
+- **Plan requirement**: Multichannel plan ($109/user/month monthly, $87/user/month annual) required for LinkedIn steps. The Email plan ($39/user/month monthly, $31 annual) is email-only.
 - **Best practices**: Always visit profile before sending connection request. Keep connection request notes casual and non-salesy. Don't exceed 20-30 connection requests/day.
 
 ### Calls (In-App Dialer)
 - **What it is**: Built-in calling within Lemlist sequences — add phone steps alongside email and LinkedIn
 - **Key features**: Click-to-call from lead record, call logging within sequence activity
-- **Plan requirement**: Multichannel Expert plan required
+- **Plan requirement**: Multichannel plan required (built-in call dialer / VoIP integrations)
 - **Best practices**: Place call steps within 24 hours of an email step — reference the email in your opener
 
 ### WhatsApp
@@ -145,7 +145,7 @@ Core entities — understand these to navigate the UI and work with the API:
 
 For detailed API documentation including all endpoints, authentication, rate limits, and webhook event payloads, consult `references/lemlist-api-reference.md`.
 
-**Quick reference**: Base URL `https://api.lemlist.com/api`, Basic auth (`:apiKey` base64-encoded) or Bearer token, rate limit 20 requests per 2 seconds. Key capabilities: campaign CRUD, lead management, sequence steps, enrichment, Lemwarm control, People Database search, inbox/messaging, webhooks.
+**Quick reference**: Base URL `https://api.lemlist.com/api`, **Basic auth only** (`:apiKey` base64-encoded — Bearer is explicitly NOT supported), rate limit 20 requests per 2 seconds (with `X-RateLimit-*` and `Retry-After` headers). Key capabilities: campaign CRUD, lead management, sequence steps, enrichment, Lemwarm control, People Database search, inbox/messaging, webhooks (80+ event types, shared-`secret` verification, no HMAC).
 
 **Always reference `references/lemlist-api-reference.md`** when answering API questions — point the user to it for the full endpoint catalog, request/response schemas, and rate limit details.
 
@@ -173,9 +173,9 @@ Based on the user's specific question:
 
 *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **Don't confuse Lemlist's per-seat pricing with unlimited-mailbox tools.** Lemlist charges per user/month and limits sending accounts (5 per user on highest plan, $9 per additional inbox). Unlike Instantly or Smartlead which offer unlimited mailboxes on flat-fee plans, Lemlist costs scale with team size and mailbox count. Always check the user's plan before recommending adding more sender accounts.
+- **Don't confuse Lemlist's per-seat pricing with unlimited-mailbox tools.** Lemlist charges per user/month. The current plans (per lemlist.com/pricing) are **Email $39/user/mo ($31 annual)**, **Multichannel $109/user/mo ($87 annual, marked POPULAR)**, and **Enterprise (custom)** — both Email and Multichannel include **5 senders/user**. Unlike Instantly or Smartlead which offer unlimited mailboxes on flat-fee plans, Lemlist costs scale with team size. Always check the user's plan before recommending adding more sender accounts. (Note: lemlist has historically charged ~$9/mo per additional sender beyond the included allotment, but that line item is not shown on the current pricing page — confirm in-app before quoting it.)
 - **Don't use "campaign" interchangeably with "sequence."** Lemlist calls them "sequences" in the UI and "campaigns" in the API. This inconsistency confuses users. Use "sequence" when discussing the UI and "campaign" when discussing the API. If the user says "campaign," clarify which they mean.
-- **Don't assume LinkedIn steps are available.** LinkedIn automation requires the Multichannel Expert plan ($99/user/month). The Email Pro plan ($69/user/month) is email-only. Ask about the user's plan before building multichannel sequences with LinkedIn steps.
+- **Don't assume LinkedIn steps are available.** LinkedIn automation (plus calls, SMS, and the WhatsApp add-on) requires the **Multichannel plan** ($109/user/mo, $87 annual). The **Email plan** ($39/user/mo, $31 annual) is email-only. (Plan names changed from the older "Email Pro"/"Multichannel Expert"/"Outreach Scale" labels — don't quote those.) Ask about the user's plan before building multichannel sequences with LinkedIn steps.
 - **Don't skip Lemwarm setup.** Lemwarm is free with every seat — there's no reason not to enable it. New accounts without Lemwarm warmup will land in spam. Enable it immediately on every connected email account with at least 30 emails/day warmup volume.
 - **Don't ignore LinkedIn daily limits.** Lemlist automates LinkedIn actions but LinkedIn still enforces daily limits. Exceeding ~20-30 connection requests/day or ~50-80 profile visits/day risks LinkedIn account restrictions. Claude tends to suggest aggressive LinkedIn step volumes that exceed safe limits.
 
@@ -199,7 +199,7 @@ Based on the user's specific question:
 ### Example 1: Multichannel sequence setup
 **User says**: "How do I create a multichannel sequence in Lemlist with email and LinkedIn?"
 **Skill does**:
-1. Confirms user is on Multichannel Expert plan (LinkedIn requires it)
+1. Confirms user is on the Multichannel plan (LinkedIn requires it)
 2. Walks through creating a sequence with email step 1, LinkedIn profile visit day 1, LinkedIn connection request day 2, email follow-up day 4
 3. Explains LinkedIn step configuration — connection request note under 300 chars, daily limit awareness
 4. Recommends enabling Lemwarm on all connected email accounts before launching
@@ -235,8 +235,8 @@ Based on the user's specific question:
 
 ### LinkedIn steps not executing
 **Symptom**: LinkedIn steps in sequence show as skipped or failed
-**Cause**: LinkedIn connection expired, daily limits hit, or user on Email Pro plan (no LinkedIn access)
-**Solution**: Verify plan is Multichannel Expert ($99/user/month). Re-authenticate LinkedIn connection in Lemlist settings. Check if daily LinkedIn action limits were exceeded — reduce volume to 20-30 connection requests/day. Verify the lead has a LinkedIn URL in their profile.
+**Cause**: LinkedIn connection expired, daily limits hit, or user on the Email plan (no LinkedIn access)
+**Solution**: Verify plan is Multichannel ($109/user/mo, $87 annual). Re-authenticate LinkedIn connection in Lemlist settings. Check if daily LinkedIn action limits were exceeded — reduce volume to 20-30 connection requests/day. Verify the lead has a LinkedIn URL in their profile.
 
 ### Enrichment returning low match rates
 **Symptom**: Waterfall enrichment finding emails for less than 50% of leads

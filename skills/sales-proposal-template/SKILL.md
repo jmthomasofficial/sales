@@ -2,6 +2,7 @@
 name: sales-proposal-template
 description: "Designs reusable Qwilr proposal templates for your whole sales team. Use when every rep's proposals look different, reps waste hours building proposals from scratch, your templates are outdated and no one uses them, proposals lack consistent branding, or you need vertical-specific templates your whole team can reuse."
 argument-hint: "[describe your team's needs — what you sell, deal types, what's broken today]"
+license: MIT
 version: 1.0.0
 tags: [sales, proposal, templates, qwilr]
 ---

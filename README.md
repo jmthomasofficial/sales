@@ -121,20 +121,17 @@ Router recommends a 4-skill sequence:
 | Skill | What it does |
 |---|---|
 | `/sales-prospect` | ICP definition, target lists, lead identification |
-| `/sales-research` | Account/contact research, competitive intel, org charts |
-| `/sales-outreach` | Cold emails, LinkedIn messages, multi-touch sequences |
-| `/sales-pipeline` | Pipeline review, forecasting, deal prioritization |
+| `/sales-prospect-list` | Account/contact research, competitive intel, org charts |
+| `/sales-cadence` | Cold emails, LinkedIn messages, multi-touch sequences |
+| `/sales-forecast` | Pipeline review, forecasting, deal prioritization |
 
 ### Active Deals
 
 | Skill | What it does |
 |---|---|
-| `/sales-discovery` | Discovery/qualification call prep, MEDDIC/BANT |
 | `/sales-demo` | Demo prep, pitch decks, presentation customization |
-| `/sales-proposal` | Proposals, pricing, SOWs, business cases, ROI |
-| `/sales-objection` | Objection handling, negotiation prep |
-| `/sales-follow-up` | Nurture, re-engagement, going-dark recovery |
-| `/sales-close` | Closing strategies, mutual action plans, urgency |
+| `/sales-proposal-page` | Proposals, pricing, SOWs, business cases, ROI |
+| `/sales-cadence` | Nurture, re-engagement, going-dark recovery |
 
 ### Router
 
@@ -839,7 +836,6 @@ Router recommends a 4-skill sequence:
 | `/sales-agency-outbound` | Multi-client outbound for agencies — infrastructure, client isolation, white-labeling |
 | `/sales-lead-routing` | Design lead routing and assignment rules — round-robin, territory, score-based |
 | `/sales-integration` | Connect sales tools with webhooks, Zapier/Make, native integrations, and CRM sync |
-| `/sales-positioning` | Messaging, value props, competitive differentiation |
 | `/sales-content` | Organize, distribute, and measure sales collateral — battle cards, one-pagers, case studies |
 | `/sales-coaching` | Sales coaching and training — onboarding, role-play, coaching frameworks, certifications |
 | `/sales-solidroad` | Solidroad — AI QA + training closed-loop, 100% automated scoring, AI practice simulations from quality gaps, $10-50/user/mo |

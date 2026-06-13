@@ -108,21 +108,22 @@
 
 ## API quick reference
 
-- **Track API**: `https://track.customer.io/api/v1/` — Basic Auth (Site ID as username, API key as password), 100 req/sec rate limit
+- **Track API**: `https://track.customer.io/api/v1/` — Basic Auth (Site ID as username, API key as password), 1000 req/sec fair-use rate limit (applies to both v1 and v2)
   - `PUT /customers/{id}` — identify/update a person
   - `POST /customers/{id}/events` — track an event for a person
   - `DELETE /customers/{id}` — delete a person
   - `POST /events` — track anonymous events
-- **App API**: `https://api.customer.io/v1/api/` — Bearer token authentication, 10 req/sec rate limit
+  - v2: `POST /api/v2/entity` and `POST /api/v2/batch` — entity/batch operations
+- **App API**: `https://api.customer.io/v1/` — Bearer token authentication, 10 req/sec rate limit (endpoints use the `/v1/` prefix, not `/v1/api/`)
   - `GET /campaigns` — list campaigns
   - `GET /segments` — list segments
   - `POST /exports/customers` — export customer data
   - `GET /customers/{id}/attributes` — get person attributes
   - `POST /customers/{id}/suppress` — suppress a person
 - **Transactional API**: `POST https://api.customer.io/v1/send/email` — Bearer token, 100 req/sec
-- **API-triggered broadcasts**: `POST https://api.customer.io/v1/api/campaigns/{id}/triggers` — 1 req/10sec
-- **Data Pipelines API**: Newer ingestion API, recommended for new setups — compatible with Segment tracking spec
-- **EU region**: Use `track-eu.customer.io` and `api-eu.customer.io` subdomains for EU data residency
+- **API-triggered broadcasts**: `POST https://api.customer.io/v1/campaigns/{broadcast_id}/triggers` — 1 req/10sec
+- **Data Pipelines (Pipelines/CDP) API**: `https://cdp.customer.io/v1/` — Basic Auth (write key as username, blank password), recommended for new setups, compatible with Segment tracking spec
+- **EU region**: Use `track-eu.customer.io`, `api-eu.customer.io`, and `cdp-eu.customer.io` subdomains for EU data residency
 - **SDKs**: JavaScript (browser), Node.js, Python, Ruby, Go, Java, PHP, iOS (Swift), Android (Kotlin), React Native, Flutter
 - **Docs**: customer.io/docs
 

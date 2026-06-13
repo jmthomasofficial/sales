@@ -74,7 +74,7 @@ Based on the user's specific question:
    4. Start the run — Lobstr executes the scraper with multi-threading for speed
    5. Monitor run status in the web app or via webhook notifications
    6. Export results to Google Sheets, S3, or download as file
-   7. Each unique result costs 1 credit — monitor your credit usage in the dashboard
+   7. Credits are consumed per result (cost varies by crawler + any enrichment like email/validation) — monitor usage in the dashboard or via `GET /v1/runs/{id}/credits`
 
 2. **Scraping LinkedIn Sales Navigator with cookie sync**:
    1. Install the Lobstr cookie picking browser extension
@@ -116,8 +116,8 @@ Based on the user's specific question:
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-1. **Free plan is very limited — 100 credits, 30 rows/export, no scheduling, no Premium scrapers, 7-day data retention.** The free tier is suitable only for testing. Any serious data collection requires a paid plan starting at €50/month. Credits do not roll over, and the 30-row export cap means you cannot download full result sets on the free plan.
-2. **Credits are consumed per unique result and do not roll over month to month.** Each unique result costs 1 credit regardless of which scraper produced it. Unused credits expire at the end of each billing cycle. Plan your scraping volumes to match your credit allowance, and monitor usage to avoid running out mid-month.
+1. **Free plan is very limited — 100 credits/mo, 30 rows/export, no scheduling, no Premium scrapers, 7-day data retention.** The free tier is suitable only for testing. Any serious data collection requires a paid plan (named tiers Starter/Basic/Growth; check lobstr.io/pricing for current prices — recent listings show ~$10–$50/mo USD). Credits do not roll over, and the 30-row export cap means you cannot download full result sets on the free plan.
+2. **Credit cost is variable per crawler and enrichment function — it is NOT a flat 1-credit-per-result.** Base scraping is billed separately from each optional enrichment function (email collection, validation, etc.), and credits are tracked/reported per function. Credits do not roll over and expire at the end of each billing cycle. Estimate cost before large runs and use `GET /v1/runs/{id}/credits` to see actual consumption.
 3. **Cookie-based account sync requires careful safety management to avoid platform bans.** When scraping behind login walls (especially LinkedIn), always configure browsing limits in Lobstr's safety management settings. Excessive automated activity on your account can trigger detection and lead to restrictions or bans. Start with conservative limits and increase gradually.
 4. **Webhook endpoints must respond within 30 seconds with a 2xx status code, or Lobstr will retry.** If your endpoint is slow or returns an error, Lobstr retries up to 3 times with a 15-minute delay between attempts. After 3 failed attempts, the delivery is abandoned. Process webhook payloads asynchronously — accept the request quickly and handle the data in a background job.
 5. **The /results endpoint has a strict 2 requests/second rate limit — much tighter than other endpoints.** When fetching large result sets, implement proper rate limiting and backoff in your client code. Batch your result retrieval and avoid tight polling loops. The /squids and /runs endpoints are more generous at 120 requests/minute.
@@ -181,7 +181,7 @@ Based on the user's specific question:
 
 ### Credits running out mid-month
 **Symptom**: You receive a notification that your credits are exhausted, or runs stop producing results before you expected.
-**Cause**: Each unique result costs 1 credit. Large scraping jobs can consume credits faster than anticipated, especially with high-volume scrapers like Google Maps or LinkedIn. Credits do not roll over, so any unused credits from last month do not help.
+**Cause**: Credit cost varies by crawler and by each enrichment function (email collection, validation, etc.) you enable — so a single result can cost more than 1 credit. Large scraping jobs, or jobs with enrichment turned on, can consume credits faster than anticipated, especially with high-volume scrapers like Google Maps or LinkedIn. Credits do not roll over, so any unused credits from last month do not help.
 **Solution**: Monitor credit usage in the dashboard before starting large runs. Estimate credit consumption: number of tasks multiplied by expected results per task gives approximate credit cost. For ongoing scheduled jobs, calculate monthly credit needs (weekly runs × results per run × 4 weeks) and ensure your plan covers the total. If you consistently run out, upgrade to a higher plan tier. Consider reducing result volumes by narrowing search parameters or filtering inputs more tightly.
 
 ### Webhook not receiving notifications

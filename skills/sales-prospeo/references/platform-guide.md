@@ -23,10 +23,10 @@ The core Prospeo feature — find verified emails, mobile numbers, and full B2B 
 - `only_verified_mobile: true` — only return results with a verified mobile
 
 **Credit costs**:
-- Standard enrichment (person + company + email): 1 credit
-- With mobile: 10 credits (email included free)
+- Standard enrichment (person + company + email): 1 credit per email found
+- With mobile: 10 credits per mobile found (email included free)
 - No match found: free
-- Same record enriched again: free (lifetime dedup)
+- Same record enriched again within 90 days: free (re-enriching after 90 days uses credits again)
 
 ## Company Enrichment
 
@@ -48,7 +48,7 @@ Firmographic data on 30M+ companies — 50+ data fields.
 - Technology: tech stack detection
 - Engagement: job postings, B2B/B2C attributes, free trial/pricing indicators
 
-**Credit costs**: 1 credit per matched company. Free for no match or duplicate.
+**Credit costs**: 1 credit per matched company. Free for no match, or for re-enriching the same record within 90 days (after 90 days it uses credits again).
 
 ## Person Search
 
@@ -114,7 +114,7 @@ Verification statuses: `VERIFIED` (safe to send), `NOT_VERIFIED` (use with cauti
 | **Person** | A B2B professional with contact info | Has email, mobile, job history, skills; linked to Company |
 | **Company** | An organization with firmographic data | Has employees, funding, tech stack, job postings |
 | **Search** | A filtered query across the database | Returns Person or Company results (no contact info) |
-| **Enrichment** | A lookup that returns full contact data | Consumes credits; lifetime dedup per account |
+| **Enrichment** | A lookup that returns full contact data | Consumes credits; 90-day dedup per account (re-enriching the same record within 90 days is free) |
 
 ## API Quick Reference
 
@@ -145,14 +145,15 @@ For the full endpoint catalog, request/response schemas, and rate limits, see `r
 
 ## Pricing
 
-*As of March 2026 — verify current pricing at prospeo.io/pricing*
+*Plan names/credits re-verified 2026-06-13 against help.prospeo.io. Exact monthly dollar amounts are JS-rendered on prospeo.io/pricing and could not be machine-verified — confirm at prospeo.io/pricing before quoting prices.*
 
-| Plan | Price/mo | Credits/mo | Key features |
-|---|---|---|---|
-| Free | $0 | 75 | Core enrichment, Chrome extension |
-| Starter | $39 | 1,000 | Full API access |
-| Growth | $99 | 5,000 | Team sharing |
-| Pro | $199 | 20,000 | Priority support |
-| Business | $369 | 50,000 | High-volume enrichment |
+Prospeo has **four plans: Free, Starter, Growth, Pro**. All paid plans are **priced per user** (credit allotments below are **per user per month**) and offered in monthly or yearly billing (yearly is discounted).
 
-All plans include person + company enrichment, search, Chrome extension, and API access. Mobile enrichment costs 10 credits per lookup on all plans.
+| Plan | Credits/mo | Key features |
+|---|---|---|
+| Free | 100 (account, not per-user) | Core enrichment, Chrome extension, basic filters, limited API, no CSV enrichment |
+| Starter | 2,000 / user | CSV enrichment, advanced filters (Technology, Job Posting, Revenue, Funding), API access |
+| Growth | 5,000 / user | CRM integrations, Job Change filter, priority support |
+| Pro | 15,000 / user | Higher API rate limits |
+
+All paid plans include person + company enrichment, search, Chrome extension, and API access. Mobile enrichment costs 10 credits per mobile found on all plans.

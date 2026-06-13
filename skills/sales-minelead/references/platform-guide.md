@@ -9,14 +9,32 @@
 
 ## Email Finder
 - **What it does**: Finds a professional email address from a person's first name, last name, and company domain
-- **Endpoint**: `GET /v1/find` with `first_name`, `last_name`, and `domain` parameters
+- **Endpoint**: `GET /v1/find` with `firstname`, `lastname`, and `domain` parameters (note: the API param names have no underscore)
 - **Credit cost**: 1 credit per successful finder operation
 - **Use cases**: Finding a specific decision-maker's email when you know their name and company, building targeted outbound lists for account-based outreach
 
 ## Lead Finder / Tags
 - **What it does**: Discovers companies and leads based on keywords and geographic locations — acts as a keyword-based lead generation engine
-- **Endpoint**: `GET /v1/tags` with keyword and location parameters
+- **Endpoint**: `POST /v1/tags` — send `key` as a query parameter and a JSON body `{ "tags": ["new york", "hotel"] }`. Location and category are both just tag strings in the array; there is no separate `location` query parameter.
 - **Use cases**: Building prospect lists for a specific industry or niche, discovering new target accounts by business category and geography, expanding your TAM with keyword-driven discovery
+
+## Lead Enrichment
+- **What it does**: Adds professional profile data (job title, location, gender, industry, summary) to a known email address
+- **Endpoint**: `GET /v1/enrich` with `email` (required), optional `name` and `company`
+- **Credit cost**: 2 credits per request
+- **Use cases**: Enriching discovered or imported contacts with role/title data before routing to sales, prioritizing leads by seniority
+
+## Social Email Finder
+- **What it does**: Extracts verified email addresses from a YouTube or Twitter/X profile URL
+- **Endpoint**: `GET /v1/social-email-finder` with a `url` parameter
+- **Credit cost**: 2 credits per successful request (emails found); no charge if none are found
+- **Use cases**: Finding creator/influencer or founder emails from their social profiles
+
+## Buying Intent
+- **What it does**: Analyzes a company's purchase signals from news, jobs, and LinkedIn and returns an intent score (0–100)
+- **Endpoint**: `GET /v1/buying-intent` with `company` and `domain` (required), optional `level` (`1` = news only, `2` = site/LinkedIn only)
+- **Credit cost**: 5 credits per request
+- **Use cases**: Prioritizing accounts showing real-time buying signals, timing outreach to in-market companies
 
 ## Email Verifier
 - **What it does**: Validates email deliverability and returns a quality score from 25 to 100%
@@ -61,6 +79,9 @@
 | **Found Email** | Email found via name+domain finder | email, first_name, last_name, domain, confidence |
 | **Verification Result** | Email validation output | email, status, quality_score (25-100%), catch_all, mx_found |
 | **Disposable Check** | Disposable detection output | email, disposable_score (0-5), provider |
+| **Enrichment Result** | Lead enrichment output (2 credits) | email, title, location, gender, industry, summary |
+| **Social Find Result** | Social Email Finder output (2 credits) | url, emails, verified |
+| **Buying Intent** | Buying-intent signal output (5 credits) | company, domain, intent_score (0–100), signals |
 | **Lead** | Saved lead record | id, email, name, company, domain, collection_id |
 | **Lead Collection** | Group of leads | id, name, lead_count, created_at |
 | **Campaign** | Email campaign | id, name, status, gmail_accounts, recipients_count, sent_count |
@@ -78,16 +99,19 @@
   - `GET /v1/find?first_name=&last_name=&domain=&key=` — find professional email from name + domain
   - `GET /v1/validate?email=&key=` — verify email deliverability (quality score 25-100%)
   - `GET /v1/detect-disposable?email=&key=` — check if email is disposable (score 0-5)
-  - `GET /v1/tags?keyword=&location=&key=` — discover companies by keyword and location
+  - `GET /v1/enrich?email=&key=` — enrich a contact with title/location/industry (2 credits)
+  - `GET /v1/social-email-finder?url=&key=` — find emails from a YouTube/Twitter profile (2 credits if found)
+  - `GET /v1/buying-intent?company=&domain=&key=` — company buying-intent score 0–100 (5 credits)
+  - `POST /v1/tags` (body `{ "tags": ["new york","hotel"] }`) — discover companies by keyword/location tags
   - `GET /v1/leads?key=` — list saved leads / lead collections
   - `POST /v1/leads` — create or update leads
   - `GET /v1/campaigns?key=` — list email campaigns
   - `POST /v1/campaigns` — create a new campaign
   - `POST /v1/campaigns-recipients` — add recipients to a campaign
-  - `GET /v1/history?key=` — search and verification history
-  - `GET /v1/account?key=` — account info and credit balance
-- **Rate limits**: Vary by plan — Free tier is throttled; paid plans have higher throughput
-- **Docs**: API documentation available at Minelead developer portal
+  - `GET /v1/history?key=&start=&limit=` — search history (pagination: `start` + `limit` required)
+  - `POST /v1/account` (body `{ "key": "..." }`) — account info and credit balance
+- **Rate limits**: Official figure (minelead.io/pricing): "Guaranteed rate usage is 8 calls per seconds, or 2400 per 5 mins." Free tier is throttled more aggressively in practice.
+- **Docs**: https://minelead.io/docs/ (OpenAPI spec at https://minelead.io/media/api_docs/api_docs.yml)
 
 ## Integrations
 
@@ -99,7 +123,7 @@
 | **Browser** | Chrome Extension, Firefox Extension (in-browser email lookup) |
 | **API** | REST API with API key auth — integrate with any system that can make HTTP requests |
 
-## Pricing (USD, as of March 2026 — verify current pricing at minelead.io)
+## Pricing (USD, re-verified 2026-06-13 against minelead.io/pricing — unchanged from prior capture)
 
 | Plan | Price | Credits/mo | Bulk limit | Multi-users | Key features |
 |------|-------|-----------|------------|-------------|-------------|
@@ -114,3 +138,6 @@
 - Credits are consumed on successful operations — plan your credit budget based on the mix of operations you need.
 - Bulk operation limits are per-batch and vary by plan (50 for Free/Starter, 100 for Pro, 1,000 for Business, unlimited for Enterprise).
 - Multi-user seats are available on Pro (2), Business (5), and Enterprise (10) plans.
+- Annual billing gives a 30% discount. Monthly credits do not roll over (they reset at renewal); on annual plans unused credits stay available through the subscription year but expire at renewal.
+- Premium endpoints cost more than 1 credit: `enrich` = 2, `social-email-finder` = 2 (only if emails found), `buying-intent` = 5.
+- API rate limit (official): "8 calls per seconds, or 2400 per 5 mins."

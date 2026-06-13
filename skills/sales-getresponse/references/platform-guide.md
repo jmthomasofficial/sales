@@ -44,7 +44,7 @@ Pre-built funnel templates that combine landing pages, emails, and (optionally) 
 Built-in webinar platform (Creator plan+):
 - **Live webinars**: Screen sharing, chat, polls, whiteboard, call-to-action buttons, file sharing
 - **On-demand webinars**: Record live webinars and make available for replay
-- **Attendee limits**: Creator plan: 300 attendees. MAX: 500-1,000.
+- **Attendee limits**: Creator plan: 100 attendees (as of 2026 pricing). Enterprise/MAX: up to 1,000.
 - **Integration**: Webinars integrate with automation workflows — trigger emails based on registration, attendance, or non-attendance.
 - **Webinar funnels**: Combine with conversion funnels for end-to-end webinar marketing (registration → reminders → live event → follow-up → offer).
 
@@ -60,7 +60,7 @@ Create and sell online courses (Creator plan+):
 
 ## SMS marketing
 
-SMS campaigns and automation (Marketer plan+):
+SMS campaigns and automation (**Enterprise / MAX plan only** as of 2026 — no longer included on Marketer/Creator):
 - Send SMS broadcasts to contact lists
 - SMS as an action in automation workflows (alongside email)
 - SMS credits purchased separately
@@ -150,15 +150,17 @@ Website chat widget:
 - **Social/Ads**: Facebook Custom Audiences, Google Ads
 - **Analytics**: Google Analytics
 - **Zapier**: 150+ app connections
-- **Webhooks/Callbacks**: Subscribe, open, click, goal reached, survey answer, unsubscribe events
+- **Callbacks** (legacy, query-string payloads, managed via `/v3/accounts/callbacks`): subscribe, open, click, goal reached, survey answer, unsubscribe
+- **Webhooks** (current, JSON payloads, UI-configured): 13 event types incl. `contact_added`, `contact_opened_message`, `contact_clicked_message_link`, `contact_clicked_sms_link`, `contact_moved`, `contact_removed_link`, `contact_custom_field_changed`, `contacts_import_finished`. No HMAC signing — verify with a secret query-string parameter.
 - **API**: Full REST API with OAuth 2.0 and API key auth
 
 ## Pricing
 
-As of March 2026 — verify current pricing:
-- **Free**: 500 contacts, 2,500 emails/mo, basic email, landing pages, forms
-- **Starter** ($19/mo, 1K contacts): Unlimited emails, autoresponders, 1 automation, landing pages, AI content
-- **Marketer** ($59/mo, 1K contacts): Unlimited automations, contact scoring, SMS, advanced segmentation, webinars (100 attendees), conversion funnels
-- **Creator** ($69/mo, 1K contacts): Course creator, premium newsletters, webinars (300 attendees), website builder
-- **MAX/Enterprise** (custom): Transactional email, dedicated IP, SSO, priority support, 500-1000 webinar attendees
-- 18% discount for annual billing. Pricing scales with contact count.
+Re-verified 2026-06-13 against getresponse.com/pricing (1,000-contact tier, monthly; prices scale with contact count):
+- **Free**: $0, 500 contacts, basic email + landing page + signup forms. (Free also gives a 14-day trial of premium features: 1 automation workflow, limited AI uses.)
+- **Starter** (~$19/mo, 1K contacts): Unlimited monthly email sends, autoresponders, **1 automation workflow**, AI content generators, landing pages, signup forms/popups. 3 users.
+- **Marketer** (~$59/mo, 1K contacts): Everything in Starter + **unlimited automation workflows**, contact scoring & tagging, advanced segmentation, abandoned-cart recovery, sales/conversion funnels, promo codes & revenue reports, e-commerce tracking, unlimited web push. 5 users.
+- **Creator** (~$69/mo, 1K contacts): Everything in Marketer + website builder, course creator (up to 500 students), **webinars (up to 100 attendees)**, premium (paid) newsletter subscriptions. 5 users.
+- **Enterprise / MAX** (custom, demo required): Everything + **SMS marketing**, mobile push, **transactional email** (MAX² add-on), dedicated IP, SSO, unlimited users, priority support, webinars up to 1,000 attendees.
+- ~18% discount for annual billing. **Billing is based on peak contact count**; exceeding your tier auto-bumps you to the next bracket (1K → 2.5K → 5K → 10K → 25K → 50K → 100K).
+- NOTE: SMS is now **Enterprise-only** (previously bundled lower); webinars moved to **Creator** at a **100-attendee** cap. Verify live before quoting.

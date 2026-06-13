@@ -1,6 +1,6 @@
 ---
 name: sales-deal-inspect
-description: "Inspects deal health, map stakeholders, identify risks, and recommend next actions. Use when a deal feels stuck or at risk, you're not sure who the real decision-maker is, champion seems weak or disengaged, MEDDPICC gaps are unclear, a deal review is coming up and you need to prep, or you can't tell if a deal will actually close. Do NOT use for portfolio-level pipeline management (use /sales-pipeline), revenue forecasting (use /sales-forecast), or reviewing a specific sales call (use /sales-call-review)."
+description: "Inspects deal health, map stakeholders, identify risks, and recommend next actions. Use when a deal feels stuck or at risk, you're not sure who the real decision-maker is, champion seems weak or disengaged, MEDDPICC gaps are unclear, a deal review is coming up and you need to prep, or you can't tell if a deal will actually close. Do NOT use for portfolio-level pipeline management or revenue forecasting (use /sales-forecast), or reviewing a specific sales call (use /sales-call-review)."
 argument-hint: "[describe the deal — company, size, stage, timeline, and biggest concern]"
 license: MIT
 version: 1.0.0
@@ -141,11 +141,8 @@ Actions should be specific, not generic. Instead of "build executive relationshi
 ## Related skills
 
 - `/sales-salesloft` — Salesloft Deals module for pipeline visibility and deal health scores
-- `/sales-forecast` — Roll up deal assessments into forecast accuracy
-- `/sales-pipeline` — Portfolio-level pipeline management and deal prioritization
-- `/sales-discovery` — Prep discovery questions to fill MEDDPICC gaps
+- `/sales-forecast` — Roll up deal assessments into forecast accuracy, portfolio-level pipeline management, and deal prioritization
 - `/sales-call-review` — Review the latest call on this deal for coaching insights
-- `/sales-close` — Closing strategies and mutual action plans
 - `/sales-weflow` — Weflow platform help (Salesforce-native Revenue AI with deal health signals, activity capture, conversation intelligence)
 - `/sales-maxiq` — MaxIQ platform help (AI-native revenue intelligence with EchoIQ CI, InspectIQ pipeline, ForecastIQ forecasting, 9 AI agents)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

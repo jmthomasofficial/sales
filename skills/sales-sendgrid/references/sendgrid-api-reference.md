@@ -2,15 +2,18 @@
 
 SendGrid provides a single REST API for transactional and marketing email, contact management, suppressions, statistics, and account administration.
 
-> **Note**: Some endpoint details below are best-effort from research. The Email Activity API requires an additional purchase on non-Premier plans. Always check https://docs.sendgrid.com/api-reference for the most current documentation.
+> **Note**: Some endpoint details below are best-effort from research. The Email Activity API requires an additional purchase on non-Premier plans. Always check https://www.twilio.com/docs/sendgrid/api-reference for the most current documentation (the old docs.sendgrid.com URLs now redirect to www.twilio.com/docs/sendgrid).
 
 ---
 
 ## Base URL
 
 ```
-https://api.sendgrid.com/v3/
+https://api.sendgrid.com/v3/        # Global
+https://api.eu.sendgrid.com/v3/     # EU regional (data residency)
 ```
+
+SendGrid offers a global host and an EU regional host. Use the EU host (`api.eu.sendgrid.com`) only if your account is provisioned for EU data residency; otherwise use the global host.
 
 ---
 
@@ -38,10 +41,12 @@ curl --request GET \
 
 ### Rate Limits
 
-- **600 requests/min** for most endpoints
-- **mail/send endpoint**: up to 10,000 requests/sec (no rate limit headers returned)
-- Exceeding the limit returns HTTP `429 Too Many Requests` with a `Retry-After` header
-- **Message size limit**: 20 MB max (including headers and attachments)
+- **600 requests/min** default for most endpoints (limits are applied per endpoint over a refresh period)
+- **mail/send endpoint**: no rate limit (no rate limit headers returned)
+- **Email Activity API** (`/messages`): much lower limit — ~6 requests/min
+- Responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers on rate-limited endpoints
+- Exceeding the limit returns HTTP `429 Too Many Requests` (often with a `Retry-After` header); you cannot request that endpoint again until the refresh period resets
+- **Message size limit**: 30 MB max total per message (including headers, body, and attachments). Note: older docs recommended staying under 20 MB to avoid downstream mail-server limits, but the hard cap enforced by `/mail/send` is 30 MB. Gzip-compressed payloads must also be ≤30 MB.
 
 ---
 
@@ -89,7 +94,7 @@ Offset-based pagination using query parameters:
 | 403 | Forbidden — insufficient permissions |
 | 404 | Not found |
 | 405 | Method not allowed |
-| 413 | Payload too large (exceeds 20 MB) |
+| 413 | Payload too large (exceeds 30 MB) |
 | 429 | Too many requests — rate limit exceeded |
 | 500 | Internal server error |
 
@@ -700,20 +705,29 @@ DNS records required: CNAME records for DKIM signing, TXT record for SPF alignme
 
 #### 19. Event Webhooks — `/user/webhooks/event`
 
-##### Webhook Settings
+SendGrid now supports **multiple Event Webhooks per account**, each with its own `id`, URL, and event selection. The API gives full CRUD over individual webhooks (the older single-webhook `GET`/`PATCH /user/webhooks/event/settings` shape was replaced — note the new `/all` list endpoint and `{id}` path params).
+
+##### Webhook CRUD (multiple webhooks)
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/user/webhooks/event/settings` | Get event webhook settings |
-| PATCH | `/user/webhooks/event/settings` | Update event webhook settings |
-| POST | `/user/webhooks/event/test` | Send a test event to your URL |
+| POST | `/user/webhooks/event/settings` | Create an Event Webhook (returns `201` with a unique `id`) |
+| GET | `/user/webhooks/event/settings/all` | Get all Event Webhooks |
+| GET | `/user/webhooks/event/settings/{id}` | Get a specific Event Webhook |
+| PATCH | `/user/webhooks/event/settings/{id}` | Update a specific Event Webhook |
+| DELETE | `/user/webhooks/event/settings/{id}` | Delete a specific Event Webhook |
+| POST | `/user/webhooks/event/test` | Send a test event to a URL |
 
-##### Signed Webhooks
+Request/response fields include `url` (required), `enabled`, `friendly_name`, and a boolean flag per event type (`delivered`, `bounce`, `deferred`, `processed`, `dropped`, `open`, `click`, `unsubscribe`, `group_unsubscribe`, `group_resubscribe`, `spam_report`). No more than one webhook may point to the same URL. The `friendly_name` is a convenience label only and is not guaranteed unique — do not use it to programmatically differentiate webhooks; use the `id`.
+
+##### Signed Webhooks (per webhook)
 
 | Method | Endpoint | Description |
 |---|---|---|
-| PATCH | `/user/webhooks/event/settings/signed` | Toggle signed webhooks |
-| GET | `/user/webhooks/event/settings/signed` | Get the public key for verification |
+| PATCH | `/user/webhooks/event/settings/signed/{id}` | Toggle signature verification for a webhook |
+| GET | `/user/webhooks/event/settings/signed/{id}` | Get the signed webhook's public key |
+
+Signature verification uses **ECDSA** (Elliptic Curve Digital Signature Algorithm). When enabled, every event POST carries two headers: `X-Twilio-Email-Event-Webhook-Signature` (Base64-encoded signature) and `X-Twilio-Email-Event-Webhook-Timestamp` (Unix timestamp). To verify, concatenate the timestamp with the **raw request body bytes** (do not re-serialize the JSON — transformations can strip bytes that were signed) and verify against the public key. Official SDK helpers exist (e.g. `EventWebhook`/`EventWebhookHeader` in sendgrid-python, sendgrid-nodejs, sendgrid-go).
 
 ##### Event Types
 
@@ -723,13 +737,16 @@ DNS records required: CNAME records for DKIM signing, TXT record for SPF alignme
 | `dropped` | Message was not delivered (prior bounce, unsubscribe, etc.) |
 | `delivered` | Message has been accepted by the receiving server |
 | `deferred` | Receiving server temporarily rejected the message |
-| `bounce` | Receiving server permanently rejected the message |
+| `bounce` | Receiving server permanently rejected the message (includes `bounce_classification`) |
 | `open` | Recipient opened the email |
 | `click` | Recipient clicked a link in the email |
 | `spam_report` | Recipient marked the email as spam |
 | `unsubscribe` | Recipient clicked the unsubscribe link |
 | `group_unsubscribe` | Recipient unsubscribed from a suppression group |
 | `group_resubscribe` | Recipient resubscribed to a suppression group |
+| `account_status_change` | Compliance-related account status change (e.g. account under review/suspended) |
+
+**`bounce_classification`** (on `bounce` events) is one of: `Invalid Address`, `Technical`, `Content`, `Reputation`, `Frequency/Volume`, `Mailbox Unavailable`, or `Unclassified`. Use it to decide whether to permanently suppress (`Invalid Address`), retry later (`Frequency/Volume`, `Mailbox Unavailable`), or fix content/auth (`Content`, `Reputation`).
 
 **Example — webhook event payloads**:
 
@@ -783,6 +800,7 @@ DNS records required: CNAME records for DKIM signing, TXT record for SPF alignme
     "reason": "550 5.1.1 The email account that you tried to reach does not exist",
     "status": "5.1.1",
     "type": "bounce",
+    "bounce_classification": "Invalid Address",
     "ip": "168.1.1.1",
     "tls": 1
   },
@@ -810,14 +828,15 @@ DNS records required: CNAME records for DKIM signing, TXT record for SPF alignme
 ]
 ```
 
-**Example — configure event webhook**:
+**Example — create an event webhook** (multi-webhook API; POST returns a `201` with an `id`):
 ```bash
-curl --request PATCH \
+curl --request POST \
   --url "https://api.sendgrid.com/v3/user/webhooks/event/settings" \
   --header "Authorization: Bearer YOUR_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
     "enabled": true,
+    "friendly_name": "crm-sync",
     "url": "https://yourapp.com/webhooks/sendgrid",
     "group_resubscribe": true,
     "delivered": true,

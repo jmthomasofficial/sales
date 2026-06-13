@@ -2,6 +2,7 @@
 name: sales-proposal-analytics
 description: "Interprets Qwilr engagement signals and decide what to do next. Use when a prospect hasn't opened your proposal, the buyer went dark after viewing, you don't know who else on the committee saw it, you're unsure whether to follow up or wait, a prospect keeps re-reading the pricing section but won't sign, or deal momentum stalled after sending the quote."
 argument-hint: "[describe the engagement signals you're seeing — e.g., 'prospect viewed 3 times but hasn't accepted']"
+license: MIT
 version: 1.0.0
 tags: [sales, proposal, analytics, engagement, qwilr]
 ---
@@ -149,6 +150,6 @@ For full automation setup (CRM sync, Slack notifications, etc.), use `/sales-qwi
 
 - `/sales-proposal-page` — Write or restructure the proposal itself
 - `/sales-qwilr-automation` — Set up automated CRM sync and webhook workflows
-- `/sales-follow-up` — General follow-up strategies (non-Qwilr-specific)
+- `/sales-cadence` — General follow-up strategies (non-Qwilr-specific)
 - `/sales-deal-room` — For complex deals that need a multi-page deal room
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

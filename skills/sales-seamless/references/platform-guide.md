@@ -80,8 +80,10 @@ Seamless.AI's AI Agents are purpose-built agents for specific sales/marketing fu
 ### API
 - **Base URL**: `https://api.seamless.ai/api/client/v1`
 - **Auth**: API key (`Token: API_KEY` header) or OAuth 2.0 (`Authorization: Bearer ACCESS_TOKEN`)
-- **Rate limit**: ~100 requests per 60 seconds per endpoint
-- **Key endpoints**: Contact Search, Company Search, Contact Research (enrich), Company Research (enrich)
+- **Rate limit**: 60 requests/minute per endpoint (default), shared org-wide across all keys/users
+- **Plan availability**: Public API is on **every plan including Free** as of 2026-05-11 — free signups get an API key, and API calls draw from the plan's existing credit balance (Universal Credits only). No separate API charge.
+- **Key endpoints**: Contact Search, Company Search, Contact Research (enrich), Company Research (enrich), Poll endpoints, Get Org Contacts/Companies
+- **MCP server**: `https://mcp.seamless.ai/mcp` — 54 tools across 11 domains (search, research, campaigns, calls, email, lists, tasks, templates, etc.), OAuth 2.1 or API key. Installable in Claude Desktop/Code, Cursor, ChatGPT, VS Code, Windsurf, and more.
 - **Full reference**: See `references/seamless-api-reference.md`
 
 ## Chrome Extension
@@ -118,13 +120,15 @@ Seamless.AI's AI Agents are purpose-built agents for specific sales/marketing fu
 | Zapier | Native | Connect to 8,000+ apps |
 | Gmail/Outlook | Native | Email sending integration |
 
-## Pricing (as of March 2026 — verify current pricing)
+## Pricing (verified 2026-06-13 — re-verify before quoting)
 
 | Plan | Price | Credits | Key features |
 |---|---|---|---|
-| Free | $0 | 50 lifetime credits | Basic search, Chrome extension |
-| Basic | $147/mo (annual) | 250/month | Contact search, email/phone reveals |
-| Pro | ~$79-150+/user/mo (min 5 users) | ~1,000/day/user (expire daily) | Buyer Intent, Job Changes, Pitch Intelligence, Autopilot |
-| Enterprise | Custom ($20K-$100K+/yr) | Custom | AI Agents, dedicated support, custom integrations |
+| Free | $0 | 50 lifetime credits | Basic search, Chrome extension, **public API access (API key on signup)** |
+| Basic | $147/mo (annual) | 250/month | Contact search, email/phone reveals, API |
+| Pro | ~$79-150+/user/mo (min 5 users) | ~1,000/day/user (expire daily) | Buyer Intent, Job Changes, Pitch Intelligence, Autopilot, API |
+| Enterprise | Custom ($20K-$100K+/yr) | Custom | AI Agents, dedicated support, custom integrations, higher API rate limits |
 
 *All paid plans are annual contracts with auto-renewal. 60-day cancellation notice required.*
+
+**API access is NOT plan-gated** — as of 2026-05-11 the public API (and MCP server) is generally available on every plan including Free. API calls draw from the plan's existing credit balance (Universal Credits only), so there's no separate API fee. Higher API rate limits above the 60 req/min/endpoint default require contacting sales. (Pricing dollar amounts above are from third-party reviews and Seamless's own pages; treat exact per-user numbers for Pro/Enterprise as indicative since they're sales-quoted.)

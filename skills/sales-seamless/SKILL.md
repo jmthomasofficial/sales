@@ -126,7 +126,7 @@ Based on the user's specific question:
 1. Points to `references/seamless-api-reference.md` for full API docs
 2. Explains Contact Research endpoint — submit contact data, poll for enriched results or receive via webhook
 3. Recommends building a webhook handler for async result delivery
-4. Warns about rate limits (100 req/60s) and credit consumption
+4. Warns about rate limits (60 req/min per endpoint, shared org-wide) and credit consumption
 **Result**: User understands the research/poll pattern and can build an automated enrichment pipeline
 
 ## Troubleshooting

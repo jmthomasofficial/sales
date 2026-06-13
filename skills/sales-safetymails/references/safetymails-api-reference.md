@@ -1,6 +1,6 @@
 # SafetyMails API Reference
 
-> **Documentation status:** SafetyMails uses a help-center style docs site (docs.safetymails.com) with installation guides rather than a traditional REST API reference. Many standard API details (endpoints, request/response schemas, rate limits) are not publicly documented. Gaps are flagged throughout this reference.
+> **Documentation status:** SafetyMails publishes a help-center docs site (docs.safetymails.com) plus an official developer SDK repo at [github.com/SafetyMails-Team/safetymails-sdk](https://github.com/SafetyMails-Team/safetymails-sdk) (code examples in JS, PHP, Python, Java, Go) and a Swagger spec for the batch API. As of the 2026-06-13 re-verification, SafetyMails DOES offer a custom HTTP REST API for real-time validation and a separate batch validation API — earlier "no REST API" framing was wrong. Some details (rate limits, webhooks, Email Finder programmatic access) remain undocumented and are flagged below.
 
 ## Overview
 
@@ -8,56 +8,116 @@
 |-------|-------|
 | Platform | SafetyMails — email verification (bulk + real-time API + Email Finder) |
 | Documentation | [docs.safetymails.com](https://docs.safetymails.com) |
+| Official SDK / examples | [github.com/SafetyMails-Team/safetymails-sdk](https://github.com/SafetyMails-Team/safetymails-sdk) |
+| Batch API Swagger | [panel.safetymails.com/swagger_api2.html](https://panel.safetymails.com/swagger_api2.html) |
 | Panel / Dashboard | [panel.safetymails.com](https://panel.safetymails.com) |
-| Authentication | API key (generated in panel under API settings) |
-| Trial | 1,000 free API credits for 15 days |
+| Authentication | HMAC-SHA256 signature in the `Sf-Hmac` header, generated with your API Key (real-time API). Batch API requires credentials issued by support. |
+| Trial | 1,000 free real-time-API credits for 15 days (plus 100 free verification credits on signup) |
 
 ---
 
-## Real-Time API (Form Validation)
+## Real-Time API
 
-**Primary use:** JavaScript embed for validating emails on web forms and landing pages.
+Two ways to consume the real-time validator:
+
+1. **Standard script** — a drop-in `<script>` embed for forms/landing pages (no code).
+2. **Custom HTTP REST API** — a direct server-side POST for developers who want full control.
 
 **Response time:** < 1 second
 
-### Installation
+### Standard Script (no-code embed)
 
-The Real-Time API is deployed by embedding a JavaScript snippet into form pages. There is no traditional REST endpoint with request/response documentation.
+Created from the dashboard: **Real-time API → Create a new source → Standard installation**, name the origin, set the domain, choose which email statuses to allow/block, then copy the generated `<script>` into the page footer.
+
+```html
+<script src='https://optin.safetymails.com/main/safetyscript/<TICKET>/safetyoptin.js'></script>
+```
 
 **Supported platforms:**
 
-- WordPress (plugin or manual embed)
+- HTML forms / custom forms
+- WordPress (Forminator, Smart Forms, Form Maker — via plugin or manual embed)
 - Google Tag Manager
-- RD Station
-- E-goi
-- Custom HTML forms
+- Landing page platforms (RD Station, Unbounce, Instapage, Landingi, E-goi)
+- CRMs and marketing automation tools
+
+### Custom HTTP REST API (developer)
+
+For server-side integration via direct HTTP requests (not the script).
+
+| Item | Value |
+|------|-------|
+| Method | `POST` |
+| URL format | `https://<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>` |
+| Auth header | `Sf-Hmac: <hash>` where `hash = HMAC_SHA256(VALUE=email, KEY=API Key)` |
+| Body | form-data, field named exactly `email` (the email address to verify) |
+| Response | JSON |
+
+`TICKET_ORIGEM` (origin subdomain) and `CODE_TICKET` come from the Real-time API panel; the API Key is the HMAC secret.
+
+**Success response:**
+
+```json
+{
+  "Success": true,
+  "Email": "<the verified address>",
+  "Status": "valid",
+  "Score": 97
+}
+```
+
+**Error response:**
+
+```json
+{
+  "Success": false,
+  "ErrorCode": "401",
+  "Message": "Invalid API Key"
+}
+```
+
+The response reports whether verification succeeded, the email `Status`, a `Score`, and (per the marketing/API page) remaining account credits. `Status` values mirror the bulk result categories (valid / invalid / catch-all / disposable / spamtrap / role-based / risky / unknown).
 
 ### Features
 
 - Syntax check
 - MX record validation
-- Disposable email detection (80+ services)
+- Disposable email detection
 - Domain typo correction (e.g., "gmial.com" -> "gmail.com")
-- Customizable error messages
+- Customizable error messages (script mode)
 - Flood / abuse protection
 
-### How It Works
+### How the script works
 
-1. Add JavaScript snippet to form page
+1. Add the JavaScript snippet to the form page footer
 2. Snippet intercepts form submission
 3. Email is validated via SafetyMails servers
 4. Callback returns validation result
-5. Form submission is allowed or blocked based on result
+5. Form submission is allowed or blocked based on configured allow/block statuses
 
-> **GAP:** No REST endpoint URLs documented (e.g., `POST /api/v1/verify`). The real-time API operates exclusively through the JavaScript embed with callbacks. No request/response JSON schemas are available. If a direct HTTP API exists, it is not publicly documented.
+> **GAP:** Rate limits / throttling for the real-time REST API are not documented. One SDK example file (`examples/realtime-validation.php`) shows an alternate `POST https://api.safetymails.com/v2/validation/email` with a JSON body and an `apikey` header instead of HMAC — this is a rough placeholder example and contradicts the authoritative `docs/realtime-api-custom.md`; treat the `<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>` + `Sf-Hmac` form as the documented surface and confirm any `/v2/validation/email` route with support before relying on it.
 
 ---
 
-## Bulk Verification
+## Bulk / Batch Verification
 
-**Method:** Upload via panel (not a documented API endpoint).
+Two paths:
 
-### Upload Options
+1. **Panel upload (no-code):** upload a list in the dashboard.
+2. **Batch validation API (developer):** programmatic list validation, documented via Swagger.
+
+### Batch Validation API
+
+| Item | Value |
+|------|-------|
+| Swagger docs | [panel.safetymails.com/swagger_api2.html](https://panel.safetymails.com/swagger_api2.html) |
+| Access | Requires API credentials + authorization issued by the SafetyMails team (contact SafetyMails support to enable batch access) |
+| Auth | HMAC-SHA256 / issued credentials (all requests must be authenticated) |
+| Operations | List submission, job status checks, download of results |
+
+The batch API supports submitting a list, polling job status, and downloading results — so programmatic bulk verification IS possible (earlier "UI-only" framing was wrong); it is just gated behind support-provisioned credentials and the Swagger spec rather than the open help-center docs.
+
+### Upload Options (panel)
 
 - CSV file
 - TXT file
@@ -88,8 +148,7 @@ The Real-Time API is deployed by embedding a JavaScript snippet into form pages.
 ### Export
 
 - Results downloadable as CSV from the panel
-
-> **GAP:** No bulk verification API endpoint documented. Bulk verification appears to be UI-only (upload via panel). No documented way to programmatically submit lists, poll for status, or retrieve results via API.
+- Or via the batch API's "download of results" operation (see Swagger)
 
 ---
 
@@ -144,33 +203,33 @@ The Real-Time API is deployed by embedding a JavaScript snippet into form pages.
 
 ## Authentication
 
-API keys are generated in the SafetyMails panel:
+API keys / ticket origins are generated in the SafetyMails panel under **Real-time API**:
 
 1. Log in to [panel.safetymails.com](https://panel.safetymails.com)
-2. Navigate to API settings
-3. Generate or copy your API key
+2. Open the Real-time API panel and create/open a source to get the API Key, `TICKET_ORIGEM`, and `CODE_TICKET`
+3. For the batch API, request credentials from SafetyMails support
 
-> **GAP:** No documentation on how the API key is passed (header, query parameter, or embedded in the JavaScript snippet). No details on key rotation, scoping, or revocation.
+**How the key is used (real-time REST API):** the API Key is NOT sent directly. Instead it is the HMAC secret — you compute `hash = HMAC_SHA256(value=email, key=API Key)` and send it in the `Sf-Hmac` request header. Official examples are provided for JavaScript, PHP (CURL), Python, Java (SHA1 + HMAC), and Go in the SDK repo.
+
+> **GAP:** Key rotation, scoping, and revocation are not documented. The standard `<script>` embed handles auth internally (the ticket is baked into the script URL).
 
 ---
 
 ## Known Documentation Gaps
 
-The following areas lack public documentation and should be flagged for manual review:
+The following areas still lack public documentation and should be flagged for manual review:
 
 | Gap | Details |
 |-----|---------|
-| **No REST endpoint URLs** | No documented endpoints (e.g., `POST /verify`, `GET /status`, `POST /finder`) |
-| **No response schema / JSON examples** | No request or response payload formats available |
-| **No rate limit documentation** | Throttling behavior, concurrency limits, and retry guidance are undocumented |
-| **No webhook support documented** | No callbacks for async bulk verification completion |
-| **Email Finder API access unclear** | May be UI-only; no programmatic access documented |
-| **Bulk verification API unclear** | May be upload-only via panel; no programmatic submission documented |
-| **Authentication mechanism unclear** | How the API key is transmitted is not specified |
-| **Error handling undocumented** | No error codes, error response formats, or troubleshooting guidance |
-| **API versioning unknown** | No version prefix or changelog documented |
+| **No rate limit documentation** | Throttling behavior, concurrency limits, and retry guidance are undocumented for both the real-time REST API and the batch API |
+| **No webhook support documented** | No callbacks/webhooks for async batch verification completion are documented (job status is polled, not pushed) |
+| **Email Finder API access unclear** | No REST endpoint, request format, or response schema documented for programmatic Email Finder lookups — appears panel-only |
+| **Batch API spec is gated** | Full request/response schemas live in the Swagger spec at panel.safetymails.com/swagger_api2.html and require support-issued credentials to access |
+| **Alternate real-time route unconfirmed** | An SDK example shows `POST api.safetymails.com/v2/validation/email` with an `apikey` header; this conflicts with the documented `Sf-Hmac` flow and is unconfirmed |
+| **Error catalog incomplete** | Only a `401 Invalid API Key` error example is published; full error code list is not documented |
+| **Real-time API versioning** | No version prefix or changelog for the `<TICKET_ORIGEM>.safetymails.com/api/<CODE_TICKET>` route |
 
 ---
 
-*Last updated: 2026-03-29*
-*Status: Incomplete — pending discovery of REST API documentation*
+*Last updated: 2026-06-13 (re-verified against live docs + official SDK repo)*
+*Status: Real-time REST API and batch API confirmed; rate limits, webhooks, and Email Finder API remain undocumented.*

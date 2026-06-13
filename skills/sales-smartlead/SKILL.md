@@ -198,10 +198,10 @@ Based on the user's specific question:
 **User says**: "I want to use the Smartlead API to add leads from our CRM to a campaign"
 **Skill does**:
 1. Points to `references/smartlead-api-reference.md` for full API docs
-2. Explains the `POST /campaigns/{id}/leads` endpoint — email required, custom_fields for merge variables
+2. Explains the `POST /campaigns/{campaign_id}/leads` endpoint — email required, `custom_fields` for merge variables, `lead_list` array (max 400 leads per request)
 3. Shows authentication method (api_key query parameter)
-4. Recommends batching for large imports and monitoring rate limits
-5. Suggests setting up webhooks for `LEAD_REPLIED` and `LEAD_INTERESTED` to sync back to CRM
+4. Recommends batching (≤400/request) for large imports and monitoring rate limits (60 req/min default)
+5. Suggests setting up campaign webhooks (`POST /campaigns/{campaign_id}/webhooks`) for `EMAIL_REPLY` and `LEAD_CATEGORY_UPDATED` (filtered on the Interested category) to sync back to CRM
 **Result**: User knows the endpoint, auth method, required fields, and how to build a bidirectional sync
 
 ## Troubleshooting

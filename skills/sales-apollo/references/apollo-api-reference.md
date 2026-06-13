@@ -14,23 +14,23 @@ Apollo supports two authentication methods.
 
 | Detail | Value |
 |---|---|
-| Header | `x-api-key: YOUR_API_KEY` |
-| Alternative | Query parameter `api_key=YOUR_API_KEY` |
-| Alternative | JSON body field `"api_key": "YOUR_API_KEY"` |
-| Where to find | Settings > Integrations > API Keys |
+| Header | `X-Api-Key: YOUR_API_KEY` (case-insensitive; docs use `X-Api-Key`) |
+| Also send | `Content-Type: application/json`, `Cache-Control: no-cache` |
+| Where to find | Settings > Integrations > API Keys > "Create new key" |
+| Test key | `GET https://api.apollo.io/v1/auth/health` with the headers above |
 
-All three methods are equivalent. Header-based is recommended for security.
+Header-based auth is recommended. (Apollo's current docs document the header method; passing the key as a query param or JSON body field is undocumented — prefer the header.)
 
 ### OAuth 2.0 — Authorization Code
 
 | Step | Detail |
 |---|---|
-| Authorization URL | `https://app.apollo.io/oauth/authorize` |
-| Token URL | `https://app.apollo.io/oauth/token` |
-| Grant type | `authorization_code` |
-| Scopes | Not granular — full API access upon authorization |
+| Authorization URL | `https://app.apollo.io/#/oauth/authorize` |
+| Token URL | `https://app.apollo.io/api/v1/oauth/token` |
+| Grant type | `authorization_code` (use `refresh_token` to renew) |
+| Scopes | **Granular** — each scope grants access to specific endpoints. Add only the scopes your app needs. Examples: `contacts_search`, `person_read`, `opportunity_write`. Apollo automatically includes `read_user_profile` and `app_scopes`. |
 
-**Authorization request parameters**: `client_id`, `redirect_uri`, `response_type=code`, `scope`
+**Authorization request parameters**: `client_id`, `redirect_uri`, `response_type=code`, `scope` (space-separated), `state`. Example: `https://app.apollo.io/#/oauth/authorize?client_id=<id>&redirect_uri=<uri>&response_type=code&scope=contacts_search%20person_read&state=xxxx`
 
 **Token exchange POST body**:
 ```
@@ -156,24 +156,16 @@ Apollo does not use a consistent envelope. Responses vary by endpoint:
 
 | Detail | Value |
 |---|---|
-| Model | Fixed-window (per minute) |
-| Scope | Per API key / per account |
-| Typical limit | ~50 requests/minute (Free), ~100/min (Basic), ~200/min (Professional/Organization) |
-| Bulk endpoints | Typically 50% of standard rate (e.g., ~100/min on Pro) |
+| Model | **Fixed-window**. Every endpoint has a separate per-minute, per-hour, AND per-day limit. |
+| Scope | Per API key / per account; **limits vary by pricing plan and by endpoint** |
+| Typical per-minute | ~50/min on the free plan; ~200/min on paid plans (indicative; exact value is per-endpoint and plan-dependent) |
+| Typical per-day | ~600/day free, ~2,000/day on Basic/Pro (indicative; varies per endpoint) |
+| Higher limits | Contact Apollo sales for a custom plan with raised limits |
 | Enrichment daily cap | Plan-dependent daily credit limits apply separately |
 
-**Rate limit headers**:
+**Check your exact limits programmatically** — `POST /usage_stats/api_usage_stats` (full path `https://api.apollo.io/api/v1/usage_stats/api_usage_stats`). **Requires a master API key** (a non-master key returns `403`). The response lists, per endpoint, the `day`/`hour`/`minute` windows, each with `limit`, `consumed`, and `left_over` fields.
 
-| Header | Description |
-|---|---|
-| `x-rate-limit-limit` | Max requests allowed per window |
-| `x-rate-limit-remaining` | Requests remaining in current window |
-| `x-rate-limit-reset` | Unix timestamp when the window resets |
-| `x-daily-requests-left` | Remaining daily request quota |
-| `x-hourly-requests-left` | Remaining hourly request quota |
-| `x-minute-requests-left` | Remaining per-minute request quota |
-
-When limit is exceeded, API returns `429 Too Many Requests`. Retry after the reset window.
+When a limit is exceeded, the API returns `429` with a message indicating you've been rate limited. Retry after the window resets. (Apollo's docs do not publish a fixed table of `x-rate-limit-*` response headers — use the `/usage_stats/api_usage_stats` endpoint to read current limits and remaining quota.)
 
 ---
 
@@ -183,17 +175,20 @@ Apollo uses a credit system for enrichment and search operations. Credits are pl
 
 | Operation | Credit Cost | Notes |
 |---|---|---|
-| People enrichment (match) | 1 credit per person | Only charged when new data is returned |
+| People enrichment — verified email (match) | 1 credit per email | Only charged when new data is returned |
+| People enrichment — mobile phone reveal | **~8 credits per phone** (≈8× an email) | `reveal_phone_number=true` returns numbers asynchronously to your `webhook_url` |
 | Organization enrichment | 1 credit per org | Only charged when new data is returned |
-| People search (reveal) | 1 credit per email/phone revealed | Browsing results is free; revealing contact info costs credits |
+| People search (API `/mixed_people/api_search`) | 0 credits | **The API search endpoint does NOT consume credits and never returns emails/phones** — reveal via the enrichment endpoints |
 | Organization search | 0 credits | Free to search |
-| Bulk people match | 1 credit per person matched | Same as single, applied per record |
+| Bulk people match | per-record (email ≈1, phone ≈8) | Same matching/cost rules as single match, applied per record |
 | Bulk org enrichment | 1 credit per org enriched | Same as single, applied per record |
 | Contact creation | 0 credits | Free |
 | Sequence operations | 0 credits | Free |
 | Export | 1 credit per record exported | |
 
-**Credit check**: Use `POST /usage` to monitor credit consumption.
+Mobile credits, email credits, and export credits are separate buckets and **expire at the end of each billing cycle (no rollover)**.
+
+**Credit / usage check**: Use `POST /usage_stats/api_usage_stats` (master API key required) to read per-endpoint usage and remaining quota.
 
 ---
 
@@ -220,11 +215,16 @@ All paths are relative to `https://api.apollo.io/api/v1`.
 | `last_name` | string | Person's last name |
 | `name` | string | Full name (alternative to first/last) |
 | `email` | string | Email address (best match key) |
+| `hashed_email` | string | MD5/SHA-256 hashed email (alternative match key) |
+| `id` | string | Apollo person ID |
 | `organization_name` | string | Company name |
 | `domain` | string | Company domain |
 | `linkedin_url` | string | LinkedIn profile URL |
-| `reveal_personal_emails` | boolean | Include personal emails (costs additional credit) |
-| `reveal_phone_number` | boolean | Include direct phone numbers |
+| `reveal_personal_emails` | boolean | Include personal emails (default `false`; costs additional credit) |
+| `reveal_phone_number` | boolean | Include direct phone numbers (default `false`). **When `true`, `webhook_url` is REQUIRED** — phone numbers are returned asynchronously to that webhook. |
+| `webhook_url` | string | Webhook to receive phone numbers asynchronously. Required when `reveal_phone_number` is `true`. |
+| `run_waterfall_email` | boolean | Run multi-provider waterfall to find an email |
+| `run_waterfall_phone` | boolean | Run multi-provider waterfall to find a phone number |
 
 **`POST /people/bulk_match` — Body**:
 ```json
@@ -243,12 +243,16 @@ All paths are relative to `https://api.apollo.io/api/v1`.
 |---|---|---|
 | `domain` | string | Company domain to enrich (required) |
 
-**`POST /organizations/bulk_enrich` — Body**:
+**`POST /organizations/bulk_enrich` — Body** (up to 10 companies):
 ```json
 {
-  "domains": ["company1.com", "company2.com"]
+  "details": [
+    { "domain": "company1.com" },
+    { "name": "Globex Inc", "website": "globex.com" }
+  ]
 }
 ```
+Each object in `details` may combine `domain`, `linkedin_url`, `name`, and `website`. A `domains[]` query/array form is also accepted for domain-only lookups, but `details` takes precedence if both are supplied.
 
 ---
 
@@ -256,25 +260,29 @@ All paths are relative to `https://api.apollo.io/api/v1`.
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/mixed_people/search` | POST | Search Apollo's database of 270M+ contacts. Filter by title, company, location, industry, seniority, and more. Returns paginated results. Revealing contact info costs credits. |
+| `/mixed_people/search` | POST | (Web/legacy app endpoint.) For API integrations use `/mixed_people/api_search` below. |
+| `/mixed_people/api_search` | POST | Search Apollo's database of 270M+ contacts. Filter by title, company, location, industry, seniority, and more. Returns paginated results. **This endpoint is optimized for API usage and does NOT consume credits — it never returns email addresses or phone numbers.** Use the enrichment endpoints (`/people/match`, `/people/bulk_match`) to reveal contact info (which costs credits). |
 
-**`POST /mixed_people/search` — Key Parameters**:
+**`POST /mixed_people/api_search` — Key Parameters**:
 
 | Parameter | Type | Description |
 |---|---|---|
-| `page` | integer | Page number (1-based, max 100) |
-| `per_page` | integer | Results per page (max 100) |
-| `person_titles` | array | Job titles to match |
+| `page` | integer | Page number (1-based) |
+| `per_page` | integer | Results per page (100 records per page) |
+| `person_titles` | array | Job titles to match (supports similar matches by default) |
 | `person_not_titles` | array | Job titles to exclude |
 | `person_seniorities` | array | Seniority levels: `owner`, `founder`, `c_suite`, `partner`, `vp`, `head`, `director`, `manager`, `senior`, `entry`, `intern` |
-| `q_organization_domains` | array | Company domains to filter by |
+| `q_organization_domains_list` | array | Company domains to filter by (up to 1,000 per request) |
+| `organization_ids` | array | Apollo company IDs to filter by |
 | `organization_industry_tag_ids` | array | Industry IDs |
 | `organization_locations` | array | HQ locations (e.g., `["United States", "California"]`) |
 | `organization_num_employees_ranges` | array | Employee count ranges (e.g., `["1,10", "11,50", "51,200"]`) |
 | `person_locations` | array | Person's location |
-| `contact_email_status` | array | Email status filter: `verified`, `guessed`, `unavailable` |
+| `contact_email_status` | array | Email status filter: `verified`, `unverified`, `likely to engage`, `unavailable` |
 | `q_keywords` | string | Keyword search across profiles |
 | `prospected_by_current_team` | array | Filter: `yes` or `no` — already prospected |
+
+**Pagination cap**: This endpoint has a display limit of **50,000 records — 100 records per page, up to 500 pages**. Refine filters to access more data in batches.
 
 ---
 
@@ -282,9 +290,9 @@ All paths are relative to `https://api.apollo.io/api/v1`.
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/organizations/search` | POST | Search Apollo's database of companies. Filter by industry, size, location, revenue, technology, and more. Free (no credits). |
+| `/mixed_companies/search` | POST | Search Apollo's database of companies. Filter by industry, size, location, revenue, technology, and more. Free (no credits). Same 50,000-record display limit (100 per page, up to 500 pages). |
 
-**`POST /organizations/search` — Key Parameters**:
+**`POST /mixed_companies/search` — Key Parameters**:
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -497,27 +505,29 @@ Returns an array of stages with `id`, `name`, `display_name`, `display_order`.
 
 ### Deals (Opportunities)
 
+In the API, deals live under the `/opportunities` resource (Apollo's UI label is "Deals"). **The create endpoint requires a master API key** — a regular key returns `403` with `"deals/api/v1/opportunities/create is not accessible with this api_key"`.
+
 | Endpoint | Method | Description |
 |---|---|---|
-| `/deals` | POST | Create a new deal |
-| `/deals` | GET | List all deals (paginated) |
-| `/deals/{id}` | GET | Fetch a deal by ID |
-| `/deals/{id}` | PATCH | Update a deal |
+| `/opportunities` | POST | Create a new deal (master API key required) |
+| `/opportunities/search` | GET | List/search all deals (paginated) |
+| `/opportunities/{opportunity_id}` | GET | Fetch a deal by ID |
+| `/opportunities/{opportunity_id}` | PATCH | Update a deal |
 
-**`POST /deals` — Key Parameters**:
+**`POST /opportunities` — Key Parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `name` | string | Yes | Deal name |
 | `owner_id` | string | No | Assign to a user |
-| `deal_stage_id` | string | No | Deal stage |
-| `amount` | number | No | Deal value |
-| `closed_date` | string | No | Expected close date (ISO 8601) |
+| `opportunity_stage_id` | string | No | Deal stage |
+| `amount` | number | No | Deal value (no commas or currency symbols) |
+| `closed_date` | string | No | Estimated close date (`YYYY-MM-DD`) |
 | `account_id` | string | No | Associated account |
 | `contact_ids` | array | No | Associated contacts |
 | `custom_fields` | object | No | Custom field key-value pairs |
 
-**`GET /deals` — Query Parameters**:
+**`GET /opportunities/search` — Query Parameters**:
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -530,7 +540,7 @@ Returns an array of stages with `id`, `name`, `display_name`, `display_order`.
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/deal_stages` | GET | List all deal stages and pipeline configuration |
+| `/opportunity_stages` | GET | List all deal stages and pipeline configuration |
 
 ---
 
@@ -544,10 +554,9 @@ Apollo calls sequences "emailer campaigns" in the API.
 | `/emailer_campaigns/{id}/activate` | POST | Activate a paused or draft sequence |
 | `/emailer_campaigns/{id}/deactivate` | POST | Pause/deactivate an active sequence |
 | `/emailer_campaigns/{id}/archive` | POST | Archive a sequence |
-| `/emailer_campaigns/{id}/emails` | GET | List email steps/templates in a sequence |
-| `/emailer_campaigns/{id}/stats` | GET | Get performance stats for a sequence (open rates, reply rates, bounce rates) |
-| `/contacts/add_to_emailer_campaign` | POST | Add one or more contacts to a sequence |
-| `/contacts/update_emailer_campaign_status` | POST | Update a contact's status within a sequence (pause, resume, finish) |
+| `/emailer_campaigns/{sequence_id}/add_contact_ids` | POST | Add one or more contacts to a sequence |
+| `/emailer_campaigns/remove_or_stop_contact_ids` | POST | Update a contact's status in a sequence — `mode` = `mark_as_finished` / `remove` / `stop`. **Requires a master API key** (else `403 API_INACCESSIBLE`). |
+| `/emailer_messages/{id}/activities` | GET | Get activities/stats for a sent sequence email (opens, clicks, replies) |
 
 **`POST /emailer_campaigns/search` — Key Parameters**:
 
@@ -560,28 +569,28 @@ Apollo calls sequences "emailer campaigns" in the API.
 | `status` | string | Filter: `active`, `paused`, `archived`, `draft` |
 | `creator_ids` | array | Filter by creator |
 
-**`POST /contacts/add_to_emailer_campaign` — Body**:
+**`POST /emailer_campaigns/{sequence_id}/add_contact_ids` — Body**:
 ```json
 {
   "contact_ids": ["contact_id_1", "contact_id_2"],
-  "emailer_campaign_id": "sequence_id",
   "send_email_from_email_account_id": "email_account_id",
   "sequence_active_in_other_campaigns": false,
   "sequence_no_email": false,
   "sequence_finished_in_other_campaigns": false
 }
 ```
+(The sequence is identified by the `{sequence_id}` path param.)
 
-**`POST /contacts/update_emailer_campaign_status` — Body**:
+**`POST /emailer_campaigns/remove_or_stop_contact_ids` — Body** (master API key required):
 ```json
 {
-  "contact_ids": ["contact_id_1"],
   "emailer_campaign_id": "sequence_id",
-  "status": "paused"
+  "contact_ids": ["contact_id_1"],
+  "mode": "stop"
 }
 ```
 
-Status options: `active`, `paused`, `finished`.
+`mode` options: `mark_as_finished` (mark contacts as finished), `remove` (remove from sequence), `stop` (halt progress).
 
 ---
 
@@ -633,11 +642,11 @@ Status options: `active`, `paused`, `finished`.
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/calls` | POST | Log a call |
-| `/calls/search` | GET | Search/list calls with filters |
-| `/calls/{id}` | PUT | Update a call record |
+| `/phone_calls` | POST | Log a call |
+| `/phone_calls/search` | GET | Search/list calls with filters |
+| `/phone_calls/{id}` | PUT | Update a call record |
 
-**`POST /calls` — Key Parameters**:
+**`POST /phone_calls` — Key Parameters**:
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -649,7 +658,7 @@ Status options: `active`, `paused`, `finished`.
 | `direction` | string | No | `inbound` or `outbound` |
 | `recording_url` | string | No | URL to call recording |
 
-**`GET /calls/search` — Query Parameters**:
+**`GET /phone_calls/search` — Query Parameters**:
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -717,25 +726,19 @@ Field types: `text`, `number`, `date`, `datetime`, `boolean`, `picklist`, `multi
 
 ---
 
-### Usage & Credits
+### Usage & Rate-Limit Stats
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/usage` | POST | Get current credit usage and remaining credits for your account |
+| `/usage_stats/api_usage_stats` | POST | View per-endpoint API usage and rate limits. **Requires a master API key** (non-master keys return `403`). |
 
-**Response**:
+**Response shape** — per endpoint, broken out by `day` / `hour` / `minute`, each window reporting `limit`, `consumed`, and `left_over`:
 ```json
 {
-  "credits": {
-    "credits_used": 1500,
-    "credits_limit": 10000,
-    "credits_remaining": 8500
-  },
-  "rate_limit": {
-    "minute_limit": 200,
-    "minute_remaining": 195,
-    "daily_limit": 50000,
-    "daily_remaining": 48500
+  "/contacts/search": {
+    "day":    { "limit": 2000, "consumed": 120, "left_over": 1880 },
+    "hour":   { "limit": 500,  "consumed": 40,  "left_over": 460 },
+    "minute": { "limit": 200,  "consumed": 5,   "left_over": 195 }
   }
 }
 ```
@@ -744,17 +747,17 @@ Field types: `text`, `number`, `date`, `datetime`, `boolean`, `picklist`, `multi
 
 ## Common Automation Patterns
 
-**Prospect and enrich**: Search for people via `POST /mixed_people/search`, then enrich with `POST /people/match` to get verified emails and phone numbers, then create as contacts via `POST /contacts`.
+**Prospect and enrich**: Search for people via `POST /mixed_people/api_search` (free, returns no contact info), then enrich with `POST /people/match` to get verified emails and phone numbers, then create as contacts via `POST /contacts`.
 
-**Build target account lists**: Search organizations via `POST /organizations/search` with filters (industry, size, tech stack, location), then create accounts via `POST /accounts/bulk_create`.
+**Build target account lists**: Search organizations via `POST /mixed_companies/search` with filters (industry, size, tech stack, location), then create accounts via `POST /accounts/bulk_create`.
 
-**Sequence enrollment**: Create contacts, then enroll them in a sequence via `POST /contacts/add_to_emailer_campaign`. Monitor sequence performance via `GET /emailer_campaigns/{id}/stats`.
+**Sequence enrollment**: Create contacts, then enroll them in a sequence via `POST /emailer_campaigns/{sequence_id}/add_contact_ids`. Monitor sent-email performance via `GET /emailer_messages/{id}/activities`.
 
 **CRM enrichment**: For existing contacts, use `POST /people/bulk_match` with email addresses to enrich profiles with latest title, company, phone, and social data.
 
 **Hiring intent signals**: Use `GET /organizations/{id}/job_postings` to monitor target accounts' hiring activity as a buying signal.
 
-**Credit-efficient enrichment**: Always check `POST /usage` before bulk operations. Use `POST /people/bulk_match` (up to 10 per request) instead of individual `/people/match` calls to reduce rate limit impact.
+**Credit-efficient enrichment**: Check `POST /usage_stats/api_usage_stats` (master key) before bulk operations. Use `POST /people/bulk_match` (up to 10 per request) instead of individual `/people/match` calls to reduce rate limit impact.
 
 **Contact stage tracking**: Use `GET /contact_stages` to list stages, then `POST /contacts/bulk_update_stages` to move contacts through your pipeline in bulk.
 
@@ -766,28 +769,37 @@ Field types: `text`, `number`, `date`, `datetime`, `boolean`, `picklist`, `multi
 
 | Feature | Apollo Behavior |
 |---|---|
-| Search endpoints | Use **POST** (not GET) with JSON body for all search endpoints |
+| Search endpoints | Use **POST** with JSON body. For API integrations, the people search path is `/mixed_people/api_search` and company search is `/mixed_companies/search`. |
 | Sequences | Called "emailer_campaigns" in the API |
+| Deals | Called "opportunities" in the API (`/opportunities`, `/opportunity_stages`); deal create needs a master API key |
+| Calls | Called "phone_calls" in the API (`/phone_calls`) |
 | Contact vs. Person | "Contact" = saved to your CRM; "Person" = in Apollo's broader database |
-| Credits | Enrichment and email/phone reveals cost credits; CRM operations are free |
-| Pagination cap | People search limited to 100 pages (10,000 results) per query |
-| Bulk match limit | `/people/bulk_match` accepts up to 10 records per request |
+| Credits | Enrichment reveals cost credits (email ≈1, phone ≈8); search and CRM operations are free |
+| Pagination cap | People/company search limited to 50,000 records (100/page × 500 pages) per query |
+| Bulk match limit | `/people/bulk_match` and `/organizations/bulk_enrich` accept up to 10 records per request |
+| Async phone reveal | `reveal_phone_number=true` requires a `webhook_url`; numbers arrive asynchronously |
 | Custom fields | Use `/typed_custom_fields` endpoint; pass values as `custom_fields` object on contacts/accounts |
 
 ---
 
 ## Source URLs
 
+(Docs are JS-rendered; append `.md` to any reference URL for the raw OpenAPI/Markdown version. Page index: https://docs.apollo.io/llms.txt)
+
 - API Documentation: https://docs.apollo.io/
-- People Enrichment: https://docs.apollo.io/reference/people-enrichment
-- Organization Enrichment: https://docs.apollo.io/reference/organization-enrichment
-- People Search: https://docs.apollo.io/reference/people-search
-- Organization Search: https://docs.apollo.io/reference/organization-search
-- Contacts: https://docs.apollo.io/reference/contacts-api
-- Accounts: https://docs.apollo.io/reference/accounts-api
-- Deals: https://docs.apollo.io/reference/deals-api
-- Sequences: https://docs.apollo.io/reference/sequences-api
-- Tasks: https://docs.apollo.io/reference/tasks-api
-- Calls: https://docs.apollo.io/reference/calls-api
 - Authentication: https://docs.apollo.io/reference/authentication
+- OAuth 2.0 flow: https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners
 - Rate Limits: https://docs.apollo.io/reference/rate-limits
+- View API Usage Stats: https://docs.apollo.io/reference/view-api-usage-stats
+- People Enrichment: https://docs.apollo.io/reference/people-enrichment
+- Bulk People Enrichment: https://docs.apollo.io/reference/bulk-people-enrichment
+- Organization Enrichment: https://docs.apollo.io/reference/organization-enrichment
+- Bulk Organization Enrichment: https://docs.apollo.io/reference/bulk-organization-enrichment
+- People Search: https://docs.apollo.io/reference/people-api-search
+- Organization Search: https://docs.apollo.io/reference/organization-search
+- Contacts: https://docs.apollo.io/reference/create-a-contact
+- Accounts: https://docs.apollo.io/reference/create-an-account
+- Deals (Opportunities): https://docs.apollo.io/reference/create-deal
+- Sequences: https://docs.apollo.io/reference/search-for-sequences
+- Tasks: https://docs.apollo.io/reference/create-a-task
+- Calls (Phone Calls): https://docs.apollo.io/reference/create-call-records

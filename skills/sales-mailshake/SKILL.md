@@ -116,7 +116,7 @@ Core entities — understand these to navigate the UI and work with the API:
 
 **For detailed API documentation including all endpoints, authentication, rate limits, and webhook event payloads, always consult `references/mailshake-api-reference.md`.** Point the user to this file for the full endpoint catalog, request/response schemas, and rate limit details. Any API question should include a pointer to this reference file.
 
-**Quick reference**: Base URL `https://api.mailshake.com/2017-04-01`, API key auth (`apiKey` parameter), rate limit 100 requests/minute. Key capabilities: campaign CRUD, recipient management, activity tracking, Lead Catcher management, webhooks.
+**Quick reference**: Base URL `https://api.mailshake.com/2017-04-01`. Auth: API key via `apiKey` parameter (query/body) or `Authorization: Basic <base64 apiKey>` header; OAuth 2.0 for third-party apps. Rate limits use a **quota-units-per-hour** model (per-operation cost, scaled by plan/seats) plus a separate **monthly recipient-add cap** — not a flat requests/minute limit. Key capabilities: campaign CRUD, recipient management, activity tracking, Lead Catcher management, push webhooks (which send a `resource_url` you fetch — no HMAC signing).
 
 ### Native integrations
 - **CRM**: Salesforce (push leads, sync activity), HubSpot (push leads, sync activity), Pipedrive (push leads)
@@ -140,7 +140,7 @@ Based on the user's specific question:
 - **Don't use "sequence" when talking about Mailshake.** Mailshake calls them "campaigns." Using "sequence" (Apollo/Salesloft terminology) confuses the user and the UI. Always say "campaign" for Mailshake.
 - **Don't assume deliverability is configured.** New Mailshake accounts often have no SPF/DKIM/DMARC, no custom tracking domain, and no warmup plan. Always check domain auth status before troubleshooting send issues.
 - **Don't recommend features available only on higher plans without asking.** A/B testing, team analytics, and some integrations are plan-gated. Ask about the user's plan before recommending these features.
-- **Don't ignore Mailshake's API rate limits.** 100 requests/minute is strict. Bulk operations (adding thousands of recipients) must be batched with rate limiting. Claude tends to generate tight loops without delays.
+- **Don't assume Mailshake uses a simple requests/minute rate limit.** It uses a **quota-units-per-hour** model — each operation costs different units (e.g. `recipients/add` costs 20 + N, `push/create` costs 100, `activity/sent` costs 1), and there's a **separate monthly cap on recipients added via the API**. Exceeding either returns a `limit_reached` / `exceeds_monthly_recipients` error. Limits scale with plan and user seats. Bulk operations must be batched and paced. Claude tends to generate tight loops without budgeting quota units.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -170,10 +170,10 @@ Based on the user's specific question:
 **User says**: "I want to use the Mailshake API to add 500 recipients to a campaign"
 **Skill does**:
 1. Points to `references/mailshake-api-reference.md` for full API docs
-2. Explains the `/recipients/add` endpoint — emailAddress required, fields for merge vars
-3. Warns about rate limits (100 req/min) and recommends batching
+2. Explains the `/recipients/add` endpoint — emailAddress required, fields for merge vars (accepts `addresses`, `listOfEmails`, or `csvData`; max 5,000 per campaign)
+3. Warns about the quota-units-per-hour limit (`/recipients/add` costs 20 + N units) and the separate monthly recipient-add cap, and recommends batching/pacing
 4. Shows how to check import status with `/recipients/addStatus`
-**Result**: User knows the endpoint, required fields, and how to batch large imports within rate limits
+**Result**: User knows the endpoint, required fields, and how to batch large imports within the quota-unit and monthly-recipient limits
 
 ## Troubleshooting
 
