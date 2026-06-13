@@ -1,6 +1,6 @@
 ---
 name: sales-deal-room
-description: "Designs a Qwilr deal room for complex multi-stakeholder B2B deals. Use when a deal has too many stakeholders to manage over email, buyers keep losing track of materials, there's no single source of truth for a complex deal, you need a mutual action plan to keep procurement on track, or an enterprise deal needs a polished hub for all parties."
+description: "Designs a Qwilr deal room for complex multi-stakeholder B2B deals. Use when a deal has too many stakeholders to manage over email, buyers keep losing track of materials, there's no single source of truth for a complex deal, you need a mutual action plan to keep procurement on track, or an enterprise deal needs a polished hub for all parties. Do NOT use for a single-stakeholder proposal page (use /sales-proposal-page), reusable team templates (use /sales-proposal-template), or interpreting buyer engagement signals (use /sales-proposal-analytics)."
 argument-hint: "[describe the deal — type, stakeholders, stage, and what materials are needed]"
 license: MIT
 version: 1.0.0
@@ -190,6 +190,53 @@ For full webhook and CRM automation setup, use `/sales-qwilr-automation`.
 - **Don't treat the deal room as "set and forget."** A good deal room is updated throughout the sales cycle — latest updates section, MAP status changes, new materials added. Mention this to the user.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
+
+## Examples
+
+### Example 1: New-logo enterprise deal with procurement and security review
+
+**User says**: "We're 4 months into a new-logo deal with a 2,000-person fintech. There's a VP sponsor, a head of engineering, a security/IT team, and procurement just got pulled in. The thread is a mess and people keep asking for the same docs. Help me build a Qwilr deal room."
+
+**Skill does**:
+1. Classifies this as a New logo deal with a 3-6 month cycle and four stakeholder groups (exec sponsor, technical evaluator, IT/security, procurement).
+2. Designs a hub page with welcome splash, card-style navigation, key contacts, and a timeline snapshot, then weights sub-pages toward the new-logo pattern — Executive Summary, Technical Overview, Security & Compliance (certifications, DPA, SLAs), Case Studies, Proposal & Pricing, and a Mutual Action Plan.
+3. Writes hub navigation copy with a one-line description per sub-page and content briefs (audience, key message, structure, tone, CTA) for each page.
+4. Builds the Mutual Action Plan table with milestones for security review, legal/contract review, and executive sign-off, with owners and target dates.
+5. Sets up per-stakeholder webhook tracking so a Security & Compliance view flags "deal is in procurement" and a pricing-page revisit flags "reinforce ROI."
+
+**Result**: A page-by-page deal room blueprint plus ready-to-paste hub copy, a procurement-aware action plan, and an engagement-tracking plan — the buyer gets one source of truth instead of a tangled email thread.
+
+### Example 2: Expansion deal that needs executive buy-in
+
+**User says**: "Existing customer, want to upsell a second product line, but I need a VP we haven't worked with to sponsor it. Closing target is this quarter."
+
+**Skill does**:
+1. Classifies this as an Expansion deal on a compressed timeline.
+2. Leads the structure with a "Results So Far" page quantifying value already delivered, then an expansion-scope page and a tightened Proposal & Pricing page.
+3. Collapses the Mutual Action Plan to the essential milestones (scoping, exec sign-off, contract, kickoff) to fit the quarter-end close.
+4. Recommends watching for the new VP's first view of the Executive Summary as the signal that the champion has successfully shared internally.
+
+**Result**: A lean expansion deal room that opens with proof of value and routes a new executive to a concise business case, with a timeline matched to the close date.
+
+## Troubleshooting
+
+### The deal room feels bloated and the buyer isn't engaging
+
+**Cause**: Too many sub-pages for the deal size — an 8-page structure built for a small or simple deal buries the few things that matter.
+
+**Solution**: Match page count to complexity. For small deals use 2-3 pages max (proposal + case study) and reserve the full hub-and-sub-page structure for enterprise deals with multiple stakeholders. Make sure the hub page itself carries a concise "why this matters" summary, since executives decide from the hub without clicking in.
+
+### Content lands flat with one role even though other stakeholders are engaged
+
+**Cause**: The same generic content is reused across pages, so an executive hits technical specs and a CFO hits pricing with no ROI context — the per-role tailoring that justifies a deal room is missing.
+
+**Solution**: Write each sub-page for its specific audience using the content-brief fields (audience, key message, tone, CTA). Keep the Executive Summary strategic and outcome-focused, give the Technical Overview the depth evaluators want, and pair pricing with ROI framing for the economic buyer.
+
+### Webhook events aren't arriving for the deal room pages
+
+**Cause**: The webhook subscription is missing the relevant events, the endpoint isn't reachable, or the auth token is wrong.
+
+**Solution**: Confirm the subscription includes `pageFirstViewed`, `pageViewed`, `pageAccepted`, and `pagePartiallyAccepted`, that the `Authorization: Bearer $QWILR_TOKEN` header is valid, and that your endpoint returns 2xx. For full webhook delivery and CRM-sync setup and debugging, use `/sales-qwilr-automation`.
 
 ## Related skills
 

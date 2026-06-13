@@ -1,6 +1,6 @@
 ---
 name: sales-qwilr-automation
-description: "Builds automations connecting Qwilr to CRM and other tools via API, Zapier, or native integrations. Use when reps manually copy deal data into proposals, Qwilr and your CRM are out of sync, proposal status isn't updating in Salesforce or HubSpot, you want proposals auto-created when deals hit a stage, or webhooks aren't triggering on proposal views or acceptance."
+description: "Builds automations connecting Qwilr to CRM and other tools via API, Zapier, or native integrations. Use when reps manually copy deal data into proposals, Qwilr and your CRM are out of sync, proposal status isn't updating in Salesforce or HubSpot, you want proposals auto-created when deals hit a stage, or webhooks aren't triggering on proposal views or acceptance. Do NOT use for writing proposal content (use /sales-proposal-page), designing reusable templates (use /sales-proposal-template), or interpreting engagement signals (use /sales-proposal-analytics)."
 argument-hint: "[describe what you want to automate — e.g., 'auto-create proposals when a deal hits Stage 3 in HubSpot']"
 license: MIT
 version: 1.0.0
@@ -123,6 +123,44 @@ Three common patterns (detailed implementation in `references/qwilr-api-referenc
 - **Don't hardcode API tokens in scripts.** Use environment variables (`$QWILR_TOKEN`) for authentication. Claude sometimes generates examples with placeholder tokens inline — make sure the user knows to use env vars or a secrets manager.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
+
+## Examples
+
+### Example 1: Auto-create a Qwilr proposal when a HubSpot deal hits Stage 3
+**User says**: "When a deal moves to 'Proposal' stage in HubSpot, I want a Qwilr proposal created automatically and the link written back to the deal."
+
+**Skill does**:
+1. Asks which automation platform fits — recommends the native HubSpot integration or Zapier here since this is a simple trigger-action, reserving direct API for custom logic.
+2. Maps HubSpot deal/contact fields to Qwilr substitutions (`company_name`, `contact_first_name`, `deal_amount`, `rep_name`), warning that HubSpot internal property names differ from display names.
+3. Configures the trigger on the deal-stage change, then `POST /pages` with a `templateId` and a top-level `substitutions` object (strings only, with fallback values), set to `published: false` for testing first.
+4. Writes the returned Qwilr page URL back to a HubSpot deal property.
+
+**Result**: Each deal entering Stage 3 gets a pre-filled Qwilr proposal, with its URL on the deal record — no manual copy-paste.
+
+### Example 2: Notify Slack and sync CRM when a prospect views or accepts a proposal
+**User says**: "I want a Slack ping when someone opens my proposal, and the deal to move to Closed Won when they accept it."
+
+**Skill does**:
+1. Subscribes to webhook events via `POST /webhooks` — `pageFirstViewed` for the view signal and `pageAccepted` for acceptance.
+2. Builds an idempotent webhook handler that dedupes on event ID (Qwilr may retry and resend the same event) before acting.
+3. Routes `pageFirstViewed` to a Slack message so the rep can follow up promptly.
+4. Routes `pageAccepted` to update the CRM deal stage to Closed Won and trigger onboarding.
+
+**Result**: Real-time view alerts in Slack and automatic Closed Won updates, with no duplicate Slack pings or double deal-stage changes.
+
+## Troubleshooting
+
+### Pages render raw `{{token}}` text instead of values
+**Cause**: A substitution variable was omitted, misnamed, or sent with no fallback — Qwilr leaves unmatched tokens visible and renders omitted variables as empty strings.
+**Solution**: Verify every template token has a matching key in the top-level `substitutions` object, pass values as preformatted strings (e.g. `"$48,000"`, since Qwilr applies no number/date formatting), and set fallback values for optional tokens so nothing shows as raw `{{token}}`.
+
+### Webhook fires multiple times for the same proposal view or acceptance
+**Cause**: Qwilr retries webhook delivery on failure, so the same `pageViewed`/`pageAccepted` event can arrive more than once, and a non-idempotent handler reprocesses it.
+**Solution**: Make the handler idempotent — store and check the event ID before processing, and skip events already seen so Slack pings and CRM updates fire exactly once.
+
+### Direct API calls return auth or access errors
+**Cause**: The Qwilr REST API is plan-gated — it requires an Enterprise account with API access enabled (extra fees apply) — or the JWT Bearer token is missing/invalid.
+**Solution**: Confirm the account has API access enabled before recommending a direct-API build; otherwise steer to the native CRM integration or Zapier. Supply the JWT as a Bearer token from an environment variable (`$QWILR_TOKEN`), never hardcoded in scripts.
 
 ## Related skills
 

@@ -221,8 +221,8 @@ def lint_skill(slug, path):
         err("description", f"length {dlen} > {DESC_MAX}")
     if dlen and not re.search(r"do\s*not\s*use|don'?t\s*use", desc, re.I):
         warn("description", "no negative trigger ('Do NOT use for ...')")
-    if "<" in desc or ">" in desc:
-        warn("description", "contains angle brackets (possible XML)")
+    if re.search(r"</?[a-zA-Z][^>]*>", desc):  # real XML-like tag, not '<24h'/'>40%'
+        warn("description", "contains an XML-like tag")
     if re.search(r"\$\d", desc):
         warn("description", "contains pricing ($N) — time-sensitive")
     if re.search(r"\b20\d{2}\b", desc):

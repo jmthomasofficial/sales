@@ -1,6 +1,6 @@
 ---
 name: sales-proposal-template
-description: "Designs reusable Qwilr proposal templates for your whole sales team. Use when every rep's proposals look different, reps waste hours building proposals from scratch, your templates are outdated and no one uses them, proposals lack consistent branding, or you need vertical-specific templates your whole team can reuse."
+description: "Designs reusable Qwilr proposal templates for your whole sales team. Use when every rep's proposals look different, reps waste hours building proposals from scratch, your templates are outdated and no one uses them, proposals lack consistent branding, or you need vertical-specific templates your whole team can reuse. Do NOT use for a one-off proposal (use /sales-proposal-page), a complex multi-party deal room (use /sales-deal-room), or CRM/automation wiring (use /sales-qwilr-automation)."
 argument-hint: "[describe your team's needs — what you sell, deal types, what's broken today]"
 license: MIT
 version: 1.0.0
@@ -187,6 +187,65 @@ Recommend supporting assets to create alongside templates:
 - **Don't create templates without a rollout plan.** A great template that reps don't know about or don't know how to use is wasted effort. Always include guidance on when to use each template and how to customize the variable sections.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
+
+## Examples
+
+### Example 1: Two-template system for SMB vs. Enterprise
+
+**User says**: "Every rep on my team builds proposals from scratch and they all look different. We sell a SaaS platform to both small businesses and big enterprises. Help me build templates the whole team can reuse."
+
+**Skill does**:
+1. Gathers context — confirms one product, two distinct buyer types (SMB, Enterprise), and that the core problem is inconsistent rep-built proposals.
+2. Recommends 2 templates (not 1, not 15): an SMB template that's shorter and more direct, and an Enterprise template with added ROI/business-case and security/compliance conditional sections.
+3. Produces a blueprint table per template — Cover (Splash, variable), Executive Summary (Text, variable with a fill-in-the-blank framework), Pricing (Quote block, variable), About Us (Fixed), Team (auto-populated via `{{rep_name}}`), Next Steps (Accept block, fixed).
+4. Adds copy frameworks so the variable Executive Summary and Problem/Solution sections give reps a strong starting point instead of a blank page.
+5. Lays out the 6-step rollout: build with saved blocks, document a one-pager per template, train in a 30-min session, test with 2-3 reps, iterate, then automate.
+
+**Result**: Two reusable Qwilr templates with standardized structure, consistent branding, token-ready fields, and a rollout plan — reps stop building from scratch and proposals look consistent across the team.
+
+### Example 2: Token design for CRM auto-population
+
+**User says**: "We already have a Qwilr template but reps still hand-type the company name, contact, and pricing every time. I want to wire it to our CRM so it auto-fills."
+
+**Skill does**:
+1. Maps the standard token set to CRM fields — `{{company_name}}`, `{{contact_first_name}}`, `{{rep_name}}`, `{{deal_amount}}`, `{{close_date}}` — and flags these as "always auto-populate, never manual."
+2. Adds deal-type custom tokens like `{{industry}}`, `{{seat_count}}`, and `{{pain_point}}`, tagging which are semi-auto (verify) vs. always-manual (human judgment).
+3. Recommends fallback/default values so an empty CRM field never renders raw `{{token}}` text on the live page.
+4. Hands off the actual CRM-to-Qwilr wiring to `/sales-qwilr-automation`, since template design and automation plumbing are separate jobs.
+
+**Result**: A token map the team can drop into their template, with clear rules for what auto-fills vs. what reps must write — eliminating hand-typed fields and raw-token bugs.
+
+### Example 3: Starting from zero with vertical-specific templates
+
+**User says**: "We're a brand-new sales team, no templates at all. We sell into healthcare, fintech, and retail and each vertical cares about different things."
+
+**Skill does**:
+1. Identifies 3+ deal-type variations but caps template count at 5-6, recommending one base template plus conditional sections rather than three fully separate templates.
+2. Defines fixed sections (About Us, legal terms, acceptance flow) once, then per-vertical conditional sections — security & compliance for healthcare/fintech, a retail-relevant case study from the case-study library.
+3. Recommends an asset library to build alongside: 3-5 case studies tagged by industry, a headshot library, customer logos, and quote-block presets.
+4. Provides copy frameworks tailored so each vertical's Problem/Solution section speaks to that industry's pain points via `{{industry}}` and `{{pain_point}}` tokens.
+
+**Result**: A single maintainable template family that flexes across three verticals through conditional sections and a tagged asset library — without the maintenance burden of fifteen one-off templates.
+
+## Troubleshooting
+
+### Reps ignore the new templates and keep building from scratch
+
+**Cause**: The templates are too rigid — reps can't easily customize the executive summary, scope, or pricing for their specific deal, so it's faster to start over than to fight the template.
+
+**Solution**: Loosen the variable sections. Replace any fixed copy in the Executive Summary, Scope, and Pricing with fill-in-the-blank frameworks that give reps a strong starting point they can edit. Keep only genuinely standard content (About Us, terms, acceptance flow) locked as fixed.
+
+### The live proposal shows raw `{{token}}` text to the prospect
+
+**Cause**: A token references a CRM field that's empty for that deal, and no fallback/default value was set, so the placeholder renders literally on the page.
+
+**Solution**: Set sensible default values for every optional token so an empty field degrades gracefully instead of leaking `{{token}}` syntax. Reserve auto-population strictly for fields that are reliably present (company name, contact, rep info, deal amount) and mark the rest as semi-auto so reps verify before sending.
+
+### Too many templates and no one knows which to use
+
+**Cause**: The system was over-segmented — a separate template per product/buyer/region combination — so reps can't tell which one applies and adoption collapses.
+
+**Solution**: Cap the count at 5-6. Collapse near-duplicate templates into one base template with conditional sections, and document a clear "Use when" line per template so reps can pick the right one in seconds. Most teams need 2-4 templates, not fifteen.
 
 ## Related skills
 

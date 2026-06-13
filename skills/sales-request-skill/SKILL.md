@@ -1,6 +1,6 @@
 ---
 name: sales-request-skill
-description: "Requests or contribute a new sales/marketing/GTM skill that doesn't exist yet, or share learnings discovered during skill usage back to the community. Use when no existing skill covers the user's need — helps them build the skill and submit a PR, or file an issue requesting it. Also use when the user says 'there should be a skill for this', 'can we make a skill', 'I want to contribute a skill', 'none of the sales skills cover my use case', 'share my learnings', 'contribute learnings', 'share what I learned', or 'push learnings upstream'."
+description: "Requests or contribute a new sales/marketing/GTM skill that doesn't exist yet, or share learnings discovered during skill usage back to the community. Use when no existing skill covers the user's need — helps them build the skill and submit a PR, or file an issue requesting it. Also use when the user says 'there should be a skill for this', 'can we make a skill', 'I want to contribute a skill', 'none of the sales skills cover my use case', 'share my learnings', 'contribute learnings', 'share what I learned', or 'push learnings upstream'. Do NOT use for routing an objective to an existing skill (use /sales-do) or browsing the catalog of available skills (use /sales-third-party)."
 argument-hint: "[describe the missing capability]"
 license: MIT
 version: 1.0.0
@@ -309,6 +309,65 @@ Before submitting a new skill (via PR or skill-creator), verify:
 - [ ] README.md catalog table updated with new row
 - [ ] `evals/evals.json` generated with 2-3 realistic test cases matching the skill-creator schema
 - [ ] Points to related skills where relevant
+
+## Examples
+
+### Example 1: Build a missing skill end-to-end
+
+**User says**: "There should be a skill for writing quarterly business reviews — none of the existing ones cover it. Can we make one?"
+
+**Skill does**:
+1. Confirms the gap (Step 1): checks the routing table in `skills/sales-do/SKILL.md` and `~/.claude/skills/`, finds no QBR skill, and summarizes the need, the closest existing skill, and the category (Strategy & Content).
+2. Offers the three paths (Step 2); the user picks Build.
+3. Delegates to `/skill-creator` if available, passing the repo conventions (naming, description with negative triggers, question-first body, gotchas section).
+4. Writes `skills/qbr-prep/SKILL.md` plus an `evals/evals.json` with 2-3 realistic test cases and runs them.
+5. Updates `skills/sales-do/SKILL.md` and `README.md`, branches, commits, pushes, and runs `gh pr create` against `sales-skills/sales`.
+
+**Result**: A new skill directory, a passing eval file, updated routing and catalog tables, and a live pull request URL returned to the user.
+
+### Example 2: Request a skill the user can't build now
+
+**User says**: "I want a skill for managing channel-partner co-sell deals, but I don't have time to build it."
+
+**Skill does**:
+1. Confirms the gap and verifies it fits the sales/marketing/GTM domain.
+2. The user chooses Request (Path B).
+3. Runs `gh issue create` on `sales-skills/sales` with a filled-in problem statement, category, example use case, and 2-3 suggested trigger phrases.
+
+**Result**: A GitHub issue is filed and its URL is returned — no draft left sitting in the chat.
+
+### Example 3: Share learnings discovered while using skills
+
+**User says**: "I found some Apollo rate-limit gotchas while prospecting — push my learnings upstream."
+
+**Skill does**:
+1. Scans `~/.claude/skills/*/references/learnings.md`, skipping empty stubs and entries already marked `<!-- shared -->` or `<!-- declined -->`.
+2. Presents each learning in a Generalizable? table and asks the user to confirm the classification.
+3. Scrubs PII (company names, emails, account IDs, negotiated pricing) and shows before/after for approval.
+4. Builds a URL-encoded GitHub new-issue link per skill and opens it in the browser for review — never auto-submitting via `gh`.
+5. After the user confirms submission, appends `<!-- shared:YYYY-MM-DD -->` or `<!-- declined:YYYY-MM-DD -->` to each processed learning.
+
+**Result**: One review-ready issue per skill with scrubbed public content, and local learnings marked so they aren't re-prompted.
+
+## Troubleshooting
+
+### The skill keeps proposing to build instead of confirming the gap first
+
+**Cause**: Step 1 (confirm the gap) was skipped, so a close-enough existing skill may already cover the request and a duplicate gets proposed.
+
+**Solution**: Always check the routing table in `skills/sales-do/SKILL.md` and the installed skills in `~/.claude/skills/` before offering a path. If there's a close match, suggest that skill instead of building a new one.
+
+### `gh pr create` or `gh issue create` fails with an auth or permission error
+
+**Cause**: The `gh` CLI isn't authenticated, or the user lacks push access to `sales-skills/sales`.
+
+**Solution**: Run `gh auth status` to confirm login; if not authenticated, prompt the user to run `gh auth login`. If they can't push to the upstream repo, fork it, push the branch to the fork, and open the PR from there — or fall back to Path B (file an issue) so the request is still captured.
+
+### Share-learnings finds nothing, or surfaces entries that were already shared
+
+**Cause**: All learnings files are empty stubs, or entries already carry a `<!-- shared:YYYY-MM-DD -->` / `<!-- declined:YYYY-MM-DD -->` marker, which the scan deliberately skips.
+
+**Solution**: This is expected — tell the user learnings accumulate as skills are used and to return later. Never re-share marked entries; if a previously declined learning has become generalizable, remove its marker manually before re-running the scan.
 
 ## Related skills
 

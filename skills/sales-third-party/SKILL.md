@@ -1,6 +1,6 @@
 ---
 name: sales-third-party
-description: "Browses and install third-party marketing, research, and creative skills. Use when: 'install skills', 'available skills', 'third party skills', 'marketing skills', 'opc skills', 'what skills are available', 'list skills', 'browse skills', 'show me skills'."
+description: "Browses and install third-party marketing, research, and creative skills. Use when: 'install skills', 'available skills', 'third party skills', 'marketing skills', 'opc skills', 'what skills are available', 'list skills', 'browse skills', 'show me skills'. Do NOT use for routing a specific sales objective to the right skill (use /sales-do) or requesting a brand-new skill that doesn't exist yet (use /sales-request-skill)."
 argument-hint: "[optional: a category or keyword to filter the catalog, e.g. 'research' or 'cold email']"
 license: MIT
 version: 1.0.0
@@ -239,6 +239,61 @@ npx skills add apify/agent-skills --skill apify-lead-generation
 ```bash
 npx skills add inferen-sh/skills --skill product-hunt-launch
 ```
+
+## Examples
+
+### Example 1: Browse the full catalog
+
+**User says**: "What third-party skills are available?"
+
+**Skill does**:
+1. Presents the catalog grouped by source — Marketing & GTM (33 from `coreyhaines31/marketingskills`), Research & Data (10 from `resciencelab/opc-skills`), and the "More Third-Party Skills" sources (backlinks, presentations, competitive analysis, link building, skill development, lead generation, launch).
+2. Surfaces the category headings (SEO & Content, Conversion & Growth, Acquisition & Campaigns, etc.) so the user can scan by intent.
+3. Notes each skill can be installed in bulk per source or one at a time with `--skill <skill-name>`.
+
+**Result**: The user sees every available skill with a one-line description and knows exactly how to install whichever they want.
+
+### Example 2: Filter to a keyword and install one skill
+
+**User says**: "I need a skill for writing cold outreach."
+
+**Skill does**:
+1. Filters the catalog to matching entries — here `/cold-email` ("Write B2B cold outreach and follow-up sequences") under Acquisition & Campaigns.
+2. Identifies the source repo for that skill (`coreyhaines31/marketingskills`).
+3. Hands back the single-skill install command: `npx skills add coreyhaines31/marketingskills --skill cold-email`.
+
+**Result**: The user installs just the cold-email skill and invokes it with `/cold-email <request>`.
+
+### Example 3: Bulk-install a whole source
+
+**User says**: "Install all the research skills."
+
+**Skill does**:
+1. Identifies the Research & Data group sourced from `resciencelab/opc-skills` (10 skills including `/reddit`, `/twitter`, `/producthunt`, `/requesthunt`).
+2. Provides the bulk install command: `npx skills add resciencelab/opc-skills`.
+3. Lists what gets pulled in so the user knows the full set before running it.
+
+**Result**: All 10 skills from that source are installed at once and each is invocable directly.
+
+## Troubleshooting
+
+### A skill doesn't appear after running the install command
+
+**Cause**: The skill was installed into a different agent, or the install targeted the bulk source without the specific `--skill` flag the user expected.
+
+**Solution**: Re-run the install for the exact source shown in the catalog, adding `--skill <skill-name>` for a single skill. Confirm the source slug matches the one listed under that skill's section (e.g., `coreyhaines31/marketingskills` vs `resciencelab/opc-skills`).
+
+### Unsure which source a skill comes from
+
+**Cause**: Skill names are listed under category headings, but the install command depends on the source repo, which is shown per section rather than per row.
+
+**Solution**: Find the skill's section, then use the `> From [...]` source link and code block directly above or below that table. The Marketing & GTM and Research & Data groups each have a single shared source; the "More Third-Party Skills" entries each list their own source and command.
+
+### Want a skill that isn't in the catalog
+
+**Cause**: This catalog only covers vetted third-party skills already curated for the repo; it does not create new skills or route sales objectives.
+
+**Solution**: To request a brand-new skill, use `/sales-request-skill`. To get routed to the best existing skill for a specific sales objective, use `/sales-do`.
 
 ## Related skills
 

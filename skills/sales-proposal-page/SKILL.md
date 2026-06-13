@@ -1,6 +1,6 @@
 ---
 name: sales-proposal-page
-description: "Writes and structure a Qwilr proposal page that closes deals. Use when your proposals look generic and aren't closing, you don't know what sections to include, the pricing table confuses buyers, your proposal doesn't stand out from competitors, or you're staring at a blank Qwilr page and need a structure that sells."
+description: "Writes and structure a Qwilr proposal page that closes deals. Use when your proposals look generic and aren't closing, you don't know what sections to include, the pricing table confuses buyers, your proposal doesn't stand out from competitors, or you're staring at a blank Qwilr page and need a structure that sells. Do NOT use for a multi-stakeholder deal room (use /sales-deal-room), reusable team templates (use /sales-proposal-template), or interpreting engagement analytics (use /sales-proposal-analytics)."
 argument-hint: "[describe what you're proposing, to whom, and any Qwilr features to use]"
 license: MIT
 version: 1.0.0
@@ -108,6 +108,66 @@ Key points:
 - **Don't forget `{{token}}` placeholders.** If the proposal might be auto-generated via API later, use `{{company_name}}`, `{{contact_first_name}}`, etc. throughout — not hardcoded values.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
+
+## Examples
+
+### Example 1: Late-stage SaaS proposal with interactive pricing
+
+**User says**: "I need a Qwilr proposal for Acme Corp — verbal yes already, $48k/yr for our analytics platform plus an optional onboarding package. Mid-size fintech, buyer is their VP of Data."
+
+**Skill does**:
+1. Recognizes a Late-stage deal — leads with scope and pricing, keeps problem framing light.
+2. Builds a page blueprint: Splash cover with Acme's name, a short Executive Summary tied to their data goals, a concise Scope of Work, then a Quote block.
+3. Writes the section copy, including the value-anchoring framing text above the quote block.
+4. Configures the quote block: a "Platform License" section at $48k/yr billed `recurring` annual, plus an "Onboarding" line item marked `isOptional: true` so the VP can self-select it.
+5. Closes with an Accept block CTA naming the kickoff timeline.
+
+**Result**: A 5-section Qwilr page with an interactive, buyer-selectable pricing table and a clear accept-to-sign CTA — ready to paste into Qwilr or push via the API.
+
+### Example 2: Early-stage deal, blank page
+
+**User says**: "I'm staring at a blank Qwilr page. Marketing agency pitching a brand refresh to an e-commerce startup that's still comparing vendors. Around $20k."
+
+**Skill does**:
+1. Identifies an Early-stage deal — weights the structure toward problem/solution, lighter on detailed scope.
+2. Proposes a blueprint that opens with the buyer's pain, maps each pain point to a capability, and uses an Accordion to keep the solution scannable.
+3. Drafts the Executive Summary and Problem & Solution copy mirroring the prospect's language.
+4. Adds a simple Quote block with the $20k engagement and one optional add-on, then an Accept block CTA.
+
+**Result**: A persuasive, skimmable proposal structure with real copy that frames the problem before the price.
+
+### Example 3: Renewal with expansion upsell via the API
+
+**User says**: "Generate the Qwilr API payload for a renewal — base $30k, plus three optional expansion modules at $5k each. I'll auto-fill the company name from HubSpot."
+
+**Skill does**:
+1. Treats it as a Renewal/expansion — leads with results achieved, then expansion scope.
+2. Uses `{{company_name}}` and `{{contact_first_name}}` token placeholders throughout the copy.
+3. Notes that `GET /blocks/saved` should run first to discover block IDs, then builds a `POST /pages` payload with `isPublished: false`.
+4. Configures quote sections: a base renewal line item plus three expansion modules each set `isOptional: true`.
+5. Maps `tokens` so HubSpot data substitutes into the `{{...}}` placeholders.
+
+**Result**: A ready-to-send JSON payload (per `references/qwilr-api-proposals.md`) that creates an unpublished, token-driven renewal page with self-select expansion upsells.
+
+## Troubleshooting
+
+### The generated proposal reads like a wall of text or a Word doc
+
+**Cause**: Copy was written as long prose instead of being mapped to Qwilr block types, so it ignores the platform's visual, web-based format.
+
+**Solution**: Restructure any section longer than 3 paragraphs into an Accordion or split it into sub-sections, and map content to Splash, Text+Image, and Quote blocks. Aim for 5-8 sections total; move overflow detail to a deal room (`/sales-deal-room`).
+
+### Pricing rendered as plain text instead of an interactive quote
+
+**Cause**: Claude defaults to writing pricing as a text table, skipping Qwilr's quote block — its key differentiator.
+
+**Solution**: Move any priced proposal into a Quote block. Group line items into sections, mark add-ons `isOptional: true`, set `quantity` ranges for per-seat pricing, and specify `oneOff` vs `recurring` billing per item.
+
+### API call to create the page fails or references unknown block IDs
+
+**Cause**: The `POST /pages` payload was built without first discovering the available saved block IDs, or it published immediately with no review step.
+
+**Solution**: Run `GET /blocks/saved` to retrieve valid block IDs before composing the payload, set `isPublished: false` so the page can be reviewed before sending, and confirm `tokens` match the `{{token}}` placeholders in the copy. See `references/qwilr-api-proposals.md` for the full field reference.
 
 ## Before recommending a specific platform skill
 

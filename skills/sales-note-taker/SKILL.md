@@ -137,6 +137,7 @@ Rank these in order for the user's context:
 - Voice-to-content with 25+ built-in rewrite formats (social posts, emails, journals), offline recording, 90+ languages → Letterly
 - Apple-native on-device transcription, ADHD-friendly auto-organization with headings, cheapest annual plan ($29/yr), offline-capable → Cleft Notes
 - Apple-ecosystem audio-note linking with timestamps, Apple Pencil drawing with Time Stroke, Intelligent Playback, students/professionals → Noted
+- Editing recorded calls/content by editing the transcript (text-based audio/video editing) + filler-word removal + AI summaries + voice clone, post-call content repurposing → Descript
 - Batch transcription of uploaded audio/video files, multi-language translation, SRT/VTT subtitles, SOC 2/HIPAA → Sonix
 - Human+AI hybrid transcription with 99% accuracy guarantee, HIPAA medical/legal, upload-only batch processing → TranscribeMe
 - Enterprise AI+human transcription with live captioning, ADA/WCAG accessibility compliance, education/legal verticals → Verbit

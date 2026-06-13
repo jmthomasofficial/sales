@@ -1,6 +1,6 @@
 ---
 name: sales-proposal-analytics
-description: "Interprets Qwilr engagement signals and decide what to do next. Use when a prospect hasn't opened your proposal, the buyer went dark after viewing, you don't know who else on the committee saw it, you're unsure whether to follow up or wait, a prospect keeps re-reading the pricing section but won't sign, or deal momentum stalled after sending the quote."
+description: "Interprets Qwilr engagement signals and decide what to do next. Use when a prospect hasn't opened your proposal, the buyer went dark after viewing, you don't know who else on the committee saw it, you're unsure whether to follow up or wait, a prospect keeps re-reading the pricing section but won't sign, or deal momentum stalled after sending the quote. Do NOT use for writing or structuring the proposal (use /sales-proposal-page), building reusable templates (use /sales-proposal-template), or wiring Qwilr to a CRM (use /sales-qwilr-automation)."
 argument-hint: "[describe the engagement signals you're seeing — e.g., 'prospect viewed 3 times but hasn't accepted']"
 license: MIT
 version: 1.0.0
@@ -145,6 +145,64 @@ For full automation setup (CRM sync, Slack notifications, etc.), use `/sales-qwi
 - **Don't ignore time-of-day context.** A prospect reviewing a proposal at 10pm on a Sunday suggests they're doing personal due diligence, possibly building a case. A 30-second view during business hours is likely a quick skim between meetings.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
+
+## Examples
+
+### Example 1: Repeat pricing views but no signature
+
+**User says**: "I sent a $40k Qwilr proposal 4 days ago. The buyer has opened it 5 times and keeps landing on the pricing section, but hasn't accepted."
+
+**Skill does**:
+1. Maps the signal to "Pricing section revisited 3+ times" — High urgency, price sensitivity or budget-justification behavior.
+2. Notes 5 views over 4 days means active consideration, not a stalled deal — the buyer is building an internal case.
+3. Recommends proactively addressing value (ROI breakdown / cost-justification case study) rather than discounting preemptively, and offering budget-fit flexibility without conceding first.
+4. Drafts a follow-up that references the pricing interest indirectly ("happy to walk through the options that fit your budget") rather than "I saw you viewed pricing 5 times."
+
+**Result**: The user sends a value-anchored follow-up with a low-friction CTA, addressing the cost concern before it becomes an objection — and avoids the trust-breaking "I can see your views" mistake.
+
+### Example 2: New viewer appears after the deal went quiet
+
+**User says**: "My contact viewed the proposal once, then nothing for a week. Now suddenly two new people I've never talked to have opened it."
+
+**Skill does**:
+1. Reads this as "New viewer after silence" plus multiple-viewer circulation — the proposal was forwarded up to a buying committee, a positive sign.
+2. Flags that the new viewers may need different framing (the original value pitch was built for the first contact).
+3. Recommends asking the champion whether to prepare a summary for the broader group and creating stakeholder-specific content (ROI for finance, technical detail for engineering).
+4. Suggests offering a single group walkthrough to align all stakeholders.
+
+**Result**: The user re-engages through the champion, supplies committee-ready material, and converts forwarding momentum into a scheduled group call instead of waiting passively.
+
+### Example 3: Proposal never opened after 3 days
+
+**User says**: "It's been 3 days and the analytics show zero views. The prospect was warm on our last call."
+
+**Skill does**:
+1. Maps to "Not viewed after 3+ days" — High urgency, likely a delivery issue or lost priority rather than disinterest.
+2. Has the user verify delivery first (spam folder, correct address) before assuming the buyer is dodging.
+3. Recommends switching channels — phone, LinkedIn, or SMS if the relationship supports it — rather than re-sending the same dead email thread.
+4. Suggests reducing friction with a one-page summary and a fresh subject line.
+
+**Result**: The user discovers the email was buried, reaches the prospect on a more visible channel, and gets the proposal opened without an awkward "did you see it?" nudge.
+
+## Troubleshooting
+
+### A "view" registered within seconds of sending, with no time on page
+
+**Cause**: Many CRMs, email security gateways, and link-preview tools auto-fetch links, generating a false "viewed" signal before any human opens it.
+
+**Solution**: Treat sub-minute, zero-dwell views as automated, not human engagement. Wait for a pattern (repeat views, real time-on-page, or a distinct second viewer) before alerting the rep or starting follow-up.
+
+### Analytics show many viewers but the deal still feels stuck
+
+**Cause**: A large viewer count (4+) can signal a bigger or more complex committee than expected — often procurement or legal entering the process — not necessarily buying intent.
+
+**Solution**: Ask the champion who is now involved and whether procurement is engaged. Provide stakeholder-specific framing and a group walkthrough rather than assuming volume of views equals momentum.
+
+### Unsure whether to follow up or wait after a single view
+
+**Cause**: One brief view is low-signal — it could be the prospect, an assistant, or an automated preview, and it doesn't indicate evaluation behavior.
+
+**Solution**: Don't jump in on a single skim. Hold for a pattern; if you must touch base, send a value-add (case study, useful article) rather than a status-check, and never reference the view directly.
 
 ## Related skills
 
