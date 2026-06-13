@@ -6,7 +6,7 @@ MBox AI Meet (rebranded "MBox AI Toolkit") is a free Chrome extension for Google
 
 **Key differentiators**: Free tier with no meeting limits, Gemini Pro AI model (not GPT), privacy-first architecture with zero audio/video storage, E2E encryption on Pro plan, lowest price point in the Chrome extension note-taker category ($4.99/mo Pro).
 
-**Company**: MBox AI Meet, support@mbox-meet.com. Website: mbox-meet.com. Chrome Web Store rating: 4.7-4.8/5.
+**Company**: MBox AI Meet, support@mbox-meet.com. Website: mbox-meet.com. Listed on the Chrome Web Store as "AI notes & transcripts for Google Meet + any site toolkit | MBox AI Toolkit" (rating reported as ~4.8/5; store page sits behind a regional consent wall so the live count could not be re-confirmed). The toolkit also summarizes any webpage/YouTube video, not just Google Meet calls.
 
 ## Key modules
 
@@ -15,13 +15,13 @@ MBox AI Meet (rebranded "MBox AI Toolkit") is a free Chrome extension for Google
 - Speaker identification — tracks who said what
 - Multi-language transcription (specific language list not documented)
 - Processes in real-time — no audio/video files saved
-- Accuracy: ~88% for transcription, ~87-92% for AI summary based on transcription
+- Accuracy: the official site publishes **no transcription-accuracy percentage**. MBox markets a "98% success rate in meeting analysis" alongside usage stats ("over 10,000 meetings analyzed", "over 100,000 meetings successfully transcribed") — these are meeting-analysis/throughput figures, not word-level transcription accuracy. The previously listed "~88%" figure was not found on official docs; treat any specific accuracy number as unverified.
 
 ### AI Summaries (UI-only)
 - Automatic AI-generated summaries sent to email after meeting ends
 - Smart action item identification and extraction
-- Customizable summary depth (adjustable detail level)
-- Powered by Google Gemini Pro model
+- Fully customizable summaries — FAQ: "You can fully customize the summaries to suit your preferences"
+- Powered by Google Gemini Pro model (FAQ confirms it does NOT use ChatGPT)
 - Basic summaries on Free, advanced summaries on Pro
 
 ### Privacy & Security (UI-only)
@@ -31,7 +31,9 @@ MBox AI Meet (rebranded "MBox AI Toolkit") is a free Chrome extension for Google
 
 ## Pricing and limits
 
-*Best-effort as of 2026-04 — verify on mbox-meet.com before quoting.*
+*Re-verified 2026-06-13 against mbox-meet.com ("Choose Your Plan" section). Plan structure and the $4.99 Pro price are unchanged.*
+
+**Important caveat on paid-tier availability:** the official FAQ states "MBox offers a free tier with basic features. **Premium features will be available through paid subscriptions in the future.**" The Pro tier renders a "Subscribe for $4.99" button, but the FAQ language implies paid tiers may be roadmap/partial rather than fully live. Confirm Pro is actually purchasable before recommending it as a paid upgrade. The free tier is available immediately ("No credit card required").
 
 | Feature | Free | Pro | Enterprise |
 |---|---|---|---|
@@ -118,6 +120,6 @@ MBox has no webhooks or Zapier. Workarounds:
 | Webhooks | None | None | None |
 | AI chat with meeting | No | No | Yes (AI Copilot, Pro+) |
 | E2E encryption | Pro ($4.99/mo) | Not documented | Not documented |
-| Transcription accuracy | ~88% | Higher (not documented) | Higher (not documented) |
+| Transcription accuracy | No official % published (markets "98% meeting-analysis success rate") | Not documented | Not documented |
 
 **Bottom line**: MBox AI Meet is the cheapest option ($4.99/mo Pro) but trades features for price — no CRM, no multi-platform support, lower transcription accuracy. Best for individuals who only use Google Meet, want basic transcription + summaries, and don't need integrations.

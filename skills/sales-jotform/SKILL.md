@@ -25,11 +25,11 @@ What are you trying to do with Jotform?
 - G) **Something else** — tables, PDF editor, app builder, reports, e-signatures
 
 What plan are you on?
-- A) Free (5 forms, 100 submissions/mo)
-- B) Bronze (25 forms, 1K submissions/mo)
-- C) Silver (50 forms, 2.5K submissions/mo)
-- D) Gold (100 forms, 10K submissions/mo, HIPAA)
-- E) Enterprise (unlimited forms, 10M submissions/mo)
+- A) Starter/Free (5 forms, 100 submissions/mo)
+- B) Bronze ($39/mo, 25 forms, 1K submissions/mo)
+- C) Silver ($49/mo, 50 forms, 2.5K submissions/mo)
+- D) Gold ($129/mo, 100 forms, 10K submissions/mo, HIPAA)
+- E) Enterprise (custom pricing, unlimited forms/submissions)
 - F) Not sure
 
 Skip-ahead rule: if the user's prompt already contains enough context, skip to Step 2.
@@ -76,7 +76,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 2. **Webhooks don't fire on API submissions** — submissions created via `POST /form/{formID}/submissions` do NOT trigger webhooks. Only form submit button clicks trigger them.
 3. **Webhook 30-second timeout** — if your endpoint takes longer than 30 seconds to respond, the webhook will fail. Process async.
 4. **Conditional logic conflicts** — multiple show/hide conditions on the same field can conflict silently. Test after every new condition.
-5. **HIPAA requires Gold plan** — Gold (€129/mo) is the minimum for HIPAA compliance. Free through Silver plans cannot be used for PHI.
+5. **HIPAA requires Gold plan** — Gold ($129/mo, or $99/mo billed annually) is the minimum for HIPAA compliance. Starter through Silver plans cannot be used for PHI.
 6. **Free plan: 5 forms, 100 submissions/mo** — this resets monthly but is strict. Archived submissions still count toward storage.
 7. **EU API endpoint** — if your account is in the EU, use `eu-api.jotform.com` not `api.jotform.com`. Wrong endpoint = 401 errors.
 8. **Form submission "Please Wait" freeze** — usually a browser issue. Clear cache, try incognito, disable extensions. If embedded, check for JavaScript conflicts with the host page.

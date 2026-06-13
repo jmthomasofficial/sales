@@ -129,5 +129,5 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### "API imports are failing or data isn't appearing"
 
 - **Check OAuth token expiry.** Medallia OAuth tokens have limited lifetimes. Implement token refresh logic in your integration rather than using static tokens.
-- **Validate data format.** REST import APIs are strict about field mapping and data types. Use the Import API v2 status endpoint to check processing reports for specific row-level errors.
+- **Validate data format.** REST import APIs are strict about field mapping and data types. The async Import API (`POST /inbound/v2/async/{importer-name}`) returns a **feed file ID** — use it with the Feed File APIs to pull aggregate stats and per-record processing results (first 5,000 records per status) to find specific row-level errors.
 - **Verify rate limits.** At 60K calls per 24-hour window, high-frequency integrations can hit the ceiling. Batch operations where possible and implement exponential backoff.

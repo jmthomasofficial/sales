@@ -89,7 +89,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 7. **Digital products and paid newsletters require Stripe** — no PayPal or other payment processor support for selling through MailerLite.
 
-8. **API rate limit is 120 requests/minute globally** — not per endpoint. Batch operations help (up to 50 requests per batch call).
+8. **API rate limit is 120 requests/minute globally** — not per endpoint. Batch operations help (up to 50 requests per batch call). Note: subscriber **import** endpoints are stricter at **5 requests/minute per API token**.
 
 ## Related skills
 

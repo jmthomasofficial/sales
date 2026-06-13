@@ -73,9 +73,9 @@ Pass `cursor` query parameter to get the next page. When `nextCursor` is null, y
 | `autoScheduled` | object/null | No | `{ startDate, deadlineType, schedule }` |
 
 **autoScheduled fields:**
-- `startDate` — ISO 8601, earliest date to schedule
-- `deadlineType` — `"HARD"` (must complete by due date) or `"SOFT"` (flexible)
-- `schedule` — Schedule name (e.g., `"Work Hours"`)
+- `startDate` — ISO 8601, earliest date to schedule (trimmed to start of day)
+- `deadlineType` — `"HARD"` (must complete by due date), `"SOFT"` (flexible, **default**), or `"NONE"`
+- `schedule` — Schedule name, defaults to `"Work Hours"` (must be `"Work Hours"` when scheduling for another user)
 
 **Response (200):** Task object with `id`, `name`, `description`, `duration`, `dueDate`, `status`, `priority`, `labels`, `assignees`, `creator`, `project`, `workspace`, `scheduledStart`, `scheduledEnd`, `completed`, `customFieldValues`, `chunks`, `createdTime`, `updatedTime`, `completedTime`.
 
@@ -152,6 +152,8 @@ Query params: `workspaceId`, `cursor`.
   ]
 }
 ```
+
+`customFieldValues` is a keyed record where each value carries a type discriminator. Documented types: `text`, `number`, `url`, `date`, `select`, `multiSelect`, `person`, `multiPerson`, `email`, `phone`, `checkbox`, `relatedTo`.
 
 #### Get project
 `GET /v1/projects/{projectId}`

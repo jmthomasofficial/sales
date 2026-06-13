@@ -1,6 +1,6 @@
 ---
 name: sales-modash
-description: "Modash platform help — influencer marketing for Shopify brands with creator discovery (350M+ profiles on Instagram, TikTok, YouTube), audience analysis (demographics, fake follower detection), campaign management (auto-tracking, ROAS, EMV, CPM), creator payments (180+ countries), product gifting, affiliate tracking, and promo codes. Covers Discover (AI search, filters, lookalikes), Manage (CRM, contracts), Track (sales attribution), Pay, Shopify integration, Gmail/Outlook sync, and the Discovery, Raw, AI Search, and Collaborations APIs. Use when Modash search isn't finding the right creators, tracking isn't attributing sales, the Shopify gifting flow isn't working, creator payments are stuck, the API isn't returning data, or unsure which plan fits. Do NOT use for influencer strategy across platforms (use /sales-influencer-marketing), ad campaign strategy (use /sales-retargeting), email marketing to subscribers (use /sales-email-marketing), or affiliate program design (use /sales-affiliate-program)."
+description: "Modash platform help — influencer marketing for Shopify brands with creator discovery (350M+ profiles on Instagram, TikTok, YouTube), audience analysis (demographics, fake follower detection), campaign management (auto-tracking, ROAS, EMV, CPM), creator payments (180+ countries), product gifting, affiliate tracking, and promo codes. Covers Discover (AI search, filters, lookalikes), Manage (CRM, contracts), Track (sales attribution), Pay, Shopify integration, Gmail/Outlook sync, and the Discovery and Raw APIs (AI Search, Collaborations included). Use when Modash search isn't finding the right creators, tracking isn't attributing sales, the Shopify gifting flow isn't working, creator payments are stuck, the API isn't returning data, or unsure which plan fits. Do NOT use for influencer strategy across platforms (use /sales-influencer-marketing), ad campaign strategy (use /sales-retargeting), email marketing to subscribers (use /sales-email-marketing), or affiliate program design (use /sales-affiliate-program)."
 argument-hint: "[describe what you need help with in Modash]"
 license: MIT
 version: 1.0.0
@@ -36,9 +36,9 @@ Ask the user:
    - D) Multiple — specify which
 
 3. **What's your Modash plan?**
-   - A) Essentials ($199/mo)
-   - B) Pro ($499/mo)
-   - C) Enterprise (custom)
+   - A) Essentials ($199/mo annual, $299 monthly)
+   - B) Performance ($499/mo annual, $599 monthly)
+   - C) Enterprise (custom, from $14,700/yr)
    - D) Free trial / evaluating
    - E) Not sure
 
@@ -137,7 +137,7 @@ Based on the user's specific question:
 ### Example 3: Evaluate Modash API for a custom integration
 **User says**: "I'm building a custom influencer discovery tool — should I use the Modash API?"
 **Skill does**:
-1. Reviews the four API products: Discovery (search 380M+ profiles), Raw (live data), AI Search (NLP queries), Collaborations (brand-creator history)
+1. Reviews the two API products: Discovery (search 380M+ profiles; includes AI Search, Collaborations, and Lookalikes as sections) and Raw (live data for real-time monitoring)
 2. Matches to the user's use case — Discovery API for search + audience data, Raw API for real-time monitoring
 3. Reviews pricing: Discovery from $16,200/yr, Raw from $10,000/yr — separate from platform
 4. Walks through auth setup: Bearer token from marketer.modash.io/developer

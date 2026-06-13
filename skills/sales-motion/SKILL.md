@@ -89,7 +89,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Example 1: Solo founder setting up Motion for the first time
 **User says**: "I just signed up for Motion. How should I set it up as a solo founder?"
 **Skill does**:
-1. Recommends starting with Pro AI plan ($19/mo annual) and Calendar + Tasks only
+1. Recommends starting with Pro AI plan (solo annual is $29/seat/mo; the $19/seat/mo headline rate needs 3+ seats) and Calendar + Tasks only
 2. Walks through connecting Google Calendar and setting working hours
 3. Explains the do-date vs due-date concept for task scheduling
 4. Sets up a simple task workflow: email → task creation, with duration estimates

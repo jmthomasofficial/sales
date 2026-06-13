@@ -1,6 +1,6 @@
 ---
 name: sales-leadmagic
-description: "LeadMagic platform help — Email Finder (97% accuracy), Email Validation (catch-all detection), Mobile Finder, Profile Search, Personal Email Finder, Company Search (firmographics), Technographics, Company Funding, Employee Finder, Role Finder, Job Change Detector, Jobs Finder, Google/Meta/B2B Ads Search, REST API (19 endpoints), MCP Server (Claude/Cursor/Windsurf), CLI. Use when LeadMagic email lookups returning no results, API calls failing or returning incomplete data, not sure which endpoint to use, MCP server not connecting, credits running out too fast, or wondering how LeadMagic compares to Apollo or Clay. Do NOT use for enrichment strategy across tools (use /sales-enrich), prospect list strategy across tools (use /sales-prospect-list), intent signal strategy across tools (use /sales-intent), or competitive intelligence strategy across tools (use /sales-compete)."
+description: "LeadMagic platform help — Email Finder (97% accuracy), Email Validation (catch-all detection), Mobile Finder, Profile Search, Personal Email Finder, Company Search (firmographics), Technographics, Company Funding, Employee Finder, Role Finder, Job Change Detector, Jobs Finder, Google/Meta/B2B Ads Search, V3 search endpoints, REST API (20+ endpoints), MCP Server (Claude/Cursor/Windsurf), CLI. Use when LeadMagic email lookups returning no results, API calls failing or returning incomplete data, not sure which endpoint to use, MCP server not connecting, credits running out too fast, or wondering how LeadMagic compares to Apollo or Clay. Do NOT use for enrichment strategy across tools (use /sales-enrich), prospect list strategy across tools (use /sales-prospect-list), intent signal strategy across tools (use /sales-intent), or competitive intelligence strategy across tools (use /sales-compete)."
 argument-hint: "[describe what you need help with in LeadMagic]"
 license: MIT
 version: 1.0.0
@@ -66,7 +66,7 @@ Otherwise, answer directly using the platform reference below.
 |---------|-----------|
 | **Credit** | Currency for API calls. Different endpoints cost different amounts. You only pay for valid results — not_found results are free. |
 | **API Key** | Authentication token passed as `X-API-Key` header. Get from Settings > API in your dashboard. |
-| **MCP Server** | Model Context Protocol server that exposes all 19 LeadMagic tools to AI agents (Claude, Cursor, Windsurf, VS Code). |
+| **MCP Server** | Model Context Protocol server that exposes the full LeadMagic enrichment toolset (all 20+ endpoints) to AI agents (Claude, Cursor, Windsurf, VS Code). |
 | **CLI** | Command-line interface for running LeadMagic lookups from terminal. |
 
 ### Endpoints by category
@@ -78,7 +78,7 @@ Otherwise, answer directly using the platform reference below.
 | **Email Finder** | `POST /v1/people/email-finder` | 1 | Name + domain → verified work email. 97% accuracy. |
 | **Email Validation** | `POST /v1/people/email-validation` | 0.25 | Verify email deliverability. Returns `valid`, `invalid`, or `unknown`. Catch-all detection. |
 | **Mobile Finder** | `POST /v1/people/mobile-finder` | 5 | Find direct dial mobile numbers for decision-makers. |
-| **Profile Search** | `POST /v1/people/profile-search` | 1 | Enrich from LinkedIn/B2B profile URL — work history, education, skills. 300 req/min rate limit. |
+| **Profile Search** | `POST /v1/people/profile-search` | 1 | Enrich from LinkedIn/B2B profile URL — work history, education, skills. 100 req/min rate limit. |
 | **Email to Profile** | `POST /v1/people/b2b-profile` | 10 | Work email → B2B profile URL and details. |
 | **Profile to Email** | `POST /v1/people/b2b-profile-email` | 1-2 | B2B profile URL → work email. |
 | **Personal Email Finder** | `POST /v1/people/personal-email-finder` | 1-2 | Find personal email addresses from B2B profiles. |
@@ -104,6 +104,14 @@ Otherwise, answer directly using the platform reference below.
 | **Meta Ads Search** | `POST /v1/ads/meta-ads-search` | 1/ad | Research Facebook/Instagram ads — creative, targeting, engagement. |
 | **B2B Ads Search** | `POST /v1/ads/b2b-ads-search` | 1/ad | B2B advertising intelligence — display and social campaigns. |
 
+#### V3 Search Endpoints (added 2026 — criteria-based discovery)
+
+| Endpoint | Path | Credits | What it does |
+|----------|------|---------|-------------|
+| **People Search (V3)** | `POST /v3/people/search` | 1/person (+1 email, +5 mobile with `include_contact_details`) | Single-company or multi-company (`company_filters`) people discovery by titles/roles. Replaces older V3 people variants. |
+| **Company Search (V3)** | `POST /v3/companies/search` | 1/company | Single lookup or bulk discovery via `company_filters` (industry, headcount, technographics, funding). Supports `preview: true` (counts, no credits) + pagination. |
+| **Job Search (V3)** | `POST /v3/jobs/search` (alias `/v3/jobs-search`) | 1/result | Filtered job/signal search with semantic title matching, facets, `mode: "deep"`. |
+
 #### Utility
 
 | Endpoint | Path | Credits | What it does |
@@ -111,6 +119,8 @@ Otherwise, answer directly using the platform reference below.
 | **Get Credits** | `GET /v1/credits` | 0 | Check current credit balance. |
 | **Job Countries** | `GET /v1/jobs/countries` | 0 | List available countries for job search. |
 | **Job Types** | `GET /v1/jobs/job-types` | 0 | List available job type filters. |
+
+> **Webhooks**: LeadMagic now supports webhooks for async/batch enrichment completion (configured from the enrichment history dashboard, with Clay/Smartlead/Instantly integrations). Synchronous single-record API calls remain request/response. Webhook payload schema and HMAC signing are not documented at the source pages reviewed.
 
 ### API quick reference
 
@@ -136,7 +146,7 @@ curl "https://api.leadmagic.io/v1/credits" \
 
 ### MCP Server setup
 
-LeadMagic provides an official MCP server with 19 tools for AI agents:
+LeadMagic provides an official MCP server exposing the full toolset (20+ endpoints) for AI agents:
 
 ```bash
 # Install
@@ -151,19 +161,21 @@ npx leadmagic-mcp
 
 **Supported clients**: Claude Code, Cursor, Windsurf, VS Code, Continue.dev, ChatGPT
 
-### Pricing & credits (as of April 2026 — verify current pricing)
+### Pricing & credits (re-verified 2026-06-13 — leadmagic.io/pricing)
 
 | Plan | Price | Credits/mo | Per credit | Rollover |
 |------|-------|-----------|-----------|----------|
 | **Trial** | $0 | 100 | Free | No |
-| **Basic** | $59.99/mo | 2,500 | ~$0.024 | No |
-| **Essential** | $99.99/mo | 10,000 | ~$0.010 | Yes |
-| **Growth** | $179.99/mo | 20,000 | ~$0.009 | Yes |
-| **Advanced** | $259.99/mo | 30,000 | ~$0.008 | Yes |
+| **Basic** | $49/mo ($490/yr) | 2,000 | ~$0.020 | No |
+| **Essential** (most popular) | $99/mo ($990/yr) | 5,000 | ~$0.017 | Up to 2 mo |
+| **Growth** | $249/mo ($2,490/yr) | 20,000 | ~$0.010 | Up to 2 mo |
+| **Professional** | $4,990/yr | 50,000 | — | Up to 2 mo |
+| **Ultimate** | $849/mo ($8,490/yr) | 100,000 | ~$0.008 | Up to 2 mo |
+| **Enterprise** | Custom (from $2,490/quarter) | Custom | — | Up to 2 mo |
 
 - **Pay only for valid results** — not_found results cost 0 credits
-- Credit rollover on Essential plan and above (up to plan limit)
-- All plans include all 19 endpoints, API + CLI + MCP access, unlimited team members
+- Credit rollover on Essential plan and above (up to 2 months while subscription is active)
+- All plans include the full API, CLI/TUI, MCP server, and all enrichment endpoints
 
 ### Integrations
 
@@ -181,7 +193,7 @@ When answering, always:
 1. **Include credit costs** — every endpoint has different credit costs. Help users budget (e.g., "Finding emails for 1,000 leads = ~1,000 credits via Email Finder").
 2. **Emphasize free failed lookups** — users only pay when data is found. This changes the ROI calculation vs flat-rate providers.
 3. **Recommend the right endpoint** — Email Finder vs Profile to Email vs Personal Email Finder serve different use cases. Guide users to the cheapest path.
-4. **Consider MCP for AI workflows** — if the user works in Claude, Cursor, or Windsurf, the MCP server gives them all 19 tools without writing code.
+4. **Consider MCP for AI workflows** — if the user works in Claude, Cursor, or Windsurf, the MCP server gives them the full toolset (all 20+ endpoints) without writing code.
 5. **Suggest Clay integration** — for waterfall enrichment, LeadMagic is one of Clay's 150+ providers. Users can combine LeadMagic with other providers for max coverage.
 
 ## Gotchas
@@ -192,11 +204,11 @@ When answering, always:
 
 2. **Email to Profile is the most expensive endpoint at 10 credits.** Reverse lookups (email → B2B profile) are costly. If you already have LinkedIn URLs, use Profile Search (1 credit) instead.
 
-3. **Basic plan credits don't roll over.** Only Essential ($99.99/mo) and above get rollover. If you're on Basic and don't use all 2,500 credits, they expire at month end.
+3. **Basic plan credits don't roll over.** Only Essential ($99/mo) and above get rollover (up to 2 months while subscribed). If you're on Basic and don't use all 2,000 credits, they expire at month end.
 
 4. **Field naming is inconsistent — mix of snake_case and camelCase.** Different endpoints return fields in different conventions. When parsing responses programmatically, don't assume consistent naming. Check the OpenAPI spec or test each endpoint.
 
-5. **Rate limit on Profile Search is 300 req/min.** Most endpoints don't document rate limits publicly, but Profile Search is capped at 300 requests per minute. For bulk enrichment, throttle accordingly or use the Employee Finder endpoint for discovery.
+5. **Rate limits are documented and tiered.** Most endpoints allow 300 requests/minute (~5 req/sec burst), but **Profile Search and Company Search are capped at 100 req/min** (~2 req/sec). Responses carry `RateLimit-Limit`/`RateLimit-Remaining`/`RateLimit-Reset` plus `X-Credits-Remaining`/`X-Credits-Cost` headers — read these to self-throttle instead of guessing. Custom limits available on Enterprise.
 
 - **Self-improving**: If you discover something not covered here, append it to `references/learnings.md` with today's date.
 
@@ -215,12 +227,12 @@ When answering, always:
 
 ### Example 1: Finding work emails for a prospect list
 **User says**: "I have 2,000 leads with names and company domains. How do I find their work emails with LeadMagic?"
-**Skill does**: Recommends Email Finder endpoint (`POST /v1/people/email-finder`), shows curl example with first_name + last_name + company_name, calculates credit budget (~2,000 credits max, likely less since failed lookups are free), and suggests Essential plan ($99.99/mo, 10,000 credits) for headroom.
+**Skill does**: Recommends Email Finder endpoint (`POST /v1/people/email-finder`), shows curl example with first_name + last_name + company_name, calculates credit budget (~2,000 credits max, likely less since failed lookups are free), and suggests the Essential plan ($99/mo, 5,000 credits) for headroom.
 **Result**: API integration guide with credit budget and plan recommendation.
 
 ### Example 2: Setting up MCP server for Claude Code
 **User says**: "I want to use LeadMagic tools directly in Claude Code for prospect research."
-**Skill does**: Walks through MCP server setup — install via `npx leadmagic-mcp`, configure API key, shows example usage of find_email and search_company tools within Claude. Notes all 19 tools available.
+**Skill does**: Walks through MCP server setup — install via `npx leadmagic-mcp`, configure API key, shows example usage of find_email and search_company tools within Claude. Notes the full toolset (20+ endpoints) is available.
 **Result**: Working MCP setup with usage examples.
 
 ### Example 3: LeadMagic vs Apollo for enrichment

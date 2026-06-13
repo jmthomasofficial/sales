@@ -101,7 +101,9 @@ People can be searched/filtered by: job title, seniority level, role/function, c
 3. Authenticate via HTTP Basic (API key as username, empty password)
 4. Query `searchPeople` or `searchCompany` for individual lookups
 5. Use `flatAdvancedSearch` or `groupedAdvancedSearch` for bulk prospecting
-6. Submit corrections via `submitPersonFeedback` mutation
+6. Manage lists and prospects via `list`/`lists`/`createList`/`addProspectToList`
+7. Submit corrections via the `submitPersonFeedback` GraphQL mutation (POST to `/graphql` — there is no REST `/v1/feedback` endpoint)
+8. Note: the API always returns HTTP 200 — detect failures by reading the `errors` array in the JSON response, not the HTTP status code
 
 ## Deep dives
 
@@ -125,4 +127,4 @@ People can be searched/filtered by: job title, seniority level, role/function, c
 - Freshness: Data refreshes vary by contact profile prominence. Executive-level records update more frequently than individual contributors
 
 ### MCP Server
-LeadIQ offers access via Model Context Protocol (MCP) — connects AI assistants, tools, and agents to LeadIQ's data. Check LeadIQ's developer docs for MCP setup instructions.
+LeadIQ ships an official MCP (Model Context Protocol) Connector that links AI platforms directly to your LeadIQ account for natural-language prospecting, contact enrichment, and company enrichment without writing code. Supported clients include Claude (Free/Pro/Teams), ChatGPT (Plus/Team/Enterprise), Cursor, and other MCP-compatible tools. Exposed tools include Get Account Details (plans, billing cycle, credit usage), Get Contact Tracking Balance, and Get Usage Statistics. Setup is documented in the LeadIQ help center ("Using the LeadIQ MCP Connector").

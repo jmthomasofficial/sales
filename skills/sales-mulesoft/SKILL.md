@@ -23,7 +23,7 @@ Ask the user:
    - D) API management — API Manager, policies, SLA tiers, Flex Gateway, rate limiting
    - E) Composer — no-code integrations, Salesforce-native automation
    - F) RPA / IDP — robotic process automation, document processing
-   - G) AI — Einstein for MuleSoft, Dev Agent, Agent Fabric, MCP support
+   - G) AI — Agent Fabric, Omni Gateway, AI Gateway / LLM Governance, MCP Connector + A2A, MuleSoft Vibes (in Code Builder)
    - H) Exchange — publishing assets, discovering connectors, templates
    - I) Monitoring / troubleshooting — logs, alerts, performance, errors
    - J) Pricing / licensing — vCores, editions, Gold/Platinum/Titanium, cost optimization
@@ -88,7 +88,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially pricing details and feature availability which change with Salesforce releases.*
 
-- **vCore pricing spirals with scale.** Each integration flow needs vCores. Enterprise contracts commonly exceed $50K/year before headcount. Model your vCore needs before signing — add 30% buffer for non-production environments.
+- **Pricing has shifted from vCores to usage-based (flows/messages/throughput).** New Anypoint packages (Integration Starter / Advanced) bill on **Mule Flows**, **Mule Messages**, and **data throughput (GB/year)** — official docs: accounts on a usage-based package "show flows, messages, and throughput entitlements in Access Management instead of vCores." Flows are counted **Max Concurrent** (the peak number running in any single hour that month sets the bill — watch month-end batch spikes). Older contracts are still vCore-based. Confirm which model your contract uses before sizing.
+- **vCore pricing spirals with scale (legacy contracts).** On vCore-based contracts each integration flow needs vCores; enterprise contracts commonly exceed $50K/year before headcount. Model your vCore needs before signing — add 30% buffer for non-production environments.
 - **DataWeave has a steep learning curve.** It's a proprietary functional language with no equivalent outside MuleSoft. Certified MuleSoft developers command $120-180K salaries. Budget for training or hire experienced developers.
 - **Implementation takes 6-18 months.** Typical enterprise MuleSoft deployment is a multi-quarter project. CI/CD pipeline integration requires custom DevOps scripting not included in the platform.
 - **Anypoint Studio IDE is buggy.** Crashes, memory leaks, port binding issues, and misleading error messages are common complaints. Save frequently, use version control, and consider Code Builder as an alternative.

@@ -80,9 +80,9 @@ Based on the user's specific question:
 
 *Best-effort from research — review these, especially items about plan-gated features and pricing that may change.*
 
-- **Post limits on lower plans.** Starter gets 30 posts/profile/month — that's just 1/day. If you're posting across multiple networks, you'll hit the limit fast. Growth plan (150/profile/mo) is the practical minimum for active brands.
+- **Post limits on lower plans.** Starter gets 30 posts/profile/month — that's just 1/day. If you're posting across multiple networks, you'll hit the limit fast. Growth plan (180/profile/mo, 2 social sets) is the practical minimum for active brands.
 - **No social inbox.** Unlike Sprout Social, Hootsuite, or Agorapulse, Later has no unified inbox for managing DMs, comments, or mentions. You'll need to manage engagement natively on each platform.
-- **Analytics gated to Growth+ plans.** Starter plan gets only basic post metrics. Best time to post, follower demographics, hashtag analytics, and story analytics all require Growth ($45/mo) or above.
+- **Analytics gated to Growth+ plans.** Starter plan gets only basic post metrics (3 months of history). Follower demographics, multi-profile best time to post, hashtag analytics, and story analytics require Growth ($50/mo billed monthly, $37.50/mo annual) or above; competitive benchmarking, brand health, and brand mentions are Scale-only. (Single-profile best time to post is available from Starter.)
 - **Approval workflows require Growth+ plan.** If you need team content approval, Starter won't work. Teams that need approval should start on Growth at minimum.
 - **No content recycling.** You can't reshare or automatically recycle old posts like some competitors (Buffer, SocialBee, MeetEdgar). Every post must be created fresh.
 - **Image resizing not built in.** When scheduling to multiple networks simultaneously, Later doesn't resize images/videos to fit each platform's format. You'll need to crop/resize externally before uploading.

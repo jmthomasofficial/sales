@@ -70,20 +70,23 @@ Jotform is an all-in-one online form builder used by 25M+ users worldwide. It en
 
 ## Pricing and limits
 
-| Feature | Free | Bronze (€39/mo) | Silver (€49/mo) | Gold (€129/mo) | Enterprise ($199.95/mo) |
+Prices are USD. Monthly prices shown below; annual billing is cheaper (shown in parens).
+
+| Feature | Starter (Free) | Bronze $39/mo ($34 annual) | Silver $49/mo ($39 annual) | Gold $129/mo ($99 annual) | Enterprise (custom) |
 |---|---|---|---|---|---|
 | Forms | 5 | 25 | 50 | 100 | Unlimited |
-| Monthly submissions | 100 | 1,000 | 2,500 | 10,000 | 10,000,000 |
-| Storage | 100 MB | 1 GB | 10 GB | 100 GB | 2 TB |
-| Fields per form | 100 | 250 | 500 | 1,000 | 1,000+ |
-| Monthly form views | 10,000 | 100,000 | 1,000,000 | 10,000,000 | 100,000,000 |
-| Payment forms | 10 | 100 | 250 | 1,000 | Unlimited |
-| API daily limit | 1,000 | 10,000 | 50,000 | 100,000 | 1,000,000 |
-| Sub-users | 1 | 3 | 10 | 100 | 1,000 |
+| Monthly submissions | 100 | 1,000 | 2,500 | 10,000 | Unlimited |
+| Total submission storage | 500 | 10,000 | 25,000 | 100,000 | Unlimited |
+| Upload space | 100 MB | 1 GB | 10 GB | 100 GB | Custom |
+| Monthly form views | 10,000 | 100,000 | 1,000,000 | 10,000,000 | Unlimited |
+| Payment submissions/mo | 10 | 100 | 250 | 1,000 | Unlimited |
+| API daily limit | 1,000 | 10,000 | 50,000 | 100,000 | Unlimited |
 | HIPAA compliance | No | No | No | Yes | Yes |
-| Signed documents | 10 | 50 | 100 | 500 | Unlimited |
+| Signed documents/mo | 10 | 100 | 250 | 1,000 | Unlimited |
 | Jotform branding | Yes | No | No | No | No |
-| Support tickets | 0 | 3 | 3 | 10 | 10 |
+| Fields per form (unverified) | 100 | 250 | 500 | 1,000 | 1,000+ |
+| Sub-users (unverified) | 1 | 3 | 10 | 100 | 1,000 |
+| Support tickets (unverified) | 0 | 3 | 3 | 10 | 10 |
 
 - Annual billing saves ~15-20% vs monthly
 - 2-year billing available at deeper discounts
@@ -116,8 +119,8 @@ Jotform is an all-in-one online form builder used by 25M+ users worldwide. It en
 - HIPAA endpoint: `hipaa-api.jotform.com`
 - Authentication: API key via query param (`?apiKey=`) or header (`APIKEY: {key}`)
 - SDKs: Python, Node.js, PHP, Java, Go, C#, Ruby, Scala, Android, iOS, JavaScript
-- Rate limits per plan (daily): Free 1K, Bronze 10K, Silver 50K, Gold 100K, Enterprise 1M
-- MCP Server available: `github.com/jotform/mcp-server`
+- Rate limits per plan (daily): Starter/Free 1K, Bronze 10K, Silver 50K, Gold 100K, Enterprise unlimited. Resets at midnight EST.
+- MCP Server: `github.com/jotform/mcp-server`; hosted endpoint `https://mcp.jotform.com` (OAuth 2.0 only, no Bearer token)
 
 ## Data model (API)
 

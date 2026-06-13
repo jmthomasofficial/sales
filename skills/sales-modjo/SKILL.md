@@ -108,7 +108,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Skill does**:
 1. Reads API reference — confirms webhook events: `call_summarized`, `call_transcript_deleted`, `call_recording_deleted`
 2. Sets up `call_summarized` webhook to post to an API Gateway endpoint
-3. Validates webhook signatures using HMAC-SHA256: `SHA256(timestamp + JSON.stringify(payload) + secretToken)`
+3. Validates webhook signatures using HMAC-SHA256: `SHA256(timestamp + JSON.stringify(payload) + secretToken)`, comparing against the `x-modjo-payload-signature` header
 4. Worker calls POST `/v1/calls/exports` to fetch full transcript + summary
 5. Writes normalized data to Snowflake via Snowpipe
 

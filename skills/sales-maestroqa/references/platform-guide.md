@@ -89,7 +89,7 @@ Assembled, Calabrio, Playvox WFM, Workday
 ### Other
 Salesforce (CRM), Asana, Jira, Jira Data Center, Slack
 
-**Sync behavior**: Tickets updated within the last 45 days sync automatically. Zendesk tickets typically sync within 3 hours.
+**Sync behavior**: By default, tickets updated within the last 30 days are kept in the app database (adjustable on some integrations). Zendesk tickets typically sync with 1-3 hours of latency.
 
 ## Data model (API)
 
@@ -111,7 +111,7 @@ Key objects in the Rippit API:
 ## Workflow setup
 
 ### 1. Connect your helpdesk/phone system
-Go to Integrations > select your platform > authenticate. Tickets will begin syncing within hours. Only tickets updated in the last 45 days will appear.
+Go to Integrations > select your platform > authenticate. Tickets will begin syncing within hours. By default, only tickets updated in the last 30 days are kept in the app database (this window is adjustable on some integrations).
 
 ### 2. Build QA scorecards
 - Start with 5-8 binary (yes/no) criteria per scorecard

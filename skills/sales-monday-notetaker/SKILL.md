@@ -80,7 +80,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Requires Pro ($19/seat/mo) or Enterprise — not available on Standard or Basic.** The notetaker is a paid add-on on top of already-paid plans.
-- **AI credits system adds hidden cost.** You get 500 free AI credits/month per account. If the notetaker consumes credits per meeting, costs add up. The cheapest paid AI credit plan is $200/month ($2,400/yr annual).
+- **AI credits system adds hidden cost.** AI credits are now included per plan, per month (Basic 1,000 / Standard 2,000 / Pro 3,000 selectable up to 20,000 / Enterprise 20,000), shared across all monday AI features. The notetaker burns **120 credits/hour** (~2/min), so Pro's 3,000 ≈ 25 hours of meetings/month. New signups on/after May 6, 2026 must buy AI credits together with seats — they aren't bundled free.
 - **Summaries are vague compared to dedicated tools.** Multiple reviews note that monday's AI-generated summaries lack detail compared to Fathom, Fireflies, or tl;dv. Don't expect coaching-grade insights.
 - **Zoom bot requires explicit recording permissions from the host.** If your Zoom settings block external bots or guests, the notetaker silently fails to join or record.
 - **The Notetaker API requires API version 2026-04 or later.** Older API versions won't expose the `notetaker.meetings` query.
@@ -138,6 +138,6 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **Solution**: Use the post-meeting AI chatbot to ask specific follow-up questions ("What were the action items?", "What did [person] say about the deadline?"). For critical meetings, consider pairing monday Notetaker with a dedicated tool — use monday for task creation and the dedicated tool for detailed transcripts.
 
 ### AI credits running out unexpectedly
-**Symptom**: You hit the 500 free credit limit mid-month and AI features stop working
-**Cause**: AI Notetaker likely consumes credits per meeting/minute alongside other monday AI features (formula builder, docs assistant, etc.)
-**Solution**: Check AI credit usage in account settings. Prioritize: some AI features (Formula Builder, Docs Assistant, Deal Insights, Risk Insights) are free and don't consume credits. If notetaker is the primary credit consumer, evaluate whether the $200/mo AI credit plan is worth it vs. switching to a dedicated notetaker ($10-20/user/mo) that doesn't have credit limits.
+**Symptom**: You exhaust your plan's monthly AI credit allowance mid-month and AI features stop working
+**Cause**: AI Notetaker consumes **120 credits/hour** (~2/min) from the shared monthly pool (Basic 1,000 / Standard 2,000 / Pro 3,000 / Enterprise 20,000), alongside other monday AI features (formula builder, docs assistant, etc.). At 120/hour, Pro's 3,000 credits is only ~25 hours of meetings.
+**Solution**: Check AI credit usage in account settings. Prioritize: some AI features (Formula Builder, Docs Assistant, Deal Insights, Risk Insights) are free and don't consume credits. On Pro you can raise your monthly credit tier (3,000 → 4,000 / 8,000 / 20,000). If notetaker is the primary credit consumer, weigh the higher credit tier vs. a dedicated notetaker ($10-20/user/mo) that doesn't meter per hour.

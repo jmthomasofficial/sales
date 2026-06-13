@@ -96,7 +96,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 7. **Profile API has 15 RPS limit** — intended for testing, not production. Implement a backend personalization service as intermediary.
 
-8. **No self-serve pricing** — enterprise-only, typically $40K-$375K+/year. Consumption-based on events, storage, and activation credits.
+8. **No self-serve pricing** — enterprise-only, typically $40K-$375K+/year (avg ~$156K). Now uses value-based pricing (VBP) with "mParticle Credits" consumed by event volume (Connect/Preserve/Personalize tiers), profile/feature usage, storage, and real-time audiences. mParticle merged with Rokt (~$300M, announced Jan 2025) — now branded "mParticle by Rokt."
 
 ## Related skills
 

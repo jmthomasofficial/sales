@@ -34,20 +34,22 @@ monday.com AI Notetaker is a built-in meeting recording and transcription featur
 
 ## Pricing and limits
 
-**Plan requirements:**
-- **Basic ($9/seat/mo)**: No AI Notetaker access
-- **Standard ($12/seat/mo)**: No AI Notetaker access
-- **Pro ($19/seat/mo)**: AI Notetaker available as add-on
-- **Enterprise (custom)**: AI Notetaker available
+**Plan requirements (AI Notetaker access is Pro/Enterprise-only; prices are per seat/mo billed annually, per https://monday.com/pricing):**
+- **Free ($0, up to 2 seats)**: No AI Notetaker access; AI credits start from Basic
+- **Basic ($9/seat/mo, 1,000 AI credits/mo)**: No AI Notetaker access
+- **Standard ($12/seat/mo, 2,000 AI credits/mo)**: No AI Notetaker access
+- **Pro ($19/seat/mo, 3,000 AI credits/mo, selectable up to 20,000)**: AI Notetaker available
+- **Enterprise (custom, 20,000 AI credits/mo)**: AI Notetaker available
 
-**AI credits system:**
-- 500 free AI credits per month per account (shared across all monday AI features)
-- Cheapest paid AI credit plan: $200/month ($2,400/year annual)
-- Some AI features are free and don't consume credits: Formula Builder, Docs Assistant, Deal Insights, Risk Insights
-- Credit consumption rate for notetaker meetings is not publicly documented
-- Minimum 3 seats on paid plans
+**AI credits system (re-verified 2026-06-13):**
+- AI credits are now **included per plan, per month** (not a flat 500/account): Basic 1,000 · Standard 2,000 · Pro 3,000 · Enterprise 20,000. Credits are shared across all monday AI features.
+- On Pro you can select your monthly credit tier: **3,000 / 4,000 / 8,000 / 20,000** credits per month. Enterprise is contact-sales.
+- **AI Notetaker consumes 120 AI credits per hour** of recording (~2 credits/minute), measured in Notetaker minutes. So Pro's minimum 3,000 credits ≈ 25 hours of notetaker per month before more credits are needed.
+- **Policy change:** customers who sign up on/after **May 6, 2026** must purchase AI credits *together with* seats — credits are no longer bundled free for new signups. Existing customers may continue under prior terms or opt into the credit model.
+- Some AI features are free and don't consume credits (per support): Formula Builder, Docs Assistant, Deal Insights, Risk Insights.
+- Plans are billed per seat; Pro shown at €19/$19 seat/mo (annual). Source: https://monday.com/pricing
 
-**Notetaker add-on pricing**: Not publicly disclosed — meeting hours billed at account level, requires sales negotiation on Pro/Enterprise plans.
+**Notetaker add-on pricing**: There is no separate per-seat add-on fee — usage is metered through the shared AI credit pool at 120 credits/hour. Pro/Enterprise gating still applies (not on Free/Basic/Standard).
 
 **monday.com CRM pricing** (if using CRM product):
 - Basic: $12/seat/mo
@@ -67,8 +69,9 @@ monday.com AI Notetaker is a built-in meeting recording and transcription featur
 - **Base URL**: `https://api.monday.com/v2`
 - **Auth**: API token in `Authorization` header (admins and members)
 - **Notetaker endpoint**: `notetaker.meetings` query (API version 2026-04+)
-- **Rate limits**: Published but not detailed for notetaker specifically
-- **Key capabilities**: Query meetings, transcripts, summaries, action items, participants, topics
+- **Also available via Platform MCP**: a `Get Notetaker Meetings` tool with `include_summary/topics/action_items/transcript` flags (transcript opt-in; can be large)
+- **Rate limits** (account-wide, no notetaker override): per-minute requests Pro 2,500 / Enterprise 5,000 / other 1,000; daily calls Pro 10,000 (soft) / Enterprise 25,000 (soft) / others 1,000; per-IP 5,000 req / 10s; 5M complexity points per query. See API reference for the full table.
+- **Key capabilities**: Query meetings, transcripts (text/start_time/end_time/speaker/language), summaries, action items, participants, topics
 - **Limitations**: Read-only notetaker data — no mutations to create/modify meetings via API
 
 See `monday-notetaker-api-reference.md` for the full API reference.

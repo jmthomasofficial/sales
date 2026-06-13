@@ -93,7 +93,7 @@ Medallia's marketplace (XChange) offers partner-built integrations and apps for 
 REST and GraphQL APIs for custom integrations (see API reference).
 
 ### Webhooks
-Supports webhooks for real-time event notifications (new feedback, alert triggered, etc.).
+Supports webhooks for real-time event notifications. On creation Medallia fires a `Webhook.Created` event carrying an `X-Hook-Key` header; you must activate the webhook (`POST .../hooks/{WebhookId}/activate`) before any data flows. Validate the auth header on every delivery (HTTPS + TLS 1.2 required). Outbound calls can authenticate via OAuth 2.0, HTTP Basic, or shared-token. (Agile Research has a fuller Webhooks REST API at `api-us`/`api-eu.agileresearch.medallia.com`.)
 
 ## Data model
 
@@ -112,23 +112,26 @@ Supports webhooks for real-time event notifications (new feedback, alert trigger
 ## API overview
 
 ### REST APIs
-- **Base URL**: `https://{instance}.apis.medallia.com/admin/v1/{api}`
-- **Auth**: OAuth 2.0 (client credentials grant — client ID + client secret)
+- **Gateway base URL**: `https://{instance}-{company}.apis.medallia.com/{path}` (suffix `apis.medallia.com` is constant). Admin APIs live under `/admin/v1/<rest-api>` (e.g. `/admin/v1/users`); Import APIs live under `/inbound/...`.
+- **Auth**: OAuth 2.0 (`client_credentials` grant — client ID + client secret via HTTP Basic header). Token endpoint is on the reporting-instance host: `POST https://{instance}.medallia.com/oauth/{company}/token`, returns a `Bearer` token with `expires_in: 3600`.
 - **Purpose**: Object manipulation, bulk data import, user/role administration, program management
-- **Import API v2**: Upload CSV/JSON data files for processing. Track job status and get detailed processing reports.
+- **Import API**: Submit data under `/inbound/{version}/{importer-name}` (sync) or `/inbound/v2/async/{importer-name}` (async — returns a **feed file ID** to query status/results; opt-in feature from the 2023 Summer Release). Detailed results return up to the first 5,000 records per result status.
 
 ### GraphQL Query API
-- **Endpoint**: `POST https://{api-gateway-hostname}/data/v0/query`
+- **Endpoint**: `POST https://{instance}-{company}.apis.medallia.com/data/v0/query`
 - **Auth**: OAuth 2.0 (same credentials as REST)
 - **Purpose**: Real-time analytics and data extraction. Single endpoint — specify exactly what data you need.
 - **Use cases**: Extract survey responses, pull analytics for reporting/data warehouse, build custom dashboards
 
 ### Rate limits
 - Minimum 60,000 API calls per 24-hour window across all API types
+- 10 API calls/second per API (burst/simultaneous cap, e.g. Users API, Roles API)
+- Query API additionally throttles at 3,000,000 cost-units per query
+- Rate-limit HTTP headers returned per IETF `draft-polli-ratelimit-headers`
 - Higher limits available by contract
 
 ### SDKs and tools
-- **MEC CLI** — command-line interface for interacting with Experience Cloud services (available via Homebrew: `brew tap medallia/mec-cli`)
+- **MEC CLI** — command-line interface for interacting with Experience Cloud services (Homebrew: `brew tap medallia/mec-cli && brew install mec`; repo `medallia/mec-cli`)
 - **Mobile SDKs** — iOS (Swift), Android (Kotlin) for in-app feedback and DXA
 - **React Native SDK** — cross-platform mobile support for DXA
 - **Query API Explorer** — built-in GraphQL explorer in the developer portal for testing queries
@@ -154,10 +157,10 @@ Supports webhooks for real-time event notifications (new feedback, alert trigger
 7. Build Salesforce reports/dashboards using Medallia data fields
 
 ### Extracting data via Query API
-1. Register an API application in Medallia admin → get client ID and client secret
-2. Obtain OAuth token: `POST /oauth/{instance}/token` with client credentials
+1. Register an API application in Medallia admin → get client ID and client secret (per instance)
+2. Obtain OAuth token: `POST https://{instance}.medallia.com/oauth/{company}/token` with `grant_type=client_credentials`, passing client ID/secret in the HTTP Basic header (token endpoint is on the reporting-instance host, not the API gateway)
 3. Construct GraphQL query specifying fields, filters, date ranges
-4. Send query to `POST /data/v0/query` with bearer token
+4. Send query to `POST https://{instance}-{company}.apis.medallia.com/data/v0/query` with the bearer token
 5. Handle pagination for large result sets (cursor-based)
 6. Schedule recurring exports for data warehouse loading
 

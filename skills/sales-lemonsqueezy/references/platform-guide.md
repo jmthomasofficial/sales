@@ -53,7 +53,7 @@ Lemon Squeezy is an all-in-one platform for selling digital products, software, 
 - Affiliate hub for affiliates to track referrals and earnings
 - Application-based affiliate approval (manual review)
 - Automatic payout tracking
-- **Fees**: 2% fee on affiliate-referred orders (added to base 5% + 50¢) + 1% deducted from affiliate payouts
+- **Fees**: +3% on affiliate-referred orders for merchants (added to base 5% + 50¢) + 2% deducted from affiliate payouts (charged to the affiliate)
 
 ### Analytics and Reporting
 - Real-time revenue dashboard (MRR, total revenue, refunds)
@@ -64,12 +64,22 @@ Lemon Squeezy is an all-in-one platform for selling digital products, software, 
 ## Pricing and limits
 
 ### Transaction Fees
-- **Base**: 5% + 50¢ per transaction (no monthly fee, no setup fee)
-- **Affiliate orders**: Additional 2% fee per affiliate-referred sale
-- **Volume discounts**: Available on request for high-volume sellers
-- **Custom pricing**: Available for enterprise/unique business models
+- **Base platform fee**: 5% + 50¢ per transaction (no monthly fee, no setup fee), calculated on the total order value (including tax) and collected when the order is placed
+- **Additional processing surcharges** (stack on top of the base):
+  - +1.5% for international (outside-US) transactions
+  - +1.5% for PayPal transactions
+  - +0.5% for subscription payments
+- **Marketing fees**:
+  - +5% on payments recovered through abandoned-cart emails
+  - +3% on affiliate-referred orders (merchant) — note the affiliate is also charged 2% on their payouts
+- **Payout fees**:
+  - Stripe: free for US bank accounts; 1% per payout for non-US bank accounts
+  - PayPal: flat $0.50 per payout for US accounts; 3% (capped at $30) per payout for non-US accounts
+- **Custom pricing**: For high-volume/large-scale businesses or products priced under $10 — contact sales
 
 ### Email Marketing Pricing
+Free for up to 500 subscribers (confirmed on the live pricing page); above that, charges scale by total subscriber count via an interactive slider. The specific dollar tiers below are from the 2026-04 capture and were NOT re-confirmed (the live slider values don't render in static HTML) — verify on the pricing page before quoting.
+
 | Subscribers | Monthly | Annual |
 |---|---|---|
 | Up to 500 | Free | Free |
@@ -160,7 +170,7 @@ Lemon Squeezy is an all-in-one platform for selling digital products, software, 
 1. Create Product with subscription variant(s) (monthly, annual)
 2. Enable license keys for software gating
 3. Configure trial period if desired
-4. Set up webhooks for: `subscription_created`, `subscription_updated`, `subscription_cancelled`, `subscription_expired`, `subscription_payment_success`, `subscription_payment_failed`
+4. Set up webhooks for: `subscription_created`, `subscription_updated`, `subscription_cancelled`, `subscription_resumed`, `subscription_expired`, `subscription_payment_success`, `subscription_payment_failed`, `subscription_payment_recovered` (also available: `customer_updated`, `affiliate_activated`)
 5. Implement License API validation in your software (activate on first launch, validate on subsequent launches)
 6. Implement upgrade/downgrade flow via API or Lemon Squeezy's customer portal
 
@@ -168,9 +178,9 @@ Lemon Squeezy is an all-in-one platform for selling digital products, software, 
 1. Go to Settings → Webhooks → click "+"
 2. Enter your callback URL (must be HTTPS, must be production — not localhost)
 3. Select events to listen for
-4. Copy the signing secret for signature verification
-5. Your endpoint must return 200 within the timeout
-6. Failed deliveries retry 3 times with exponential backoff
+4. Copy the signing secret (6–40 chars) for signature verification
+5. Your endpoint must return 200; any other response counts as failed
+6. A failed delivery is re-sent up to 3 more times (4 attempts total); after that, re-send recent webhooks manually from the dashboard (retry interval/backoff not documented)
 7. Use test mode to simulate webhook events before going live
 
 ## Deep dives

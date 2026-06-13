@@ -74,7 +74,8 @@ Outreach, Salesloft (as phone system integrations — calls made through these p
 - Method: API key via `X-API-KEY` header
 - Key generation: Settings > Integrations > Public API (requires Administrator or Manager permissions)
 - Key must be copied immediately — cannot be retrieved later
-- Base URL: `https://api.modjo.ai/v1/`
+- Base URL (V1, deprecated): `https://api.modjo.ai/v1/`
+- **Current recommended version is API V2** — docs at `https://api.modjo.ai/v2/docs`. V1's Swagger UI shows a deprecation banner recommending migration to V2. V2 lets you query Accounts, Opportunities, Users, Tags, and more with advanced filters (launched ~April 2026). Same `X-API-KEY` auth.
 
 ### Core objects
 - **Calls**: Recording, transcript, summary, highlights, topics, tags, speakers, scoring, reviews
@@ -84,13 +85,15 @@ Outreach, Salesloft (as phone system integrations — calls made through these p
 - **Deals/Opportunities**: CRM-synced deal records linked to calls
 - **Libraries**: Curated collections of calls for training/sharing
 
-### Key endpoints
+### Key endpoints (V1 — deprecated but functional)
 - `POST /v1/calls` — Upload a call (provide recording URL or get signed URL for direct upload)
-- `POST /v1/calls/exports` — Export call data with advanced filters (v2 beta)
+- `POST /v1/calls/exports` — Export call data with advanced filters (BETA; returns `ApiV1CallExportPaginationResult`)
 - `GET /v1/users` — List users (paginated, max 100/page)
 - `POST /v1/users/bulk` — Create multiple users
 - `DELETE /v1/users` — Delete users by ID
 - `GET /v1/teams` — List teams (paginated, max 100/page)
+
+For new integrations, prefer **API V2** (`https://api.modjo.ai/v2/docs`), which exposes querying across Accounts, Opportunities, Users, Tags, and more. The V2 OpenAPI spec requires authentication, so exact V2 paths are confirmed via the authenticated docs.
 
 ### Webhooks
 Three event types with HMAC-SHA256 signature verification:
@@ -101,6 +104,8 @@ Three event types with HMAC-SHA256 signature verification:
 Verification: `SHA256(timestamp + JSON.stringify(payload) + secretToken)`
 
 Payload includes: timestamp, payloadSignature, webhookUuid, webhookUrl, tenantName, eventName, payload
+
+Delivered HTTP headers: `x-modjo-payload-signature` (the HMAC-SHA256 signature) and `x-modjo-timestamp` (the signed timestamp) — mirror the body's `payloadSignature` and `timestamp`. HTTPS endpoints are required.
 
 ### Supported upload formats
 wav, mp3, mpeg, m4a, mp4, webm
@@ -142,6 +147,6 @@ wav, mp3, mpeg, m4a, mp4, webm
 - **Zoho, Sellsy, Dynamics**: Native integrations. CRM notes section logging available for Salesforce, HubSpot, and Pipedrive only — other CRMs get basic call logging.
 
 ### API integration patterns
-- **Transcript pipeline**: Set up `call_summarized` webhook → receive notification → call `POST /v1/calls/exports` with call ID filter → extract transcript + summary → write to data warehouse
+- **Transcript pipeline**: Set up `call_summarized` webhook → receive notification (verify `x-modjo-payload-signature` header) → call `POST /v1/calls/exports` with `callIds` filter and the `transcript`/`summary` relations → write to data warehouse. (For new builds, consider API V2, which broadens object querying.)
 - **User management automation**: Use `POST /v1/users/bulk` to sync users from HR system → `DELETE /v1/users` for offboarding → `GET /v1/teams` to verify team assignments
 - **Custom upload**: Use `POST /v1/calls` with recording URL for external call sources (e.g., Twilio recordings) — Modjo downloads within 30 minutes and processes automatically

@@ -17,7 +17,7 @@ If `references/learnings.md` exists, read it first for accumulated platform know
 1. **What do you need help with?**
    - A) Installing Meetily or first-time setup (macOS / Windows / Linux Docker)
    - B) Transcription model selection (Whisper vs Parakeet, model sizes)
-   - C) Summarization configuration (Ollama local, Claude, Groq, OpenRouter, custom endpoint)
+   - C) Summarization configuration (Built-in AI, Ollama local, OpenAI, Claude, Groq, OpenRouter, custom OpenAI-compatible endpoint)
    - D) Audio device or microphone issues
    - E) Importing existing audio/video files for batch transcription
    - F) Enterprise / self-hosted deployment (Docker, Azure, AWS, GCP)
@@ -26,7 +26,7 @@ If `references/learnings.md` exists, read it first for accumulated platform know
 
 2. **Which edition are you on?**
    - A) Community (free, open-source)
-   - B) Pro ($10/user/mo)
+   - B) Pro ($10/user/mo annual, $25/user/mo monthly)
    - C) Enterprise (custom)
    - D) Not sure / evaluating
 
@@ -66,10 +66,10 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **Parakeet Lightning must be installed even if you use another model** — the app forces Parakeet Lightning as a dependency. You cannot start recording without it downloaded and activated.
-- **No cloud API** — Meetily's API is a local FastAPI server at `localhost:5167`. There's no hosted API for external integrations. All processing is on-device.
+- **No supported external API** — the standalone FastAPI backend (legacy `localhost:5167`) is **deprecated**; the current app is a Tauri desktop app where the UI talks to the Rust core via Tauri commands, with no exposed HTTP API. There's no hosted/cloud API for external integrations. For automation, read the local store / exported files, not an HTTP API.
 - **CRM integrations are planned, not available yet** — Salesforce, HubSpot, Notion, Slack are on the roadmap but not shipped. Don't buy Meetily expecting CRM sync today.
 - **System requirements are real** — 8GB RAM minimum, 16GB recommended. GPU acceleration helps significantly. Low-spec machines will struggle with Whisper large-v3.
-- **Pro features vs Community** — enhanced accuracy, advanced exports, speaker identification, and calendar integration require Pro ($10/user/mo). Community edition is fully functional for basic transcription.
+- **Pro features vs Community** — enhanced-accuracy models, advanced exports (PDF/DOCX/MD), custom summary templates, auto-detect meetings, Windows GPU acceleration, and the Custom Server (OpenAI-compatible) connector require Pro. Pro is **$10/user/mo billed annually ($120/yr), or $25/user/mo month-to-month** — the $10 headline is the annual rate, not the monthly price. Speaker identification, calendar integration, and "Chat with meetings" are **marked "Coming Soon"/roadmap — not shipped Pro features yet**; don't promise them as available. Community edition is fully functional for basic transcription. Ollama and Built-in AI summarization are free.
 - **macOS microphone permissions may not prompt** — some users report Meetily doesn't trigger the macOS permission dialog. You may need to manually add it in System Settings → Privacy & Security → Microphone.
 
 ## Related skills

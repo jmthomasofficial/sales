@@ -31,10 +31,12 @@ API keys should be treated as confidential and shared only through secure method
 Each activity record pulled from Jiminny contains:
 
 - **Metadata**: title, host, participants, duration, date/time
-- **Playback statistics**: listen count, coaching activity, automated call scoring
+- **CRM data**: linked CRM records and field values
+- **Playback summaries / call statistics**: listen count, coaching activity, automated call scoring
+- **Action items**
+- **Teams / topics**
 - **Coaching frameworks**: ratings, coach and coachee information
 - **Transcriptions**: full call transcript text
-- **CRM data**: linked CRM records and field values
 
 ## Media Downloads
 
@@ -61,11 +63,16 @@ Video content and call recording download links are provided in API responses. T
 
 ## GitHub Resources
 
-Jiminny maintains open-source OAuth2 client libraries for dialer integrations:
-- `jiminny/oauth2-dialpad` — Dialpad OAuth 2.0 for PHP League
+Jiminny maintains open-source OAuth2 client libraries (PHP League OAuth 2.0) for dialer/integration providers. Public repos confirmed in the org on 2026-06-13:
+- `jiminny/oauth2-dialpad` — Dialpad OAuth 2.0
 - `jiminny/oauth2-bullhorn` — Bullhorn OAuth 2.0
 - `jiminny/oauth2-aircall` — Aircall OAuth 2.0
 - `jiminny/oauth2-salesloft` — Salesloft OAuth 2.0
 - `jiminny/oauth2-pipedrive` — Pipedrive OAuth 2.0
+- `jiminny/oauth2-ringcentral` — RingCentral OAuth 2.0
+- `jiminny/oauth2-zoom` — Zoom OAuth 2.0
+- `jiminny/hubspot-php` — HubSpot PHP client
 
 GitHub org: https://github.com/jiminny
+
+> Note: the `customer-api-docs` repo backing the Swagger UI at jiminny.github.io/customer-api-docs is not present in the org's public repo list (the GitHub Pages site is published, but the source repo is private or renamed). The Swagger UI itself is JS-rendered and could not be statically captured.

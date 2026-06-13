@@ -102,7 +102,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **User says**: "I need to pull all meeting transcripts from Jamie into our data warehouse nightly."
 **Skill does**:
 1. Recommends workspace API key (admin-created, sees all workspace meetings)
-2. Shows: `GET /v1/workspace/meetings` with date filters → paginate → for each meeting fetch transcript (Markdown format)
+2. Shows: `GET /v1/workspace/meetings.list` with date filters → paginate via `nextCursor` → for each meeting `GET /v1/workspace/meetings.get` for transcript (Markdown format); base URL `https://beta-api.meetjamie.ai`
 3. Flags 100 req/min rate limit — add throttling for large workspaces
 4. Suggests hybrid: webhook for real-time + nightly batch to catch gaps
 **Result**: Production-ready architecture for transcript ingestion.

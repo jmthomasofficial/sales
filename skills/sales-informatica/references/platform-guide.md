@@ -74,10 +74,10 @@ Informatica is the long-standing enterprise data management incumbent (PowerCent
 
 ### IPU (Informatica Processing Unit) consumption model
 - **What it is**: Universal unit of consumption across all IDMC services. One IPU buys one unit of runtime for one hour (varies by service type).
-- **Pre-paid annual**: Commit to an annual IPU pool; consumption decrements from the pool.
-- **Flex IPU**: Shift unused IPUs across services within the contract year (e.g., unused CDI IPUs can offset CAI overage).
-- **Volume tier pricing**: Cost per IPU decreases as total annual IPU commitment grows.
-- **Classic IPU vs Flex IPU**: Classic pools are service-specific and strictly expire annually. Flex IPU pools are shared across services with some rollover flexibility.
+- **Pre-paid commitment**: Commit to an IPU pool; consumption decrements from the pool.
+- **Flex IPU**: Shift unused IPUs across services within the contract year (e.g., unused CDI IPUs can offset CAI overage). Uses annual billing.
+- **Volume tier pricing**: Cost per IPU decreases as total IPU commitment grows. Per Informatica, "new purchases are always priced at, or lower than, the per-unit price of your previous orders."
+- **Standard/Classic IPU vs Flex IPU expiration**: The standard (Metering 1.0) IPU model uses **monthly** billing — unused IPUs expire at the end of **each contract month**. The Flex IPU model uses **annual** billing — unused IPUs are shared across services and expire only at the end of the **contract anniversary year**. (Source: Informatica official pricing blog + admin IPU billing-periods docs.)
 
 ### Cost ranges (from third-party reports — not official list prices)
 - **Entry**: $50K–$100K/year for basic usage (small CDI deployment, few connectors).

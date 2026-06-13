@@ -1,10 +1,12 @@
-<!-- Source: https://api.modjo.ai/v1/swagger.json (Swagger/OpenAPI spec) + https://help.modjo.ai/en/articles/9310645-modjo-api -->
+<!-- Source: https://api.modjo.ai/v1/swagger.json (Swagger/OpenAPI spec) + https://help.modjo.ai/en/articles/9310645-modjo-api + https://help.modjo.ai/en/articles/10470126-webhooks. Re-verified 2026-06-13. -->
 
-# Modjo API V1 Reference
+# Modjo API Reference (V1 + V2)
+
+> **⚠️ V1 is deprecated.** As of 2026-06-13 the V1 Swagger UI (`https://api.modjo.ai/v1`) carries a verbatim banner: "Modjo API V1 is deprecated. We recommend migrating to the latest version" and links to the **Modjo API V2 documentation at `https://api.modjo.ai/v2/docs`**. V1 endpoints below still function, but new integrations should target V2. See the [API V2](#api-v2) section.
 
 ## Overview
 
-The Modjo API enables programmatic access to call management, user administration, and team operations. API v2 (beta) adds advanced filtering via the calls/exports endpoint.
+The Modjo API enables programmatic access to call management, user administration, and team operations. API V2 (launched ~April 2026) is the current recommended version and lets you query any Modjo object — Accounts, Opportunities, Users, Tags, and more — with advanced filters to build custom workflows. The V1 `calls/exports` endpoint (still marked BETA) provides selective-relation call export.
 
 ## Authentication
 
@@ -55,11 +57,12 @@ Two workflows:
 
 #### POST /v1/calls/exports — Export call data (BETA)
 
-Query calls with filtering, pagination, and selective data loading.
+Query calls with filtering, pagination, and selective data loading. Returns `ApiV1CallExportPaginationResult` (HTTP 201).
 
-**Request body** (`ApiV1CallExportDto`):
-- Filters: date range, duration, title, call IDs, deleted recordings
-- Relations (selective loading): recording, contacts, account, deal, users, libraries, tags, transcript, topics, speakers, summary, highlights, reviews, scoring
+**Request body**:
+- `pagination` — `page`, `perPage`
+- `filters` — `callStartDateRange`, `minimumCallDuration`, `callTitle`, `callIds`, `deletedRecording`
+- `relations` (selective loading): recording, contacts, account, deal, users, libraries, tags, transcript, topics, speakers, summary, highlights, reviews, `aiScoringResults`
 
 ### Users
 
@@ -99,9 +102,23 @@ Per-user fields:
 - `page` (required, minimum 1)
 - `perPage` (required, maximum 100)
 
+## API V2
+
+API V2 is the current recommended version (V1 is deprecated). Interactive docs: `https://api.modjo.ai/v2/docs`. The OpenAPI spec at `https://api.modjo.ai/v2/swagger.json` requires authentication (returns 401 to anonymous fetches), so the full endpoint schema below the object level was not captured anonymously — confirm exact paths/params against the authenticated docs.
+
+**What V2 adds** (from official "What's New" notes, ~April 2026): query **any Modjo object — Accounts, Opportunities, Users, Tags, and more — with advanced filters** to build specialized workflows on top of your data. Auth is the same `X-API-KEY` header scheme. Pagination and relation/filter selection follow the V1 export pattern.
+
+> Not captured anonymously (authenticated docs required): exact V2 endpoint paths, per-object request/response field schemas, and any V2-specific rate limits.
+
 ## Webhooks
 
 Three event types available. All include HMAC-SHA256 signature verification.
+
+Each webhook request is delivered with these HTTP headers (in addition to the body fields below):
+- `x-modjo-payload-signature` — the HMAC-SHA256 signature (also mirrored in the body as `payloadSignature`)
+- `x-modjo-timestamp` — the timestamp used in the signed data (also mirrored in the body as `timestamp`)
+
+You may verify against either the header or body copy. Endpoints must be HTTPS (official requirement: "Always provide a secure HTTPS endpoint to encrypt data in transit").
 
 ### Events
 
@@ -141,6 +158,6 @@ Not publicly documented in the API spec. Design conservatively — implement exp
 
 ## Notes
 
-- Full Swagger/OpenAPI spec available at `https://api.modjo.ai/v1/swagger.json` (renders via Redoc)
-- API v2 capabilities (calls/exports with advanced filters) are in beta
-- MCP server also available for embedding conversation data into AI workflows
+- V1 Swagger/OpenAPI spec at `https://api.modjo.ai/v1/swagger.json` (renders via the V1 docs UI), now showing a deprecation banner pointing to V2.
+- **API V2 is the current recommended version** — docs at `https://api.modjo.ai/v2/docs`; it broadens querying to Accounts, Opportunities, Users, Tags, and more. The V1 `calls/exports` endpoint remains BETA.
+- MCP server also available for embedding conversation data into AI workflows.

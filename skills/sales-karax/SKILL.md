@@ -1,6 +1,6 @@
 ---
 name: sales-karax
-description: "KaraX.ai platform help — agentic AI workspace combining multi-LLM chat (Claude/Gemini), real-time meeting transcription, and AI workflow automation across 800+ integrations from a single OneChat interface, SOC 2 Type II/HIPAA/GDPR, no public API. Use when setting up KaraX for meeting transcription on Zoom or Google Meet or Teams, KaraX OneChat not triggering workflows or automations, choosing between KaraX and Otter or Fathom or Fireflies for meeting notes, KaraX free plan data disappearing after 7 days, KaraX integration with Salesforce or HubSpot not syncing, KaraX meeting recording hitting 30-minute cap on Starter, or KaraX plan selection (Starter free/Pro $14.99/Business $39.99/Enterprise custom). Do NOT use for comparing all AI note-takers (use /sales-note-taker) or reviewing a call for coaching (use /sales-call-review)."
+description: "KaraX.ai platform help — agentic AI workspace combining Gemini-family AI chat, real-time meeting transcription, and AI workflow automation across 800+ (marketed 1000+) integrations from a single OneChat interface, SOC 2/HIPAA-aligned, no public developer API. Use when setting up KaraX for meeting transcription on Zoom or Google Meet or Teams, KaraX OneChat not triggering workflows or automations, choosing between KaraX and Otter or Fathom or Fireflies for meeting notes, KaraX free plan data disappearing after 7 days, KaraX integration with Salesforce or HubSpot not syncing, KaraX meeting recording hitting 30-minute cap on Starter, or KaraX plan selection (Starter free/Pro $14.99/Business $39.99/Enterprise custom). Do NOT use for comparing all AI note-takers (use /sales-note-taker) or reviewing a call for coaching (use /sales-call-review)."
 argument-hint: "[describe your KaraX setup or usage question]"
 license: MIT
 version: 1.0.0
@@ -73,7 +73,7 @@ If you discover a gotcha or tip not covered in `references/learnings.md`, append
 - **Starter plan has 7-day data retention.** Meeting transcripts and chat history auto-delete after 7 days on the free plan. Export anything important before then.
 - **30-minute meeting cap on Starter.** Free plan limits individual meetings to 30 minutes. Pro extends to 8 hours/day, Business to 16 hours/day.
 - **Only 4 app integrations on Starter.** The "800+ integrations" claim applies to Pro and above. Starter gets 4 apps only.
-- **No public API.** No developer portal, no REST/GraphQL endpoints, no webhooks. All automation goes through the platform's own agentic AI interface.
+- **No public developer API.** No developer portal, no published REST/GraphQL endpoints, no SDK, no MCP server. Note: the Business plan's workflow builder does include "Advanced + Webhooks" (re-verified 2026-06-13), but KaraX publishes no webhook event/payload/signing docs, so it is a workflow-builder feature rather than a documented developer webhook surface. All other automation goes through the platform's own agentic AI interface.
 - **CRM + workflow builder require Business ($39.99/mo).** Salesforce/HubSpot CRM integration and the workflow builder are not available on Pro.
 - **25 AI chats/day on Starter.** Daily chat limit resets, but can be restrictive for heavy users.
 - **Niche platform with limited community.** Few G2/Capterra reviews, no Stack Overflow presence, no community forum — troubleshooting resources are sparse.

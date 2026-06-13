@@ -39,7 +39,7 @@ HTTP Basic Authentication:
 
 ### Rate Limits
 
-250 events per second. Contact support@mparticle.com for higher limits.
+250 events per second (per the Events API HTTP docs and support). The Default Service Limits page expresses this as "270 batches per second" (variable, default 270). Contact mParticle support for higher limits. Total request size limit: 256kb per request (with each individual batch ≤128KB).
 
 ### Response Codes
 
@@ -69,7 +69,7 @@ REST API for programmatically managing apps, platforms, connections, and service
 
 `https://api.mparticle.com`
 
-Resources at `/v1/` and `/platform/v2/`.
+Resources are served under `/v1/`. Newer resources (e.g. Data Planning, calculated attributes) are served under `/platform/v2/`.
 
 ### Authentication
 
@@ -101,12 +101,17 @@ All API calls require `accountId` query parameter.
 
 - **Accounts**: CRUD operations on accounts
 - **Apps & Platforms**: Manage applications across iOS, Android, tvOS, MobileWeb, Roku, Alexa, SmartTV, FireTV, Xbox
-- **Service Configuration**: Configure data forwarding to third-party services
+- **Services**: Configure data forwarding to third-party services
 - **Audiences**: Query active audiences (single and multi-workspace)
 - **Calculated Attributes**: Define computed user attributes using event-based recipes
 - **DataPoints**: Manage events, attributes, screen views; configure filtering
-- **Partner Feeds**: Set up inbound partner integrations
+- **Feeds**: Set up inbound partner/data feeds
+- **Field Transformations**: Configure data transformations on fields
+- **Key Management**: Manage API keys/credentials
+- **Users**: Manage users
 - **Workspaces**: Manage workspace-level configurations
+
+(Resource list current as of 2026-06-13 per the Platform API docs.)
 
 ### Response Format
 
@@ -178,11 +183,11 @@ OAuth 2.0 (same flow as Platform API). Read-only permissions only.
 
 ### Endpoints
 
-**`POST /userprofile/v1/<orgId>/<accountId>/<workspaceId>/<mpid>`** — Get profile by mParticle ID.
+**`GET /userprofile/v1/<orgId>/<accountId>/<workspaceId>/<mpid>`** — Get profile by mParticle ID.
 
 **`POST /userprofile/v1/resolve/<orgId>/<accountId>/<workspaceId>`** — Get profile by immutable ID (resolves to MPID internally).
 
-Both require `?fields` query parameter specifying desired data types.
+Both require the `fields` query parameter specifying desired data types. Valid values: `device_identities`, `user_identities`, `user_attributes`, `audience_memberships`, `attribution`, `partner_identities`.
 
 ### Rate Limits
 
@@ -205,6 +210,10 @@ Frontend → Backend personalization service → Profile API → return only nee
 
 Programmatic management of data quality validation.
 
+### Base URL
+
+`https://api.mparticle.com/platform/v2`
+
 ### Authentication
 
 OAuth 2.0 (same as Platform API). JWT-based tokens.
@@ -221,7 +230,7 @@ Workspaces → Data Plans → Data Plan Versions → Data Points (criteria + JSO
 
 **Data Plan Versions**:
 - `GET/POST /workspaces/{id}/plans/{plan_id}/versions` — List/create versions
-- `GET/PATCH /workspaces/{id}/plans/{plan_id}/versions/{version}` — Get/update version
+- `GET/PATCH/DELETE /workspaces/{id}/plans/{plan_id}/versions/{version}` — Get/update/delete version
 
 **Validation**:
 - `POST /workspaces/{id}/plans/validate` — Validate event batch against a plan
@@ -259,17 +268,24 @@ HTTP Basic Auth with workspace-level credentials (from Workspace Settings).
 
 **`GET /requests/{RequestID}`** — Check request status (pending, in_progress, completed, cancelled).
 
+**`GET /requests?group_id={id}`** — Retrieve a group of related requests by group ID.
+
 **`DELETE /requests/{RequestID}`** — Cancel a pending request.
 
 **`GET /discovery/`** — List supported identity types and request types.
+
+### Throttling Limits (DSR API)
+
+- 1,000 requests per minute (per workspace)
+- 80,000 total new requests per day (per workspace)
 
 ### Supported Identity Types
 20+ types including email, advertising IDs (IDFA, GAID), phone numbers, customer IDs, and custom identifiers.
 
 ### Features
-- Callback notifications via signed HTTPS POST
-- Results downloadable for 7 days
-- v2 adds required `regulation` field
+- Callback notifications via signed HTTPS POST, sent over TLS (status updates pushed roughly every 15 minutes). v2 callbacks include `X-OpenDSR-Processor-Domain` and `X-OpenDSR-Signature` headers (v1 uses `X-OpenGDPR-*` variants); signature is SHA256-with-RSA over the raw request body.
+- Results (`results_url`) downloadable for 7 days after completion
+- v2 adds a required `regulation` field — valid values are `gdpr` or `ccpa`
 
 ### Error Codes
 401 (invalid credentials), 400 (duplicate request), 429 (rate limit with Retry-After header)

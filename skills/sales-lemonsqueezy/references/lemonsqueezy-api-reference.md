@@ -125,7 +125,8 @@ GET /v1/products/100/variants
 ### Transactions
 - `GET /v1/orders` — List orders
 - `GET /v1/orders/{id}` — Get order
-- `POST /v1/orders/{id}/refund` — Refund order
+- `POST /v1/orders/{id}/refund` — Issue an order refund (body: `data.attributes.amount`)
+- `POST /v1/orders/{id}/generate-invoice` — Generate an order invoice (query params: `name`, `address`, `city`, `state`, `zip_code`, `country`, `notes`)
 - `GET /v1/order-items` — List order items
 - `GET /v1/order-items/{id}` — Get order item
 - `GET /v1/subscriptions` — List subscriptions
@@ -133,9 +134,13 @@ GET /v1/products/100/variants
 - `PATCH /v1/subscriptions/{id}` — Update subscription (change plan, pause, resume, cancel)
 - `DELETE /v1/subscriptions/{id}` — Cancel subscription immediately
 - `GET /v1/subscription-invoices` — List invoices
+- `GET /v1/subscription-invoices/{id}` — Get subscription invoice
+- `POST /v1/subscription-invoices/{id}/refund` — Issue a subscription invoice refund
+- `POST /v1/subscription-invoices/{id}/generate-invoice` — Generate a subscription invoice
 - `GET /v1/subscription-items` — List subscription items
+- `GET /v1/subscription-items/{id}` — Get subscription item
 - `PATCH /v1/subscription-items/{id}` — Update subscription item (usage)
-- `POST /v1/subscription-items/{id}/current-usage` — Get current usage
+- `GET /v1/subscription-items/{id}/current-usage` — Retrieve item's current usage
 
 ### Monetization
 - `GET /v1/discounts` — List discounts
@@ -159,6 +164,10 @@ GET /v1/products/100/variants
 - `GET /v1/webhooks/{id}` — Get webhook
 - `PATCH /v1/webhooks/{id}` — Update webhook
 - `DELETE /v1/webhooks/{id}` — Delete webhook
+
+### Affiliates (read-only; added Jan 2025)
+- `GET /v1/affiliates` — List all affiliates
+- `GET /v1/affiliates/{id}` — Get affiliate
 
 ## License API
 
@@ -224,8 +233,11 @@ Go, Ruby, Rust, Swift, Python, PHP, Elixir, Java — see GitHub for links.
 
 Key events for webhook subscriptions:
 - `order_created`, `order_refunded`
-- `subscription_created`, `subscription_updated`, `subscription_cancelled`, `subscription_expired`, `subscription_paused`, `subscription_unpaused`, `subscription_payment_success`, `subscription_payment_failed`, `subscription_payment_recovered`
+- `customer_updated` (added Feb 2026)
+- `subscription_created`, `subscription_updated`, `subscription_cancelled`, `subscription_resumed`, `subscription_expired`, `subscription_paused`, `subscription_unpaused`, `subscription_payment_success`, `subscription_payment_failed`, `subscription_payment_recovered`
 - `license_key_created`, `license_key_updated`
+- `affiliate_activated` (added Jan 2025)
 
-Webhook requests are POST with JSON body and `X-Signature` header (HMAC-SHA256).
-Failed deliveries retry 3 times with exponential backoff.
+Webhook requests are POST with JSON body and an `X-Signature` header (HMAC-SHA256 of the raw request body using the webhook's signing secret, which must be 6–40 chars). Each payload carries a `meta.event_name` and an object of type `subscriptions`, `subscription-invoices`, `orders`, `customers`, or `license-keys`. Custom checkout data is surfaced in `meta.custom_data`.
+
+A non-200 response causes Lemon Squeezy to resend the event up to three more times (four attempts total); after that it is not retried automatically, but recent webhooks can be re-sent manually from the dashboard. (Retry interval/backoff specifics are not documented.)

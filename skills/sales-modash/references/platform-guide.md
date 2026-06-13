@@ -82,27 +82,29 @@ Manage all creator communications in one place.
 
 ## Pricing
 
-*Best-effort — verify at modash.io/pricing. Usage-based scaling on all plans.*
+*Verified 2026-06-13 against modash.io/pricing. Usage-based scaling on all plans.*
 
-| Plan | Starting price | Searches/mo | Tracked creators | Emails/mo | Team seats |
-|---|---|---|---|---|---|
-| Essentials | $199/mo | 200 | 50 | 200 | 1 |
-| Pro | $499/mo | Higher limits | Higher limits | Higher limits | Multiple |
-| Enterprise | Custom | Custom | Custom | Custom | Unlimited |
+| Plan | Annual price (billed yearly) | Monthly price | Profile opens/mo | Tracked creators | Email unlocks/mo | Team seats |
+|---|---|---|---|---|---|---|
+| Essentials | $199/mo ($2,388/yr) | $299/mo | 300 | 100 | 150 | 2 |
+| Performance | $499/mo ($5,988/yr) | $599/mo | 800 | 250 | 400 | 5 |
+| Enterprise | Custom (from $14,700/yr) | — | More | More | More | Customizable |
 
-**Usage-based scaling** — each plan has base limits for searches, tracked creators, emails sent, and team seats. Overage pricing applies when you exceed your plan's limits.
+**Plan note** — the mid tier is named **Performance** (formerly "Pro"). Performance and Enterprise add "Influential fans" discovery (up to 6,000/mo), content downloads, campaign data exports, and payment processing.
 
-**14-day free trial** — full access to test the platform before committing.
+**Usage-based scaling** — each plan has base limits for profile opens, tracked creators, email unlocks, and team seats. Overage pricing applies when you exceed your plan's limits.
+
+**14-day free trial** — no credit card required; includes 20 profile views, 6 email unlocks, and 10 tracked creators.
 
 ## API
 
-Modash offers four API products for building custom integrations and tools. API access is priced separately from the platform.
+Modash offers two API product lines for building custom integrations and tools. API access is priced separately from the platform.
 
 For detailed endpoint documentation, see `references/modash-api-reference.md`.
 
-- **Discovery API** — search 380M+ creator profiles with filters, get audience demographics and performance metrics. Starting at $16,200/yr (3,000 credits/mo).
+- **Discovery API** — search 380M+ creator profiles with filters, get audience demographics and performance metrics. Starting at $16,200/yr (3,000 credits/mo). **AI Search**, **Collaborations**, **Lookalikes**, and email/handle search are features *within* the Discovery API (not separate products).
 - **Raw API** — live, unfiltered profile data for real-time monitoring. Starting at $10,000/yr (40,000 requests/mo).
-- **AI Search API** — natural-language creator search for AI agents and custom tools.
-- **Collaborations API** — map brand-creator partnership history.
 
-**Auth**: Bearer token via `Authorization: Bearer {token}`. Get your token at marketer.modash.io/developer.
+**Base URL**: `https://api.modash.io/v1/` (e.g. `POST https://api.modash.io/v1/instagram/search`).
+
+**Auth**: Bearer token via `Authorization: Bearer {token}` (or `access_token` body/query parameter). Get your token at marketer.modash.io/developer.

@@ -1,6 +1,9 @@
-<!-- Source: https://docs.jitterbit.com/harmony/ -->
+<!-- Source: https://docs.jitterbit.com/management-console/audit-logging/ (login flow, authToken header, sessionTimeoutInSeconds, TFA code field) -->
+<!-- Source: https://docs.jitterbit.com/getting-started/jitterbit-security/allowlist-information/ (per-region hosts, apac-southeast, gateway domains) -->
+<!-- Source: https://docs.jitterbit.com/getting-started/support/my-region/ (region subdomains) -->
+<!-- Source: https://docs.jitterbit.com/api-manager/key-concepts/ (custom API service URL format) -->
 <!-- Source: https://www.linkedin.com/pulse/jitterbit-harmony-platform-api-george-jeffcock -->
-<!-- Source: https://apitracker.io/a/jitterbit -->
+<!-- Re-verified against live official docs 2026-06-13 -->
 <!-- Note: Jitterbit's per-endpoint REST API reference is primarily documented via SwaggerHub (jitterbit/jitterbit-rest_api) and inside the Harmony portal. This reference captures the structure, authentication flow, and regional base URLs from public sources. For full per-endpoint specs, consult the SwaggerHub OpenAPI document or the Harmony Management API documentation inside your portal. -->
 
 # Jitterbit Harmony Management API Reference
@@ -11,12 +14,12 @@ The Harmony Management API is a REST API for programmatic management of the Jitt
 
 ## Authentication
 
-**Method**: Session-token-based login over HTTPS.
+**Method**: Token-based login over HTTPS. Log in once to obtain an `authenticationToken`, then pass it as the `authToken` header on subsequent calls.
 
 ### Standard login flow
 
 - **Endpoint**: `PUT /user/login`
-- **Headers**: `Content-Type: application/json`, `Accept: application/json`
+- **Headers**: `Content-Type: application/json`
 - **Payload**:
   ```json
   {
@@ -25,18 +28,22 @@ The Harmony Management API is a REST API for programmatic management of the Jitt
     "deviceId": "<unique-device-identifier>"
   }
   ```
-- **Response**: Session token (used for subsequent requests). Token documented to expire after **15 minutes** (observed up to 5 hours in practice).
+- **Response**: JSON body containing `authenticationToken` (example: `"1_70dfe7f7-1d47-4ad5-be5d-bc4a222dd2g4"`) plus the list of orgs the user belongs to and `sessionTimeoutInSeconds` (documented as **14400** = 4 hours). Pass the token on every subsequent call as the header `authToken: <authenticationToken>`.
+  - **Note**: Older third-party write-ups state the token "expires after 15 minutes"; the official login response now returns `sessionTimeoutInSeconds: 14400` (4 hours). For unattended access, still build refresh-on-401 logic.
+
+### Subsequent calls
+
+- **Header**: `authToken: <authenticationToken>` (plus `Content-Type: application/json`). The login endpoint is the only call that does not require `authToken`.
 
 ### Two-factor authentication (TFA) flow
 
-If TFA is enabled on the account:
+If TFA is enabled on the account, two requests are required:
 
-1. Submit `PUT /user/login` as above.
-2. Response returns error code `VALIDATE_TFA_LOGIN_EMAIL` and sends a code to the user's email.
-3. Submit the code:
+1. Submit `PUT /user/login` as above (the `deviceId` is required so the device can be confirmed). The response indicates a TFA code was emailed to the user.
+2. Submit the emailed code:
    - **Endpoint**: `PUT /user/login/tfacode`
-   - **Payload**: `{ "email": "...", "tfaCode": "...", "deviceId": "<same device id>" }`
-4. Response returns the authenticated session token.
+   - **Payload**: `{ "email": "...", "code": "<code received by email>", "deviceId": "<same device id>" }` — the TFA field is named `code`, not `tfaCode`.
+3. Response returns the authenticated `authenticationToken`.
 
 ### SSO and API access caveats
 
@@ -53,9 +60,9 @@ Regional base URL for the REST service:
 |---|---|
 | NA (North America, South America) | `https://na-east.jitterbit.com/jitterbit-cloud-restful-service` |
 | EMEA (Europe, Middle East, Africa) | `https://emea-west.jitterbit.com/jitterbit-cloud-restful-service` |
-| APAC (Asia-Pacific) | `https://apac-east.jitterbit.com/jitterbit-cloud-restful-service` |
+| APAC (Asia-Pacific, including Australia) | `https://apac-southeast.jitterbit.com/jitterbit-cloud-restful-service` |
 
-Portal/app URLs (browser login) use `apps.na-east.jitterbit.com`, `apps.emea-west.jitterbit.com`, `apps.apac-east.jitterbit.com`. `https://login.jitterbit.com` auto-redirects to the geolocation-matched portal.
+Portal/app URLs (browser login) use `apps.na-east.jitterbit.com`, `apps.emea-west.jitterbit.com`, `apps.apac-southeast.jitterbit.com`. `https://login.jitterbit.com` auto-redirects to the geolocation-matched portal.
 
 ## Representative endpoints
 
@@ -63,7 +70,7 @@ The API is organized around controllers. Representative operations include:
 
 | Endpoint | Method | Purpose |
 |---|---|---|
-| `/user/login` | PUT | Authenticate and obtain session token |
+| `/user/login` | PUT | Authenticate and obtain `authenticationToken` |
 | `/user/login/tfacode` | PUT | Submit TFA code to complete login |
 | `/op-log-service-controller/queryOperationLogUsingPUT` | PUT | Query operation execution logs |
 | `/api-analytics-controller/geDebugLogsUsingPUT` | PUT | Retrieve API analytics / debug logs |
@@ -93,20 +100,33 @@ For published APIs in API Manager, rate limits are **configured by the customer*
 
 All agent and API traffic is outbound HTTPS. For firewall allowlisting, Jitterbit publishes an allowlist of host names per region that must be reachable on port 443. See the Jitterbit docs under "Allowlist Information" for the current list.
 
-Representative hosts to allowlist for a given region include:
-- Portal: `apps.{region}.jitterbit.com`
-- REST service: `{region}.jitterbit.com`
-- Identity: `{region}.jitterbit.com/identity`
-- JMS messaging: per-region JMS broker hostnames
-- Log ingestion, artifact storage, and monitoring endpoints
+Hosts to allowlist per region (from the official Allowlist Information page):
+
+| Surface | NA (`na-east`) | EMEA (`emea-west`) | APAC (`apac-southeast`) |
+|---|---|---|---|
+| Portal/App | `apps.na-east.jitterbit.com` | `apps.emea-west.jitterbit.com` | `apps.apac-southeast.jitterbit.com` |
+| REST service | `na-east.jitterbit.com` | `emea-west.jitterbit.com` | `apac-southeast.jitterbit.com` |
+| Identity | `login.jitterbit.com` | `login.jitterbit.com` | `login.jitterbit.com` |
+| API gateway (cloud) | `*.jitterbit.net` | `*.jitterbit.eu` | `*.jitterbit.cc` |
+| Messaging (MQ) | `mq.apps.na-east.jitterbit.com` | `mq.apps.emea-west.jitterbit.com` | `mq.apps.apac-southeast.jitterbit.com` |
+| Cloud datastore | `cloud-datastore.apps.na-east.jitterbit.com` | `cloud-datastore.apps.emea-west.jitterbit.com` | `cloud-datastore.apps.apac-southeast.jitterbit.com` |
+
+All on port 443. Note the cloud API gateway uses a region-specific top-level domain (`jitterbit.net` / `jitterbit.eu` / `jitterbit.cc`), not `jitterbit.com`.
 
 ## API Manager (customer-published APIs)
 
-APIs built in Jitterbit API Manager are deployed at customer-defined paths on the regional API gateway. Example pattern:
+APIs built in Jitterbit API Manager are deployed on the regional cloud API gateway. The API service URL format is:
 
-`https://{region}.jitterbit.com/{org-slug}/{api-path}`
+`<Protocol>://<Base URL>/<Environment URL Prefix>/<Version>/<Service Root>`
 
-Customer APIs use their own Security Profiles (Anonymous, Basic, OAuth 2.0, API Key), with Trusted IP Groups for IP allowlisting. Rate limits and policies are configured per API Group in the Jitterbit portal.
+- **Base URL** = the API subdomain (organization name + org ID) plus the region's API-gateway domain: `jitterbit.net` (NA), `jitterbit.eu` (EMEA), or `jitterbit.cc` (APAC) — NOT `jitterbit.com`.
+- **Environment URL Prefix** = the environment the API is published to (e.g., `Development`).
+- **Version** = optional API version segment.
+- **Service Root** = the public API name.
+
+Example: `https://JBExample123456.jitterbit.net/Development/1/customer`
+
+A Private API Gateway can replace the base URL with a subdomain of a domain you control. Customer APIs use their own Security Profiles (Anonymous, Basic, OAuth 2.0, API Key), with Trusted IP Groups for IP allowlisting. Rate limits and policies are configured per API Group in the Jitterbit portal.
 
 ## Postman and tooling
 

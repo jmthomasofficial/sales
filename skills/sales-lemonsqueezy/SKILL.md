@@ -80,7 +80,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 5. **Stripe acquisition = uncertain roadmap** — Stripe acquired Lemon Squeezy in 2024 and is building its own MoR solution (Stripe Managed Payments). Feature velocity has slowed. Evaluate whether LS's current feature set meets your needs without depending on future updates.
 
-6. **The 5% + 50¢ can climb higher** — base transaction fee is 5% + 50¢, but affiliate orders add 2%, and various edge cases can push total fees to 10-18%. Model your actual all-in fees before committing.
+6. **The 5% + 50¢ can climb higher** — base transaction fee is 5% + 50¢, but surcharges stack: +1.5% international, +1.5% PayPal, +0.5% subscriptions, +5% abandoned-cart recovery, +3% affiliate-referred orders. Payouts also have fees (non-US bank 1%, non-US PayPal 3% capped at $30). Model your actual all-in fees before committing.
 
 7. **Email marketing is basic** — built-in email is newsletters and broadcasts only. No automation workflows, no advanced segmentation, no A/B testing. For serious email marketing, connect to a dedicated ESP (Kit, Mailchimp, ActiveCampaign) via webhooks or Zapier.
 
@@ -118,7 +118,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Webhooks not firing in production
 **Symptom**: Webhooks work in test mode but not in production, or return 4xx/5xx errors
 **Cause**: Cloudflare WAF blocking POST requests, incorrect webhook URL, SSL certificate issues (error 525), or missing 200 response from your endpoint
-**Solution**: Create a Cloudflare WAF allow rule for the webhook path. Verify your webhook URL points to production (not localhost). Ensure your endpoint returns 200 within the timeout. Check Lemon Squeezy dashboard → Settings → Webhooks for delivery status and retry history. LS retries 3 times with exponential backoff.
+**Solution**: Create a Cloudflare WAF allow rule for the webhook path. Verify your webhook URL points to production (not localhost). Ensure your endpoint returns 200 within the timeout. Check Lemon Squeezy dashboard → Settings → Webhooks for delivery status and retry history. A non-200 response is re-sent up to 3 more times (4 attempts total); after that, re-send recent webhooks manually from the dashboard.
 
 ### Payouts not arriving
 **Symptom**: Sales are coming in but payouts are delayed or failing

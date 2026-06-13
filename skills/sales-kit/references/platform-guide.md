@@ -46,17 +46,21 @@
 | Remove Kit branding | No | Yes | Yes |
 | Integrations / apps | No | Yes | Yes |
 | Team members | 1 | 1 | Unlimited |
-| Commerce | Yes (0.6% fee) | Yes (0.6% fee) | Yes (0.6% fee) |
+| Commerce | Yes (3.5% + $0.30/txn) | Yes (3.5% + $0.30/txn) | Yes (3.5% + $0.30/txn) |
+| Kit MCP integration | No | Yes | Yes |
+| SMS marketing | No | Yes | Yes |
+| Polls / surveys | No | Yes | Yes |
+| Subscriber Signals (demographics) | No | No | Yes |
 
-*As of April 2025 — verify current pricing at kit.com/pricing*
+*Verified against kit.com/pricing 2026-06-13. The Commerce transaction fee is 3.5% + $0.30 per transaction (≈0.6% Kit platform cut + 2.9% Stripe processing) and applies on every plan, including the free plan. Verify current pricing at kit.com/pricing.*
 
 ## API quick reference
 
 - **Base URL**: `https://api.kit.com/v4/`
-- **Auth**: OAuth 2.0 (PKCE for apps) or API key
-- **Rate limit**: 120 requests per rolling 60-second window
-- **Pagination**: Cursor-based
-- **Webhooks**: subscriber_activate, subscriber_unsubscribe, subscriber_bounce, subscriber_complain, form_subscribe, course_subscribe, course_complete
+- **Auth**: OAuth 2.0 (refresh-token or PKCE) for apps, or API key via `X-Kit-Api-Key` header
+- **Rate limit**: 120 req/60s for API key; 600 req/60s for OAuth
+- **Pagination**: Cursor-based (`before`/`after`, `per_page`)
+- **Webhooks** (`POST /v4/webhooks`): subscriber_activate, subscriber_unsubscribe, subscriber_bounce, subscriber_complain, form_subscribe, course_subscribe, course_complete, link_click, product_purchase, tag_add, tag_remove, purchase.purchase_create, custom_field.field_created/field_deleted/field_value_updated
 - **Full reference**: See `references/kit-api-reference.md`
 
 ## Integrations
@@ -99,7 +103,7 @@
 - **Digital products**: PDF, video, audio, zip — hosted on Kit
 - **Subscriptions**: Recurring billing for paid newsletters or memberships
 - **Paid recommendations**: Earn $1–$5+ per new subscriber referred from other creators
-- **Transaction fee**: 0.6% on all sales (+ payment processor fees)
+- **Transaction fee**: 3.5% + $0.30 per transaction (≈0.6% Kit cut + 2.9% Stripe processing), on every plan including free
 - **Payment processors**: Stripe (required for commerce)
 
 ## Creator Recommendations

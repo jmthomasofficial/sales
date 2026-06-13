@@ -31,11 +31,11 @@ Jamie is a privacy-first, bot-free AI meeting note-taker. Unlike competitors tha
 - **Manual correction**: Label speakers manually in early meetings to accelerate learning
 
 ### Integrations
-- **CRM**: HubSpot, Salesforce, Attio (Pro+ only) — auto-attach notes to matching contacts
-- **Notes**: Notion (create pages), Google Docs (export), OneNote (save)
+- **CRM**: HubSpot, Salesforce, Attio, Dynamics 365 Sales, Pipedrive (Pro+ only) — auto-attach notes to matching contacts
+- **Notes**: Notion (create pages), Google Docs (export), OneNote (save); copy-paste compatible with Linear, Todoist, Bear, Typora, Ulysses
 - **Tasks**: Asana (create tasks from action items)
 - **Automation**: Make.com via webhooks, custom webhooks to any HTTPS endpoint
-- **AI tools**: MCP server (`vicampuzano-jamie-mcp`) for Claude, ChatGPT, Cursor (Pro+ required)
+- **AI tools**: Native Jamie Agent (Settings → Agent, MCP-based) for Claude, ChatGPT, Cursor (Pro+); plus a community MCP server (`vicampuzano-jamie-mcp`)
 - **Calendar**: Google Calendar, Outlook
 
 ### Organization
@@ -68,41 +68,35 @@ All plans include Ask Jamie chat and unlimited storage.
 
 ## API reference
 
-**Docs**: docs.meetjamie.ai (JS-rendered — summary below from llms-full.txt; check docs site for latest)
+**Docs**: docs.meetjamie.ai (JS-rendered — summary below from llms-full.txt; check docs site for latest). **Base URL**: `https://beta-api.meetjamie.ai` (API is in beta).
 
 ### Authentication
 
 API key via `x-api-key` header. Keys start with `jk_` prefix. Generate in Jamie app: Settings → Developers → API Keys.
 
 **Two key types**:
-- **Personal keys** — access `/v1/me/` routes. See your own meetings + meetings shared with you. Support full-text search and tag management.
+- **Personal keys** — access `/v1/me/` routes. See your own meetings + meetings shared with you. Support semantic search and tag management.
 - **Workspace keys** — access `/v1/workspace/` routes. Admin-created. See all workspace meetings. Enable user-email filtering for team-wide queries.
 
 ### Rate limits
 
-100 requests/minute per user (personal key) or per workspace (workspace key).
+100 requests/minute per user (personal key) or per workspace (workspace key). Returns `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` headers; `429` on exceed.
 
 ### Core endpoints
 
-**Meetings API** (`/v1/me/meetings` or `/v1/workspace/meetings`):
-- List meetings (with filters)
-- Fetch a single meeting
-- Search meetings (full-text)
-- Delete a meeting
-- Get meeting summary (Markdown or HTML format)
-- Get full transcript
-- Get participants list
-- Get tasks (action items)
-- Get tags
-- Get calendar event details
+Endpoints are RPC-style (`resource.action`). Reads are `GET` (optional query input `?input={"json":{...}}`); deletes are `POST` (body `{"json":{...}}`). Responses are enveloped — data lives at `result.data.json`. List endpoints paginate via `nextCursor`.
 
-**Tasks API**:
-- Query action items extracted from meetings
-- Filter by: completion status, date range, assignee, specific meeting
+**Meetings:**
+- `GET …/meetings.list` — paginated meetings, with filters (both key types)
+- `GET …/meetings.get` — single meeting; includes summary (Markdown/HTML), full transcript, participants, tasks, tags, calendar event details (both key types)
+- `POST …/meetings.delete` — permanently delete a meeting (both key types)
+- `GET /v1/me/meetings.search` — semantic search (**personal keys only**)
 
-**Tags API** (personal keys only):
-- List available tags
-- Filter meetings by tag in list operations
+**Tasks:**
+- `GET …/tasks.list` — query action items; filter by completion status, date range, assignee, specific meeting (both key types)
+
+**Tags** (personal keys only):
+- `GET /v1/me/tags.list` — list available tags; filter meetings by tag in list operations
 
 ### Webhooks
 
@@ -112,17 +106,21 @@ API key via `x-api-key` header. Keys start with `jk_` prefix. Generate in Jamie 
 - Plus plan or higher
 - HTTPS endpoint (HTTP not supported)
 
-**Authentication options**:
-1. **API Key** — Jamie sends a static key in a header of your choice (e.g., `x-jamie-api-key`, `x-make-apikey`, `Authorization`)
-2. **HMAC-SHA256** — Jamie signs each request; signature sent in `x-jamie-signature` header
+**Limits**: 3 webhooks per personal user; 5 webhooks per workspace. Each webhook is scoped Personal or Workspace at creation.
 
-**Payload**: Contains summary, transcript, participants, tasks, and calendar attendee data.
+**Headers sent**: `Content-Type: application/json`, `user-agent: Jamie-Webhooks/1.0`, `jamie-event: meeting.completed`, `jamie-delivery: <id>`, plus the chosen auth header.
+
+**Authentication options**:
+1. **API Key** — Jamie sends a static key in a header of your choice (default `x-jamie-api-key`; alternatives `x-make-apikey`, `Authorization`)
+2. **HMAC-SHA256** — Jamie signs each request; signature sent in `x-jamie-signature` header as `t=<timestamp>,v0=<signature>`. Verify by rejecting timestamps >5 min old, reconstructing `{timestamp}.{raw_body}`, computing HMAC-SHA256 with your secret, and comparing to `v0` in constant time.
+
+**Payload**: `metadata` (id, event, created) + `data` containing title, startTime/endTime, user, summary (markdown/html/short), transcript, participants, calendar event + attendees, tasks, tags.
 
 **Delivery**:
 - Timeout: 30 seconds
-- Retries: Up to 5 attempts with exponential backoff
+- Retries: Up to 5 attempts with exponential backoff — immediate, 10s, 60s, 10m, 1h
 - Success: 2xx HTTP status required
-- Failed webhooks trigger admin notification (rate-limited to 1/hour per endpoint)
+- After 5 failures: dead-lettered + email notification (rate-limited to 1/hour per endpoint)
 
 **Limitations**:
 - Endpoint URL cannot be updated after creation — must delete and recreate
@@ -136,9 +134,11 @@ API key via `x-api-key` header. Keys start with `jk_` prefix. Generate in Jamie 
 4. Paste URL, add description, select API Key auth, set header to `x-make-apikey`
 5. Create webhook and test with a short meeting
 
-### MCP server
+### MCP / Agent
 
-Community-built: `vicampuzano-jamie-mcp` (npm package)
+Jamie ships a **native Agent** (Settings → Agent) that connects AI tools (Claude, ChatGPT, Cursor) to your meeting data via MCP, and can use MCP connectors to outbound services (Slack, Notion, Linear, GitHub, etc.) enabled per chat session. Native AI-assistant access is Pro+.
+
+A **community-built MCP server** also exists: `vicampuzano-jamie-mcp` (npm package)
 
 **Setup**:
 ```json

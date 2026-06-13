@@ -22,6 +22,10 @@ Jamy.ai is an AI meeting assistant focused on multilingual teams. It records, tr
 - Cross-language search: find meeting insights regardless of source language
 - 4-hour max meeting length on Global Business for translated sessions
 
+> **2026-06-13 re-verify**: The live /pricing page no longer advertises "Unlimited"
+> transcription on paid tiers — see the corrected pricing table below. Translation
+> minutes (60 / 300 / Unlimited) are unchanged.
+
 ### AI Chat
 - Natural language search and retrieval across meeting history
 - Ask questions about past meetings and get AI-synthesized answers
@@ -32,19 +36,38 @@ Jamy.ai is an AI meeting assistant focused on multilingual teams. It records, tr
 
 ## Pricing and limits
 
-All prices per user/month. No credit card required for Starter.
+All prices per user/month. No credit card required for Starter. (Pricing verified
+against live /pricing page 2026-06-13.)
 
 | Feature | Starter (Free) | Pro ($14.99/mo) | Global Business ($29.99/mo) |
 |---|---|---|---|
-| Transcription | 300 min/mo | Unlimited | Unlimited |
+| Transcription | 300 min/mo | 300 + 500 min/mo | 800 + 500 min/mo |
+| Recording | 300 min/mo | 300 + 500 min/mo | 800 + 500 min/mo |
 | Translation | 60 min/mo | 300 min/mo | Unlimited (4-hr max meeting) |
-| Storage | 60 days | Unlimited | Unlimited |
+| Storage | 1 workspace folder | Unlimited | Unlimited |
 | Max meeting length | 60 min | Unlimited | Unlimited |
+| Team members | 1 | Unlimited | Unlimited |
+| Custom templates | 1 | Unlimited | Unlimited |
+| Spaces | 1 | Unlimited | Unlimited |
 | Auto-join | Manual | Automatic | Automatic |
 | Audio/Video playback | Yes | Yes | Yes |
+| Custom Words / White Label | — | — | Yes |
+| **API Keys + Webhooks** | — | — | **Yes (Global Business only)** |
 | Integrations | Zoom, Meet, Teams | All integrations | All integrations |
 
-**Not mentioned**: Annual billing discounts, enterprise tier pricing, add-ons.
+> **CRITICAL PLAN GATE (verified 2026-06-13)**: API Keys and Webhooks are listed as
+> Global Business ($29.99/mo) features on the live pricing page — NOT available on
+> Starter or Pro. Any programmatic/CRM-sync pipeline forces the Global Business tier.
+> White Label and Custom Words are also Global-Business-only.
+
+> **2026-06-13 correction**: The previous table claimed "Unlimited" transcription on
+> Pro and Global Business. The live pricing page now lists capped monthly minute
+> bundles ("300 + 500" on Pro, "800 + 500" on Global Business). The "60 days" Starter
+> storage figure is also gone from the live page — Starter is now described by structural
+> caps (1 workspace folder, 1 team member, 1 template, 1 Space).
+
+**Not confirmed on live page (unverified)**: Annual billing discounts, any Enterprise
+tier (a third-party listing mentioned one, but it is not shown on jamy.ai/pricing), add-ons.
 
 ## Integrations
 
@@ -79,24 +102,30 @@ All prices per user/month. No credit card required for Starter.
 ## API
 
 ### Overview
-- Docs: `https://docs.jamy.ai/` (JS-rendered — may not be fetchable)
+- Docs: `https://docs.jamy.ai/` (JS-rendered SPA — endpoint paths/methods/headers not extractable via fetch; guessed subpaths 404)
 - Help center: `https://helpcenter.jamy.ai/articles/1664038-creating-a-meeting-or-call-report-with-jamys-api`
 - Auth: API key generated at `https://app.jamy.ai/settings/apikeys` (OWNER user type required)
+- **Plan gate (verified 2026-06-13)**: API Keys are a Global Business ($29.99/mo) feature — not available on Starter or Pro.
 
 ### Known endpoints
-- **Create Report** — generate a Jamy report from a meeting/call recording uploaded via API
+- **Create Report** — generate a Jamy report from a meeting/call recording uploaded via API. The recording must be at a **publicly accessible URL** (private/auth-gated URLs fail). The same Create-Report flow exists in the UI (Reports → Calendar View → "Create Report" → name + participants + recording file URL).
 - **Answer Question** — query reports programmatically (ask questions about meeting content)
+- *Exact base URL, HTTP methods, header names, and request/response field schemas are NOT published outside the JS-rendered docs site and remain unverified.*
 
-### Webhooks
-- Trigger custom automations via webhooks
-- Connect to Zapier/Make for no-code workflows
-- Payload details not publicly documented beyond help center
+### Webhooks (delivered via Svix — verified 2026-06-13)
+- **Plan gate**: Webhooks are a Global Business ($29.99/mo) feature.
+- Configure at **Settings → Webhooks → "Configure Webhooks"**, which redirects to the **Svix** app. Click **Add Endpoint**, enter your URL + description, and subscribe to the event.
+- **Event**: `meeting.processed` — fires when a meeting report is generated. (This is the only event surfaced in the setup guide.)
+- **Payload**: Jamy sends the **report object** to your endpoint. Available fields include `tasks`, `summary`, `url`, and `duration` (these are the fields Jamy exposes for selective mapping when wiring through Zapier). Full payload schema is viewable in the Svix **Event Catalog**, and example events can be fired from the Svix **Testing** tab.
+- **Signing / verification (Svix standard)**: every delivery carries `svix-id`, `svix-timestamp`, and `svix-signature` headers. Signatures are HMAC-SHA256 over `{svix-id}.{svix-timestamp}.{body}` using the base64 portion of the endpoint signing secret (the part after the `whsec_` prefix). Svix libraries reject deliveries whose timestamp is more than 5 minutes from now (replay protection). Verify with the official `svix` SDK or manually.
+- For no-code flows: create the webhook in Zapier/Make first ("Catch Hook" trigger), then paste that URL as the Svix endpoint.
 
 ### Limitations
-- API docs site is JS-rendered and can't be scraped — partial info only from help center
-- Only 2 endpoints documented in the help center (Create Report, Answer Question)
+- API docs site (`docs.jamy.ai`) is a JS-rendered SPA — endpoint paths, HTTP methods, and header schemas can't be scraped; only the help center exposes prose-level detail
+- Only 2 endpoints surfaced via the help center (Create Report, Answer Question)
 - Rate limits not publicly documented
 - No OAuth — API key auth only
+- Webhook delivery is outsourced to Svix (so signing/retries follow Svix conventions, not a Jamy-custom scheme)
 
 ## Security & compliance
 - SOC 2 Type II certified

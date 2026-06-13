@@ -56,7 +56,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 - **Quick start**: Install Chrome extension from Chrome Web Store → join Google Meet → MBox transcribes in real-time → AI summary sent to email after call
 - **Privacy pitch**: MBox processes transcription in real-time and saves only text — no audio or video is stored
-- **Plan decision**: Free (basic transcription + summaries) → Pro ($4.99/mo, E2E encryption, advanced summaries) → Enterprise (custom, API access, dedicated support)
+- **Plan decision**: Free (basic transcription + summaries) → Pro ($4.99/mo, E2E encryption, advanced summaries, priority support) → Enterprise (custom, API access, custom analysis, dedicated support). Note: the official FAQ says paid/"premium features will be available through paid subscriptions in the future" — confirm Pro is actually purchasable before recommending the upgrade.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
 
@@ -68,7 +68,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - **Chrome browser required** — MBox is a Chrome extension. Firefox, Safari, Arc, and Brave users cannot use it.
 - **No CRM integration** — no HubSpot, Salesforce, or any CRM connector on any plan. Sales teams needing CRM sync should look at Tactiq, Fathom, or Fireflies.
 - **No public API** — Enterprise plan mentions API access but no documentation exists. Cannot build custom integrations.
-- **~88% transcription accuracy** — lower than competitors like Tactiq or Scribbl. Accuracy varies by language and audio quality.
+- **No published transcription-accuracy number** — the official site publishes no word-level accuracy %; it markets a "98% meeting-analysis success rate" (a throughput stat, not transcription accuracy). Don't quote a specific accuracy figure as fact. Accuracy varies by language and audio quality.
 - **No webhooks, no Zapier, no MCP** — zero automation surface beyond email delivery of summaries.
 - **E2E encryption is Pro-only** — free tier transcriptions are not end-to-end encrypted.
 
@@ -98,7 +98,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Transcription accuracy is poor
 **Symptom**: Transcription contains frequent errors, wrong words, or garbled text.
-**Fix**: MBox's Gemini Pro-based transcription achieves ~88% accuracy — lower than some competitors. Ensure your microphone is high quality and positioned close. Reduce background noise. Check if the language being spoken matches the transcription language setting. For consistently poor results, consider Tactiq or Fathom which use different STT engines with higher accuracy.
+**Fix**: MBox uses Gemini Pro for transcription; the company publishes no official word-level accuracy figure (it advertises a "98% meeting-analysis success rate"). Ensure your microphone is high quality and positioned close. Reduce background noise. Check if the language being spoken matches the transcription language setting. Note MBox analyzes Google Meet's live text captions, so caption quality affects results. For consistently poor results, consider Tactiq or Fathom which use different STT engines.
 
 ### AI summary not arriving in email
 **Symptom**: Meeting was transcribed but no summary email was received.

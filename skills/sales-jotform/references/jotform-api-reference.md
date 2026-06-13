@@ -12,11 +12,12 @@
 - Get your API key from: My Account → API section
 
 ## Rate Limits (daily)
-- Free: 1,000 requests
+- Starter (Free): 1,000 requests
 - Bronze: 10,000
 - Silver: 50,000
 - Gold: 100,000
-- Enterprise: 1,000,000
+- Enterprise: Unlimited (no documented daily API call limit)
+- Count resets at midnight Eastern Time (EST)
 
 ## Common Parameters
 - `offset` — pagination offset (default: 0)
@@ -124,7 +125,10 @@ GitHub repos:
 
 ## MCP Server
 - `jotform/mcp-server` — Model Context Protocol server for AI integration
-- Enables Claude/Cursor to interact with Jotform forms and submissions directly
+- Enables Claude/Cursor/VS Code to interact with Jotform forms and submissions directly
+- Hosted endpoint: `https://mcp.jotform.com` — point any MCP-compatible client at it
+- Auth: OAuth 2.0 only (Bearer-token access is NOT supported; OAuth consent runs through a Jotform App on first connect)
+- Tools exposed: list forms, create form, edit form, create submission, get submissions
 
 ## Webhook Payload
 Webhooks send POST requests with `application/x-www-form-urlencoded` content type. Payload includes:

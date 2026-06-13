@@ -1,6 +1,6 @@
 ---
 name: sales-letterly
-description: "Letterly platform help — AI speech-to-text app that transforms voice recordings into polished emails, social posts, and structured notes with 25+ rewrite options. Use when setting up Letterly for converting voice memos into content (posts, emails, journals, to-do lists), configuring custom rewrite styles or adapting output for different formats, troubleshooting recordings that produce random text or fail to process, setting up Zapier automations or webhooks to route Letterly notes to Notion or Google Docs, hitting the 15-minute recording limit and needing workarounds for longer sessions, choosing between Letterly and AudioPen or TalkNotes or Voicenotes for voice-to-content, or connecting Letterly to Claude or ChatGPT via AI tool integrations. Do NOT use for comparing AI meeting note-takers across platforms (use /sales-note-taker) or reviewing a sales call for coaching (use /sales-call-review)."
+description: "Letterly platform help — AI speech-to-text app that transforms voice recordings into polished emails, social posts, and structured notes with 25+ rewrite options. Use when setting up Letterly for converting voice memos into content (posts, emails, journals, to-do lists), configuring custom rewrite styles or adapting output for different formats, troubleshooting recordings that produce random text or fail to process, setting up Zapier automations or webhooks to route Letterly notes to Notion or Google Docs, hitting the 90-minute recording limit and needing workarounds for longer sessions, uploading existing audio/video files for transcription, choosing between Letterly and AudioPen or TalkNotes or Voicenotes for voice-to-content, or connecting Letterly to Claude or ChatGPT via the MCP server or AI tool integrations. Do NOT use for comparing AI meeting note-takers across platforms (use /sales-note-taker) or reviewing a sales call for coaching (use /sales-call-review)."
 argument-hint: "[describe what you need help with in Letterly]"
 license: MIT
 version: 1.0.0
@@ -60,7 +60,7 @@ You no longer need the platform guide — focus on the user's specific situation
 
 - **Voice-to-content workflow**: Record → AI transcribes → pick rewrite option (social post, email, to-do, etc.) → copy/share → optionally send via Zapier
 - **Custom rewrite workflow**: Create a custom rewrite with specific instructions → apply to any recording for consistent output formatting
-- **Automation pattern**: Zapier "Note Created" or webhook → route to Notion, Google Docs, Slack, email, or any connected app
+- **Automation pattern**: Zapier "Letterly Actions" trigger (fires when you tap an action inside a note — not a passive new-note trigger) or webhook → route to Notion, Google Docs, Slack, email, or any connected app (text only: title, text, date, tags — audio is not sent)
 - **Multilingual workflow**: Record in any of 90+ languages → Letterly transcribes and rewrites → optionally translate to another language
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
@@ -69,14 +69,14 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
-- **15-minute recording limit** — each recording session caps at 15 minutes. For longer sessions, split into multiple recordings. There's no way to extend this.
-- **No audio file upload** — you must record directly in the app. Cannot import existing MP3/WAV files for processing. If you need upload support, consider AudioPen or TalkNotes.
-- **No search feature** — as notes accumulate, finding older recordings is difficult. Use tags aggressively to organize. This is the most-requested missing feature.
-- **Per-device licensing** — AppSumo LTD plans are device-limited (1/2/4 devices). Adding a new device requires upgrading or purchasing another license.
+- **90-minute recording limit** — each recording session caps at 90 minutes (raised from 15 min in May 2025). For longer sessions, split into multiple recordings. The number of recordings is unlimited.
+- **Audio/video file upload IS supported** — as of Aug 2025 you can upload existing audio/video files for transcription, not just record in-app. (Older reviews saying "record-only" are stale.)
+- **No search feature** — as notes accumulate, finding older recordings is difficult. Use tags aggressively to organize. This is a frequently-requested missing feature. (The MCP server lets an AI client query your notes, but there is no in-app search UI.)
+- **AppSumo LTD is stackable-code pricing** — current LTD is $89/$178/$267/$356 for 1–4 stacked codes (stacking raises feature limits); older "1/2/4-device license" framing is no longer the live offer. Refundable up to 60 days.
 - **Ghost text on empty recordings** — if you start recording without speaking and stop, the app may generate random text. Delete these immediately.
 - **No speaker diarization** — single-speaker only. Not suitable for multi-person meetings or interviews.
-- **Zapier integration reliability** — some users report automations not triggering consistently. Test thoroughly before relying on it for production workflows.
-- **No public API** — integration is Zapier and webhooks only. No REST endpoints for custom development.
+- **Zapier trigger is "Letterly Actions", not automatic** — the Zapier trigger fires only when you tap an action inside a note (it is NOT a passive "new note created" trigger). Only text (title, text, date, tags) is sent — the audio file is not. Some users also report intermittent trigger reliability; test before relying on it.
+- **No public REST API, but an MCP server exists** — there are no REST endpoints/SDKs, but Letterly added an MCP server (April 2026) so Claude/ChatGPT/Cursor can query and rewrite notes. Programmatic paths are MCP, Zapier, and webhooks.
 
 ## Related skills
 
@@ -95,8 +95,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 **User**: "I bought Letterly but my recordings keep producing gibberish text that I never said"
 **Skill does**: Explains the ghost text issue — stopping a recording with no speech generates random text. Recommends deleting ghost notes, ensuring microphone permissions are granted, and checking background noise levels.
 
-**User**: "I need to record a 45-minute brainstorm session — how do I handle the 15-minute limit?"
-**Skill does**: Explains the split-recording workaround — record in 15-minute chunks, tag all segments with the same tag, then manually combine the rewritten outputs. Notes that AudioPen has the same 15-min limit, while TalkNotes Plus allows 20 minutes and TalkNotes Pro allows 2 hours.
+**User**: "I need to record a 45-minute brainstorm session — does Letterly handle that?"
+**Skill does**: Confirms Letterly now supports up to 90 minutes per recording (raised from 15 min in May 2025), so a 45-minute session fits in a single recording. For sessions over 90 minutes, split into chunks and tag all segments with the same tag, then combine the rewritten outputs. Notes that AudioPen still caps at 15 min, while TalkNotes Pro allows 2 hours.
 
 ## Troubleshooting
 

@@ -17,17 +17,17 @@
 
 ### Social sets
 
-Later pricing is based on "social sets" — one set = one account per supported platform. Plans include:
+Later pricing is based on "social sets" — one set = one account per supported platform (a set spans Instagram, Facebook, Threads, Pinterest, TikTok, LinkedIn, YouTube, Snapchat = up to 8 profiles). Plans (verified 2026-06-13 against later.com/pricing):
 
-| Plan | Price (monthly) | Price (annual) | Social sets | Posts/profile/mo | Key features |
-|---|---|---|---|---|---|
-| **Starter** | $25/mo | ~$17/mo | 1 | 30 | Scheduling, Linkin.bio, basic analytics |
-| **Growth** | $45/mo | ~$30/mo | 3 | 150 | Best time to post, full analytics, team features |
-| **Advanced** | $80/mo | ~$53/mo | 6 | Unlimited | Unlimited posts, team roles, advanced analytics |
+| Plan | Price (billed monthly) | Price (billed annually, /mo) | Social sets | Posts/profile/mo | Users | AI credits/mo | Analytics history |
+|---|---|---|---|---|---|---|---|
+| **Starter** | $25/mo | $18.75/mo | 1 (8 profiles) | 30 | 1 | 5 | 3 months |
+| **Growth** | $50/mo | $37.50/mo | 2 (16 profiles) | 180 | 2 | 50 | 1 year |
+| **Scale** | $110/mo | $82.50/mo | 6 (48 profiles) | Unlimited | 4 | 100 | 2 years |
 
-*Pricing is approximate and may change. Annual billing saves ~33%.*
+*Annual billing = 25% off (3 months free). Top tier was renamed from "Advanced" to "Scale". Monthly Growth list price is $50 (annual works out to $37.50/mo). Pricing may change — re-verify on later.com/pricing.*
 
-Additional social sets can be purchased on any plan.
+Add-ons (charged separately on any plan): extra social sets (~$11.25–$15/mo each), extra users (~$3.75–$5/mo each), and additional AI credits. Later advertises a 14-day free trial on paid plans.
 
 ### Visual content calendar
 
@@ -77,15 +77,18 @@ Linkin.bio turns your Instagram feed into a clickable, shoppable landing page.
 
 ### Metrics available
 
-| Metric | Starter | Growth | Advanced |
+| Metric | Starter | Growth | Scale |
 |---|---|---|---|
 | Post performance (likes, comments, saves, shares) | Basic | Full | Full |
+| Analytics history retained | 3 months | 1 year | 2 years |
 | Follower growth and demographics | No | Yes | Yes |
-| Best time to post suggestions | No | Yes | Yes |
+| Best time to post (multi-profile) | Single-profile only | Yes | Yes |
 | Linkin.bio click tracking | Basic | Full | Full |
-| Competitor analysis | No | No | Yes |
+| Competitive benchmarking / brand health / brand mentions | No | No | Yes |
 | Hashtag analytics | No | Yes | Yes |
 | Story analytics | No | Yes | Yes |
+
+*Single-profile "best time to post" (Instagram/TikTok/Facebook) is available from Starter; multi-profile best-time and the advanced analytics suite (custom analytics, competitive benchmarking, brand health, brand mentions) require Growth+ / Scale respectively.*
 
 ### Best time to post
 
@@ -119,13 +122,18 @@ Enterprise pricing — contact Later's sales team. Not bundled with Later Social
 
 ## API — Later Influence Reporting API
 
-Later's public API is the Influence Reporting API, designed for pulling campaign analytics into BI tools.
+Later's public API is the Influence Reporting API (v2), designed for pulling campaign analytics into BI tools.
 
-- **Authentication**: JWT (JSON Web Tokens) — exchange `clientId` and `clientSecret` for a token. Contact your Account Manager for credentials.
-- **Documentation**: Available on SwaggerHub (link provided by Account Manager)
-- **Capabilities**: Campaign performance, influencer performance, reporting data aggregation
-- **Integrations**: Designed for Looker, Microsoft BI, Oracle Analytics Cloud, SAP Analytics Cloud, Tableau
+- **Base URL**: `https://reporting.api.later.com` (v2). Legacy v1 was `api.mavrck.co` and is being deprecated (~6 months from mid-2026).
+- **Authentication**: JWT — `POST /oauth/token` with `{clientId, clientSecret}`, returns `{ "jwt": ... }`; send `Authorization: Bearer <jwt>`. Tokens expire after 12 hours (per developer docs). Contact your Account Manager for credentials.
+- **Endpoints**: instance / campaign / platform / creator / post performance, e.g. `GET /v2/instances`, `GET /v2/campaigns/performance`, `GET /v2/platforms/return-on-investment`, `GET /v2/creators/performance`, `GET /v2/posts/performance`. Supports `startDate`/`endDate`, `granularity`, `sortProperty`/`sortDirection`, `pageNumber`/`pageSize`, `instanceIds`, paid-vs-organic fields.
+- **Rate limit**: 120 requests/min per IP; `429` on exceed (`X-Ratelimit-Limit`/`X-Ratelimit-Window` headers).
+- **Docs**: `https://docs.reporting.api.later.com` (interactive reference + downloadable OpenAPI JSON/YAML) plus a docs-search MCP at `docs.reporting.api.later.com/mcp`. No webhooks.
+- **Capabilities**: Campaign performance, influencer/creator performance, post-level metrics, paid metrics, ROAS, reporting data aggregation.
+- **Integrations**: Designed for Looker, Microsoft BI, Oracle Analytics Cloud, SAP Analytics Cloud, Tableau.
 - **No public scheduling API**: Later Social does not expose a public API for scheduling or content management.
+
+See `references/later-api-reference.md` for the full endpoint, error-code, and migration detail.
 
 ## Integrations
 

@@ -74,7 +74,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 > *Best-effort from research — review these, especially items about plan-gated features and integration gotchas that may be outdated.*
 
 - **AI features cost extra.** MaestroQA's AI-powered analytics and conversation intelligence are add-ons — budget separately from the base QA subscription.
-- **Ticket sync delay.** Zendesk tickets typically take up to 3 hours to sync. Only tickets updated within the last 45 days sync. Plan QA workflows around this lag.
+- **Ticket sync delay.** Zendesk tickets typically take 1-3 hours to sync. By default only tickets updated within the last 30 days are kept in the app database. Plan QA workflows around this lag.
 - **API tokens expire every 90 days** by default. Set up a rotation process or disable expiry for long-lived integrations.
 - **Export format limitations.** Some users report inability to export grading progress as CSV/PDF directly from the UI. Use the Rippit API `POST /request-raw-export` endpoint as a workaround.
 - **Dashboard customization is limited.** For advanced analytics, export to Snowflake/BigQuery and use external BI tools.

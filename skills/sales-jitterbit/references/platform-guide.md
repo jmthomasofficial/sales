@@ -18,10 +18,10 @@ Harmony is the unified Jitterbit platform. All products run on Harmony and share
 
 ### Products under Harmony
 
-- **Integration Studio** (web-based, recommended for new work): Modern browser-based designer for building integration projects. Workflow design, design canvas, component palette, script editor. Access at `https://login.jitterbit.com`.
+- **Jitterbit Studio** (web-based, recommended for new work; formerly **Integration Studio** / Cloud Studio — the official docs and UI now call it "Jitterbit Studio"): Modern browser-based designer for building integration projects and AI agents. Workflow design, design canvas, component palette, script editor. Access at `https://login.jitterbit.com`.
 - **Design Studio** (desktop application, legacy): Windows/Mac desktop IDE. Still fully supported, but Jitterbit is investing primarily in Integration Studio. No automatic migration between the two — projects are not interchangeable.
 - **API Manager**: Full API lifecycle — design, publish, govern, monitor. Custom APIs, OData APIs, Proxy APIs. Security Profiles, Trusted IP Groups, API Groups, Developer Portal.
-- **App Builder**: No-code application development — forms, tables, lists, business logic. Data, business, UI, and security layers. AI assistant for building apps.
+- **App Builder** (formerly **Vinyl**): No-code application development — forms, tables, lists, business logic. Data, business, UI, and security layers. AI assistant for building apps.
 - **EDI Management**: Trading partner management, X12, EDIFACT, HL7. AS2/SFTP document exchange.
 - **Agent Management (AI)**: Agent governance, Platform Agents, AI connectivity, MCP support (2025-2026).
 - **Connector Builder**: Visual connector design for common patterns.
@@ -43,7 +43,7 @@ Agents use JMS listeners to pull work from the cloud. All traffic is outbound HT
 Harmony is deployed across three AWS regions with primary and secondary sub-regions:
 - **NA**: NA East (primary) and NA West (secondary). Portal: `apps.na-east.jitterbit.com`.
 - **EMEA**: EMEA West (primary) and EMEA East (secondary). Portal: `apps.emea-west.jitterbit.com`.
-- **APAC**: APAC East (primary) and APAC West (secondary). Portal: `apps.apac-east.jitterbit.com`.
+- **APAC**: APAC Southeast (Asia-Pacific, including Australia). Portal: `apps.apac-southeast.jitterbit.com`. (The portal/REST subdomain is `apac-southeast`, not `apac-east`.)
 
 Data residency: client application and project metadata stays within the origin region unless contractually agreed otherwise. Login via `https://login.jitterbit.com` auto-redirects to the geolocation-matched region.
 
@@ -73,11 +73,14 @@ Data residency: client application and project metadata stays within the origin 
 | Professional | Custom (quote) | 5 | Multi-environment, more connectors |
 | Enterprise | ~$5,000+/mo | 8+ | Private agents, API Manager add-on, EDI add-on |
 
-### Bundle options (2025-2026)
+### AI bundle options (2025-2026)
 
+Per the official iPaaS product page, the four bundles are:
+
+- **Harmony AI Bundle**: Unified Harmony access (note: the official name is "Harmony AI Bundle", not "AI Harmony Bundle").
 - **iPaaS AI Bundle**: Integration-focused.
-- **AI Harmony Bundle**: Unified Harmony access.
 - **App Builder AI Bundle**: App Builder-focused.
+- **Harmony EDI Bundle**: EDI/B2B-focused.
 
 ### Typical ACV
 
@@ -215,6 +218,8 @@ Organization → Environments → Agent Groups → Agents → Operations (via Pr
 - You're using Design Studio-specific features not yet in Integration Studio.
 
 **Migration between them**:
-- No automatic conversion tool. Projects must be rebuilt.
+- No automatic conversion tool. Studio projects are not backwards-compatible with Design Studio — projects must be rebuilt.
+- Jitterbit offers a **free migration evaluation** (the Studio Readiness Team reviews projects and estimates cost) plus a paid migration service; you can also rebuild from scratch in Studio.
 - Plan migration as a project — treat it like a small refactor, not a mechanical port.
 - Use migration as an opportunity to clean up technical debt.
+- Note: Jitterbit has **not** announced an end-of-life for Design Studio; it remains supported.

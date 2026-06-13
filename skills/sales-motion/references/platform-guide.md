@@ -31,7 +31,7 @@ All pricing best-effort as of 2026-04. Motion does not offer a free plan.
 | **Price (annual, 1 seat)** | $29/seat/mo | $39/seat/mo | Custom |
 | **Price (monthly, 3+ seats)** | $29/seat/mo | $49/seat/mo | Custom |
 | **Price (monthly, 1 seat)** | $49/seat/mo | $69/seat/mo | Custom |
-| **AI credits** | 7,500/mo | 15,000/mo | Custom |
+| **AI credits** | 7,500/seat/mo | 15,000/seat/mo | Custom |
 | Calendar + Tasks | Yes | Yes | Yes |
 | Projects | Yes | Yes | Yes |
 | Meeting Notetaker | Yes | Yes | Yes |
@@ -47,9 +47,9 @@ All pricing best-effort as of 2026-04. Motion does not offer a free plan.
 | **Priority Support** | No | Yes | Yes |
 | **API rate limit** | 12 req/min | 120 req/min | Higher |
 
-**25% discount** for verified students and non-profits. 7-day free trial, no free plan.
+**25% discount** for verified students and non-profits. Free trial, no free plan. Annual billing saves 33% vs monthly.
 
-**AI credits warning**: Heavy use of AI Chat, Docs writing, and meeting notes can consume credits faster than expected. Users report 20-40% bill increases from AI feature usage. Monitor in Settings.
+**AI credits warning**: Heavy use of AI Chat, Docs writing, and meeting notes can consume credits faster than expected. Users report 20-40% bill increases from AI feature usage. Monitor in Settings. Credits are NOT consumed by creating projects/tasks or by auto-scheduling — only the advanced AI tools (AI Chat, Meeting Notetaker, AI Docs writer/editor) draw them down. Once the monthly allotment is exhausted, overage is billed per 100 credits: **Pro AI $0.25/100 credits, Business AI $0.19/100 credits** (per usemotion.com/pricing, verified 2026-06-13).
 
 ## Integrations
 

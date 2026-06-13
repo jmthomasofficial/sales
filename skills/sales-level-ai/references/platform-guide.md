@@ -2,18 +2,20 @@
 
 ## Platform overview
 
-Level AI is a contact center intelligence platform powered by proprietary AI called **Naviant** that uses semantic intelligence (intent-based analysis, not keyword matching) to analyze customer interactions across voice, chat, and email. Combines automated QA, real-time agent assist, VoC analytics, and AI virtual agents. Targets mid-market to enterprise contact centers (100-1,000+ agents) in healthcare, financial services, insurance, and retail. 2023 Gartner Cool Vendor designation. Key differentiator: semantic intelligence approach understands intent and meaning rather than surface-level keyword detection.
+Level AI is a contact center intelligence platform that uses semantic intelligence (intent-based analysis, not keyword matching) to analyze customer interactions across voice, chat, and email. Combines automated QA, real-time agent assist, VoC analytics, and AI virtual agents. Targets mid-market to enterprise contact centers (100-1,000+ agents) in healthcare, financial services, insurance, and retail. 2023 Gartner Cool Vendor designation. Key differentiator: semantic intelligence approach understands intent and meaning rather than surface-level keyword detection. Level AI runs its own GPU hardware and CX-native AI models (it cites 7 domain-specific models).
+
+> **Naviant** is Level AI's **AI Virtual Agent** (launched June 9, 2025) — "a next-generation AI virtual agent built to deliver truly human-like conversations." It is NOT the semantic-analysis engine; it is the agentic voice/chat virtual agent product. Do not describe Naviant as Level AI's underlying intelligence model.
 
 ## Key modules
 
-### InstaScore (Auto QA)
-- 100% automated quality assurance — scores every interaction against custom scorecards
-- Automatic scoring with near-human accuracy using QA-GPT model
+### Auto-QA (with InstaScore + QA-GPT)
+- The QA module is officially named **Auto-QA**. **InstaScore** is the resulting percentage performance score it assigns to each interaction; **QA-GPT** is the proprietary LLM (trained on your contact center data) that powers the automated scoring.
+- 100% automated quality assurance — scores every call, chat, email, and bot conversation ("100% coverage, 100% automation"). Marketed as "Score 100 percent of calls, chats, emails, and bot conversations."
+- QA-GPT evaluates "over 90% of the standards and metrics that scorecards cover," including open-ended/subjective criteria, with transparent scores plus supporting evidence and reasoning
 - Custom scorecards with configurable criteria and weights
 - Compliance checking (PCI, HIPAA, script adherence)
 - Soft skills evaluation
 - Replaces manual sampling (typically 1-3% of calls) with complete coverage
-- Claims: 90% CSAT improvement, 45% reduction in cost per contact
 
 ### Real-Time Agent Assist (AgentGPT)
 - Live in-conversation guidance using knowledge base
@@ -25,7 +27,7 @@ Level AI is a contact center intelligence platform powered by proprietary AI cal
 
 ### Voice of Customer (VoC)
 - Semantic intelligence analyzing customer intent and emotion across all channels
-- **iCSAT** (inferred customer satisfaction) — predictive satisfaction scoring without surveys
+- **iCSAT** (inferred customer satisfaction) — generates a 1-5 satisfaction score for every interaction without post-call surveys, combining three inputs: resolution status, sentiment score (detects 8 distinct emotions), and customer effort score (transfers, hold times, repeated information)
 - Sentiment analysis with tone and emotion detection
 - Trend identification and emerging issue detection
 - Product development and CX improvement insights
@@ -35,10 +37,16 @@ Level AI is a contact center intelligence platform powered by proprietary AI cal
 - Targeted coaching workflows based on QA findings
 - Performance improvement tracking over time
 
-### AI Virtual Agent
-- Automated voice and chat handling for scripted tasks
+### AI Virtual Agent (Naviant)
+- **Naviant** is Level AI's AI Virtual Agent product (launched June 9, 2025) — "the first true AI-native virtual agent for CX," built for human-like conversations
+- Automated voice and chat handling; goes beyond scripted Q&A to perform actionable tasks (e.g., modifying orders, updating CRM records)
+- Multilingual + omnichannel; extends Level AI's closed-loop CX/QA system to AI agents so virtual-agent conversations are scored the same way human agents are
 - Intelligent routing and escalation paths for complex issues
-- Handles common queries without human intervention
+
+### AI Workers
+- Distinct product ("Meet the Team Behind Your Team") — agentic AI workers that execute complex, multi-step CX workflows beyond a single virtual-agent conversation
+- Operate in an agentic harness: a lead orchestrator deploys parallel agents to decompose, investigate, and synthesize multi-domain customer data in real time, scaling from rapid semantic search to deep analytical correlation
+- Governed by an evidence-attribution layer — every claim is traceable to a specific source
 
 ### Analytics
 - Customizable dashboards with drill-down capabilities
@@ -123,7 +131,7 @@ Level AI sits in the "semantic intelligence QA + real-time assist" lane:
 | Real-time during-call guidance | Balto, Cresta, Abstrakt | AgentGPT competes here — evaluate if real-time is primary need |
 | Post-call QA / analytics | Observe.AI, CallMiner, Level AI, Enthu.AI | Core strength — InstaScore 100% auto-scoring |
 | Full CCaaS with built-in QA | NICE CXone, Talkdesk, Genesys | QA is one module in a larger platform |
-| Semantic/intent-based intelligence | Level AI (Naviant) | Key differentiator — intent vs keyword matching |
+| Semantic/intent-based intelligence | Level AI | Key differentiator — intent vs keyword matching (Naviant is Level AI's AI Virtual Agent product, not the analysis engine) |
 
 ### When to pick Level AI
 

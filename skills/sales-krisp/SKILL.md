@@ -62,9 +62,9 @@ You no longer need the platform guide — focus on the user's specific situation
 
 **For setup questions:** Walk through the specific workflow step by step. Krisp installs as a virtual audio device — the main gotcha is selecting "Krisp Microphone" and "Krisp Speaker" in your conferencing app's audio settings.
 
-**For integration questions:** Webhooks are the primary integration path (Advanced+ plans). Krisp fires events when transcripts, notes, or outlines are generated. For CRM sync, HubSpot is available on Core+, Salesforce on Advanced+.
+**For integration questions:** Webhooks are the primary programmatic integration path — the current pricing page shows webhook capability starting at Core, with Advanced adding team-level webhooks (an older announcement framed the Webhook API as Business/Advanced-only; verify in-app). Krisp fires events when transcripts, notes, or outlines are generated. For CRM sync, HubSpot is available on Core+, Salesforce on Advanced+. Krisp also offers MCP integration (Claude/ChatGPT/Cursor) on Core+.
 
-**For SDK questions:** Point to sdk-docs.krisp.ai. The JS SDK (WASM) is the most documented. VIVA SDK is for voice AI agents (server-side). Auth is API key via sdk.krisp.ai dashboard.
+**For SDK questions:** Point to sdk-docs.krisp.ai. The JS SDK (WASM) is the most documented. VIVA SDK is for voice AI agents (server-side); there's also a self-serve Voice Translation API (61 languages, 60 min free credit). Auth is an API key from the **developers.krisp.ai** dashboard, exchanged at runtime for a short-lived session key.
 
 **For troubleshooting:** Check references/platform-guide.md Troubleshooting section first, then apply the fix to the user's specific situation.
 
@@ -76,9 +76,9 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - **Free tier was removed.** Krisp used to offer 60 min/day free noise cancellation. Now it's a 7-day trial only — Core plan ($8/mo annual) is the entry point.
 - **Salesforce requires Advanced plan** ($15/mo). Core only gets HubSpot, Slack, Zapier.
-- **Accent conversion is limited to 4 English accents** — Indian, Filipino, African, Latin American. Other accents are on the roadmap but not available yet.
-- **Transcription supports only 16 languages.** English is on-device; other 15 are server-side. Competitors like Fireflies support 100+.
-- **Webhook API requires Advanced+ plan.** Core plan users must use Zapier for integrations.
+- **Accent conversion** officially covers Indian, Filipino, African, Latin American English. Both speaker-side and listener-side (real-time, launched March 2026) are offered; more accents roll out over time.
+- **Transcription now covers up to 95 languages** via Multilingual Meeting Transcriptions (in beta as of 2026-06). English is on-device; other languages are server-side.
+- **Webhook capability:** per the current pricing page, webhooks start at Core ("Unlimited Integrations & webhook"), with Advanced adding team-level webhooks. (An earlier Krisp announcement framed the Webhook API as a "Business"/Advanced feature — sources conflict; verify the gate in-app.)
 - **App can slow down laptops** — Krisp uses significant CPU for real-time neural network processing. Close other heavy apps during calls.
 - **Noise cancellation only works with USB headsets** — Bluetooth and 3.5mm jack headphones may not be supported.
 
@@ -102,7 +102,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 3: Troubleshooting missing recordings
 **User says**: "Krisp recorded 9 meetings but only 3 have transcriptions. Where did the others go?"
-**Skill does**: Checks common causes — Krisp microphone not selected as input (recordings captured silence), meetings under minimum duration threshold, storage limit hit (Core = 5GB). Recommends checking Settings → Recordings for failed entries, verifying audio input device in each conferencing app.
+**Skill does**: Checks common causes — Krisp microphone not selected as input (recordings captured silence), meetings under minimum duration threshold, storage limit hit (Core = 10 GB, Advanced = 60 GB). Recommends checking Settings → Recordings for failed entries, verifying audio input device in each conferencing app.
 
 ## Troubleshooting
 
