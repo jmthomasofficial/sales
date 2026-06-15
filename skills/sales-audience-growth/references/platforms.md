@@ -372,6 +372,19 @@ Waitlister is a pre-launch waitlist platform with hosted landing pages, points-b
 - **Limitations**: NO Zapier/Make/MCP (webhooks/API only), no delete-subscriber endpoint, broadcast caps with undocumented overage, limited referral reward-tier customization (AppSumo reviewer complaint)
 - **Best for**: multi-project founders wanting pages + referrals + email in one tool with real API/webhooks from $49/mo; unlimited subscribers from $15/mo. For Zapier use KickoffLabs/UpViral; for one-time pricing use LaunchList; for multi-level referrals use ReferralHero
 
+### In GetWaitlist
+
+GetWaitlist is a developer-friendly pre-launch waitlist + referral widget — fast to embed, with a clean REST API available from its entry tier. For full platform help, use `/sales-getwaitlist`.
+
+- **Tiers** (no free tier for new accounts since mid-2025; existing grandfathered): Basic $15/mo (**API included**), Advanced $50/mo (**custom domain + viral referrals unlock here**), Pro $250/mo (custom email-sending domain + full email automation). 7-day trial.
+- **Referral mechanics**: each signup gets a `referral_token`/`referral_link` (`?ref_id=`); referrals subtract `spots_to_move_upon_referral` from the queue `priority`; gamified leaderboard with censored email/name/phone (safe to display publicly)
+- **Forms**: embed widget (HTML/iframe/React) or hosted page; 13+ no-code embeds (Webflow, Wix, Shopify, Squarespace, Framer, Carrd, Typedream, Weebly, WordPress, Notion); custom questions stored in `answers`, arbitrary `metadata` per signup
+- **Developer surface**: REST API (`api.getwaitlist.com/api/v1`) — signup create/get are **unauthenticated** (public `waitlist_id`), while list/advance/offboard/delete need an `api-key` header or JWT; `new_signup` + `offboarded_signup` webhooks (unsigned, no documented HMAC/retries, 30s connect / 90s response timeout); native HubSpot/Airtable/Slack/Discord + Zapier
+- **Email built in**: automatic welcome/verification/referral emails; sending from your own domain is Pro-gated
+- **Fraud note**: signup-create is unauthenticated so a public `waitlist_id` can be scripted; enable email verification (`uses_signup_verification`) and gate rewards on `verified` signups. Email validation/fraud detection are gated to higher tiers
+- **Limitations**: no MCP server, no Make/Pabbly, no bulk-create API (one POST per signup), unsigned webhooks; offboard keeps history (`removed_date`) while `DELETE /signup` is permanent (GDPR)
+- **Best for**: developer-led teams who want a waitlist live in minutes with an API from $15/mo. For built-in broadcasts + signed webhooks use Waitlister; for one-time pricing use LaunchList; for Zapier-native giveaways use KickoffLabs
+
 ### In Refind
 
 Refind is a CPA-based newsletter ad network with 488K curated-content readers. For full platform help, use `/sales-refind`.
