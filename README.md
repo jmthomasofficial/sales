@@ -407,6 +407,7 @@ Router recommends a 4-skill sequence:
 | `/sales-salesforce` | Salesforce — Sales/Service/Marketing/Commerce Cloud, Data Cloud, Agentforce AI, Flows, Apex, AppExchange, REST API |
 | `/sales-attio` | Attio — AI-native CRM with custom objects, deal pipelines, email sequences, automations, AI agents, API |
 | `/sales-gohighlevel` | GoHighLevel (HighLevel) — all-in-one agency/SMB business OS: CRM + funnels + email/SMS/WhatsApp + workflows + reputation + payments + white-label SaaS resale; v2 REST API (`services.leadconnectorhq.com`, OAuth/Private Integration Tokens, `Version` header), Ed25519-signed webhooks, sub-accounts/snapshots; Starter $97 / Unlimited $297 / SaaS Pro $497 |
+| `/sales-keap` | Keap (formerly Infusionsoft) — all-in-one small-business CRM + marketing automation: drag-and-drop Campaign Builder, email/SMS, sales pipeline, invoicing/payments, REST API (v1/v2, OAuth 2.0 + Personal Access Tokens), REST Hooks webhooks; per-contact pricing from ~$249-299/mo |
 | `/sales-tableau` | Tableau — visual analytics, dashboards, Tableau Cloud/Server/Desktop, Prep, Pulse AI, Embedding API, REST API v3.28, MCP server |
 | `/sales-mulesoft` | MuleSoft — Anypoint Platform, API-led connectivity, DataWeave, CloudHub, 450+ connectors, Composer, RPA, API Manager, Flex Gateway |
 | `/sales-boomi` | Boomi — enterprise iPaaS, 1000+ connectors, API Management, Data Hub MDM, Flow low-code, Event Streams, B2B/EDI, AgentStudio AI agents |

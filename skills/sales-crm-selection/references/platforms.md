@@ -13,6 +13,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [Close](#close)
 - [Zoho CRM](#zoho-crm)
 - [Salesflare](#salesflare)
+- [Keap](#keap)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -253,6 +254,37 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 - Enterprise ($99/user/mo annual): Custom objects, audit log
 
 **Best for**: Solo founders or tiny teams (1-5 people) who want automated data capture and hate manual CRM entry. B2B companies with a small number of high-value deals.
+
+## Keap
+
+**Positioning**: All-in-one CRM + marketing automation for small *service* businesses (formerly Infusionsoft; now owned by Thryv). CRM, drag-and-drop Campaign Builder, email/SMS, sales pipeline, invoicing, and payments in one tool. Positions as a HubSpot alternative.
+
+**Strengths**:
+- Genuine all-in-one — CRM, automation, email, SMS, invoicing, and payments without stitching tools together
+- Powerful "When-Then" Campaign Builder for goal-based automation (lead follow-up, nurture, post-purchase)
+- Native invoicing, quotes, recurring subscriptions, and payment processing — strong for service businesses that bill clients
+- Built-in referral/affiliate partner program tracking
+- Full REST API (v1/v2, OAuth 2.0 + Personal Access Tokens) with REST Hooks webhooks
+- 20+ years of automation depth; long-term users describe it as "central to operations"
+
+**Weaknesses**:
+- Steep learning curve — the most-cited complaint; not plug-and-play, and many never clear it
+- Per-contact pricing — the bill climbs as the list grows (vs flat-rate GoHighLevel); ~56% of Capterra reviewers call it "too expensive"
+- High price floor (~$249-299/mo base) with no free tier — trial only
+- Confusing dual product (Max Classic legacy engine vs the newer Keap Pro/Max/Ultimate UI); the Ultimate rollout introduced automation builder bugs
+- Aggressive deliverability enforcement — accounts can be throttled/blocked after very few complaints, and unsubscribe-with-feedback counts as a complaint
+- No native funnel/landing-page builder — users add Leadpages or ClickFunnels
+- Smaller native-integration set than HubSpot
+
+**Pricing** (best-effort):
+- No free plan — free trial only
+- Single Keap plan ~$249-299/mo (billed annually): 2 user licenses + starting contact tier (~1,500 contacts); **scales up with contact count**
+- Additional users ~$39/user/mo
+- Text/SMS marketing: 6-tier add-on (Tier 1 included → Tier 6 $279/mo for 25,000 messages)
+
+**Best for**: Established small service businesses (coaches, agencies' clients, home services, consultants) that bill clients and want CRM + marketing automation + invoicing + payments in one tool, and have the patience to configure it. Not for teams wanting a cheap, simple, or flat-rate CRM, or those who need a native funnel builder.
+
+**Existing skill**: `/sales-keap` — full platform help including Campaign Builder, deliverability, pricing/interfaces, and API/webhook integration
 
 ## Spreadsheets
 

@@ -1,6 +1,6 @@
 ---
 name: sales-crm-selection
-description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
+description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Keap, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, weighing an all-in-one CRM + marketing automation tool, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
 argument-hint: "[describe your CRM selection question — e.g., 'which CRM for a 5-person SaaS startup' or 'should I switch from spreadsheets']"
 license: MIT
 version: 1.0.0
@@ -52,6 +52,7 @@ Ask the user:
 | Attio-specific setup, config, API, or troubleshooting | `/sales-attio {user's question}` |
 | HubSpot-specific setup, config, workflows, API, or pricing | `/sales-hubspot {user's question}` |
 | Salesforce-specific setup, Flows, Apex, admin, API, or editions | `/sales-salesforce {user's question}` |
+| Keap-specific setup, Campaign Builder, deliverability, API, or interfaces | `/sales-keap {user's question}` |
 | CRM data cleanup, deduplication, record matching | `/sales-data-hygiene {user's question}` |
 | Building outbound sequences across platforms | `/sales-cadence {user's question}` |
 | Contact enrichment for CRM records | `/sales-enrich {user's question}` |
@@ -133,6 +134,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-salesforce` — Salesforce platform help — Sales/Service/Marketing Cloud, Flows, Apex, AppExchange, API
 - `/sales-attio` — Attio platform help — custom objects, deal pipelines, automations, email sequences, AI, API
 - `/sales-gohighlevel` — GoHighLevel platform help — all-in-one CRM + funnels + messaging for agencies/SMBs, white-label SaaS resale, v2 API
+- `/sales-keap` — Keap platform help — all-in-one CRM + marketing automation for small service businesses, Campaign Builder, invoicing, REST API
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms
