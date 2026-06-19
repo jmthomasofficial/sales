@@ -29,6 +29,8 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In UpViral](#in-upviral)
 - [In LaunchList](#in-launchlist)
 - [In Waitlister](#in-waitlister)
+- [In Waitlistly](#in-waitlistly)
+- [In GetWaitlist](#in-getwaitlist)
 - [In Refind](#in-refind)
 
 ### In Kit
@@ -371,6 +373,18 @@ Waitlister is a pre-launch waitlist platform with hosted landing pages, points-b
 - **Fraud detection** (Growth+): covers landing-page signups automatically; API signups must forward `metadata.client_ip` + `fingerprint` or they bypass detection
 - **Limitations**: NO Zapier/Make/MCP (webhooks/API only), no delete-subscriber endpoint, broadcast caps with undocumented overage, limited referral reward-tier customization (AppSumo reviewer complaint)
 - **Best for**: multi-project founders wanting pages + referrals + email in one tool with real API/webhooks from $49/mo; unlimited subscribers from $15/mo. For Zapier use KickoffLabs/UpViral; for one-time pricing use LaunchList; for multi-level referrals use ReferralHero
+
+### In Waitlistly
+
+Waitlistly (waitlistly.live) is a fast, **validation-first** hosted waitlist landing-page builder — "the fastest way to validate your idea." It's the lightweight end of the family: stand up a page, collect emails before you build, decide whether to build. For full platform help, use `/sales-waitlistly`.
+
+- **Pricing**: no public pricing page — only "**free to start**" is confirmed; tiers/limits live behind sign-in (treat any figure as best-effort, verify in-app)
+- **Forms/pages**: hosted waitlist landing page (built in-app) with **custom domains** (point your own domain via DNS)
+- **Automation surface**: the only documented egress is an **on-signup webhook** — "real-time lead data to Zapier, Make, Slack, or your own API when someone joins." **No public REST API**, no MCP, no native CRM connectors
+- **Referrals/analytics**: a `/growth` page exists (implies viral/referral mechanics) but rendered blank during research — unconfirmed; signup/traffic analytics assumed but not documented
+- **Webhook caveat**: payload schema is **not published** — log a real delivery and map from it; no documented signing or retries, so use an unguessable endpoint and dedupe on a stable id
+- **Not an ESP**: capture-only — send launch/nurture emails through your own ESP (wire signups over via the webhook from day one)
+- **Best for**: makers/solopreneurs who want the quickest possible idea-validation page on a custom domain, free to start. For a documented API + built-in broadcasts use Waitlister; for an unauthenticated signup API + leaderboard use GetWaitlist; for one-time pricing use LaunchList
 
 ### In GetWaitlist
 
