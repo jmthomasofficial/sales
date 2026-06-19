@@ -39,6 +39,41 @@ Salesforce REST API provides programmatic access to Salesforce data using standa
 - **Refresh token lifetime**: Configurable (default: no expiration, but can be set)
 - **Token response includes**: `access_token`, `instance_url`, `id`, `token_type`, `issued_at`, `signature`
 
+### Auth quick-start (working cURL — Client Credentials → first query)
+
+Client Credentials is the simplest server-to-server flow (no user redirect). Enable it on your External Client App / Connected App and assign a run-as user.
+
+```bash
+# 1. Get a token (note: instance_url comes back in the response — use it for all subsequent calls)
+curl -s https://login.salesforce.com/services/oauth2/token \
+  -d grant_type=client_credentials \
+  -d client_id=$SF_CONSUMER_KEY \
+  -d client_secret=$SF_CONSUMER_SECRET
+# → {"access_token":"00D...!AQ...","instance_url":"https://your-domain.my.salesforce.com","token_type":"Bearer",...}
+
+# 2. Use the token + instance_url for a simple GET (list API versions — no SOQL needed)
+curl -s "$SF_INSTANCE_URL/services/data/" \
+  -H "Authorization: Bearer $SF_ACCESS_TOKEN"
+
+# 3. Run a SOQL query (URL-encode the SOQL; + for spaces)
+curl -s "$SF_INSTANCE_URL/services/data/v67.0/query/?q=SELECT+Id,Name+FROM+Account+LIMIT+5" \
+  -H "Authorization: Bearer $SF_ACCESS_TOKEN"
+
+# 4. Create a record
+curl -s -X POST "$SF_INSTANCE_URL/services/data/v67.0/sobjects/Account/" \
+  -H "Authorization: Bearer $SF_ACCESS_TOKEN" -H "Content-Type: application/json" \
+  -d '{"Name":"Acme Corp","Industry":"Technology"}'
+```
+
+Python (`simple-salesforce`):
+```python
+from simple_salesforce import Salesforce
+sf = Salesforce(consumer_key=KEY, consumer_secret=SECRET, domain="login")  # or use an access token directly
+for r in sf.query("SELECT Id, Name FROM Account LIMIT 5")["records"]:
+    print(r["Id"], r["Name"])
+```
+**Gotchas:** always call the `instance_url` returned by the token response (not `login.salesforce.com`); the access token expires (~2h) so refresh/re-fetch and retry on `401 INVALID_SESSION_ID`; Client Credentials needs a designated run-as user whose permissions bound what the integration can see.
+
 ### App setup (External Client Apps vs Connected Apps)
 
 **As of the Spring '26 release, new Connected Apps can no longer be created** through the UI or API unless Salesforce Support explicitly enables that capability for your org. External Client Apps (ECAs) are now the primary way to define inbound external integrations. Existing Connected Apps continue to work (editing, install, OAuth, and deletion are unaffected), so you don't need to migrate immediately, but build new integrations on ECAs.

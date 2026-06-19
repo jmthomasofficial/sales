@@ -84,7 +84,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Gotchas
 
-> *Best-effort from research — review these, especially plan-gated features and pricing which change frequently.*
+> *Best-effort from research (2026-06) — review these, especially plan-gated features and pricing which change frequently.*
 
 - **You need a dedicated admin.** Salesforce without an admin quickly becomes a mess of stale automations, broken Flows, and technical debt. 67% of admins say cleaning up years of quick fixes is their hardest task. Budget for at least a part-time admin from day one.
 - **Implementation costs 2-3x the licensing fee.** A typical Enterprise setup takes 8-12 weeks and requires consultants ($150-300/hr). The first-year total cost is often 3-5x the listed per-user price.
@@ -106,7 +106,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-lead-score` — Lead scoring model design — dimensions, weights, MQL/SQL thresholds
 - `/sales-lead-routing` — Lead routing and assignment — round-robin, territory, score-based
 - `/sales-forecast` — Revenue forecasting — pipeline coverage, commit validation
-- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
+- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
 ## Examples
 
