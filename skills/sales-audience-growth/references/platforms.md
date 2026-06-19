@@ -30,6 +30,8 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In LaunchList](#in-launchlist)
 - [In Waitlister](#in-waitlister)
 - [In Waitlistly](#in-waitlistly)
+- [In Referlist](#in-referlist)
+- [In Tuemilio](#in-tuemilio)
 - [In GetWaitlist](#in-getwaitlist)
 - [In Refind](#in-refind)
 
@@ -385,6 +387,29 @@ Waitlistly (waitlistly.live) is a fast, **validation-first** hosted waitlist lan
 - **Webhook caveat**: payload schema is **not published** — log a real delivery and map from it; no documented signing or retries, so use an unguessable endpoint and dedupe on a stable id
 - **Not an ESP**: capture-only — send launch/nurture emails through your own ESP (wire signups over via the webhook from day one)
 - **Best for**: makers/solopreneurs who want the quickest possible idea-validation page on a custom domain, free to start. For a documented API + built-in broadcasts use Waitlister; for an unauthenticated signup API + leaderboard use GetWaitlist; for one-time pricing use LaunchList
+
+### In Referlist
+
+Referlist (referlist.co) is a cheap, **landing-page-agnostic** no-code waitlist with gamified Dropbox/Robinhood-style referrals — you bring your own landing page and bolt on the referral waitlist. For full platform help, use `/sales-referlist`.
+
+- **Pricing**: Free $0 (100 signups, watermark), Growth $29/mo (500, customization, no watermark), Pro $59/mo (3,000, **REST API + branded email domain + seeding + multi-language**), Enterprise (unlimited, usage-based ~$0.01/signup/mo) — best-effort, verify live
+- **Referral mechanic**: position in line + unique referral link; each referred join moves the referrer up the queue
+- **5 install methods**: embedded form, `referlist` npm SDK (React/Next.js), JS snippet + element IDs (`referlistemail`/`referlistbutton`), manual `window.referlist.addToWaitlist(domain, email, referralCode)`, REST API
+- **Automation surface**: client-side SDK on all tiers; **REST API gated to Pro** (add signup, get an email's place in line, list the waitlist). REST base URL/auth aren't in the public docs index (JS-rendered) — verify before building. **No confirmed webhooks/Zapier**
+- **Export**: CSV, Mailchimp, Airtable (Free caps export at 100)
+- **Gotchas**: Next.js needs a client-side-only import (`ssr:false`) or you hit "window is not defined"; manual `addToWaitlist` calls must forward the inbound `?ref` code or no one moves up
+- **Best for**: makers who already have a landing page and want an affordable viral referral waitlist with an npm SDK. For built-in broadcasts + documented API use Waitlister; for a censored public leaderboard + unauthenticated signup API use GetWaitlist
+
+### In Tuemilio
+
+Tuemilio (tuemilio.com) is an early-access waitlist + pre-launch validation tool with a viral referral loop, leaderboards, white-labeled subscriber dashboards, and email marketing — notable for a full developer trio (REST API + JS SDK + webhooks) at a low flat price. For full platform help, use `/sales-tuemilio`.
+
+- **Pricing**: Founder $29/mo, Startup $49/mo (+teams + priority support), Enterprise (custom). **API, webhooks, custom domains, email sending, and unbranded forms are on every paid tier** — teams is the main Startup gate. 30-day free trial, no card (best-effort, verify live)
+- **Referral mechanic**: position + referral link; referred signups earn the referrer `points` to climb the queue; leaderboard `waiters` shows censored emails; fraud signals `anti_points`/`blocked`/`fraud_id`
+- **Developer surface**: REST API (`tuemilio.com/api/v1`, `?api_token=` query auth, server-side only) for email CRUD + add-points + waitlist reads; JavaScript SDK (`Tuemilio('init'|'createSubscriber'|'getDashboard'|…)`, event listeners) for the browser; webhooks `new-subscriber`/`grant-access`/`confirmed-subscriber` (`X-Tuemilio-Event` header, no documented signing)
+- **Integrations**: Zapier (3,000+ apps, New Subscriber trigger), Mailchimp auto-sync, Typeform, Google Analytics
+- **Gotchas**: never call the REST API from the frontend (token is a secret query param) — use the JS SDK client-side; `add-points` is additive while `PUT` sets points absolutely; forward the inbound `?r=` code or referrals don't credit
+- **Best for**: founders who want a viral referral waitlist with real API/SDK/webhook access without a high-tier upsell. For HMAC-signed webhooks + built-in broadcasts use Waitlister; for one-time pricing use LaunchList
 
 ### In GetWaitlist
 

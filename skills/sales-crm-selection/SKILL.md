@@ -132,6 +132,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-hubspot` — HubSpot platform help — Smart CRM, Marketing/Sales/Service Hubs, workflows, sequences, API
 - `/sales-salesforce` — Salesforce platform help — Sales/Service/Marketing Cloud, Flows, Apex, AppExchange, API
 - `/sales-attio` — Attio platform help — custom objects, deal pipelines, automations, email sequences, AI, API
+- `/sales-gohighlevel` — GoHighLevel platform help — all-in-one CRM + funnels + messaging for agencies/SMBs, white-label SaaS resale, v2 API
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms

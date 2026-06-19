@@ -45,6 +45,7 @@
       "description": "CRM, RevOps and integration",
       "skills": [
         "./skills/sales-attio",
+        "./skills/sales-gohighlevel",
         "./skills/sales-aviso",
         "./skills/sales-boomi",
         "./skills/sales-celigo",
@@ -170,6 +171,7 @@
         "./skills/sales-passendo",
         "./skills/sales-postapex",
         "./skills/sales-paved",
+        "./skills/sales-referlist",
         "./skills/sales-refind",
         "./skills/sales-reletter",
         "./skills/sales-revive",
@@ -187,6 +189,7 @@
         "./skills/sales-sponsorleads",
         "./skills/sales-sponsy",
         "./skills/sales-substack",
+        "./skills/sales-tuemilio",
         "./skills/sales-upviral",
         "./skills/sales-waitlister",
         "./skills/sales-waitlistly",

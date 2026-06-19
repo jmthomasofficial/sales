@@ -45,6 +45,8 @@ Groove.cm bundles funnel building, email, membership, and checkout into one ecos
 
 ## In GoHighLevel
 
+> For full GoHighLevel platform help (v2 API, webhooks, sub-accounts/snapshots, SaaS-mode rebilling, plan gates), use `/sales-gohighlevel`.
+
 - Build funnels under "Sites" > "Funnels." Add steps, assign templates or build from scratch.
 - GoHighLevel excels at combining funnels with CRM pipelines — trigger automations when a contact hits a funnel step.
 - Use "Workflows" (automations) to move contacts through pipeline stages based on funnel actions (opt-in, purchase, application submitted).

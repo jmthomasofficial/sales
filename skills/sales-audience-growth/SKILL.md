@@ -128,7 +128,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, InboxReads, MutualGro, ReferralKit, ReferralHero, KickoffLabs, UpViral, LaunchList, Waitlister, Waitlistly, GetWaitlist, Refind, Customers.ai, etc.), see references/platforms.md.
+For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, InboxReads, MutualGro, ReferralKit, ReferralHero, KickoffLabs, UpViral, LaunchList, Waitlister, Waitlistly, Referlist, Tuemilio, GetWaitlist, Refind, Customers.ai, etc.), see references/platforms.md.
 
 ## Step 4 — Actionable guidance
 
@@ -228,6 +228,8 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-launchlist` — LaunchList platform help (viral pre-launch waitlist with one-time lifetime pricing $0–$79+, gamified referrals + position inflation, no public API — form POST + webhooks/Zapier at Grow $79+)
 - `/sales-waitlister` — Waitlister platform help (pre-launch waitlists with built-in email broadcasts, REST API + 5 HMAC-signed webhook events at Growth $49/mo, unlimited subscribers from $15/mo, no Zapier)
 - `/sales-waitlistly` — Waitlistly platform help (validation-first hosted waitlist landing pages, custom domains, on-signup webhooks → Zapier/Make/Slack/your own API, free to start, no public REST API)
+- `/sales-referlist` — Referlist platform help (cheap no-code waitlist with Dropbox/Robinhood-style referrals, npm SDK + JS snippet + REST API on Pro, Mailchimp/Airtable/CSV export, free for first 100 signups)
+- `/sales-tuemilio` — Tuemilio platform help (early-access waitlist + viral referral loop with REST API + JS SDK + webhooks on all tiers, leaderboards, white-labeled dashboards, Zapier/Mailchimp, Founder $29/Startup $49)
 - `/sales-getwaitlist` — GetWaitlist platform help (developer-friendly pre-launch waitlist + referral widget, REST API from Basic $15/mo with unauthenticated POST /signup, new_signup/offboarded_signup webhooks, no free tier for new accounts)
 - `/sales-refind` — Refind platform help (CPA-based newsletter ad network, 488K curated readers, cross-promotion, publisher earning)
 - `/sales-retargeting` — Retargeting strategy (using ads to drive visitors back to signup pages)
