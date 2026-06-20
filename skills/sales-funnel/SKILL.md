@@ -128,7 +128,7 @@ Use these as baselines — not guarantees. Benchmarks assume warm-to-lukewarm tr
 ---
 ## Step 3: Platform-Specific Guidance
 
-For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, WordPress, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Jotform, Typeform, etc.), see references/platforms.md.
+For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Jotform, Typeform, etc.), see references/platforms.md.
 
 ---
 ## Step 4: Actionable Guidance
@@ -257,6 +257,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-closum` — Closum platform help (landing pages, forms, omnichannel automation)
 - `/sales-mailchimp` — Mailchimp platform help (landing pages, signup forms, email sequences)
 - `/sales-kit` — Kit platform help (landing pages, forms, Creator Profile, Commerce)
+- `/sales-systemeio` — Systeme.io platform help (budget all-in-one — funnels, email, courses, webinars, affiliates, free plan; REST API + webhooks)
 - `/sales-swai` — SWAI platform help (AI-driven funnel creation, landing pages, chat widget)
 - `/sales-leadpages` — Leadpages platform help (landing pages, pop-ups, alert bars, A/B testing, Leadmeter)
 - `/sales-unbounce` — Unbounce platform help (landing pages, Smart Traffic AI, A/B testing, popups, sticky bars, DTR)

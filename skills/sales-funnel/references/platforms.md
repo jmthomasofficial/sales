@@ -8,6 +8,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In ClickFunnels](#in-clickfunnels)
 - [In GoHighLevel](#in-gohighlevel)
 - [In Kartra](#in-kartra)
+- [In Systeme.io](#in-systemeio)
 - [In WordPress (+ Elementor or Thrive)](#in-wordpress--elementor-or-thrive)
 - [In Closum](#in-closum)
 - [In Mailchimp](#in-mailchimp)
@@ -64,6 +65,18 @@ Kartra is an all-in-one for coaches/course creators (pages, email/SMS, checkout,
 - **Analytics**: Kartra tracks end-to-end funnel metrics natively with revenue attribution — but real-time funnel analytics is gated to the Professional plan.
 - **Plan gates that affect funnels**: automations, webinars, surveys/quizzes, and affiliate management require **Growth+**; the **API** (for syncing leads/tags to a CRM) and custom-code pages appear gated to **Professional**. Essentials caps you at 5 pages/1 product with a 5% transaction fee.
 - **Speed caveat**: custom-domain pages route through a redirect that can slow load — compress assets and expect the extra hop.
+
+## In Systeme.io
+
+Systeme.io is a budget all-in-one for bootstrappers/solopreneurs — funnels, email, courses, community, affiliates, and webinars with a genuinely usable free plan. For full platform help (REST API, webhooks, plan limits, troubleshooting), use `/sales-systemeio`.
+
+- **Funnel builder**: drag-and-drop funnel + website builder with templates. Trades design flexibility for speed/ease — fast to launch, but less polished than dedicated builders (Leadpages/Unbounce). Set expectations on pixel-level control.
+- **Free plan is the hook**: 3 funnels, 1 course, 2,000 contacts, unlimited emails, and **0% transaction fees** at $0/mo — strong fit for makers validating a first offer before paying for anything.
+- **Native checkout with 0% fees** on all plans (Stripe/PayPal) — order bumps and upsells built into the funnel. Good for low-ticket and tripwire funnels where fees matter.
+- **Email + automation + CRM pipelines** are native — tag-based automations move contacts through the funnel. Workflow editor is simpler than GoHighLevel/ActiveCampaign.
+- **Automated webinars** (Webinar plan $47+) enable evergreen webinar funnels end-to-end inside one tool.
+- **Small native-integration ecosystem** is the main limitation — when a connector is missing, use the public REST API (`api.systeme.io`, `X-API-Key`), Zapier/Make/Pabbly/n8n, or webhooks (new sale, tag added) to wire the funnel into external tools.
+- **Deliverability caveat**: sends can be inconsistent — authenticate the sending domain and keep lists clean so funnel follow-up emails land.
 
 ## In WordPress (+ Elementor or Thrive)
 
@@ -235,4 +248,4 @@ Typeform is a conversational form and survey builder — not a full funnel build
 
 ## In Other Tools
 
-- **Systeme.io**: Budget-friendly all-in-one. Supports funnels, email, courses, and checkout. Limited design flexibility but fast to launch.
+- **Systeme.io**: see the dedicated [In Systeme.io](#in-systemeio) section above, or use `/sales-systemeio`.
