@@ -55,11 +55,15 @@ Groove.cm bundles funnel building, email, membership, and checkout into one ecos
 
 ## In Kartra
 
-- Kartra's funnel builder ("Sequences") lets you visually map the entire funnel flow including conditional branching.
-- Behavioral adaptive marketing: Kartra can show different page content based on tags, purchase history, or lead score.
-- Helpdesks, memberships, and email are all native — strong for all-in-one setups.
-- Use Kartra Checkouts for order bumps and upsells. Configure "Upsell/Downsell" under the product settings.
-- Analytics: Kartra tracks end-to-end funnel metrics natively with revenue attribution.
+Kartra is an all-in-one for coaches/course creators (pages, email/SMS, checkout, memberships, video, webinars, affiliates) — a GoHighLevel/Kajabi peer without the agency layer. For full platform help (API, IPN webhooks, plan gates, troubleshooting), use `/sales-kartra`.
+
+- Kartra's visual **funnel mapper & simulator** lets you map the entire funnel flow, including conditional branching, before building pages.
+- **Behavioral adaptive marketing**: Kartra can show different page content based on tags, purchase history, or lead score.
+- Helpdesk, memberships/courses, video hosting, and email/SMS are all native — strong for all-in-one setups.
+- Use **Kartra Checkouts** for order bumps and 1-click upsells/downsells. Configure "Upsell/Downsell" under the product settings.
+- **Analytics**: Kartra tracks end-to-end funnel metrics natively with revenue attribution — but real-time funnel analytics is gated to the Professional plan.
+- **Plan gates that affect funnels**: automations, webinars, surveys/quizzes, and affiliate management require **Growth+**; the **API** (for syncing leads/tags to a CRM) and custom-code pages appear gated to **Professional**. Essentials caps you at 5 pages/1 product with a 5% transaction fee.
+- **Speed caveat**: custom-domain pages route through a redirect that can slow load — compress assets and expect the extra hop.
 
 ## In WordPress (+ Elementor or Thrive)
 

@@ -247,6 +247,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related Skills
 
 - `/sales-gohighlevel` — GoHighLevel platform help (all-in-one CRM + funnels + messaging + white-label SaaS resale, v2 API, webhooks)
+- `/sales-kartra` — Kartra platform help (all-in-one for coaches/course creators — funnels, checkout, memberships, webinars, affiliates; inbound API + IPN webhooks)
 - `/sales-groove` — Groove.cm-specific page building, checkout, and membership setup
 - `/sales-checkout` — Checkout page optimization, order bumps, payment processing
 - `/sales-email-marketing` — Post-funnel email sequences, abandoned cart, nurture campaigns

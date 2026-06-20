@@ -428,6 +428,7 @@ Router recommends a 4-skill sequence:
 | `/sales-unbounce` | Unbounce — landing page builder, Smart Traffic AI, Smart Copy AI, A/B testing, DTR, popups, sticky bars, AMP pages, REST API |
 | `/sales-leadpages` | Leadpages — landing page builder, pop-ups, alert bars, A/B testing, Leadmeter, lead enrichment, Stripe payments |
 | `/sales-groove` | Groove.cm — GroovePages, GrooveFunnels, GrooveSell, GrooveMail, GrooveAffiliate, GrooveMember, GrooveWebinar |
+| `/sales-kartra` | Kartra — all-in-one for coaches/course creators: funnels, email/SMS, Kartra Checkouts, memberships, video, webinars, affiliates; inbound API (`app.kartra.com/api`, `actions[]`, 20 calls/sec) + IPN webhooks |
 | `/sales-brevo` | Brevo — email/SMS/WhatsApp campaigns, marketing automation, Sales CRM, Conversations, Loyalty, Aura AI |
 | `/sales-iterable` | Iterable — cross-channel engagement, Studio journeys, Iterable AI, Smart Ingest, Snowflake sharing, API |
 | `/sales-getresponse` | GetResponse — email marketing, visual automation, conversion funnels, landing pages, webinars, course creator |
