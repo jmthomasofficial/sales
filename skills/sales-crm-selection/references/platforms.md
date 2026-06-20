@@ -14,6 +14,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [Zoho CRM](#zoho-crm)
 - [Salesflare](#salesflare)
 - [Keap](#keap)
+- [Ontraport](#ontraport)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -285,6 +286,33 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 **Best for**: Established small service businesses (coaches, agencies' clients, home services, consultants) that bill clients and want CRM + marketing automation + invoicing + payments in one tool, and have the patience to configure it. Not for teams wanting a cheap, simple, or flat-rate CRM, or those who need a native funnel builder.
 
 **Existing skill**: `/sales-keap` — full platform help including Campaign Builder, deliverability, pricing/interfaces, and API/webhook integration
+
+## Ontraport
+
+**Positioning**: All-in-one CRM + marketing automation + payments + dynamic CMS on one unified database, for established small/mid-market businesses (ontraport.com). A direct Keap competitor; also compared to GoHighLevel and ActiveCampaign. Strong where CRM, deep automation, native payments, and membership/course pages must live in one tool.
+
+**Strengths**:
+- Genuine all-in-one — CRM, Campaign Builder automation, email/SMS, order forms/subscriptions, and a dynamic CMS (landing pages, courses, membership sites) without stitching tools together
+- Deep, visual marketing automation with attribution from ad click to revenue and an embedded AI assistant
+- Native payments — order forms, upsells/order bumps, subscriptions, decline recovery, customer portal
+- Object-based REST API (base `https://api.ontraport.com/1`, `Api-Key` + `Api-Appid` headers) with webhooks; official SDKs on GitHub
+- Built-in partner/affiliate program tracking (Pro+)
+
+**Weaknesses**:
+- Brutal learning curve — the #1 complaint; powerful but "not intuitive", weeks to ramp
+- Per-contact pricing that escalates, with overages that stack unpredictably (~$600/mo reported at ~43k contacts); can cost more than it returns below ~$10k/mo revenue
+- Email editor is a clunky "fake drag-and-drop" with a smaller template library than email-first tools
+- Mixed deliverability reports; some overcharge/support complaints
+- No free tier (14-day trial only); object-model API surprises first-time developers (no `/contacts` resource)
+
+**Pricing** (best-effort):
+- No free plan — 14-day trial only
+- Basic ~$79/mo (1,000 contacts), Plus ~$147/mo, Pro ~$297/mo (adds reporting + partner programs), Enterprise ~$497/mo
+- Additional users ~$46/user/mo; **per-contact pricing** scales the bill with list size
+
+**Best for**: Established small/mid-market businesses (info-marketers, coaches, membership/service businesses) that want CRM + automation + payments + membership pages in one database and have the patience to configure it. Not for teams wanting a cheap, simple, or flat-rate CRM.
+
+**Existing skill**: `/sales-ontraport` — full platform help including the object-based API, webhooks, pricing/plan gates, and automation
 
 ## Spreadsheets
 
