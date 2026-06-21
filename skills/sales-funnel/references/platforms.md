@@ -38,11 +38,15 @@ Groove.cm bundles funnel building, email, membership, and checkout into one ecos
 
 ## In ClickFunnels
 
-- Use the funnel template library as a starting point — filter by funnel type (opt-in, sales, webinar, etc.).
-- Each funnel step maps to a page. Drag to reorder steps in the funnel flow view.
-- A/B split tests: click "Create Variation" on any funnel step. Set traffic split percentages.
-- One-click upsells require Stripe or authorized.net with OTO enabled. Configure in the funnel step settings.
-- Use the "Stats" tab for per-step conversion tracking. Add Facebook Pixel and Google Analytics via the tracking code settings.
+ClickFunnels is the category-defining all-in-one funnel builder — now **ClickFunnels 2.0** (Classic/1.0 is legacy with a deprecated API). For full platform help (V2 API, webhooks, plan gates, migration, troubleshooting), use `/sales-clickfunnels`.
+
+- **2.0 vs Classic**: 2.0 is a full rebuild (funnels, e-commerce, email/Workflows, CRM, courses, community) with the V2 REST API; Classic is the original funnel builder. They're separate products/logins — confirm which one before configuring.
+- Use the funnel template library as a starting point — filter by funnel type (opt-in, sales, webinar, etc.). Each funnel step maps to a page; drag to reorder in the flow view.
+- **A/B split tests**: "Create Variation" on any funnel step, then set traffic split percentages (split-test steps are also API-accessible in 2.0).
+- **One-click upsells/order bumps**: configure in the funnel/step settings; requires a connected payment gateway (Stripe, etc.) with OTO enabled.
+- **Stats** tab gives per-step conversion tracking; add Meta Pixel / GA via tracking-code settings.
+- **Cost caveats**: ClickFunnels is among the highest-priced funnel builders and bills **email per-send**, so cost climbs with list size — segment to send less and run the math before migrating a large list in. Plans (best-effort): Startup ~$97 (20 funnels, 10k contacts), Pro ~$297 (unlimited + API access + Backpack affiliates).
+- **Stability**: 2.0 still draws complaints about page previews not loading and under-tested features — build/test in a staging workspace before a launch, and don't cut over from Classic mid-launch.
 
 ## In GoHighLevel
 

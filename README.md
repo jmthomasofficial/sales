@@ -431,6 +431,7 @@ Router recommends a 4-skill sequence:
 | `/sales-groove` | Groove.cm — GroovePages, GrooveFunnels, GrooveSell, GrooveMail, GrooveAffiliate, GrooveMember, GrooveWebinar |
 | `/sales-kartra` | Kartra — all-in-one for coaches/course creators: funnels, email/SMS, Kartra Checkouts, memberships, video, webinars, affiliates; inbound API (`app.kartra.com/api`, `actions[]`, 20 calls/sec) + IPN webhooks |
 | `/sales-systemeio` | Systeme.io — budget all-in-one for bootstrappers: funnels, email, courses, community, affiliates, automated webinars, free plan; REST API (`api.systeme.io`, `X-API-Key`, cursor pagination) + webhooks |
+| `/sales-clickfunnels` | ClickFunnels — the category-defining all-in-one funnel builder (ClickFunnels 2.0): funnels, e-commerce, email/Workflows, CRM, courses, checkout/upsells, Backpack affiliates; V2 REST API (`{workspace}.myclickfunnels.com/api/v2`, Bearer + `User-Agent`, cursor/offset pagination) + signed webhooks |
 | `/sales-brevo` | Brevo — email/SMS/WhatsApp campaigns, marketing automation, Sales CRM, Conversations, Loyalty, Aura AI |
 | `/sales-iterable` | Iterable — cross-channel engagement, Studio journeys, Iterable AI, Smart Ingest, Snowflake sharing, API |
 | `/sales-getresponse` | GetResponse — email marketing, visual automation, conversion funnels, landing pages, webinars, course creator |
