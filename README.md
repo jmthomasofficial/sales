@@ -796,6 +796,7 @@ Router recommends a 4-skill sequence:
 | `/sales-gumroad` | Gumroad — digital products, subscriptions, license keys, Discover marketplace, email broadcasts, affiliates, API |
 | `/sales-lemonsqueezy` | Lemon Squeezy — payments, subscriptions, tax compliance (MoR), license keys, checkout, email, affiliates, API |
 | `/sales-membervault` | MemberVault — "binge & buy" course/membership marketplace, gamification (Engagement Points), warm/hot lead tagging, 0% fees; no REST API — Zapier (Hot Lead trigger) + inbound/outbound webhooks; bring your own ESP |
+| `/sales-graphy` | Graphy (formerly Spayee) — all-in-one courses, memberships, communities, coaching, webinars + no-code branded mobile apps; REST API on top plan (MID + key) + 9 webhook triggers (auto-disable after 5 failures), Zapier/Pabbly |
 | `/sales-membership` | Membership sites and online courses — structure, pricing, retention |
 | `/sales-checkout` | Checkout optimization — upsells, order bumps, payment plans, cart abandonment |
 | `/sales-meeting-scheduler` | Schedule sales meetings — booking pages, round-robin, Calendly/Chili Piper |
