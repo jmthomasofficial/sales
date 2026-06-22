@@ -797,6 +797,7 @@ Router recommends a 4-skill sequence:
 | `/sales-lemonsqueezy` | Lemon Squeezy — payments, subscriptions, tax compliance (MoR), license keys, checkout, email, affiliates, API |
 | `/sales-membervault` | MemberVault — "binge & buy" course/membership marketplace, gamification (Engagement Points), warm/hot lead tagging, 0% fees; no REST API — Zapier (Hot Lead trigger) + inbound/outbound webhooks; bring your own ESP |
 | `/sales-graphy` | Graphy (formerly Spayee) — all-in-one courses, memberships, communities, coaching, webinars + no-code branded mobile apps; REST API on top plan (MID + key) + 9 webhook triggers (auto-disable after 5 failures), Zapier/Pabbly |
+| `/sales-memberstack` | Memberstack — no-code membership, auth (login/2FA/social), and Stripe payments + content gating for Webflow/WordPress/custom sites; Admin REST API (`admin.memberstack.com`, X-API-KEY, member CRUD, verify-token, 25 req/s) + 8 webhooks + DOM package |
 | `/sales-membership` | Membership sites and online courses — structure, pricing, retention |
 | `/sales-checkout` | Checkout optimization — upsells, order bumps, payment plans, cart abandonment |
 | `/sales-meeting-scheduler` | Schedule sales meetings — booking pages, round-robin, Calendly/Chili Piper |
