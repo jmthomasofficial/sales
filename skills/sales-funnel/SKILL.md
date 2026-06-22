@@ -259,6 +259,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-mailchimp` — Mailchimp platform help (landing pages, signup forms, email sequences)
 - `/sales-kit` — Kit platform help (landing pages, forms, Creator Profile, Commerce)
 - `/sales-systemeio` — Systeme.io platform help (budget all-in-one — funnels, email, courses, webinars, affiliates, free plan; REST API + webhooks)
+- `/sales-builderall` — Builderall platform help (budget all-in-one — website/funnel builders, MailingBoss email, SuperCheckout, courses, webinars; MailingBoss API + webhooks; funnel builder gated to a higher tier)
 - `/sales-swai` — SWAI platform help (AI-driven funnel creation, landing pages, chat widget)
 - `/sales-leadpages` — Leadpages platform help (landing pages, pop-ups, alert bars, A/B testing, Leadmeter)
 - `/sales-unbounce` — Unbounce platform help (landing pages, Smart Traffic AI, A/B testing, popups, sticky bars, DTR)

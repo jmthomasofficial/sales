@@ -9,6 +9,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In GoHighLevel](#in-gohighlevel)
 - [In Kartra](#in-kartra)
 - [In Systeme.io](#in-systemeio)
+- [In Builderall](#in-builderall)
 - [In WordPress (+ Elementor or Thrive)](#in-wordpress--elementor-or-thrive)
 - [In Closum](#in-closum)
 - [In Mailchimp](#in-mailchimp)
@@ -81,6 +82,18 @@ Systeme.io is a budget all-in-one for bootstrappers/solopreneurs — funnels, em
 - **Automated webinars** (Webinar plan $47+) enable evergreen webinar funnels end-to-end inside one tool.
 - **Small native-integration ecosystem** is the main limitation — when a connector is missing, use the public REST API (`api.systeme.io`, `X-API-Key`), Zapier/Make/Pabbly/n8n, or webhooks (new sale, tag added) to wire the funnel into external tools.
 - **Deliverability caveat**: sends can be inconsistent — authenticate the sending domain and keep lists clean so funnel follow-up emails land.
+
+## In Builderall
+
+Builderall is a budget all-in-one suite (website/funnel builders, MailingBoss email, SuperCheckout, courses, webinars, chatbot) aimed at non-technical solopreneurs who want everything in one bill. For full platform help (MailingBoss API, webhooks, plan gates, troubleshooting), use `/sales-builderall`.
+
+- **Three page builders**: responsive, "pixel-perfect," and mobile-first. Build funnel steps as pages; the pixel-perfect builder gives the most control but is heavier to learn.
+- **Plan gate to flag first**: the **funnel builder is usually on a higher tier (~$79.90/mo)**, not the free/entry (~$14.90–17/mo) plan. Don't pitch Builderall as a "cheap funnel builder" without checking the tier covers funnels. *(Pricing best-effort — verify.)*
+- **Checkout via SuperCheckout**: native carts, order bumps, and upsells live in SuperCheckout (UI-built, no API) — attach to funnel pages and drive follow-up with MailingBoss tags on purchase.
+- **Email is MailingBoss**: opt-ins flow into MailingBoss lists; tag-based automations move contacts through the funnel. MailingBoss is the *only* module with an API.
+- **Breadth over depth**: templates skew dated and the builder is less refined than Leadpages/Unbounce or even ClickFunnels — fine for getting a working funnel live cheaply, not for pixel-level brand control.
+- **Reliability caveat**: reviews report periodic outages (pages/checkout/email) and slow support — build/test ahead of a launch and keep a fallback for checkout/email.
+- **Integration**: no broad REST API — wire funnels to external tools via the MailingBoss subscriber API, per-list inbound webhooks, or Zapier/Make/Pabbly/Integrately.
 
 ## In WordPress (+ Elementor or Thrive)
 

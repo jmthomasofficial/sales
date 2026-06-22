@@ -217,6 +217,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **/sales-moosend** — Moosend platform help (budget ESP, automations, ecommerce AI recommendations, landing pages, API)
 - **/sales-sender** — Sender platform help (budget ESP, generous free tier, automation, SMS, transactional email, REST API)
 - **/sales-constantcontact** — Constant Contact platform help (event management, campaigns, automation, SMS, V3 REST API)
+- **/sales-builderall** — Builderall platform help (MailingBoss email/autoresponder inside a budget all-in-one suite; subscriber API + per-list inbound webhooks)
 - **/sales-cadence** — Cold outbound email cadences and sequences (NOT opt-in marketing)
 - **/sales-deliverability** — SPF, DKIM, DMARC, domain warm-up, and inbox placement
 - **/sales-funnel** — Funnel strategy and page design (landing pages that feed your email list)

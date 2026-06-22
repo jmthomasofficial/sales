@@ -5,6 +5,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 ## Table of contents
 
 - [In Jotform](#in-jotform)
+- [In Builderall (SuperCheckout)](#in-builderall-supercheckout)
 
 ## In Jotform
 
@@ -22,3 +23,13 @@ Jotform payment forms are simpler than dedicated checkout tools (ThriveCart, Sam
 - **Mobile**: Jotform payment forms are responsive. For on-site collection, use Jotform Apps in kiosk mode.
 - **Testing**: Use Stripe test mode or PayPal sandbox to test payment flow before going live. Submit a test transaction and verify in both Jotform and your gateway dashboard.
 - **Best for**: Event registration fees, donation collection, simple product orders, service booking deposits, and any payment collection where a full checkout funnel isn't needed.
+
+## In Builderall (SuperCheckout)
+
+SuperCheckout is the native e-commerce/checkout module inside the Builderall all-in-one suite. For full platform help, use `/sales-builderall`.
+
+- **Order bumps & upsells**: SuperCheckout supports order bumps and post-purchase upsells configured in the UI — attach checkouts to funnel pages built in Builderall's page builders.
+- **UI-only — no checkout API**: SuperCheckout has no public API. To react to a purchase programmatically, drive it through **MailingBoss tags** — apply a tag on purchase (e.g. `bought-course`) and trigger the post-sale email automation off that tag.
+- **Bundled cost**: included in the Builderall subscription rather than charging a separate per-transaction SaaS fee — attractive for solopreneurs already on Builderall (verify your plan covers checkout/funnels; the funnel builder is gated to a higher ~$79.90/mo tier — pricing best-effort).
+- **Reliability caveat**: reviews report periodic SuperCheckout outages (cart/page not loading) — test the full purchase flow before a launch and keep a fallback for time-sensitive sales.
+- **Best for**: Builderall users who want checkout, pages, and email in one bill. For dedicated, API-first cart optimization (A/B-testable carts, robust upsell engines), ThriveCart/SamCart are stronger — see their entries and `/sales-checkout` strategy.

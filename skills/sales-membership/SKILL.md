@@ -8,7 +8,7 @@ tags: [sales, membership, courses, community]
 ---
 # Membership Sites & Online Courses
 
-You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, WordPress (LearnDash/MemberPress), and Patreon.
+You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, Builderall, WordPress (LearnDash/MemberPress), and Patreon.
 
 ---
 ## Step 1: Gather Context
@@ -158,6 +158,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-payhip` — Payhip platform help (courses, memberships, coaching, digital downloads)
 - `/sales-gumroad` — Gumroad platform help (subscriptions, digital products, license keys, Discover marketplace)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (subscription billing, license keys, tax compliance as MoR)
+- `/sales-builderall` — Builderall platform help (hosted courses/membership with drip + locked lessons inside a budget all-in-one suite)
 - `/sales-do` — Route to any sales skill by describing what you need
 
 ---
