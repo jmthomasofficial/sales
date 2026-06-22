@@ -8,7 +8,7 @@ tags: [sales, membership, courses, community]
 ---
 # Membership Sites & Online Courses
 
-You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, Builderall, MemberVault, Graphy, Memberstack, WordPress (LearnDash/MemberPress), and Patreon.
+You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, WordPress (LearnDash/MemberPress), and Patreon.
 
 ---
 ## Step 1: Gather Context
@@ -162,6 +162,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-membervault` — MemberVault platform help (binge-&-buy course/membership marketplace, gamification, warm/hot lead tagging, 0% fees; Zapier + webhooks, no REST API)
 - `/sales-graphy` — Graphy platform help (all-in-one courses/memberships/communities + branded mobile apps, formerly Spayee; REST API on top plan + 9 webhook triggers)
 - `/sales-memberstack` — Memberstack platform help (no-code membership/auth/Stripe-payments + content gating for Webflow/custom sites; Admin REST API + webhooks)
+- `/sales-groupapp` — GroupApp platform help (learning-focused community + deep LMS, certificates, B2B group subscriptions, 0% fees; API token + webhooks + Zapier)
 - `/sales-do` — Route to any sales skill by describing what you need
 
 ---
@@ -227,6 +228,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **Already in Groove ecosystem**: Use GrooveMember. The native integration with GrooveSell and GrooveMail eliminates complexity.
 - **Want all-in-one simplicity**: Kajabi if budget allows, Podia if budget is tight.
 - **Community is the core value**: Skool or Mighty Networks.
+- **Community + a deep LMS / cohort coaching + certificates + B2B group subscriptions (0% fees)**: GroupApp. See `/sales-groupapp`.
 - **Relationship-driven selling with a "binge & buy" catalog and engagement-based lead tagging**: MemberVault (0% fees; bring your own ESP). See `/sales-membervault`.
 - **Community + courses + a branded mobile app on a budget**: Graphy (Kajabi alternative; apps on Rise+ tier, API on top tier). See `/sales-graphy`.
 - **Add login + paywall + paid memberships to a site you built yourself** (Webflow/WordPress/custom, no hosted course host): Memberstack (no-code auth + Stripe + gating; API-first). See `/sales-memberstack`.
