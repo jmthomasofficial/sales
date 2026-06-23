@@ -8,7 +8,7 @@ tags: [sales, membership, courses, community]
 ---
 # Membership Sites & Online Courses
 
-You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, WordPress (LearnDash/MemberPress), and Patreon.
+You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, Ruzuku, WordPress (LearnDash/MemberPress), and Patreon.
 
 ---
 ## Step 1: Gather Context
@@ -163,6 +163,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-graphy` — Graphy platform help (all-in-one courses/memberships/communities + branded mobile apps, formerly Spayee; REST API on top plan + 9 webhook triggers)
 - `/sales-memberstack` — Memberstack platform help (no-code membership/auth/Stripe-payments + content gating for Webflow/custom sites; Admin REST API + webhooks)
 - `/sales-groupapp` — GroupApp platform help (learning-focused community + deep LMS, certificates, B2B group subscriptions, 0% fees; API token + webhooks + Zapier)
+- `/sales-ruzuku` — Ruzuku platform help (simple teaching-first course/membership platform, 0% fees, live/cohort courses via Zoom; no REST API — Zapier only, certificates/white-label/storefront gated to Pro)
 - `/sales-do` — Route to any sales skill by describing what you need
 
 ---
@@ -233,6 +234,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **Community + courses + a branded mobile app on a budget**: Graphy (Kajabi alternative; apps on Rise+ tier, API on top tier). See `/sales-graphy`.
 - **Add login + paywall + paid memberships to a site you built yourself** (Webflow/WordPress/custom, no hosted course host): Memberstack (no-code auth + Stripe + gating; API-first). See `/sales-memberstack`.
 - **Maximum control and ownership**: WordPress + LearnDash + MemberPress.
+- **Teaching-first simplicity with 0% fees and a free tier to validate**: Ruzuku (simple course builder, discussions, live/cohort courses via Zoom, direct Stripe/PayPal at 0% fees; Free caps at 5 students, certificates/white-label/storefront are Pro; automation is Zapier-only). See `/sales-ruzuku`.
 - **Just starting out, budget-conscious**: Thinkific (has a free plan) or Teachable (affordable starter plan).
 - **Gumroad**: Simplest option — zero monthly fee, 10% + $0.50 per sale. Supports monthly/quarterly/biannual/yearly subscriptions with content access tied to subscription. No course builder or drip content — delivers files/pages directly. Best for simple recurring access to a content library, not structured courses. Tax handled as MoR since Jan 2025.
 - **Do not overthink it**: Pick a platform, launch, and migrate later if needed. Launching beats optimizing.
