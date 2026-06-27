@@ -811,6 +811,7 @@ Router recommends a 4-skill sequence:
 | `/sales-freshlearn` | FreshLearn — budget all-in-one LMS/creator platform (unlimited learners, 0% fees, deep AI Studio for course creation/chat-with-content/coaching); REST API (`api.freshlearn.com/v1`, `api-key` header, cursor pagination) + native webhooks + Zapier (6 triggers/9 actions, enroll upserts); API/workflows gated to No Brainer+, Zapier/community to No Brainer |
 | `/sales-teachery` | Teachery — minimalist, design-first course builder (flat-rate, 0% fees, unlimited courses/students, custom-CSS Payment Pages); no public REST API — Zapier (3 triggers/4 actions: enroll/revoke Course or Theme) + Make/Pabbly; no native video hosting (embed-only), no quizzes/multi-instructor; built-in course affiliate feature |
 | `/sales-membership` | Membership sites and online courses — structure, pricing, retention |
+| `/sales-thrivecart` | ThriveCart — lifetime-license checkout/cart for creators (order bumps, 1-click upsells/downsells, A/B testing, dunning, Affiliate Center); event-driven webhooks + Event Subscription API + REST (token/OAuth, 60/min, PHP SDK), secret-validated (no HMAC); Pro+ $295/yr gating; Learn deprecated; no download protection |
 | `/sales-checkout` | Checkout optimization — upsells, order bumps, payment plans, cart abandonment |
 | `/sales-meeting-scheduler` | Schedule sales meetings — booking pages, round-robin, Calendly/Chili Piper |
 | `/sales-calendly` | Calendly — market-leading scheduling links, booking pages, round-robin, routing forms, workflows, REST API v2, webhooks |

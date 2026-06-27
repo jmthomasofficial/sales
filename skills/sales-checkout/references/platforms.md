@@ -41,3 +41,11 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **API/automation**: client-side checkout via a client token; provision access off **HMAC-SHA256 signed webhooks** (`transaction.completed`, `subscription.activated`). Build on **Paddle Billing** (not legacy Classic).
 - **Fee**: ~5% + $0.50/transaction, all-inclusive (global tax included) — higher than a bare processor, in exchange for zero tax ops.
 - **Best for**: SaaS/digital businesses selling worldwide that want checkout + subscriptions + tax in one. For Paddle setup/API see `/sales-paddle`; to choose Paddle vs other MoRs see `/sales-merchant-of-record`. For pure cart-conversion optimization, use a dedicated cart instead.
+
+## In ThriveCart
+
+- **Conversion-first cart sold as a lifetime license**: strong order bumps, **1-click upsells/downsells**, A/B-testable carts, abandon-cart recovery, and subscriptions — the dedicated cart creators reach for when they want to own (not rent) high-converting checkout. Standard is **$495 one-time**; Pro+ is **$790 + $295/yr** (the "lifetime" deal is partial — see gating below).
+- **Pro+ gating**: affiliate center, sales tax, custom checkout domain, dunning, and advanced reporting are **Pro+ only** ($295/yr) — Standard lacks them. Budget the renewal if you need creator essentials.
+- **Automation**: event-driven — **standard webhooks** (all account events) or the **Event Subscription API** (targeted); grant access on `order.success`, revoke on `order.refund`/`order.subscription_cancelled`. **No HMAC** — validate the shared `thrivecart_secret`; dedupe on `order_id`; match offers by numeric product id. REST API (token/OAuth, 60 req/min, PHP SDK).
+- **Caveats**: **no download/link protection** (gate files in your own app), and **ThriveCart Learn is deprecated** (→ ThriveAcademy) so don't build new course delivery on it.
+- **vs SamCart**: ThriveCart = own-it-forever lifetime; SamCart = $79–199/mo but includes affiliates at base and you keep recurring payments only while subscribed. **Platform skill**: `/sales-thrivecart`.

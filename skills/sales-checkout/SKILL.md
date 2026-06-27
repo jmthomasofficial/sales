@@ -140,6 +140,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-payhip` — Payhip platform help (embedded checkout, cross-selling, coupons)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (hosted/overlay/embedded checkout, subscriptions, tax as MoR)
 - `/sales-paddle` — Paddle platform help (Merchant-of-Record checkout + subscriptions + global tax; Billing API, HMAC webhooks)
+- `/sales-thrivecart` — ThriveCart platform help (lifetime-license cart: order bumps, 1-click upsells, affiliate center, Event Subscription API/webhooks; Pro+ $295/yr gating; no download protection; Learn deprecated)
 - `/sales-merchant-of-record` — Choosing a Merchant of Record / payments provider (Paddle vs Lemon Squeezy vs Polar vs Stripe; MoR vs self-managed tax)
 - `/sales-vwo` — VWO platform help (A/B test checkout pages, heatmaps, session recordings, form analytics)
 - `/sales-jotform` — Jotform platform help (payment forms, order forms, donation collection — simpler than dedicated checkout tools)
