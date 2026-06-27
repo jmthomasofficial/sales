@@ -8,7 +8,7 @@ tags: [sales, membership, courses, community]
 ---
 # Membership Sites & Online Courses
 
-You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, Ruzuku, WordPress (LearnDash/MemberPress), and Patreon.
+You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, Ruzuku, Xperiencify, WordPress (LearnDash/MemberPress), and Patreon.
 
 ---
 ## Step 1: Gather Context
@@ -164,6 +164,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-memberstack` — Memberstack platform help (no-code membership/auth/Stripe-payments + content gating for Webflow/custom sites; Admin REST API + webhooks)
 - `/sales-groupapp` — GroupApp platform help (learning-focused community + deep LMS, certificates, B2B group subscriptions, 0% fees; API token + webhooks + Zapier)
 - `/sales-ruzuku` — Ruzuku platform help (simple teaching-first course/membership platform, 0% fees, live/cohort courses via Zoom; no REST API — Zapier only, certificates/white-label/storefront gated to Pro)
+- `/sales-xperiencify` — Xperiencify platform help (gamified course platform built to drive completion — XP points, badges, leaderboards, variable rewards; REST API + Zapier; billed by active monthly students)
 - `/sales-do` — Route to any sales skill by describing what you need
 
 ---
@@ -231,6 +232,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **Community is the core value**: Skool or Mighty Networks.
 - **Community + a deep LMS / cohort coaching + certificates + B2B group subscriptions (0% fees)**: GroupApp. See `/sales-groupapp`.
 - **Relationship-driven selling with a "binge & buy" catalog and engagement-based lead tagging**: MemberVault (0% fees; bring your own ESP). See `/sales-membervault`.
+- **Completion/engagement is the top priority — gamify to fight the ~3% finish rate**: Xperiencify (Experience Engine: XP points, badges, leaderboards, variable rewards, countdowns; REST API can award points programmatically; billed by active monthly students). See `/sales-xperiencify`.
 - **Community + courses + a branded mobile app on a budget**: Graphy (Kajabi alternative; apps on Rise+ tier, API on top tier). See `/sales-graphy`.
 - **Add login + paywall + paid memberships to a site you built yourself** (Webflow/WordPress/custom, no hosted course host): Memberstack (no-code auth + Stripe + gating; API-first). See `/sales-memberstack`.
 - **Maximum control and ownership**: WordPress + LearnDash + MemberPress.

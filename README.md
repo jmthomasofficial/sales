@@ -800,6 +800,7 @@ Router recommends a 4-skill sequence:
 | `/sales-memberstack` | Memberstack — no-code membership, auth (login/2FA/social), and Stripe payments + content gating for Webflow/WordPress/custom sites; Admin REST API (`admin.memberstack.com`, X-API-KEY, member CRUD, verify-token, 25 req/s) + 8 webhooks + DOM package |
 | `/sales-groupapp` | GroupApp — learning-focused community platform: communities + deep LMS (curriculum builder, branded certificates), events, B2B group subscriptions, 0% fees; API token + webhooks + OAuth + Zapier (11 triggers/10 actions) |
 | `/sales-ruzuku` | Ruzuku — simple teaching-first course/membership platform (drag-and-drop builder, drip, live/cohort courses via Zoom, certificates), direct Stripe/PayPal at 0% fees; no public REST API — Zapier only (7 triggers/3 actions; certificates/white-label/storefront gated to Pro) |
+| `/sales-xperiencify` | Xperiencify — gamified course platform built to drive completion (Experience Engine: XP/XXP points, badges, leaderboards, variable rewards, countdowns); REST API (`api.xperiencify.io`, `?api_key=`, ~18 endpoints incl. redeem/unredeem points) + Zapier (4 triggers/8 actions) + webhook export; billed by active monthly students; affiliate tracking but no payout dashboard |
 | `/sales-membership` | Membership sites and online courses — structure, pricing, retention |
 | `/sales-checkout` | Checkout optimization — upsells, order bumps, payment plans, cart abandonment |
 | `/sales-meeting-scheduler` | Schedule sales meetings — booking pages, round-robin, Calendly/Chili Piper |

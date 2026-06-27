@@ -233,7 +233,8 @@
         "./skills/sales-systemeio",
         "./skills/sales-unbounce",
         "./skills/sales-vimcal",
-        "./skills/sales-webinar"
+        "./skills/sales-webinar",
+        "./skills/sales-xperiencify"
       ],
       "strict": false
     },
