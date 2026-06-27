@@ -8,7 +8,7 @@ tags: [sales, membership, courses, community]
 ---
 # Membership Sites & Online Courses
 
-You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, Ruzuku, Xperiencify, New Zenler, FreshLearn, WordPress (LearnDash/MemberPress), and Patreon.
+You help users build, launch, and grow membership sites and online courses. You cover course design, content delivery strategy, pricing models, member retention, community building, and platform selection across GrooveMember, Kajabi, Teachable, Thinkific, Podia, Mighty Networks, Circle, Skool, GroupApp, Builderall, MemberVault, Graphy, Memberstack, Ruzuku, Xperiencify, New Zenler, FreshLearn, Teachery, WordPress (LearnDash/MemberPress), and Patreon.
 
 ---
 ## Step 1: Gather Context
@@ -167,6 +167,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-xperiencify` — Xperiencify platform help (gamified course platform built to drive completion — XP points, badges, leaderboards, variable rewards; REST API + Zapier; billed by active monthly students)
 - `/sales-zenler` — New Zenler platform help (live-session-first all-in-one course/membership platform with built-in interactive webinars, funnels, email; REST API + Zapier, no native webhooks; API/memberships/affiliate are Pro-gated; 0% fees)
 - `/sales-freshlearn` — FreshLearn platform help (budget all-in-one LMS/creator platform — unlimited learners, 0% fees, deep AI Studio; REST API + native webhooks + Zapier; API/workflows are No Brainer+-gated, Zapier/community at No Brainer)
+- `/sales-teachery` — Teachery platform help (minimalist design-first course builder — flat-rate, 0% fees, unlimited; no REST API — Zapier only; no native video hosting, no quizzes/multi-instructor)
 - `/sales-do` — Route to any sales skill by describing what you need
 
 ---
@@ -237,6 +238,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - **Completion/engagement is the top priority — gamify to fight the ~3% finish rate**: Xperiencify (Experience Engine: XP points, badges, leaderboards, variable rewards, countdowns; REST API can award points programmatically; billed by active monthly students). See `/sales-xperiencify`.
 - **You teach live — built-in webinars/live classes + multi-instructor matter more than automation**: New Zenler (interactive webinars, live classes auto-recorded to courses, funnels + email, 0% fees; cheaper than Kajabi; REST API + Zapier but API/memberships/affiliate are Pro-gated, no native webhooks). See `/sales-zenler`.
 - **Budget Kajabi-style all-in-one with no student caps + heavy AI authoring**: FreshLearn (unlimited learners/storage, 0% fees, AI Studio for course creation/chat-with-content/coaching; REST API + native webhooks + Zapier — but API/workflows need the No Brainer+ tier; limited page builder). See `/sales-freshlearn`.
+- **Minimal, design-first, flat-rate course builder for a simple branded course**: Teachery (unlimited courses/students, 0% fees, custom-CSS Payment Pages; no REST API — Zapier only; **no native video hosting** so you embed, and no quizzes/multi-instructor). See `/sales-teachery`.
 - **Community + courses + a branded mobile app on a budget**: Graphy (Kajabi alternative; apps on Rise+ tier, API on top tier). See `/sales-graphy`.
 - **Add login + paywall + paid memberships to a site you built yourself** (Webflow/WordPress/custom, no hosted course host): Memberstack (no-code auth + Stripe + gating; API-first). See `/sales-memberstack`.
 - **Maximum control and ownership**: WordPress + LearnDash + MemberPress.
