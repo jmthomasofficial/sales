@@ -192,6 +192,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-cadence` — Design outbound cadence strategy and content
 - `/sales-smartlead` — Smartlead platform help (SmartSenders, SmartInfra, SmartDelivery, campaigns)
 - `/sales-lemlist` — Lemlist platform help (sequences, Lemwarm, enrichment, LinkedIn automation)
+- `/sales-instantly` — Instantly platform help (free warmup + SISR IP rotation + inbox-placement tests; the warmup-score-vs-real-placement gap, DFY domain vetting)
 - `/sales-mailshake` — Mailshake platform help (campaigns, Lead Catcher, settings)
 - `/sales-apollo-sequences` — Apollo sequence mechanics and configuration
 - `/sales-salesloft` — Salesloft platform help

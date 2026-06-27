@@ -350,3 +350,12 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - **Limitations**: Not a dedicated cold outreach tool — no email warmup, no mailbox rotation, no deliverability monitoring. For high-volume cold email (1,000+/day), use Smartlead or Lemlist. Swan is best for personalized, lower-volume sequences tied to intent signals.
 - **Best for**: Teams wanting outreach triggered by intent signals (website visits, LinkedIn engagement) with AI-personalized messaging. Not for bulk cold outreach.
 - **Platform skill**: `/sales-swan`
+
+## In Instantly
+
+- **Sequences**: Multi-step cold-email campaigns with **subsequences** (branch follow-ups by reply outcome). Add leads + personalization via the API (`POST /leads` with `custom_variables` that resolve sequence merge tags)
+- **Scale model**: Built for **high-volume** sending across unlimited inboxes; daily caps are per-account, so spread a campaign over many low-volume inboxes rather than one. SISR rotates IPs/servers
+- **Unibox**: Unified reply inbox across all accounts (Hyper-Growth+) for working replies in one place; reply/status events (interested, meeting booked, not interested) are available via webhooks
+- **Best for**: Bulk cold email at scale where deliverability infrastructure matters more than multichannel. For LinkedIn+calls multichannel cadences, pair with another tool. Lead status is API-readable for CRM sync
+- **Limitation**: It's a sending engine, not a copy assistant — sequence strategy/copy is the user's job (this skill)
+- **Platform skill**: `/sales-instantly`

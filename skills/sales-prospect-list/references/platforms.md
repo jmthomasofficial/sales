@@ -401,3 +401,12 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Best for**: SDR teams building lists through LinkedIn prospecting who want one-click CRM push. Champion tracking builds warm lists no other tool can match. For bulk list building (10K+ contacts), Apollo or ZoomInfo offer better credit economics
 - **Platform skill**: `/sales-leadiq`
 
+### Building lists from Instantly (Lead Finder)
+
+- **Lead database**: Instantly's **Lead Finder** is a B2B contact database — search by firmographics, reveal verified emails, and export or push directly into a campaign. It is a **separate paid product (Instantly Credits)**, billed apart from the Outreach seat price
+- **Verification**: Built-in email verification helps keep bounce rates down before sending
+- **Tight loop**: Its advantage is that found leads drop straight into Instantly campaigns (no export/import) — but if you already have lists, you can `POST /api/v2/leads` to load them instead
+- **Watch-outs**: Database depth/quality is generally rated below Apollo/ZoomInfo; budget Credits separately and verify before bulk sending
+- **Best for**: Teams already sending in Instantly who want one fewer tool; pair with a deeper database (Apollo/ZoomInfo) when coverage matters
+- **Platform skill**: `/sales-instantly`
+

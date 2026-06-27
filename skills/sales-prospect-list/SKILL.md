@@ -210,6 +210,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-deliverability` — Verify email deliverability setup before sending to your list
 - `/sales-mailshake` — Mailshake platform help (import recipients, manage campaigns)
 - `/sales-smartlead` — Smartlead platform help (import leads, SmartProspect, campaigns)
+- `/sales-instantly` — Instantly platform help (Lead Finder B2B database as a separate Credits product; load lists via the v2 API)
 - `/sales-lemlist` — Lemlist platform help (import leads, People Database, sequences)
 - `/sales-yesware` — Yesware platform help (import recipients, Prospector, campaigns)
 - `/sales-mixmax` — Mixmax platform help (for Mixmax-specific setup)

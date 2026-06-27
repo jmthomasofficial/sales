@@ -167,6 +167,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-mailshake` — Mailshake platform help (campaigns, Lead Catcher, settings)
 - `/sales-smartlead` — Smartlead platform help (campaigns, SmartSenders, SmartAgents, API)
 - `/sales-lemlist` — Lemlist platform help (sequences, Lemwarm, LinkedIn automation, enrichment, API)
+- `/sales-instantly` — Instantly platform help (high-volume cold-email campaigns/subsequences across unlimited inboxes, Unibox, v2 API + webhooks)
 - `/sales-call-review` — Review calls from your cadence to improve scripts
 - `/sales-email-tracking` — Email engagement tracking — open/click/attachment signals for follow-up timing
 - `/sales-brandjet` — BrandJet AI platform help — multi-channel outreach, brand intelligence, AI monitoring

@@ -337,6 +337,7 @@ Router recommends a 4-skill sequence:
 | `/sales-apollo-sequences` | Apollo sequences — deliverability, A/B testing, mailbox config |
 | `/sales-mailshake` | Mailshake — campaigns, Lead Catcher, recipients, senders, API, webhooks |
 | `/sales-lemlist` | Lemlist — multichannel sequences, Lemwarm, People Database, enrichment, LinkedIn automation, WhatsApp, API |
+| `/sales-instantly` | Instantly — high-volume cold email (campaigns/subsequences across unlimited inboxes, free warmup + SISR IP rotation, inbox-placement tests, Unibox); REST API v2 (`api.instantly.ai/api/v2`, Bearer, cursor pagination, v2≠v1) + webhooks; Lead Finder (Credits) + CRM are separate paid products |
 | `/sales-smartlead` | Smartlead — campaigns, SmartSenders, SmartInfra, SmartAgents, SmartDialer, API, agency/white-label |
 | `/sales-yesware` | Yesware — email tracking, campaigns, templates, Prospector, Meeting Scheduler, Salesforce integration |
 | `/sales-mixmax` | Mixmax — sequences, email tracking, one-click meetings, rules engine, dialer, AI Compose |
