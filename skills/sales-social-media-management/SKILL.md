@@ -52,6 +52,7 @@ Ask the user:
 ## Step 2 — Route or answer directly
 
 If the request maps to a platform-specific skill, route:
+- Buffer setup, API/GraphQL, per-channel pricing, or v1→GraphQL migration → `/sales-buffer`
 - Later setup, config, or features → `/sales-later`
 - Sprout Social setup, config, or features → `/sales-sproutsocial`
 - Meltwater Engage or social publishing in Meltwater → `/sales-meltwater`
@@ -107,6 +108,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ## Related skills
 
+- `/sales-buffer` — Buffer platform help — simple per-channel publishing/scheduling across 11 networks, GraphQL API + legacy REST v1 (no webhooks), free-plan caps, no social listening
 - `/sales-later` — Later platform help — scheduling, visual planner, Linkin.bio, analytics, Later Influence
 - `/sales-sproutsocial` — Sprout Social platform help — Publishing, Smart Inbox, Analytics, Listening, API
 - `/sales-meltwater` — Meltwater platform help — media intelligence, social publishing (Engage), influencer marketing

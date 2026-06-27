@@ -561,6 +561,7 @@ Router recommends a 4-skill sequence:
 | `/sales-buzzsumo` | BuzzSumo — content intelligence, trending topics, content performance research, journalist database (700K+), influencer identification, REST APIs |
 | `/sales-brandwatch` | Brandwatch — Consumer Intelligence (100M+ sources), Social Media Management, Influence, 6 REST APIs |
 | `/sales-brandjet` | BrandJet AI — multi-channel outreach, brand monitoring, AI visibility monitoring, Artemis MCP, unified inbox |
+| `/sales-buffer` | Buffer — simple per-channel social media publishing/scheduling across 11 networks (queue, drafts, analytics, Start Page link-in-bio); GraphQL developer API (Bearer key, plan-based rate limits) + deprecating legacy REST v1, **no webhooks**; no social listening; per-channel pricing |
 | `/sales-later` | Later — social media scheduling, visual planner, Linkin.bio, analytics, Later Influence (influencer campaigns, Reporting API) |
 | `/sales-vistasocial` | Vista Social — all-in-one social media management (15+ networks), unified inbox, analytics, social listening add-on, review management, DM automations, Zapier/Make |
 | `/sales-sproutsocial` | Sprout Social — Publishing, Smart Inbox, Analytics, Social Listening, Influencer Marketing, Employee Advocacy, API |
