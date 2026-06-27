@@ -45,6 +45,7 @@ Ask the user:
 | If the question is about... | Route to... |
 |---|---|
 | Semrush features, API, MCP, or configuration | `/sales-semrush {question}` |
+| Ahrefs features, API v3, MCP server, API units/credits, or v2→v3 migration | `/sales-ahrefs {question}` |
 | Yoast plugin setup, scores, schema, or REST API | `/sales-yoast {question}` |
 | AI visibility / LLM citation tracking | `/sales-ai-visibility {question}` |
 | Launch directory backlinks | `/sales-launch-directory {question}` |
@@ -97,6 +98,8 @@ If you discover something not covered, append to `references/learnings.md`.
 
 - `/sales-semrush` — Semrush platform help (keyword research, site audits, rank tracking, API, MCP). Install:
   `npx skills add sales-skills/sales --skill sales-semrush -a claude-code`
+- `/sales-ahrefs` — Ahrefs platform help (Site Explorer/backlinks, REST API v3 + official MCP server, API-units/credit model, v2→v3 migration). Install:
+  `npx skills add sales-skills/sales --skill sales-ahrefs -a claude-code`
 - `/sales-yoast` — Yoast SEO plugin help (WordPress/Shopify, schema, readability scores). Install:
   `npx skills add sales-skills/sales --skill sales-yoast -a claude-code`
 - `/sales-ai-visibility` — AI visibility monitoring (LLM citations, AI search presence). Install:

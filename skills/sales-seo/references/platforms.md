@@ -9,12 +9,13 @@
 - **Weaknesses**: Expensive entry point, API gated to Business plan ($500/mo), free trial auto-renews
 - **Budget verdict**: Only worth it if you'll use 3+ modules regularly. For keyword research alone, cheaper options exist.
 
-### Ahrefs
+### Ahrefs (has skill: `/sales-ahrefs`)
 - **Best for**: Backlink analysis and competitive link research — the gold standard for link data
-- **Pricing**: Starter $29/mo (new entry tier, monthly-only — 1 project, 100 tracked keywords, no rank tracking), Lite $129/mo (500 keywords), Standard $249/mo, Advanced $449/mo, Enterprise from $1,499/mo (annual)
+- **Pricing**: Starter $29/mo (new entry tier, monthly-only — 1 project, 100 tracked keywords, no rank tracking), Lite $129/mo (~$108 annual, 500 monthly credits), Standard $249/mo, Advanced $449/mo, Enterprise from $1,499/mo (annual). Add-ons: Brand Radar (AI visibility) $199/mo, AI Content Helper $99, Report Builder $99. No free trial.
 - **Strengths**: Best backlink index (freshness + historical), excellent Site Explorer, Content Explorer for content gap analysis, free Webmaster Tools for your own site
-- **Weaknesses**: No content optimization tools, no AI visibility, no Zapier/Make integration, higher per-keyword cost than Semrush
-- **Budget verdict**: Worth it if backlinks are your primary concern. For general SEO, Semrush or SE Ranking are more cost-effective.
+- **Developer surface**: REST **API v3** (`api.ahrefs.com/v3`, Bearer key, metered **API units**; v2 discontinued 2025-11-01) and an **official MCP server** (Claude/ChatGPT/Cursor, Lite+). It now also has **Brand Radar** for AI-search visibility (paid add-on). For API/MCP/units/v2-migration/pricing-credit help, use `/sales-ahrefs`.
+- **Weaknesses**: No content optimization scoring (vs Surfer/Clearscope), no native Zapier/Make, **aggressive credit caps + API-unit metering + "suspicious activity" throttling**, higher cost than Semrush/SE Ranking; no affiliate program
+- **Budget verdict**: Worth it if backlinks are your primary concern. For general SEO on a budget, Semrush or SE Ranking are more cost-effective.
 
 ### SE Ranking
 - **Best for**: Best-value all-in-one — full feature set at a fraction of Semrush/Ahrefs pricing

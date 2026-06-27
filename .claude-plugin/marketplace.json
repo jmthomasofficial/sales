@@ -559,6 +559,7 @@
       "name": "seo-content",
       "description": "SEO, content and experimentation",
       "skills": [
+        "./skills/sales-ahrefs",
         "./skills/sales-ai-visibility",
         "./skills/sales-contentstack",
         "./skills/sales-serplock",
