@@ -799,6 +799,8 @@ Router recommends a 4-skill sequence:
 | `/sales-payhip` | Payhip — digital downloads, courses, memberships, coaching, store builder, affiliates, API |
 | `/sales-gumroad` | Gumroad — digital products, subscriptions, license keys, Discover marketplace, email broadcasts, affiliates, API |
 | `/sales-lemonsqueezy` | Lemon Squeezy — payments, subscriptions, tax compliance (MoR), license keys, checkout, email, affiliates, API |
+| `/sales-paddle` | Paddle — Merchant of Record billing for SaaS/apps (checkout, subscriptions, global sales-tax/VAT remittance, B2B invoicing, Retain, ProfitWell); Paddle Billing REST API (`api.paddle.com`, Bearer, sandbox) + HMAC-SHA256 webhooks + Docs MCP; Classic≠Billing; ~5%+$0.50 |
+| `/sales-merchant-of-record` | Merchant of Record / payments-provider selection — MoR vs self-managed Stripe, and Paddle vs Lemon Squeezy vs Polar vs Creem vs Gumroad on fees, tax coverage, B2B support, and switching cost |
 | `/sales-membervault` | MemberVault — "binge & buy" course/membership marketplace, gamification (Engagement Points), warm/hot lead tagging, 0% fees; no REST API — Zapier (Hot Lead trigger) + inbound/outbound webhooks; bring your own ESP |
 | `/sales-graphy` | Graphy (formerly Spayee) — all-in-one courses, memberships, communities, coaching, webinars + no-code branded mobile apps; REST API on top plan (MID + key) + 9 webhook triggers (auto-disable after 5 failures), Zapier/Pabbly |
 | `/sales-memberstack` | Memberstack — no-code membership, auth (login/2FA/social), and Stripe payments + content gating for Webflow/WordPress/custom sites; Admin REST API (`admin.memberstack.com`, X-API-KEY, member CRUD, verify-token, 25 req/s) + 8 webhooks + DOM package |

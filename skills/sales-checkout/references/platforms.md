@@ -33,3 +33,11 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Bundled cost**: included in the Builderall subscription rather than charging a separate per-transaction SaaS fee — attractive for solopreneurs already on Builderall (verify your plan covers checkout/funnels; the funnel builder is gated to a higher ~$79.90/mo tier — pricing best-effort).
 - **Reliability caveat**: reviews report periodic SuperCheckout outages (cart/page not loading) — test the full purchase flow before a launch and keep a fallback for time-sensitive sales.
 - **Best for**: Builderall users who want checkout, pages, and email in one bill. For dedicated, API-first cart optimization (A/B-testable carts, robust upsell engines), ThriveCart/SamCart are stronger — see their entries and `/sales-checkout` strategy.
+
+## In Paddle (Merchant of Record)
+
+- **MoR checkout, not a conversion-optimizer**: Paddle provides a localized overlay/inline checkout, but its value is being the **Merchant of Record** — it handles global sales-tax/VAT and is the legal seller. Checkout-conversion levers (order bumps, 1-click upsells, A/B-testable carts) are thinner than dedicated carts like ThriveCart/SamCart.
+- **Subscriptions + tax built in**: best when you're selling SaaS/digital subscriptions globally and want tax compliance handled — the checkout is one piece of a billing platform, not a standalone cart.
+- **API/automation**: client-side checkout via a client token; provision access off **HMAC-SHA256 signed webhooks** (`transaction.completed`, `subscription.activated`). Build on **Paddle Billing** (not legacy Classic).
+- **Fee**: ~5% + $0.50/transaction, all-inclusive (global tax included) — higher than a bare processor, in exchange for zero tax ops.
+- **Best for**: SaaS/digital businesses selling worldwide that want checkout + subscriptions + tax in one. For Paddle setup/API see `/sales-paddle`; to choose Paddle vs other MoRs see `/sales-merchant-of-record`. For pure cart-conversion optimization, use a dedicated cart instead.

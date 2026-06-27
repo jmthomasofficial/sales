@@ -88,6 +88,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-digital-products` — Digital product sales strategy (pricing, launch, platform selection)
 - `/sales-checkout` — Checkout optimization (upsells, order bumps, cart abandonment)
+- `/sales-merchant-of-record` — Choosing a Merchant of Record / payments provider across tools (Lemon Squeezy vs Paddle vs Polar vs Creem vs Stripe; MoR vs self-managed tax)
+- `/sales-paddle` — Paddle platform help (the closest MoR competitor — deepest tax coverage + B2B invoicing)
 - `/sales-membership` — Membership sites and online courses
 - `/sales-email-marketing` — Email marketing strategy (sequences, automation, segmentation)
 - `/sales-affiliate-program` — Affiliate program design (commissions, recruitment, tracking)
