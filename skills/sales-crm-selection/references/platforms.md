@@ -174,6 +174,8 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 
 **Best for**: Outbound-heavy small teams (3-30 people) who want a simple, visual CRM focused on deal progression. SDR teams doing high-volume prospecting.
 
+**Developer / platform-specific help**: For Pipedrive's API, webhooks, custom-field hash keys, token-based rate limits, or the v1→v2 migration (v1 shuts down 2026-07-31), use `/sales-pipedrive`. Note the API and webhooks are available on **every** plan — only the daily API token budget scales by tier.
+
 ## Close
 
 **Positioning**: CRM built for high-velocity inside sales. Calling, emailing, and sequencing in one tool.

@@ -54,6 +54,7 @@ Ask the user:
 | Salesforce-specific setup, Flows, Apex, admin, API, or editions | `/sales-salesforce {user's question}` |
 | Keap-specific setup, Campaign Builder, deliverability, API, or interfaces | `/sales-keap {user's question}` |
 | Ontraport-specific setup, object-based API, webhooks, automation, or pricing | `/sales-ontraport {user's question}` |
+| Pipedrive-specific setup, API v1/v2, webhooks, custom-field hashes, token rate limits | `/sales-pipedrive {user's question}` |
 | CRM data cleanup, deduplication, record matching | `/sales-data-hygiene {user's question}` |
 | Building outbound sequences across platforms | `/sales-cadence {user's question}` |
 | Contact enrichment for CRM records | `/sales-enrich {user's question}` |
@@ -137,6 +138,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-gohighlevel` — GoHighLevel platform help — all-in-one CRM + funnels + messaging for agencies/SMBs, white-label SaaS resale, v2 API
 - `/sales-keap` — Keap platform help — all-in-one CRM + marketing automation for small service businesses, Campaign Builder, invoicing, REST API
 - `/sales-ontraport` — Ontraport platform help — all-in-one CRM + marketing automation + payments + dynamic CMS, object-based REST API, webhooks
+- `/sales-pipedrive` — Pipedrive platform help — pipeline-first sales CRM, REST API v1+v2 (x-api-token/OAuth, cursor pagination, free webhooks, token-based rate limits, v1 shutdown 2026-07-31)
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms
