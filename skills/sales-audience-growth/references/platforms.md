@@ -451,3 +451,11 @@ Customers.ai uses identity resolution (X-Ray pixel) to grow ecommerce email list
 - **Pricing**: Starts at $600/mo for 3,000 resolutions. Economics require $500K+ GMV and meaningful traffic.
 - **Requirements**: Shopify + Klaviyo only. No other ecommerce platforms or ESPs supported.
 - **Best for**: Established Shopify brands ($500K+ GMV) with 50K+ monthly US visitors who want to grow their Klaviyo list beyond what opt-in forms capture. Not a replacement for opt-in forms — a supplement for high-traffic stores.
+
+### In Viral Loops
+
+- **Turnkey campaign templates**: referral program, **pre-launch waitlist** (move-up-the-line), giveaway/sweepstakes, milestone referral (Robinhood-style), ambassador, leaderboard, refer-a-friend — pick a template, embed the widget, run a viral loop without building mechanics. Campaign-scoped.
+- **API/automation**: REST API at `https://app.viral-loops.com/api/v3` with a per-campaign **`publicToken`**; core endpoint `POST /campaign/participant` (pass the `referrer` code so the referral is credited), plus leaderboard/convert/reward endpoints. **Webhooks** (new participant / referral-count change / converted / reward redeemed) + **two-way Zapier** (same triggers + a Create-Participant action). No documented HMAC — secret URL + re-verify before paying out; dedupe (count events repeat).
+- **Watch-outs**: built-in email/automation is **basic** (email-only — ReferralHero/UpViral are stronger on SMS/automation/A-B testing); pricing scales by **participants** (Build ~$49/mo, Accelerate ~$229/mo); viral giveaways attract **fake/disposable signups** — validate before rewarding. The marketing site blocks automated fetches, so pricing/API specifics are best-effort.
+- **Referral ≠ affiliate**: it runs customer referrals (rewards/discounts), not commission-based affiliate tracking.
+- **Best for**: founders/marketers who want a fast, turnkey **viral waitlist or refer-a-friend program** with a clean widget and webhook/Zapier hooks. **Platform skill**: `/sales-viral-loops`.
