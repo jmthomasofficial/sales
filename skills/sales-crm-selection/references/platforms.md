@@ -15,6 +15,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [Salesflare](#salesflare)
 - [Keap](#keap)
 - [Ontraport](#ontraport)
+- [EngageBay](#engagebay)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -333,6 +334,31 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 **Best for**: Established small/mid-market businesses (info-marketers, coaches, membership/service businesses) that want CRM + automation + payments + membership pages in one database and have the patience to configure it. Not for teams wanting a cheap, simple, or flat-rate CRM.
 
 **Existing skill**: `/sales-ontraport` — full platform help including the object-based API, webhooks, pricing/plan gates, and automation
+
+## EngageBay
+
+**Positioning**: Affordable all-in-one CRM + marketing + sales + service suite for startups and SMBs (engagebay.com) — three modules (Marketing Bay, Sales & CRM Bay, Service Bay) on one shared contact database. Explicitly pitched as "HubSpot power at a fraction of the cost"; a budget Keap/Ontraport/HubSpot/Agile CRM alternative. Has a genuine free tier.
+
+**Strengths**:
+- Genuine all-in-one breadth — CRM, email/marketing automation, landing pages/forms, helpdesk tickets, and live chat in one cheap tool
+- Free tier (250 contacts) plus low per-user plans; modules can be bought standalone (Marketing Bay / CRM Bay) for even less than the full suite
+- REST API across contacts, companies, deals, tasks, tickets, products, custom fields, plus outbound webhooks and Java/.NET/JS/PHP SDKs
+- High user-satisfaction scores for value; good fit for non-technical small teams
+
+**Weaknesses**:
+- API defaults to **XML** (must request JSON via header) and has no `Bearer`/OAuth flow — just a raw API-key header; rougher developer ergonomics than HubSpot/Pipedrive
+- **No incoming webhooks** — you can only push data in via the REST API; outbound webhooks are also unsigned (no HMAC)
+- Plan-gated monthly API-call quota and contact caps; automation-node and landing-page limits tighten on lower tiers
+- Per-user *and* per-contact pricing — both seats and list growth raise the bill
+- Smaller native-integration set and shallower automation depth than HubSpot/Ontraport; deliverability/support complaints at scale
+
+**Pricing** (best-effort, All-in-One Suite, per user, captured 2026-06):
+- Free $0 (250 contacts), Basic ~$14.99 (500), Growth ~$64.99 (5,000), Pro ~$119.99 (50,000 contacts, ~750k API calls/mo)
+- Yearly/biennial billing discounts the monthly rate; Marketing Bay and CRM Bay sold separately at lower prices
+
+**Best for**: Bootstrapped startups and small teams that want HubSpot-style breadth (CRM + marketing + service) on a tight budget and can live with rougher API ergonomics. Not for teams needing OAuth/signed webhooks, deep automation, or a large native-integration catalog.
+
+**Existing skill**: `/sales-engagebay` — full platform help including the REST API (XML-vs-JSON, auth, cursor pagination), outbound-only webhooks, pricing/plan gates, and contact/deal sync recipes
 
 ## Spreadsheets
 
