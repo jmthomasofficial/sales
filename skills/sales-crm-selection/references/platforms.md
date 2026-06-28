@@ -233,6 +233,24 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 
 **Best for**: Budget-conscious startups that need breadth of features. Teams already using other Zoho products. Small businesses that want enterprise-like features without enterprise pricing.
 
+## Bitrix24
+
+**Positioning**: Free-forever all-in-one business suite (CRM + tasks + contact center + sites + collaboration), cloud or self-hosted on-prem. The go-to **free** option for solo founders/SMBs — a free Keap/Ontraport/Zoho/HubSpot-free alternative — that also scales to enterprise.
+
+**Strengths**:
+- **Free plan with unlimited users** (core CRM + tasks + contact center) — uniquely generous
+- Very broad: CRM, projects, omnichannel contact center, website/store builder, marketing, HR
+- Full method-based REST API (`crm.*`), inbound + outbound webhooks, OAuth 2.0, 740+ app Market, MCP server
+- Smart Process Automation (custom CRM objects); self-hosted on-prem option for data control
+
+**Weaknesses**:
+- **Sprawling** — breadth = a real learning curve; CRM is one of many modules
+- API is **method-based RPC** (`crm.deal.add`), not resource REST — a different mental model
+- Rate-limited (~2 req/sec) — needs batching for bulk work
+- UI/UX feels dense vs focused CRMs; paid tiers cap users per tier (not pure per-seat)
+
+**Best for**: cost-sensitive solo founders/SMBs who want one free tool for CRM + ops + comms and don't mind the breadth/learning curve. **Platform skill**: `/sales-bitrix24`.
+
 ## Salesflare
 
 **Positioning**: Automated CRM for small B2B teams. Minimal data entry — auto-enriches from email and calendar.

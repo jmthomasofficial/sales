@@ -139,6 +139,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-keap` — Keap platform help — all-in-one CRM + marketing automation for small service businesses, Campaign Builder, invoicing, REST API
 - `/sales-ontraport` — Ontraport platform help — all-in-one CRM + marketing automation + payments + dynamic CMS, object-based REST API, webhooks
 - `/sales-pipedrive` — Pipedrive platform help — pipeline-first sales CRM, REST API v1+v2 (x-api-token/OAuth, cursor pagination, free webhooks, token-based rate limits, v1 shutdown 2026-07-31)
+- `/sales-bitrix24` — Bitrix24 platform help — free-forever all-in-one suite (CRM + tasks + contact center + sites), method-based REST API (`crm.*` via `/rest/{user}/{code}/{method}`), inbound/outbound webhooks, OAuth, batch, MCP; cloud or self-hosted on-prem
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms

@@ -45,6 +45,7 @@
       "description": "CRM, RevOps and integration",
       "skills": [
         "./skills/sales-attio",
+        "./skills/sales-bitrix24",
         "./skills/sales-gohighlevel",
         "./skills/sales-aviso",
         "./skills/sales-boomi",
