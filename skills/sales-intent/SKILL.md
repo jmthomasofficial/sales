@@ -146,6 +146,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-g2` — G2 platform help (B2B software reviews, G2 Buyer Intent data, badges, profile optimization)
 - `/sales-zoominfo` — ZoomInfo platform help (SalesOS, intent topics, Scoops)
 - `/sales-clay` — Clay platform help (Signals, waterfall enrichment, Claygent, Email Sequencer, Ad Sync)
+- `/sales-syncgtm` — SyncGTM platform help (AI-native GTM engine: buyer signals + waterfall enrichment + AI lead scoring + Workflow Builder; MCP server `api.syncgtm.com/mcp` (OAuth, works with Claude Code) + REST API + webhooks + 40+ integrations; free tier, ~$99/mo)
 - `/sales-leadmagic` — LeadMagic platform help (Job Change Detector, Jobs Finder, Ads Intelligence, programmatic signal APIs)
 - `/sales-adroll` — AdRoll platform help (RollWorks site visitor identification, account scoring, HubSpot integration)
 - `/sales-b2b-advertising` — account-based advertising driven by intent signals

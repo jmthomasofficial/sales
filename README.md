@@ -584,6 +584,7 @@ Router recommends a 4-skill sequence:
 | `/sales-social-listening` | Social listening strategy — brand monitoring, sentiment analysis, competitive intelligence, crisis detection |
 | `/sales-snitchfeed` | SnitchFeed — intent-based social listening across Reddit, X, LinkedIn, Bluesky with AI relevance scoring, intent tagging, webhooks |
 | `/sales-trigify` | Trigify — AI agent-powered LinkedIn signal intelligence with AI workflows, competitor engagement tracking, CRM integrations, outreach sequencing |
+| `/sales-syncgtm` | SyncGTM — AI-native GTM data engine: buying signals (job changes/funding/hiring/LinkedIn/web traffic/custom AI), waterfall enrichment (verified emails/mobiles, 40+ providers), AI lead scoring (0–100 vs ICP), AI research agents, no-code Workflow Builder. MCP server (`api.syncgtm.com/mcp`, OAuth, works with Claude Code/Cursor) + REST API (`api.syncgtm.com`, API key) + webhooks + 40+ integrations (HubSpot/Salesforce/Slack/Attio); free tier incl. MCP, ~$99/mo |
 | `/sales-mentiondrop` | MentionDrop — web+Reddit monitoring with AI summaries, sentiment, relevance scoring, read-only REST API, webhooks |
 | `/sales-ai-visibility` | AI visibility monitoring — track brand mentions in ChatGPT, Claude, Perplexity, Gemini, AI Overviews |
 | `/sales-media-relations` | Media relations strategy — journalist databases, PR pitching, press outreach, coverage tracking |
