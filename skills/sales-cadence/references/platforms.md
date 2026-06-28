@@ -29,6 +29,7 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - [In Amplemarket](#in-amplemarket)
 - [In Sendr](#in-sendr)
 - [In Waalaxy](#in-waalaxy)
+- [In Linked Helper](#in-linked-helper)
 
 ## In Outreach
 - Outreach sequences = multi-step cadences with email, call, LinkedIn, and custom task steps on automated schedules
@@ -379,3 +380,13 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - **Safety/limits**: monthly **invitation caps** (Free 80 / Pro 300 / Advanced & Business 800) + a daily ramp; because it's an extension on the real session, exceeding volume is the top cause of **restricted LinkedIn accounts**. Warm new accounts slowly.
 - **Limitations**: extension-based execution needs the browser running; cold email is Business-only; reply management (LinkedIn Inbox) is a paid add-on; higher account-risk than cloud tools like LGM.
 - **Best for**: a cheap, simple LinkedIn-led motion for a solo founder/SMB (vs email-first lemlist or cloud-safe LGM). **Platform skill**: `/sales-waalaxy`.
+
+## In Linked Helper
+
+- **Positioning**: Long-running, **cheap power-user** LinkedIn automation as a **standalone desktop app** (its own bundled browser — *not* a Chrome extension, *not* cloud). Auto connect/message/InMail/endorse/scrape inside drip "funnels," with a built-in mini-CRM and email finder. 9 years in market, 300k+ users.
+- **Model**: import prospects from a LinkedIn/Sales Navigator search URL or CSV (there's **no inbound API**), then run a **campaign funnel** (connect → wait → message → follow-ups, spintax + smart reply detection). Execution happens **locally on your machine** through the connected account.
+- **Channels**: **LinkedIn only** — no native email *sending* channel. The email finder discovers addresses (metered by **data credits**) that you export to a separate sender.
+- **API/automation**: **No public REST API.** Programmatic output is **outbound webhooks** (campaign action steps: *Send person / Send replied / Send organization to webhook*) + native CRM connectors (HubSpot/Salesforce/Pipedrive/Zoho/ActiveCampaign/Close/Capsule/HighLevel/Streak/Instantly) + Zapier/Make/Pabbly. Webhooks are **unsigned, no delivery log, no retry** — dedupe on `member_id`/`profile_url`. Since v1.11.1 webhooks can include last message/last reply/messaging history.
+- **Pricing/limits**: Trial 14 days; **Standard $15/mo** (annual $8.25) = 20 advanced actions/day + 20 webhook profiles/day + 620 data credits; **Pro $45/mo** (annual $24.75) = unlimited actions + unlimited webhooks + 3,100 credits. **One license = one LinkedIn account.**
+- **Limitations**: **desktop-only** — campaigns stop when the computer sleeps/closes/drops offline (workaround: run on an always-on VPS); **account-restriction risk** is the #1 complaint (~23% within 90 days for aggressive configs per third-party tests); dated/complex UI; LinkedIn-only.
+- **Best for**: a budget, hands-on solo seller/recruiter who wants deep control and the lowest price and accepts running a desktop app (vs cloud-safe LGM/HeyReach or extension-based Waalaxy). **Platform skill**: `/sales-linkedhelper`.
