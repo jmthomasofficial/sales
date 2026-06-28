@@ -220,6 +220,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-prospeo` — Prospeo platform help (200M+ contact search, company search, enrichment, Chrome extension)
 - `/sales-hunter` — Hunter.io platform help (Domain Search, Email Finder, Discover, TechLookup, browser extension)
 - `/sales-outscraper` — Outscraper platform help (Google Maps scraping, reviews, email/contact extraction, company insights API)
+- `/sales-phantombuster` — PhantomBuster platform help (code-free LinkedIn/web automation + scraping "Phantoms", Flows, AI Agents, LinkedIn Leads DB; REST API launch agent→container→result + per-agent webhooks; slots + execution-time limits, session-cookie risk)
 - `/sales-enrichso` — Enrich.so platform help (LinkedIn enrichment, reverse email lookup, employee search, similar companies, bulk enrichment API)
 - `/sales-minelead` — Minelead platform help (domain email search, email finder, lead generator, verifier, campaigns, bulk operations, Chrome/Firefox extensions)
 - `/sales-lobstr` — Lobstr.io platform help (50+ no-code web scrapers, Google Maps leads, LinkedIn Sales Nav extraction, scheduled automation, API)
