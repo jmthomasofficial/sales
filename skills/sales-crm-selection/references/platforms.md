@@ -17,6 +17,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [Ontraport](#ontraport)
 - [EngageBay](#engagebay)
 - [Salesmate](#salesmate)
+- [Insightly](#insightly)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -383,6 +384,31 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 **Best for**: SMB/mid-market sales teams that want a built-in dialer + SMS and AI assistance without paying for HubSpot/Salesforce, and can live with header-auth ergonomics and no inbound webhooks. Not for teams needing inbound-webhook subscriptions or a deep native-integration catalog.
 
 **Existing skill**: `/sales-salesmate` — full platform help including the v4 REST API (auth headers, offset pagination, 1500/hour limit, search bodies), Smart Flow/webhook patterns, pricing/plan gates, and contact/deal sync recipes
+
+## Insightly
+
+**Positioning**: Unified **CRM + project management + marketing + service** platform for SMB/mid-market (insightly.com). Its differentiator is that a **won Opportunity converts into a Project** on the same account graph — so the team that sells the work also tracks delivering it. A Pipedrive/Zoho/Copper alternative that's strongest for **agencies, consultancies, and professional-services** firms that both sell and deliver.
+
+**Strengths**:
+- Built-in **project management** linked to opportunities — rare among CRMs; avoids a separate PM tool for delivery
+- Four modules (CRM, Marketing, Service, AppConnect) so the suite can grow with you; **AppConnect** is a built-in no-code iPaaS (2,000+ connectors)
+- Clean **REST API v3.1** (read/write across contacts, organisations, opportunities, leads, projects, tasks) with custom fields and an official partner ecosystem
+- Mid-market customization (custom fields everywhere; custom objects/products/quotes at Enterprise)
+
+**Weaknesses**:
+- **No email sequencing on any plan** — surprising at the price; outbound cadence needs a separate tool
+- **Limited built-in reporting** — multi-object/cross-object reports are hard and project budgets don't roll up cleanly to opportunities; teams export to BI/warehouse
+- Modules are **licensed separately** (CRM, Marketing, Service, AppConnect each priced on their own) so an "all-in-one" setup adds up
+- Slow with large datasets; dense UI (many nav tabs); mixed support reputation
+- **Webhooks require workflow automation (Professional+)** and retry only twice; **custom objects need Enterprise**
+
+**Pricing** (best-effort; no permanent free tier, 14-day trial):
+- **CRM**: Plus $29/user/mo (100k records), Professional $49 (adds workflow automation + AI Copilot, 250k records), Enterprise $99 (custom objects, products/quotes, sandboxes, 500k records) — billed annually
+- **Marketing**: $99 / $499 / $999 per account/mo (by prospect count). **Service**: $29 / $49 / $99 per user/mo. **AppConnect**: $249–$1,899/mo by task volume. **All-in-One bundle** from $349/$899/$2,599 per month.
+
+**Best for**: SMB/mid-market **services businesses** (agencies, consultancies, professional services) that want one tool for the deal *and* the delivery project, and that can live without native email sequencing. Not for outbound-heavy teams needing built-in cadences or teams needing deep native reporting.
+
+**Developer / platform-specific help**: For Insightly's REST API v3.1 (pod-specific base URL, Base64 Basic auth, `top`/`skip`/`count_total` pagination, plan-gated daily quota, ETag/`If-Match`, `CUSTOMFIELDS` array) or its workflow-automation webhooks, use `/sales-insightly`.
 
 ## Spreadsheets
 

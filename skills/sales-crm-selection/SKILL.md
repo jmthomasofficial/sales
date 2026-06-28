@@ -57,6 +57,7 @@ Ask the user:
 | EngageBay-specific setup, REST API (XML vs JSON, auth, pagination), outbound webhooks, pricing/plan limits | `/sales-engagebay {user's question}` |
 | Pipedrive-specific setup, API v1/v2, webhooks, custom-field hashes, token rate limits | `/sales-pipedrive {user's question}` |
 | Salesmate-specific setup, v4 API (accessToken/x-linkname headers, offset pagination, 1500 calls/hour), Sandy AI, sequences, calling/SMS, Smart Flow | `/sales-salesmate {user's question}` |
+| Insightly-specific setup, REST API v3.1 (pod base URL, Base64 Basic auth, top/skip/count_total pagination, plan-gated daily quota), workflow-automation webhooks, opportunity→project, custom objects | `/sales-insightly {user's question}` |
 | CRM data cleanup, deduplication, record matching | `/sales-data-hygiene {user's question}` |
 | Building outbound sequences across platforms | `/sales-cadence {user's question}` |
 | Contact enrichment for CRM records | `/sales-enrich {user's question}` |
@@ -144,6 +145,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-pipedrive` — Pipedrive platform help — pipeline-first sales CRM, REST API v1+v2 (x-api-token/OAuth, cursor pagination, free webhooks, token-based rate limits, v1 shutdown 2026-07-31)
 - `/sales-bitrix24` — Bitrix24 platform help — free-forever all-in-one suite (CRM + tasks + contact center + sites), method-based REST API (`crm.*` via `/rest/{user}/{code}/{method}`), inbound/outbound webhooks, OAuth, batch, MCP; cloud or self-hosted on-prem
 - `/sales-salesmate` — Salesmate platform help — AI sales CRM with built-in calling/SMS, sequences, Smart Flow, and Sandy AI copilot; v4 REST API (`{linkname}.salesmate.io/apis/`, `accessToken`+`x-linkname` headers, offset pagination, 1500 calls/hour, no inbound webhooks)
+- `/sales-insightly` — Insightly platform help — unified CRM + project management + marketing + service; REST API v3.1 (pod base URL, Base64 Basic auth, top/skip/count_total pagination, plan-gated daily quota 1k–100k, ETag/If-Match), workflow-automation webhooks (Professional+); opportunity→project, no email sequencing
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms
