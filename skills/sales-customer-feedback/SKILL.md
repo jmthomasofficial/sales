@@ -179,6 +179,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-pendo` — Pendo platform help (in-app NPS/CSAT/PMF surveys, product analytics, guides). Install: `npx skills add sales-skills/sales --skill sales-pendo`
 - `/sales-in-app-messaging` — In-app NPS/CSAT surveys as part of in-app messaging strategy. Install: `npx skills add sales-skills/sales --skill sales-in-app-messaging`
 - `/sales-typeform` — Typeform platform help — conversational forms, surveys, quizzes, API, Embed SDK. Install: `npx skills add sales-skills/sales --skill sales-typeform`
+- `/sales-noisely` — Noisely platform help — AI feedback aggregation across 23+ sources (reviews/social/support), AI categorization + sentiment + urgency, clustered action items, webhooks/Linear/Jira/Sheets; affordable alternative to enterprise VoC tools. Install: `npx skills add sales-skills/sales --skill sales-noisely`
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples
