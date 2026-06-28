@@ -475,3 +475,10 @@ Customers.ai uses identity resolution (X-Ray pixel) to grow ecommerce email list
 - **Watch-outs**: WordPress-only (need a self-hosted site); webhook omits social-action data; **Pro is a paid one-time/lifetime license** (~$299 single / ~$349 unlimited, best-effort) with free **Lite**; giveaways attract fake/self-referral entries — validate before rewarding.
 - **Refer-a-friend ≠ affiliate**: it's a giveaway *entry mechanic*, not commission-based partner tracking.
 - **Best for**: **WordPress** site owners/bloggers/ecommerce who want a native, one-time-cost viral giveaway with strong ESP sync. **Platform skill**: `/sales-rafflepress`.
+
+### In ShortStack
+
+- **Standalone SaaS campaign platform** for contests, giveaways, sweepstakes, quizzes, refer-a-friend, instant-win, landing pages, pop-ups, and social promos (hashtag, comment-to-enter), with lead capture, automatic winner selection, and analytics. Used by SMBs/agencies up to big brands (UFC/Netflix/Live Nation); 1B+ entries. **Free-forever plan** + paid tiers.
+- **Automation surface**: a real **Entries API** (`GET https://entries.shortstack.com/entries`, **`Authorization: Token token=`** header, `per_page` ≤5000, `sort`/`direction`, `{data:[...]}` response — reads entries; campaigns are UI-built) **and a SIGNED real-time webhook** on each new entry (**`X-Ss-Signature`** = HMAC of body + secret — verify it; a positive vs RafflePress/WPFunnels which have no HMAC), plus a **Webhooks management API**, sandbox, native **Mailchimp/HubSpot/Salesforce**, and Zapier. No MCP.
+- **Watch-outs**: campaigns aren't API-created (UI only); help center is Cloudflare-protected so the full endpoint catalog/payload schema needs in-account confirmation; contests attract fake/disposable entries (validate before the auto winner-draw); tiers scale to enterprise.
+- **Best for**: marketers who want a **standalone, brand-grade contest/giveaway tool with a proper Entries API + signed webhook** (not tied to WordPress), with a free tier to start. **Platform skill**: `/sales-shortstack`.
