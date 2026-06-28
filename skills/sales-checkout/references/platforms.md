@@ -7,6 +7,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Jotform](#in-jotform)
 - [In Builderall (SuperCheckout)](#in-builderall-supercheckout)
 - [In Shopify](#in-shopify)
+- [In BigCommerce](#in-bigcommerce)
 
 ## In Jotform
 
@@ -59,3 +60,11 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Watch transaction fees**: using a **third-party payment gateway** instead of **Shopify Payments** adds a per-sale fee (~2% on Basic, scaling down by tier) on top of card rates — switching to Shopify Payments removes it.
 - **Automation**: react to a sale via the **`orders/create` / `orders/paid` webhooks** (verify the HMAC on the raw body) and read/write via the **GraphQL Admin API** — build new integrations on **GraphQL** (REST is legacy as of 2024-10-01). Not a Merchant of Record, so you own tax compliance. **Platform skill**: `/sales-shopify`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
 - **Best for**: makers/DTC sellers who want a full store + checkout they can automate against. For pure checkout-page conversion on a digital product, a dedicated cart is often simpler.
+
+## In BigCommerce
+
+- **Open-SaaS commerce backend, like Shopify but fee-free on payments**: BigCommerce owns storefront, catalog, orders, customers, and checkout. Its differentiators vs Shopify are **$0 platform transaction fees** on embedded payment providers (using an open/third-party gateway adds a per-GMV surcharge that drops by tier), strong **B2B** (price lists, quotes), and an **API-first/headless** posture. **Not a Merchant of Record** — you own tax.
+- **Checkout**: optimized one-page checkout with digital wallets and BNPL built in; deeper customization is via the headless Checkout SDK rather than a native order-bump/upsell checkbox — for those conversion levers you'd add an app or run headless. **Abandoned-cart recovery and customer segmentation are gated above the entry tier.**
+- **Automation = REST + thin webhooks**: read/write via the **REST Management API** — most resources are **v3** (`/v3/catalog/products`, `/v3/customers`, `/v3/carts`, `/v3/hooks`) but the classic **Orders API is v2** (`/v2/orders`). Auth is the **`X-Auth-Token`** header on a store-level API account. **Webhooks are thin** — the callback carries only `{scope, store_id, data:{type,id}}`, so you must make a follow-up API call to get the order/product; there's **no HMAC** (secure with a custom secret header) and **no delivery log**, and subscriptions deactivate on repeated 4XX/5XX or inactivity. Rate limit is a per-30-second quota (~150 Standard/Plus, ~450 Pro).
+- **Watch for**: a stray **trailing slash returns 403** (as does a missing OAuth scope); budget for the **doubled API usage** every webhook implies. **Platform skill**: `/sales-bigcommerce`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
+- **Best for**: makers/growing DTC + B2B sellers who want a fee-free, automatable store backend. For pure checkout-page conversion on a single course or digital product, a dedicated cart (ThriveCart/SamCart) is usually simpler.
