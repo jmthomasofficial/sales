@@ -28,6 +28,7 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - [In Orum](#in-orum)
 - [In Amplemarket](#in-amplemarket)
 - [In Sendr](#in-sendr)
+- [In Waalaxy](#in-waalaxy)
 
 ## In Outreach
 - Outreach sequences = multi-step cadences with email, call, LinkedIn, and custom task steps on automated schedules
@@ -368,3 +369,13 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - **Best for**: Bulk cold email at scale where deliverability infrastructure matters more than multichannel. For LinkedIn+calls multichannel cadences, pair with another tool. Lead status is API-readable for CRM sync
 - **Limitation**: It's a sending engine, not a copy assistant — sequence strategy/copy is the user's job (this skill)
 - **Platform skill**: `/sales-instantly`
+
+## In Waalaxy
+
+- **Positioning**: Budget **LinkedIn-first** (LinkedIn + email) outreach that runs as a **Chrome extension** on your real LinkedIn session — solopreneur/founder/recruiter fit, Free tier, 99+ ready-made sequence templates.
+- **Model**: import prospects into a **prospect list**, then optionally enroll them into a **campaign** (sequence: connection request → message → follow-ups with human-like timing). There's **no "send message" API** — you import + the campaign executes through the connected LinkedIn account.
+- **Channels**: LinkedIn on all paid plans; **cold email / multichannel sequences require the Business plan**. **Email Finder** (credit-metered) on Pro+; enrichment included.
+- **API/automation**: REST API (`https://developers.waalaxy.com`, **`Authorization: Bearer`** key from CRM Sync settings) — `GET /prospectLists/getProspectLists`, `GET /campaigns/getAll` (paused/running only), `POST /prospects/addProspectFromIntegration` (each prospect needs a LinkedIn `url`, plus `prospectListId`, optional `campaignId`, **required `origin`**). **API gated to Advanced/Business.** Native HubSpot/Pipedrive + Make/Zapier/n8n; **no public reply webhook** (use native sync or poll).
+- **Safety/limits**: monthly **invitation caps** (Free 80 / Pro 300 / Advanced & Business 800) + a daily ramp; because it's an extension on the real session, exceeding volume is the top cause of **restricted LinkedIn accounts**. Warm new accounts slowly.
+- **Limitations**: extension-based execution needs the browser running; cold email is Business-only; reply management (LinkedIn Inbox) is a paid add-on; higher account-risk than cloud tools like LGM.
+- **Best for**: a cheap, simple LinkedIn-led motion for a solo founder/SMB (vs email-first lemlist or cloud-safe LGM). **Platform skill**: `/sales-waalaxy`.
