@@ -263,6 +263,13 @@ Typeform is a conversational form and survey builder — not a full funnel build
 - **Limitations**: No multi-step funnel page builder (no sales page → checkout → upsell → thank-you flow), no A/B testing on forms natively (use VWO or Unbounce for page-level testing), response limits shared across all forms (100/mo on Basic plan — burns fast with multiple funnels), no countdown timers or urgency elements. For full funnel flows, use ClickFunnels, Groove.cm, or GoHighLevel and embed Typeform for the form step.
 - **Best for**: High-converting lead capture forms, quiz funnels for segmentation, application/qualification flows with branching logic, and any form where completion rate matters more than volume.
 
+## In WPFunnels
+
+- **WordPress funnel builder for WooCommerce** (CartFlows/FunnelKit competitor): visual funnel canvas, landing/checkout/thank-you steps, **order bumps**, **one-click upsells/downsells**, A/B split testing, abandoned-cart recovery, conditional steps, lead capture, analytics — plus bundled **Mail Mint** email automation. Designed in Elementor/Gutenberg/Divi/Bricks/Oxygen.
+- **Automation surface**: **no hosted REST API** (it's a WP plugin). Per-funnel **outbound webhooks** (funnel canvas → three-dot → Webhook → Add Webhook; fields Name/Request URL/Method/Format/Event; body **All Fields** or **Select Fields**; **no documented event names, payload schema, or HMAC**), **Mail Mint** event triggers, and **WooCommerce** order hooks/REST for the underlying orders (order bumps + upsells are WooCommerce orders — the reliable way to read funnel revenue). Plus WordPress action/filter hooks.
+- **Watch-outs**: WordPress + WooCommerce required; webhook payload is undocumented (use Select Fields + capture a live delivery); webhooks, one-click upsells, A/B testing and order bumps are **Pro** (free plugin is basic); pricing best-effort (peers: FunnelKit ~$99.50–$399/yr, CartFlows ~$79–$449/yr).
+- **Best for**: WooCommerce store owners who want a **WordPress-native** funnel builder with post-purchase upsells and bundled email, lower learning curve than FunnelKit. **Platform skill**: `/sales-wpfunnels`.
+
 ## In Other Tools
 
 - **Systeme.io**: see the dedicated [In Systeme.io](#in-systemeio) section above, or use `/sales-systemeio`.
