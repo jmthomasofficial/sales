@@ -75,6 +75,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-vwo` — A/B testing, heatmaps, and experimentation methodology beyond Landingi's built-in tools
 - `/sales-leadpages` — Leadpages platform help (landing pages, pop-ups, alert bars, Leadmeter) — a close lower-cost alternative
 - `/sales-unbounce` — Unbounce platform help (Smart Traffic AI, freeform builder, DTR) — a higher-end PPC alternative
+- `/sales-instapage` — Instapage platform help (AdMap, AI Experiments, Personalization/DTR, heatmaps) — the premium post-click alternative
 - `/sales-audience-growth` — Growing an email list (lead magnets, cross-promotion, referral programs)
 - `/sales-email-marketing` — Email sequences to run after lead capture
 - `/sales-integration` — Connect Landingi to a CRM or ESP via Zapier, Make, or the API

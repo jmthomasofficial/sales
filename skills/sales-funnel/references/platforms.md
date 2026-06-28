@@ -22,6 +22,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In VWO](#in-vwo)
 - [In Unbounce](#in-unbounce)
 - [In Landingi](#in-landingi)
+- [In Instapage](#in-instapage)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -258,6 +259,19 @@ Landingi is an AI landing page builder ("landing page operation system") — sin
 - **Automation**: REST API (`api.landingi.com`, `X-Api-Key` or OAuth 2.0 Bearer) for landing pages / leads / `forms/{id}/submissions`; **per-form webhooks** (fire on submit, GET/POST, field mapping, no published HMAC); WordPress plugin; 170+ native integrations + Zapier. AI features consume a monthly **credit** pool.
 - **Plan limits**: Build $24/mo (10 pages, 2,000 visits, 1 domain), Optimize $119/mo (100 pages, 30k visits, A/B testing), Scale $229/mo+ (unlimited pages, 100k–500k visits, programmatic + Orbit), Enterprise. Each tier caps monthly visits.
 - **Best for**: solopreneurs, creators, and small marketing teams who want AI-assisted, A/B-tested landing pages at a lower price than Unbounce/Instapage — and bulk programmatic pages on Scale. Pair with a separate email/CRM tool. Note: custom-domain connection is slow and not fully automated (the #1 complaint).
+
+## In Instapage
+
+Instapage is a premium AI landing page + **post-click conversion** platform (owned by airSlate) for PPC/performance marketers and agencies — single landing pages and ad-matched variants, not a multi-step checkout funnel. For full platform help, use `/sales-instapage`.
+
+- **Landing pages**: Pixel-precise drag-and-drop builder, AI Content Generator, **Instablocks®/Global Blocks** (reusable blocks updated across many pages), **AMP + Thor Render Engine** for ~0.5s mobile pages.
+- **Ad alignment**: **AdMap®** visualizes ad-campaign structure and maps each ad → landing page; **Collections** group page variants per audience/campaign. Built for ad-to-page message match at scale.
+- **Optimization**: **A/B testing + AI Experiments** (AI auto-allocates traffic to winners) and **Personalization / Dynamic Text Replacement (DTR)** are **Optimize ($199/mo)+**; **heatmaps**, ad-to-page personalization, root-domain publishing, Global Elements, SSO, and Direct Lead Bypass are **Convert (custom/enterprise) only**.
+- **Lead capture**: forms with autoresponder/email; leads flow out via the per-form **Form Submit webhook** (POST, but internal `field_N` IDs not labels, 20s endpoint timeout, no documented HMAC) or the REST API.
+- **Automation**: REST API (`api.instapage.com/v1`, **Bearer personal token**) for workspaces / pages / collections / `submissions` / analytics; **200 req/min per token+IP plus a per-plan daily quota** (Create 5,000 / Optimize 10–15k / Convert 30k+, reset 00:00 UTC, both → 429 + `Retry-After`); 120+ native integrations + Zapier "New Form Submission" trigger; WordPress plugin.
+- **Plan limits**: Create $99/mo (15k visitors, no A/B testing/heatmaps), Optimize $199/mo (30–50k visitors, A/B testing + AI Experiments + DTR), Convert custom (heatmaps, ad-to-page personalization, root-domain publishing). 14-day trial on Create/Optimize only (2,500-visitor cap, CC required); no trial on Convert.
+- **Limitations**: NOT a full funnel/checkout builder — no multi-step funnel flows, upsell/downsell pages, order bumps, or cart. Send Instapage landing pages into a checkout (ThriveCart/SamCart) or use ClickFunnels/Groove.cm/GoHighLevel for multi-step flows.
+- **Best for**: PPC marketers and agencies running Google/Meta ads who want the deepest post-click testing/personalization and ad-to-page mapping — the **high-end** alternative to Unbounce, and pricier than Landingi/Leadpages. Pair with a separate email/CRM and checkout tool.
 
 ## In Jotform
 

@@ -128,7 +128,7 @@ Use these as baselines — not guarantees. Benchmarks assume warm-to-lukewarm tr
 ---
 ## Step 3: Platform-Specific Guidance
 
-For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, CartFlows, WPFunnels, FunnelKit, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Landingi, Jotform, Typeform, etc.), see references/platforms.md.
+For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, CartFlows, WPFunnels, FunnelKit, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Landingi, Instapage, Jotform, Typeform, etc.), see references/platforms.md.
 
 ---
 ## Step 4: Actionable Guidance
@@ -267,6 +267,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-leadpages` — Leadpages platform help (landing pages, pop-ups, alert bars, A/B testing, Leadmeter)
 - `/sales-unbounce` — Unbounce platform help (landing pages, Smart Traffic AI, A/B testing, popups, sticky bars, DTR)
 - `/sales-landingi` — Landingi platform help (AI landing page builder — Lunar AI generator, 400+ templates, A/B testing, EventTracker, Smart Sections, DTR, programmatic pages, Orbit MCP; REST API + per-form webhooks; lower-cost Unbounce/Leadpages alternative)
+- `/sales-instapage` — Instapage platform help (premium AI landing + post-click platform — AdMap, A/B testing, AI Experiments, Personalization/DTR, heatmaps; REST API + per-form submit webhook; the high-end Unbounce alternative)
 - `/sales-sendpulse` — SendPulse platform help (landing pages, email, SMS, chatbots, Automation 360)
 - `/sales-audience-growth` — Growing an email list (lead magnets, cross-promotion, referral programs)
 - `/sales-digital-products` — Selling digital products (platform selection, pricing, launch)
