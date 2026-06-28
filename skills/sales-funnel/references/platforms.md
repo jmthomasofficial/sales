@@ -23,6 +23,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Unbounce](#in-unbounce)
 - [In Landingi](#in-landingi)
 - [In Instapage](#in-instapage)
+- [In Convertri](#in-convertri)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -272,6 +273,17 @@ Instapage is a premium AI landing page + **post-click conversion** platform (own
 - **Plan limits**: Create $99/mo (15k visitors, no A/B testing/heatmaps), Optimize $199/mo (30–50k visitors, A/B testing + AI Experiments + DTR), Convert custom (heatmaps, ad-to-page personalization, root-domain publishing). 14-day trial on Create/Optimize only (2,500-visitor cap, CC required); no trial on Convert.
 - **Limitations**: NOT a full funnel/checkout builder — no multi-step funnel flows, upsell/downsell pages, order bumps, or cart. Send Instapage landing pages into a checkout (ThriveCart/SamCart) or use ClickFunnels/Groove.cm/GoHighLevel for multi-step flows.
 - **Best for**: PPC marketers and agencies running Google/Meta ads who want the deepest post-click testing/personalization and ad-to-page mapping — the **high-end** alternative to Unbounce, and pricier than Landingi/Leadpages. Pair with a separate email/CRM and checkout tool.
+
+## In Convertri
+
+Convertri is a speed-focused funnel + landing-page builder ("world's fastest") with a free-form drag-anywhere editor AND a built-in cart, upsells, and membership delivery — so it spans landing pages through checkout, unlike Landingi/Instapage. For full platform help, use `/sales-convertri`.
+
+- **Pages & funnels**: Free-form "Photoshop-for-browser" editor (no rows/columns), ready blocks, mobile-specific design, CDN hosting + free SSL for sub-3s pages, **page importer** (clone pages from other builders, Maximize), split testing, and **Dynamic Text Replacement (DTR)** for ad-to-page message match.
+- **Sell**: Integrated **shopping cart** with **one-click upsells** and **bump sells** (Stripe/PayPal), **membership delivery** (Scale+), and **interactive video** (buy buttons at video points, pixel firing on progress) — a fuller commerce stack than pure landing-page tools.
+- **Automation**: **No public REST API** — you cannot create/read pages or funnels programmatically. Data-out is the **Zapier API key** (Account → Integrations → Zapier; 8 triggers incl. New Product Sale, Product Refund, Subscription Cancelled) + **custom webhooks** (Sale/Rebill/Rebill Cancellation/Refund/Lead Capture). Webhooks carry `cverify` (SHA-1, first 8 chars uppercased) for verification; amounts are in pennies. Up to 5 webhooks/form, unlimited/product.
+- **Plan limits**: Convert $99/mo (100 pages, 5 domains, 250k impressions/mo), Scale ~$199/mo (unlimited pages, 10 domains, 500k impressions, membership + video hosting + A/B testing + DTR), Maximize $299/mo (unlimited everything, client sub-accounts, page importer, custom HTML). **Impression overage $30/250k**; video bandwidth 100GB/mo then $10/100GB; 14-day trial.
+- **Gotchas**: Zapier times out if a funnel has too many pages (keep **≤20 pages/funnel**); impression-metered pricing surprises high-traffic users; $99/mo entry is steep vs LanderLab/Carrd.
+- **Best for**: marketers/sellers who want fast pages **plus** a built-in cart + members area in one tool without a REST API. If you need programmatic page creation, choose Landingi/Instapage (REST API) or a WordPress builder (CartFlows/FunnelKit/WPFunnels) instead.
 
 ## In Jotform
 
