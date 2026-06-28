@@ -8,6 +8,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Builderall (SuperCheckout)](#in-builderall-supercheckout)
 - [In Shopify](#in-shopify)
 - [In BigCommerce](#in-bigcommerce)
+- [In Medusa](#in-medusa)
 
 ## In Jotform
 
@@ -68,3 +69,11 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation = REST + thin webhooks**: read/write via the **REST Management API** — most resources are **v3** (`/v3/catalog/products`, `/v3/customers`, `/v3/carts`, `/v3/hooks`) but the classic **Orders API is v2** (`/v2/orders`). Auth is the **`X-Auth-Token`** header on a store-level API account. **Webhooks are thin** — the callback carries only `{scope, store_id, data:{type,id}}`, so you must make a follow-up API call to get the order/product; there's **no HMAC** (secure with a custom secret header) and **no delivery log**, and subscriptions deactivate on repeated 4XX/5XX or inactivity. Rate limit is a per-30-second quota (~150 Standard/Plus, ~450 Pro).
 - **Watch for**: a stray **trailing slash returns 403** (as does a missing OAuth scope); budget for the **doubled API usage** every webhook implies. **Platform skill**: `/sales-bigcommerce`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
 - **Best for**: makers/growing DTC + B2B sellers who want a fee-free, automatable store backend. For pure checkout-page conversion on a single course or digital product, a dedicated cart (ThriveCart/SamCart) is usually simpler.
+
+## In Medusa
+
+- **Open-source (MIT) headless commerce engine you self-host or run on Medusa Cloud**: Medusa owns the storefront, catalog, orders, customers, and checkout in code you control — a developer framework (Node.js/TypeScript), not a turnkey store. **0% GMV/platform fee** on every tier and **no lock-in** (export anytime). **Not a Merchant of Record** — you own tax. Pick Medusa when you want full code-level control and to avoid per-sale fees; pick a hosted SaaS (Shopify/BigCommerce) or a drop-in cart (ThriveCart/SamCart) if you don't want to run infra.
+- **Checkout is yours to build**: you build the cart→checkout flow on the **Store API**; order bumps/upsells/A-B-tested carts aren't native checkbox features — you implement them (or wire a dedicated cart in front). Comes with a promotion engine, multi-region/currency, and multi-channel.
+- **Automation = REST APIs + an in-code event system, NOT outbound webhooks**: read/write via the **Admin API** (`/admin/...`) and **Store API** (`/store/...`); auth via **JWT Bearer** (from `/auth/{actor}/{provider}`), **admin API key in `Authorization: Basic`**, or **cookie session**; storefront calls need the **`x-publishable-api-key`** header. **There is no outbound-webhook UI** — to notify a CRM on purchase you write a **subscriber** (`src/subscribers/order-placed.ts`, `config.event = "order.placed"`) and make the HTTP call yourself (add your own retries/signing/logging), or install a community webhook plugin. Use the **Redis Event Module** in production (the default Local one loses events on restart).
+- **Watch for**: a real dev setup (Postgres + Redis + Node) and learning curve; **v1 vs v2** drift in tutorials/SDKs (v2 = `@medusajs/js-sdk` + `@medusajs/framework`). Pagination is `limit`/`offset` with a `count` total. **Platform skill**: `/sales-medusa`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
+- **Best for**: developers / GTM engineers / makers who want to own a fee-free, fully customizable store backend and are comfortable running (or paying Medusa Cloud to run) the infra. For a no-code store or a single-product checkout, a SaaS backend or dedicated cart is simpler.

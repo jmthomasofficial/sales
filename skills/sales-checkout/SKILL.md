@@ -143,6 +143,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-thrivecart` — ThriveCart platform help (lifetime-license cart: order bumps, 1-click upsells, affiliate center, Event Subscription API/webhooks; Pro+ $295/yr gating; no download protection; Learn deprecated)
 - `/sales-shopify` — Shopify platform help (full commerce backend: products/orders/customers/checkout; GraphQL Admin API + HMAC-signed webhooks; Checkout Extensibility is Plus-tier; REST legacy)
 - `/sales-bigcommerce` — BigCommerce platform help (open-SaaS commerce backend: products/orders/customers/checkout; REST Management API v3 + legacy v2 Orders, GraphQL Storefront/Admin; thin no-HMAC webhooks; $0 fee on embedded payments; not a Merchant of Record)
+- `/sales-medusa` — Medusa platform help (open-source MIT headless commerce engine: self-host or Medusa Cloud; Admin/Store REST APIs, JWT/API-key/session auth; events + subscribers instead of native outbound webhooks; 0% GMV fee; not a Merchant of Record)
 - `/sales-merchant-of-record` — Choosing a Merchant of Record / payments provider (Paddle vs Lemon Squeezy vs Polar vs Stripe; MoR vs self-managed tax)
 - `/sales-vwo` — VWO platform help (A/B test checkout pages, heatmaps, session recordings, form analytics)
 - `/sales-jotform` — Jotform platform help (payment forms, order forms, donation collection — simpler than dedicated checkout tools)
