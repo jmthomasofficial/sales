@@ -6,6 +6,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 
 - [In Jotform](#in-jotform)
 - [In Builderall (SuperCheckout)](#in-builderall-supercheckout)
+- [In Shopify](#in-shopify)
 
 ## In Jotform
 
@@ -49,3 +50,12 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation**: event-driven — **standard webhooks** (all account events) or the **Event Subscription API** (targeted); grant access on `order.success`, revoke on `order.refund`/`order.subscription_cancelled`. **No HMAC** — validate the shared `thrivecart_secret`; dedupe on `order_id`; match offers by numeric product id. REST API (token/OAuth, 60 req/min, PHP SDK).
 - **Caveats**: **no download/link protection** (gate files in your own app), and **ThriveCart Learn is deprecated** (→ ThriveAcademy) so don't build new course delivery on it.
 - **vs SamCart**: ThriveCart = own-it-forever lifetime; SamCart = $79–199/mo but includes affiliates at base and you keep recurring payments only while subscribed. **Platform skill**: `/sales-thrivecart`.
+
+## In Shopify
+
+- **Full commerce backend, not a standalone cart**: Shopify owns the storefront, products, orders, customers, AND checkout — a different shape from drop-in carts (ThriveCart/SamCart) that bolt onto an existing site. Pick Shopify when you're running a real store (esp. physical products / DTC); pick a dedicated cart when you just need a high-converting checkout for a course or digital product.
+- **Checkout is locked down — and the conversion levers are mostly Plus-tier**: the legacy `checkout.liquid` and "additional scripts" are **deprecated**; checkout changes now go through **Checkout Extensibility** (UI extensions + Functions). **Fully customizable checkout is effectively Shopify Plus**, so on Basic–Advanced you have limited control over the checkout page itself. Shop Pay one-click and Apple/Google Pay are the biggest built-in conversion wins on lower tiers.
+- **Order bumps / upsells = apps, not native**: post-purchase upsells and order bumps come from App Store apps (e.g. checkout/post-purchase extensions) rather than a native bump checkbox; budget for an app subscription.
+- **Watch transaction fees**: using a **third-party payment gateway** instead of **Shopify Payments** adds a per-sale fee (~2% on Basic, scaling down by tier) on top of card rates — switching to Shopify Payments removes it.
+- **Automation**: react to a sale via the **`orders/create` / `orders/paid` webhooks** (verify the HMAC on the raw body) and read/write via the **GraphQL Admin API** — build new integrations on **GraphQL** (REST is legacy as of 2024-10-01). Not a Merchant of Record, so you own tax compliance. **Platform skill**: `/sales-shopify`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
+- **Best for**: makers/DTC sellers who want a full store + checkout they can automate against. For pure checkout-page conversion on a digital product, a dedicated cart is often simpler.
