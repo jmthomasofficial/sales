@@ -16,6 +16,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [Keap](#keap)
 - [Ontraport](#ontraport)
 - [EngageBay](#engagebay)
+- [Salesmate](#salesmate)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -359,6 +360,29 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 **Best for**: Bootstrapped startups and small teams that want HubSpot-style breadth (CRM + marketing + service) on a tight budget and can live with rougher API ergonomics. Not for teams needing OAuth/signed webhooks, deep automation, or a large native-integration catalog.
 
 **Existing skill**: `/sales-engagebay` — full platform help including the REST API (XML-vs-JSON, auth, cursor pagination), outbound-only webhooks, pricing/plan gates, and contact/deal sync recipes
+
+## Salesmate
+
+**Positioning**: AI-powered sales CRM for SMB and mid-market teams (salesmate.io) — contacts/companies, deal pipelines, activities, **built-in calling + SMS**, email sequences, marketing automation, Smart Flow workflows, a ticketing/team inbox, and the **Sandy AI** copilot. An affordable Pipedrive/Close/Freshsales alternative whose differentiator is native voice/SMS plus AI baked across the funnel.
+
+**Strengths**:
+- **Native calling + SMS** (power dialer, voicemail drop) rather than a bolted-on integration — calling feels first-class
+- Genuine breadth at SMB pricing — CRM + sequences + marketing automation + tickets + AI copilot in one tool
+- Consistently high ease-of-use and support ratings (~4.6 on G2)
+- RESTful **v4 API** across contacts/companies/deals/activities/notes/custom modules, plus Zapier/Make/Pipedream
+
+**Weaknesses**:
+- **No inbound webhooks** in the public API — push events out via a Smart Flow API/Webhook action or iPaaS "Watch" triggers; write in via REST
+- Header-based auth (`accessToken` + `x-linkname`) with confusing naming (Postman labels the access-key value `sessionToken`); offset (not cursor) pagination; **1500 calls/hour per link**
+- **Sharp plan gates** — sequences + Sandy AI are Pro+, power dialer/custom modules/SLAs are Business+; Smart Flow automation is **credit-metered** and can stall
+- Calling/SMS numbers are a paid add-on; 24/7 support is Enterprise-only (otherwise live-chat-first, weekday hours); occasional reporting/mobile/deliverability complaints
+
+**Pricing** (best-effort, per user/mo, captured 2026-06; 15-day free trial):
+- Basic $23 (CRM only, no sequences/AI), Pro $39 (sequences, Sandy AI, quotes), Business $63 (power dialer, custom modules, SLAs), Enterprise custom (onboarding from $1,999). Calling/SMS numbers from ~$1.1/mo + usage.
+
+**Best for**: SMB/mid-market sales teams that want a built-in dialer + SMS and AI assistance without paying for HubSpot/Salesforce, and can live with header-auth ergonomics and no inbound webhooks. Not for teams needing inbound-webhook subscriptions or a deep native-integration catalog.
+
+**Existing skill**: `/sales-salesmate` — full platform help including the v4 REST API (auth headers, offset pagination, 1500/hour limit, search bodies), Smart Flow/webhook patterns, pricing/plan gates, and contact/deal sync recipes
 
 ## Spreadsheets
 

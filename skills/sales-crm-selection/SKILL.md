@@ -1,6 +1,6 @@
 ---
 name: sales-crm-selection
-description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Keap, Ontraport, EngageBay, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, weighing an all-in-one CRM + marketing automation tool, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
+description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Keap, Ontraport, EngageBay, Salesmate, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, weighing an all-in-one CRM + marketing automation tool, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
 argument-hint: "[describe your CRM selection question — e.g., 'which CRM for a 5-person SaaS startup' or 'should I switch from spreadsheets']"
 license: MIT
 version: 1.0.0
@@ -56,6 +56,7 @@ Ask the user:
 | Ontraport-specific setup, object-based API, webhooks, automation, or pricing | `/sales-ontraport {user's question}` |
 | EngageBay-specific setup, REST API (XML vs JSON, auth, pagination), outbound webhooks, pricing/plan limits | `/sales-engagebay {user's question}` |
 | Pipedrive-specific setup, API v1/v2, webhooks, custom-field hashes, token rate limits | `/sales-pipedrive {user's question}` |
+| Salesmate-specific setup, v4 API (accessToken/x-linkname headers, offset pagination, 1500 calls/hour), Sandy AI, sequences, calling/SMS, Smart Flow | `/sales-salesmate {user's question}` |
 | CRM data cleanup, deduplication, record matching | `/sales-data-hygiene {user's question}` |
 | Building outbound sequences across platforms | `/sales-cadence {user's question}` |
 | Contact enrichment for CRM records | `/sales-enrich {user's question}` |
@@ -142,6 +143,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-engagebay` — EngageBay platform help — affordable all-in-one CRM + marketing + service for startups/SMBs, REST API (XML-default, raw API-key auth, cursor pagination), outbound-only webhooks
 - `/sales-pipedrive` — Pipedrive platform help — pipeline-first sales CRM, REST API v1+v2 (x-api-token/OAuth, cursor pagination, free webhooks, token-based rate limits, v1 shutdown 2026-07-31)
 - `/sales-bitrix24` — Bitrix24 platform help — free-forever all-in-one suite (CRM + tasks + contact center + sites), method-based REST API (`crm.*` via `/rest/{user}/{code}/{method}`), inbound/outbound webhooks, OAuth, batch, MCP; cloud or self-hosted on-prem
+- `/sales-salesmate` — Salesmate platform help — AI sales CRM with built-in calling/SMS, sequences, Smart Flow, and Sandy AI copilot; v4 REST API (`{linkname}.salesmate.io/apis/`, `accessToken`+`x-linkname` headers, offset pagination, 1500 calls/hour, no inbound webhooks)
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms
