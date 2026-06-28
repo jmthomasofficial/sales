@@ -347,6 +347,7 @@ Router recommends a 4-skill sequence:
 | `/sales-apollo-sequences` | Apollo sequences — deliverability, A/B testing, mailbox config |
 | `/sales-mailshake` | Mailshake — campaigns, Lead Catcher, recipients, senders, API, webhooks |
 | `/sales-lemlist` | Lemlist — multichannel sequences, Lemwarm, People Database, enrichment, LinkedIn automation, WhatsApp, API |
+| `/sales-lagrowthmachine` | La Growth Machine — LinkedIn-first multichannel outbound automation (LinkedIn + email + X sequences, per-identity safety limits, waterfall enrichment, lookalike + LinkedIn intent signals, shared inbox, AI copy/voice). REST API (`apiv2.lagrowthmachine.com/flow`, `apikey` query param) — enroll leads into audiences (`POST /flow/leads`), list campaigns/audiences/identities, inbox webhooks (reply events) + MCP; native HubSpot/Clay/Make/Slack + Zapier/n8n; per-identity pricing (Basic €50 → Ultimate €150 with API/webhooks) |
 | `/sales-instantly` | Instantly — high-volume cold email (campaigns/subsequences across unlimited inboxes, free warmup + SISR IP rotation, inbox-placement tests, Unibox); REST API v2 (`api.instantly.ai/api/v2`, Bearer, cursor pagination, v2≠v1) + webhooks; Lead Finder (Credits) + CRM are separate paid products |
 | `/sales-smartlead` | Smartlead — campaigns, SmartSenders, SmartInfra, SmartAgents, SmartDialer, API, agency/white-label |
 | `/sales-yesware` | Yesware — email tracking, campaigns, templates, Prospector, Meeting Scheduler, Salesforce integration |

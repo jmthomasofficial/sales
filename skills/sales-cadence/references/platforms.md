@@ -351,6 +351,15 @@ Detailed per-platform cadence setup — campaign types, channel support, A/B tes
 - **Best for**: Teams wanting outreach triggered by intent signals (website visits, LinkedIn engagement) with AI-personalized messaging. Not for bulk cold outreach.
 - **Platform skill**: `/sales-swan`
 
+## In La Growth Machine
+
+- **Positioning**: LinkedIn-first **multichannel** outbound (LinkedIn + email + X/Twitter, phone steps) — "safely automating LinkedIn since 2017," cloud-based with dedicated proxies + data-driven safety limits. Built for GTM Engineers / Sales Ops / SDRs.
+- **Model**: you **enroll leads into an audience**; a **campaign** runs the **sequence** over it (conditions, branches, A/B). Outreach executes through **identities** (connected LinkedIn/email accounts), each with per-day safety limits — spread volume across identities.
+- **API/automation**: REST API (`https://apiv2.lagrowthmachine.com/flow`, **`apikey` query param**) — `POST /flow/leads` to enroll, plus Get Campaigns / List Audiences / List Identities and **Create/List Inbox Webhooks** (real-time lead-reply events; e.g. create a CRM contact on reply). Native HubSpot/Clay/Make/Slack + Zapier/n8n + an emerging **MCP server**. **API + webhooks are gated to the Ultimate plan.**
+- **Extras**: waterfall enrichment, lookalike, **LinkedIn intent signals** (auto-import ICP), shared multichannel inbox, AI Magic Messages + AI Voice.
+- **Limitations**: per-identity pricing (~€50 Basic → €150 Ultimate) scales with accounts; no API "send message" (enroll + sequence only); email channel still needs its own warmup/deliverability.
+- **Best for**: LinkedIn-led multichannel motions where cloud LinkedIn safety + a unified inbox matter (vs email-first lemlist). **Platform skill**: `/sales-lagrowthmachine`.
+
 ## In Instantly
 
 - **Sequences**: Multi-step cold-email campaigns with **subsequences** (branch follow-ups by reply outcome). Add leads + personalization via the API (`POST /leads` with `custom_variables` that resolve sequence merge tags)
