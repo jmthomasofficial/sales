@@ -54,6 +54,8 @@ If the request maps to a platform-specific skill, route:
 - Chameleon in-app microsurveys (NPS/CSAT/PMF) → `/sales-chameleon {your question}`
 - Vitally NPS/surveys (within a Customer Success platform) → `/sales-vitally {your question}`
 - ChurnZero NPS/CSAT/CES surveys → `/sales-churnzero {your question}`
+- FeatureOS / Hellonext feedback boards + roadmap + changelog → `/sales-featureos {your question}`
+- Frill feedback boards + roadmap + changelog → `/sales-frill {your question}`
 - In-app NPS/CSAT surveys → `/sales-in-app-messaging {your question}`
 - Product review collection (public reviews) → `/sales-customer-reviews {your question}`
 - Email survey delivery optimization → `/sales-email-marketing {your question}`
@@ -181,6 +183,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-typeform` — Typeform platform help — conversational forms, surveys, quizzes, API, Embed SDK. Install: `npx skills add sales-skills/sales --skill sales-typeform`
 - `/sales-noisely` — Noisely platform help — AI feedback aggregation across 23+ sources (reviews/social/support), AI categorization + sentiment + urgency, clustered action items, webhooks/Linear/Jira/Sheets; affordable alternative to enterprise VoC tools. Install: `npx skills add sales-skills/sales --skill sales-noisely`
 - `/sales-frill` — Frill platform help — affordable Canny/Nolt/UserVoice alternative: feedback boards (voting/comments), public roadmap, changelog announcements, surveys; REST API (cursor pagination) + HMAC-SHA256-signed webhooks. Install: `npx skills add sales-skills/sales --skill sales-frill`
+- `/sales-featureos` — FeatureOS (formerly Hellonext) platform help — feedback boards (feature_requests + voting), roadmap, changelog, knowledge base; REST API v3 (API-KEY header, page/per_page), OAuth 2.0 apps, webhooks (post/changelog events, auto-disable on failure), HellonextWidget embed with SSO. Install: `npx skills add sales-skills/sales --skill sales-featureos`
 - `/sales-fourfour` — Four/Four platform help — AI voice-of-customer copilot that mines conversations (calls/tickets/emails/chat) into Insights/Topics with an AI Analyst; OData REST API + CRM Importer API + HMAC-SHA256 webhooks + MCP server. Use it when you already have rich conversation data and want it queryable, vs soliciting structured surveys. Install: `npx skills add sales-skills/sales --skill sales-fourfour`
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
