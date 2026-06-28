@@ -71,6 +71,14 @@ one with real **B2B invoicing / purchase-order / net-terms** support.
 - **Best for:** cost-sensitive indie hackers who want MoR tax handling at the lowest fee and can tolerate a
   newer vendor.
 
+## Dodo Payments
+
+**Positioning:** Developer-first MoR for SaaS / AI / digital products — the most API/SDK-rich of the indie MoRs.
+- **Fee:** ~4% + $0.40/txn, no monthly fee (verify); between Creem (~3.x%) and Paddle/LS (~5%).
+- **Strengths:** deepest **developer experience** — full REST API, **9 SDKs** (TS/Python/Go/PHP/Java/Kotlin/C#/Ruby/RN), framework adapters (Next.js/Express/SvelteKit/…), **Standard Webhooks** signing, a **CLI**, and an **MCP server**; 220+ countries / 40+ methods; subscriptions + usage/credit billing + license keys; strong "AI-first"/indie positioning.
+- **Weaknesses:** younger vendor (longevity/enterprise-coverage risk vs Paddle); confirm tax-jurisdiction depth + B2B invoicing if you need them.
+- **Best for:** developers/AI-SaaS founders who want MoR tax handling **with a Stripe-grade API/SDK + MCP** and don't need Paddle's enterprise depth. **Platform skill:** `/sales-dodo-payments`.
+
 ## Gumroad
 
 **Positioning:** Creator-first MoR marketplace for digital products (less of a SaaS-subscription tool).

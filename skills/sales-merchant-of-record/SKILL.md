@@ -107,6 +107,7 @@ If you discover something not covered here, append it to `references/learnings.m
 ## Related skills
 
 - `/sales-paddle` — Paddle platform help (MoR API/webhooks, Billing vs Classic, tax/fee model)
+- `/sales-dodo-payments` — Dodo Payments platform help (developer-first MoR — full REST API, 9 SDKs, framework adapters, Standard-Webhooks signing, CLI + MCP server; ~4% + $0.40/txn)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (MoR for indie/self-serve SaaS, license keys, API)
 - `/sales-gumroad` — Gumroad platform help (creator MoR marketplace, digital products)
 - `/sales-checkout` — Checkout-conversion optimization across tools (order bumps, upsells, cart recovery)
