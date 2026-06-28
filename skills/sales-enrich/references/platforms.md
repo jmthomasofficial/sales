@@ -31,6 +31,7 @@ Detailed per-platform enrichment workflows, API endpoints, credit economics, and
 - [In Nooks (Waterfall Enrichment)](#in-nooks-waterfall-enrichment)
 - [In Amplemarket](#in-amplemarket)
 - [In Sendr (Data Studio)](#in-sendr-data-studio)
+- [In TexAu (waterfall enrichment + API)](#in-texau-waterfall-enrichment--api)
 
 ### In Apollo.io
 
@@ -493,4 +494,15 @@ Detailed per-platform enrichment workflows, API endpoints, credit economics, and
 - **Waterfall enrichment position**: Good as a secondary source for US email data. Weak on phones compared to Cognism (EMEA) or ZoomInfo (US). Best value is the champion tracking feature — no other enrichment tool offers systematic job change monitoring at this price point
 - **Best for**: SDR teams doing high-volume LinkedIn prospecting who want one-click CRM push. Champion tracking is the key differentiator. For phone-heavy outbound, pair with a provider that has stronger phone verification
 - **Platform skill**: `/sales-leadiq`
+
+### In TexAu (waterfall enrichment + API)
+
+- **Waterfall across 32+ providers**: right-click enrichment in the V3 table or programmatic calls cascade through providers (Apollo, Hunter, Snov, RocketReach, Clearbit, etc.) until data is found. Responses include the winning provider, per-provider execution logs, and latency
+- **LinkedIn enrichment**: `POST /enrich_profile` and `/enrich_company` (by URL), plus bulk `/enrich_profiles_bulk` and `/enrich_companies_bulk` (by URN/company id, ≤50/call, billed per result)
+- **Email + phone**: email finding (`/email_finding`) and verification (`/email_verification`) are **async jobs** — submit with a `webhook` URL and `data` array, then receive results at the webhook or poll `GET /email_finding_inquiry/{id}`. Find = 2 credits/person found, verify = 0.5/email
+- **Company + web signals**: `/web_tech_stack`, `/website_intelligence`, `/web_emails`, `/web_sitemap` enrich an account from its domain (technographics, contacts, structure)
+- **Pay-on-match economics**: failed lookups return `billed:false` and refund the credit — so a low fill rate costs nothing, but budget per *result* on bulk/search endpoints. `useCache` defaults to `true`; set `false` for fresh data. Check `/usage?month=YYYY-MM` for remaining credits
+- **Auth & access**: REST at `https://v3-api.texau.com/api/v1` with the `x-api-key` header; MCP server at `mcp.texau.com/mcp` for Claude/Cursor; n8n community nodes available. API + webhooks are plan-gated (Starter+ on the V3 platform)
+- **Waterfall position**: a budget, API+MCP-first alternative to Clay's waterfall — fewer providers than Clay's 150+, but pay-on-match credits and an MCP server make it agent-friendly for GTM engineers
+- **Platform skill**: `/sales-texau`
 

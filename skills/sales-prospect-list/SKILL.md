@@ -240,6 +240,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-zoominfo` — ZoomInfo platform help (Advanced Search, Saved Searches, exports)
 - `/sales-sendr` — Sendr platform help (Lead Finder 479M+ contacts, Data Studio enrichment, personality analysis)
 - `/sales-leadiq` — LeadIQ platform help (Chrome extension LinkedIn prospecting, champion tracking, AI Account Prospecting, GraphQL API)
+- `/sales-texau` — TexAu platform help (LinkedIn/web automations + recipes, V3 people/lead search API with Sales Nav URL and job-change filters, MCP server, n8n nodes)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples

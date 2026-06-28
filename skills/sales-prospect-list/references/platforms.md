@@ -37,6 +37,7 @@ Detailed per-platform list-building workflows, search filters, import/export pro
 - [Building prospect lists in Nooks](#building-prospect-lists-in-nooks)
 - [Building prospect lists in Amplemarket](#building-prospect-lists-in-amplemarket)
 - [Building prospect lists in Sendr (Lead Finder)](#building-prospect-lists-in-sendr-lead-finder)
+- [Building lists from TexAu (LinkedIn automation + API)](#building-lists-from-texau-linkedin-automation--api)
 
 ### In Apollo.io
 
@@ -409,4 +410,16 @@ Save the search as a dynamic list — new matches will appear automatically.
 - **Watch-outs**: Database depth/quality is generally rated below Apollo/ZoomInfo; budget Credits separately and verify before bulk sending
 - **Best for**: Teams already sending in Instantly who want one fewer tool; pair with a deeper database (Apollo/ZoomInfo) when coverage matters
 - **Platform skill**: `/sales-instantly`
+
+### Building lists from TexAu (LinkedIn automation + API)
+
+- **Two ways to build**: (1) classic Cloud/Desktop **automations/recipes** that drive LinkedIn, Sales Navigator, Twitter/X, and web scraping no-code; (2) the **V3 API** with `people_search` (700M+ cached index, ~0.1 credit/result — cheapest discovery), `profile_search` (live LinkedIn), and `lead_search` (30+ filters, `salesNavUrl`, `recentlyChangedJobs`, `sessionId` pagination)
+- **From a Sales Navigator search**: pass the Sales Nav URL into `lead_search` (`salesNavUrl`) to convert a saved search into a flat lead list, or import the CSV into the V3 table and right-click enrich
+- **Reference data first**: call `GET /search_reference_data` (free) to get valid `seniority`/`industries`/`functions`/`companySize` labels before building a `lead_search` body
+- **Warm-list angle**: `recentlyChangedJobs: true` surfaces recently-promoted/moved contacts — a job-change signal you can route to `/sales-intent`
+- **Account safety**: LinkedIn automations run on your own session cookie; bans are possible regardless of safety settings. Keep daily volumes human-like, use the cloud's dedicated IP/proxy, and don't stack two automation tools on one account
+- **Cost model**: pay-on-match credits (failed lookups return `billed:false`, no charge) on the API; classic Cloud bills monthly automation hours that **don't roll over**. Free tier = 50 credits
+- **Export/handoff**: native bidirectional CRM sync (HubSpot, Pipedrive, Salesforce, Zoho, GoHighLevel) and one-click pushes into Smartlead/Instantly/Lemlist/HeyReach/Expandi/Reply.io; n8n community nodes + MCP server (`mcp.texau.com/mcp`) for agent-driven runs
+- **Best for**: solopreneurs and GTM engineers who want LinkedIn list-building plus programmatic enrichment in one credit pool; a cheaper, API+MCP-first PhantomBuster/Clay alternative
+- **Platform skill**: `/sales-texau`
 
