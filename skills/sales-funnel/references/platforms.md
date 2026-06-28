@@ -21,6 +21,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In SendPulse](#in-sendpulse)
 - [In VWO](#in-vwo)
 - [In Unbounce](#in-unbounce)
+- [In Landingi](#in-landingi)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -245,6 +246,18 @@ Unbounce is a dedicated landing page builder and CRO platform focused on convers
 - **Integrations**: Native (Salesforce, HubSpot, Mailchimp, Marketo), 60+ Zapier in-app, 900+ via Zapier, webhooks, REST API.
 - **Limitations**: NOT a full funnel builder — no multi-step funnel flows, no upsell/downsell pages, no checkout/order forms, no order bumps. For multi-step funnels, use ClickFunnels, Groove.cm, or GoHighLevel and send traffic to Unbounce landing pages for specific conversion steps.
 - **Best for**: PPC marketers and agencies running Google/Meta ads who want the highest conversion rates on standalone landing pages. Smart Traffic is the standout feature for high-traffic campaigns. More powerful than Leadpages (AI optimization, freeform layout) but significantly more expensive ($99 vs $49 starting). Connect to a separate email tool and checkout tool.
+
+## In Landingi
+
+Landingi is an AI landing page builder ("landing page operation system") — single pages, pop-ups, and lead capture, not a multi-step funnel/checkout builder. For full platform help, use `/sales-landingi`.
+
+- **Landing pages**: Drag-and-drop Visual Builder + 400+ templates; **Lunar** AI page generator (brief → page) and AI copy/SEO. Trades pixel-level freedom for speed — advanced layouts often need HTML/CSS (less freeform than Unbounce/Instapage).
+- **Optimization**: **A/B testing**, **EventTracker** (click/engagement), **Smart Sections** (reusable sections synced across pages), and **Dynamic Text Replacement (DTR)** for ad-to-page message match — all **gated to Optimize ($119/mo) and up**.
+- **Scale**: **Programmatic landing pages** (bulk-generate from a data source), agency sub-accounts/white-label, and the **Orbit MCP server** (connects Lunar + Solis to your LLM) — **gated to Scale ($229/mo+)**.
+- **Lead capture & payments**: Form builder with lead export; sell products/services via PayPal/Stripe/PayU. Not a full cart — no order bumps/upsells; redirect to ThriveCart/SamCart for those.
+- **Automation**: REST API (`api.landingi.com`, `X-Api-Key` or OAuth 2.0 Bearer) for landing pages / leads / `forms/{id}/submissions`; **per-form webhooks** (fire on submit, GET/POST, field mapping, no published HMAC); WordPress plugin; 170+ native integrations + Zapier. AI features consume a monthly **credit** pool.
+- **Plan limits**: Build $24/mo (10 pages, 2,000 visits, 1 domain), Optimize $119/mo (100 pages, 30k visits, A/B testing), Scale $229/mo+ (unlimited pages, 100k–500k visits, programmatic + Orbit), Enterprise. Each tier caps monthly visits.
+- **Best for**: solopreneurs, creators, and small marketing teams who want AI-assisted, A/B-tested landing pages at a lower price than Unbounce/Instapage — and bulk programmatic pages on Scale. Pair with a separate email/CRM tool. Note: custom-domain connection is slow and not fully automated (the #1 complaint).
 
 ## In Jotform
 
