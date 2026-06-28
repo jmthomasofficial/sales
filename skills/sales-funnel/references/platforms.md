@@ -11,6 +11,9 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Systeme.io](#in-systemeio)
 - [In Builderall](#in-builderall)
 - [In WordPress (+ Elementor or Thrive)](#in-wordpress--elementor-or-thrive)
+- [In CartFlows](#in-cartflows)
+- [In WPFunnels](#in-wpfunnels)
+- [In FunnelKit](#in-funnelkit)
 - [In Closum](#in-closum)
 - [In Mailchimp](#in-mailchimp)
 - [In GetResponse](#in-getresponse)
@@ -102,6 +105,13 @@ Builderall is a budget all-in-one suite (website/funnel builders, MailingBoss em
 - **Thrive Architect + Thrive Optimize**: Build pages in Thrive, use Thrive Optimize for A/B testing. Pair with Thrive Leads for opt-in forms.
 - **Elementor + third-party**: Build pages in Elementor, use a separate checkout (ThriveCart, SamCart) embedded via iframe or redirect.
 - WordPress funnels require more setup but offer full control over hosting, speed, and SEO.
+
+## In CartFlows
+
+- **WordPress/WooCommerce sales-funnel & checkout builder** (cartflows.com, by Brainstorm Force — Astra/Spectra makers; 200k+ installs): modern checkout layouts (one/two-column, multi-step, instant), custom checkout-field editor, **dynamic rule-based order bumps**, **one-click upsells/downsells** (post-purchase, charged to the original WooCommerce order), A/B split testing, opt-in/thank-you steps, funnel analytics, and prebuilt templates designed in **Elementor/Divi/Beaver Builder/Bricks/Spectra/Gutenberg**. The **checkout-first, lean** option — its defining contrast with FunnelKit is that it has **no built-in email/CRM** (connect a third-party ESP).
+- **Automation surface**: **self-hosted WordPress only — no hosted REST API, no MCP**. Programmatic surface = **WP-CLI** (Pro; currently `wp cartflows license activate <key>`), **personalization shortcodes** (`[cartflows_order_fields field="first_name"]`, `[cartflows_url_fields]`), **Offer JS triggers/variables** on Upsell/Downsell steps (`{{order_id}}`/`{{txn_id}}`/`{{order_total}}` free; `{{offer_product_name/qty/price}}` Pro; Offer Accepted/Rejected scripts), **WordPress action/filter hooks**, **OttoKit (SureTriggers)/Zapier/Make** (1,000+ apps), and **Cart Abandonment Recovery** plugin **webhooks** (no published payload schema/HMAC — capture a live sample). **Funnel revenue = WooCommerce orders** (bumps + upsells) — read via the **WooCommerce REST API** (`/wp-json/wc/v3/orders`), filtering on the CartFlows flow order-meta; there is **no CartFlows read API**.
+- **Watch-outs**: WordPress + WooCommerce required; order bumps, one-click upsells/downsells, A/B testing, the Pro offer-JS vars, and WP-CLI are **Pro**; the #1 support issue is the **checkout 404 / "Page Not Found"** (WooCommerce checkout page not created/assigned, or a deleted flow) and the funnel **falling back to the default WooCommerce checkout**; CartFlows has its own checkout-field editor that **conflicts with third-party field plugins**. Pricing best-effort (peers: FunnelKit ~$99.50–$399/yr, WPFunnels Pro): plugin tiers ~$99–$299/yr by site count, a **Suite** bundle (~$199/yr: CartFlows Pro + Modern Cart + Cart Abandonment Recovery + Power Coupons + OttoKit), and **lifetime** deals (~$699/$999).
+- **Best for**: WooCommerce store owners who want a **lean, checkout-first WordPress funnel builder** with post-purchase upsells/order bumps and don't need a built-in CRM/email engine. **Platform skill**: `/sales-cartflows`.
 
 ## In Closum
 

@@ -128,7 +128,7 @@ Use these as baselines — not guarantees. Benchmarks assume warm-to-lukewarm tr
 ---
 ## Step 3: Platform-Specific Guidance
 
-For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Jotform, Typeform, etc.), see references/platforms.md.
+For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, CartFlows, WPFunnels, FunnelKit, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Jotform, Typeform, etc.), see references/platforms.md.
 
 ---
 ## Step 4: Actionable Guidance
@@ -247,6 +247,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related Skills
 
 - `/sales-clickfunnels` — ClickFunnels platform help (the category-defining all-in-one funnel builder, ClickFunnels 2.0 — funnels, checkout/upsells, email/Workflows, courses, Backpack affiliates; V2 REST API + signed webhooks)
+- `/sales-cartflows` — CartFlows platform help (lean checkout-first WordPress/WooCommerce funnel builder by Brainstorm Force — modern checkout layouts, dynamic order bumps, one-click upsells/downsells, A/B testing; no built-in CRM/email; no hosted REST API — WP-CLI, personalization + offer-JS shortcodes, WP hooks, OttoKit/Zapier, Cart Abandonment Recovery webhooks; funnel revenue read via WooCommerce orders; free + Pro/Suite/lifetime)
 - `/sales-wpfunnels` — WPFunnels platform help (WordPress funnel builder for WooCommerce — funnel canvas, order bumps, one-click upsells, A/B testing, bundled Mail Mint email; no REST API, per-funnel webhooks + WooCommerce order hooks; CartFlows/FunnelKit competitor, free Lite + Pro)
 - `/sales-funnelkit` — FunnelKit platform help (WooCommerce funnel builder + built-in CRM/automation suite, formerly WooFunnels/Autonami — checkout, order bumps, one-click upsells, A/B testing + email/SMS automations & cart recovery; Automations REST API `/wp-json/funnelkit-automations/` with api_key query param + in/outgoing webhooks; funnel revenue via WooCommerce; free + bundles)
 - `/sales-gohighlevel` — GoHighLevel platform help (all-in-one CRM + funnels + messaging + white-label SaaS resale, v2 API, webhooks)
