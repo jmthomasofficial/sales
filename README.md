@@ -28,6 +28,16 @@ Restart the session after install to pick up the new skill.
 
 Not sure which skill you need? Just run `/sales-do` and describe what you're trying to accomplish — it routes you to the right sales, GTM, or marketing skill.
 
+## Installing several skills at once
+
+If you want specific platform skills directly (rather than just the router), pass them all to **one** `--skill` flag — a single command downloads them together:
+
+```bash
+npx skills add sales-skills/sales --skill sales-fathom sales-fireflies sales-otter -a claude-code
+```
+
+Avoid running `npx skills add` once per skill — each separate run re-downloads the whole repository, so batching into a single command is much faster.
+
 ## Use without coding
 
 Download skills as files and use them in any AI chat app — no terminal or `npx` required.
