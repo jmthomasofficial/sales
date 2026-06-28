@@ -181,6 +181,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-typeform` — Typeform platform help — conversational forms, surveys, quizzes, API, Embed SDK. Install: `npx skills add sales-skills/sales --skill sales-typeform`
 - `/sales-noisely` — Noisely platform help — AI feedback aggregation across 23+ sources (reviews/social/support), AI categorization + sentiment + urgency, clustered action items, webhooks/Linear/Jira/Sheets; affordable alternative to enterprise VoC tools. Install: `npx skills add sales-skills/sales --skill sales-noisely`
 - `/sales-frill` — Frill platform help — affordable Canny/Nolt/UserVoice alternative: feedback boards (voting/comments), public roadmap, changelog announcements, surveys; REST API (cursor pagination) + HMAC-SHA256-signed webhooks. Install: `npx skills add sales-skills/sales --skill sales-frill`
+- `/sales-fourfour` — Four/Four platform help — AI voice-of-customer copilot that mines conversations (calls/tickets/emails/chat) into Insights/Topics with an AI Analyst; OData REST API + CRM Importer API + HMAC-SHA256 webhooks + MCP server. Use it when you already have rich conversation data and want it queryable, vs soliciting structured surveys. Install: `npx skills add sales-skills/sales --skill sales-fourfour`
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples
