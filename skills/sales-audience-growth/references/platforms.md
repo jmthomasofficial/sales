@@ -467,3 +467,11 @@ Customers.ai uses identity resolution (X-Ray pixel) to grow ecommerce email list
 - **Watch-outs**: **adding a user ≠ qualifying** (rewards only become due on qualification); **white-label + custom domain are Pro+** (reviewers flag custom-domain fees); pricing scales by **users** and is on the higher side (Basic ~$200 / Pro ~$400 / Enterprise ~$1,000); **no direct bank payouts** (PayPal/gift card/Stripe/commission/custom only).
 - **Referral ≠ affiliate**: runs customer referrals (can pay commissions) but isn't a partner-portal affiliate platform — compare via `/sales-affiliate-program`.
 - **Best for**: SaaS/ecommerce/service teams that want an **on-brand, well-documented-API referral program** with flexible rewards and CRM syncs, and don't mind the higher price. **Platform skill**: `/sales-referral-factory`.
+
+### In RafflePress
+
+- **WordPress giveaway/contest plugin** (by Awesome Motive) for viral list growth: drag-and-drop builder, **30+ bonus-entry actions** (email signup, social follows, refer-a-friend +10 entries, shares), hosted giveaway landing pages, winner picker, fraud protection. Self-hosted on WordPress.
+- **Automation surface**: **no hosted REST API** (it's a WP plugin) — instead **outbound webhooks** (Settings → Webhooks; JSON/FORM; fields `fullname`/`email`/`giveaway_id`/`giveaway_name`/`sign_up_date`; **no HMAC**; third-party **social-action data is NOT sent**), a **Zapier** "New Contestant Created" trigger (API key from the Join-an-Email-Newsletter action; one such action per giveaway), **15+ native ESPs** (Mailchimp/Kit/ActiveCampaign/MailerLite/Brevo…), Uncanny Automator, and WordPress hooks + URL-parameter prefill.
+- **Watch-outs**: WordPress-only (need a self-hosted site); webhook omits social-action data; **Pro is a paid one-time/lifetime license** (~$299 single / ~$349 unlimited, best-effort) with free **Lite**; giveaways attract fake/self-referral entries — validate before rewarding.
+- **Refer-a-friend ≠ affiliate**: it's a giveaway *entry mechanic*, not commission-based partner tracking.
+- **Best for**: **WordPress** site owners/bloggers/ecommerce who want a native, one-time-cost viral giveaway with strong ESP sync. **Platform skill**: `/sales-rafflepress`.
