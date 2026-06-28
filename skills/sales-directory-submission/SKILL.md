@@ -116,6 +116,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 ## Related skills
 
 - `/sales-getmorebacklinks` — GetMoreBacklinks platform help ($87-$247, done-for-you managed submissions)
+- `/sales-listingbott` — ListingBott platform help (AI done-for-you submission to 100+ directories, gradual ~4-5 week pacing, DR 0→15 guarantee, ~$299-999/site; no API)
 - `/sales-launch-directory` — DIY directory submission strategy across 30+ platforms
 - `/sales-producthunt` — Product Hunt launch strategy (requires manual effort — no service can do this for you)
 - `/sales-semrush` — Track DR, backlinks, and keyword rankings after submissions

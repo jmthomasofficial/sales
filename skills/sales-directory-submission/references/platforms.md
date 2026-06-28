@@ -69,6 +69,7 @@
 
 **Model**: Hybrid AI-automated + manual review, gradual rollout
 **URL**: https://listingbott.com
+**Platform skill**: `/sales-listingbott` (deep dive — process, tiers, DR guarantee, gotchas)
 
 | Plan | Price | Directories | Delivery |
 |---|---|---|---|

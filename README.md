@@ -716,6 +716,7 @@ Router recommends a 4-skill sequence:
 | `/sales-launchvibe` | LaunchVibe — instant free submission (DR10 dofollow), XP gamification |
 | `/sales-startupbase` | StartupBase — community-driven directory (DR39 dofollow), Spark newsletter |
 | `/sales-getmorebacklinks` | GetMoreBacklinks — managed directory submission service ($87-$247), 50-200 directories, DR 30+ guarantee |
+| `/sales-listingbott` | ListingBott — AI done-for-you directory submission service for launching startups: 100+ curated directories from a 10,000+ database, gradual ~4-5 week paced rollout, approve/decline review, duplicate detection, DR 0→15 guarantee; no API/dashboard (email-driven managed service), ~$299-999 per website |
 | `/sales-directory-submission` | Directory submission service comparison — managed vs automated vs DIY, 7 services compared |
 | `/sales-launch-directory` | Launch directory strategy — coordinates submissions across 22+ platforms, sequencing, backlink stacking |
 
