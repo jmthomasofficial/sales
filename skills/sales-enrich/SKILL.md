@@ -202,6 +202,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-sendr` — Sendr platform help (Data Studio enrichment, Lead Finder 479M+ contacts, personality analysis)
 - `/sales-leadiq` — LeadIQ platform help (Chrome extension prospecting, champion tracking, CRM enrichment, GraphQL API)
 - `/sales-texau` — TexAu platform help (waterfall enrichment across 32+ providers, async email finding/verification, web/company signals, REST API + MCP server)
+- `/sales-surfe` — Surfe platform help (LinkedIn-to-CRM Chrome extension + waterfall enrichment API, HubSpot/Salesforce/Pipedrive/Copper sync, async enrich endpoints + webhooks)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill
 
 ## Examples
