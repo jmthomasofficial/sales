@@ -76,6 +76,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ## Related skills
 
 - `/sales-membership` — Membership/course platform strategy, pricing, and retention, and choosing Memberstack vs a hosted course platform
+- `/sales-memberful` — Memberful (the closest membership-first alternative: own-your-audience subscriptions, private podcasts/newsletters, GraphQL API + signed webhooks + OAuth, on your own Stripe)
 - `/sales-checkout` — Checkout, subscription, and upsell optimization (Memberstack runs payments through Stripe)
 - `/sales-integration` — Wiring Memberstack's API/webhooks into a CRM, warehouse, or other tools
 - `/sales-email-marketing` — Email sequences for members (Memberstack doesn't send email — connect an ESP)
