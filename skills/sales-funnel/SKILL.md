@@ -248,6 +248,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 - `/sales-clickfunnels` — ClickFunnels platform help (the category-defining all-in-one funnel builder, ClickFunnels 2.0 — funnels, checkout/upsells, email/Workflows, courses, Backpack affiliates; V2 REST API + signed webhooks)
 - `/sales-wpfunnels` — WPFunnels platform help (WordPress funnel builder for WooCommerce — funnel canvas, order bumps, one-click upsells, A/B testing, bundled Mail Mint email; no REST API, per-funnel webhooks + WooCommerce order hooks; CartFlows/FunnelKit competitor, free Lite + Pro)
+- `/sales-funnelkit` — FunnelKit platform help (WooCommerce funnel builder + built-in CRM/automation suite, formerly WooFunnels/Autonami — checkout, order bumps, one-click upsells, A/B testing + email/SMS automations & cart recovery; Automations REST API `/wp-json/funnelkit-automations/` with api_key query param + in/outgoing webhooks; funnel revenue via WooCommerce; free + bundles)
 - `/sales-gohighlevel` — GoHighLevel platform help (all-in-one CRM + funnels + messaging + white-label SaaS resale, v2 API, webhooks)
 - `/sales-kartra` — Kartra platform help (all-in-one for coaches/course creators — funnels, checkout, memberships, webinars, affiliates; inbound API + IPN webhooks)
 - `/sales-groove` — Groove.cm-specific page building, checkout, and membership setup

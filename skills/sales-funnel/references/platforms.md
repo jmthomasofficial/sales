@@ -270,6 +270,14 @@ Typeform is a conversational form and survey builder — not a full funnel build
 - **Watch-outs**: WordPress + WooCommerce required; webhook payload is undocumented (use Select Fields + capture a live delivery); webhooks, one-click upsells, A/B testing and order bumps are **Pro** (free plugin is basic); pricing best-effort (peers: FunnelKit ~$99.50–$399/yr, CartFlows ~$79–$449/yr).
 - **Best for**: WooCommerce store owners who want a **WordPress-native** funnel builder with post-purchase upsells and bundled email, lower learning curve than FunnelKit. **Platform skill**: `/sales-wpfunnels`.
 
+## In FunnelKit
+
+- **WordPress/WooCommerce funnel builder + built-in CRM/automation suite** (formerly WooFunnels; automation plugin formerly Autonami) — the leading CartFlows/WPFunnels rival and a WP ClickFunnels alternative. Two plugins: **Funnel Builder** (checkout, rule-based order bumps, one-click upsells/downsells, A/B testing, sliding cart, opt-in/sales/thank-you pages) + **Automations** (CRM, email/SMS, segments, broadcasts, cart-abandonment recovery, workflows).
+- **Automation surface**: the differentiator is the **REST API + webhooks on the Automations side** — base `/wp-json/funnelkit-automations/`, **`?api_key=` query-param** auth (Settings → REST API), with **Tags/Lists/Fields/Contacts CRUD** (contact = email-keyed, tag/list-driven, status subscribed|bounced|unsubscribed|verified), plus **incoming webhooks** (a Webhook URL → triggers an automation, with Conditions) and **outgoing** (HTTP Request action). **Funnel revenue is WooCommerce orders** (order bumps + upsells) — read via the WooCommerce REST API; **no funnel-read API**.
+- **Watch-outs**: WordPress + WooCommerce required; the REST API is the **Automations** (contacts) side only; `api_key` is a query param (leak risk); webhook payload schemas aren't fully published; sold as two plugins (each Free + Pro) combined in **bundles** (Plus/Professional/Elite, ~$99.50–$399/yr — best-effort).
+- **Vs WPFunnels/CartFlows**: FunnelKit's edge is the **built-in CRM/email-SMS automation engine** (vs checkout-only CartFlows, or WPFunnels' bundled Mail Mint).
+- **Best for**: WooCommerce sellers who want a funnel builder **and** a native CRM/automation + cart-recovery stack in one, with a real contacts API. **Platform skill**: `/sales-funnelkit`.
+
 ## In Other Tools
 
 - **Systeme.io**: see the dedicated [In Systeme.io](#in-systemeio) section above, or use `/sales-systemeio`.
