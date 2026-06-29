@@ -12,6 +12,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Saleor](#in-saleor)
 - [In Wix eCommerce](#in-wix-ecommerce)
 - [In Square Online](#in-square-online)
+- [In Sellfy](#in-sellfy)
 
 ## In Jotform
 
@@ -106,3 +107,12 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation = standard Square APIs + HMAC webhooks**: read/write via the **Orders, Catalog, Inventory, Payments/Checkout, Customers** APIs at `https://connect.squareup.com/v2` (sandbox `connect.squareupsandbox.com`); auth is a **Bearer** token (personal access token, or **OAuth** whose access tokens **expire in 30 days**) plus a pinned `Square-Version: YYYY-MM-DD` header. Webhooks (`order.created`, `payment.created`, `inventory.count.updated`) carry an **HMAC-SHA256 signature over the notification URL + raw body** in `x-square-hmacsha256-signature` — verify with the SDK `WebhooksHelper`, follow up with a GET, retry on 24h window. **Not a Merchant of Record** — you own tax. An official **Square MCP server** (`mcp.squareup.com/sse`) exposes the whole API to AI agents.
 - **Watch for**: the **#1 complaint is POS↔online inventory sync lag → overselling** (online stock not decrementing, items stuck "sold out," sync toggles flipping off) — drive stock from the Inventory API, not the UI toggle. Limited design flexibility and a smaller app marketplace than Shopify. **Platform skill**: `/sales-square-online`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
 - **Best for**: retail/food and omnichannel sellers who want in-person + online on one Square backend and will automate against the commerce APIs. For a pure single-product checkout, a dedicated cart; for scale or fee-free growth, Shopify/BigCommerce.
+
+## In Sellfy
+
+- **Creator storefront with 0% platform fees, not a programmable cart**: Sellfy is a hosted, no-code store builder for **digital products, print-on-demand merch, physical goods, and subscriptions** with embeddable buy buttons. Its checkout is express (Stripe/PayPal/Apple Pay/Google Pay) but the conversion levers are thin and **plan-gated** — **product upselling and cart-abandonment recovery are Business+** ($59/mo annual), not on Starter; there is **no order-bump checkbox or 1-click post-purchase upsell flow** like a dedicated cart (ThriveCart/SamCart). Pick Sellfy when a creator wants a fast store with download protection; pick a dedicated cart for high-converting single-product checkouts.
+- **Sales-volume caps, not per-sale fees, drive cost**: 0% Sellfy transaction fee on every tier (processor ~2.9%+30¢ still applies), but each tier caps **annual revenue** — Starter ~$10k, Business ~$50k, Premium ~$200k — and crossing the cap forces an upgrade. Model expected annual revenue, not just feature needs.
+- **Digital protection built in**: **PDF stamping + download limits** on digital products; deliver via the unique auto-generated link, not a public URL.
+- **Automation = webhooks + Zapier, NO REST API**: there is **no public REST CRUD API** to create/read products or orders. React to sales via **outbound webhooks** (New Order, Subscription Bought/Canceled, Cart Abandoned, Email Subscribe/Unsubscribe, Contact Form — JSON POST, money in **cents**, **no HMAC** so secure with a secret URL path + dedupe on `id`) or the **Zapier API token** (`sellfy.com/user/integrations/apps/zapier`; Completed-payment/Refund/Reversed triggers). No backfill endpoint — persist every event on arrival.
+- **Not a Merchant of Record**: Sellfy does not remit VAT/GST — you own international tax. For global tax handled, see `/sales-merchant-of-record`. **Platform skill**: `/sales-sellfy`.
+- **Best for**: solo creators selling digital downloads, merch, or subscriptions who want a quick store with file protection and event-driven automation. For checkout-conversion optimization or programmatic commerce, look elsewhere.

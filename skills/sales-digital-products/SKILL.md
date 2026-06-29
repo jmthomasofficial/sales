@@ -84,6 +84,16 @@ Gumroad is the simplest platform for selling digital products — zero monthly f
 - **Best for**: First-time creators, side projects, quick product launches, software license key distribution. Move to Payhip or Lemon Squeezy when revenue exceeds ~$3K/month and fees become painful.
 - For platform-specific setup, use `/sales-gumroad`.
 
+### In Sellfy
+Sellfy is a creator storefront for digital products, print-on-demand merch, physical goods, and subscriptions:
+- **Pricing model is unusual — sales-volume caps, not per-sale fees**: 0% Sellfy transaction fee on all tiers (processor ~2.9%+30¢ still applies), but each tier caps **annual revenue** — Starter ~$10k ($22/mo annual), Business ~$50k ($59/mo), Premium ~$200k ($119/mo). Crossing the cap forces an upgrade, so model expected *annual* revenue, not just feature needs. Premium's ~$200k ceiling can be a hard wall for scaling sellers.
+- **Digital protection built in**: PDF stamping + download limits, auto-delivery via unique links — good for ebooks/files you don't want freely shared.
+- **Print-on-demand**: native POD (t-shirts, mugs, etc.) via 11 fulfillment centers — handy if you want merch alongside downloads without a separate Printful/Printify setup.
+- **Feature gates**: product upselling, cart abandonment, and affiliate marketing are **Business+**, not on Starter.
+- **Not a Merchant of Record**: you own VAT/GST/sales tax. Limited design (~10 themes), no blog, weak SEO. Payments are Stripe/PayPal only.
+- **Automation**: no public REST API — only outbound webhooks + a Zapier API token. Fine for event-driven CRM sync, not for programmatic catalog management.
+- **Best for**: creators who want a quick all-in-one store (downloads + merch + subscriptions) with file protection. Compare with Payhip (all features on free tier, EU/UK VAT handled) and Gumroad (full MoR tax). For setup, use `/sales-sellfy`.
+
 *You no longer need the platform guide details — focus on the user's specific situation.*
 
 ## Step 4 — Actionable guidance
@@ -129,6 +139,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-payhip` — Payhip platform help (digital downloads, courses, memberships, coaching, store builder, API)
 - `/sales-gumroad` — Gumroad platform help (digital products, license keys, Discover marketplace, API, webhooks)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (payments, subscriptions, license keys, tax compliance as merchant of record)
+- `/sales-sellfy` — Sellfy platform help (creator storefront: digital products, print-on-demand merch, subscriptions; 0% fee with annual sales-volume caps; PDF stamping; webhooks + Zapier, no REST API; not a MoR)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples
