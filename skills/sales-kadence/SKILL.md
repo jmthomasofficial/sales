@@ -75,6 +75,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-funnel` — Funnel strategy, page structure, and builder selection across tools (Spectra, GenerateBlocks, Elementor, SeedProd, ClickFunnels, Leadpages)
 - `/sales-spectra` — The closest rival: another Gutenberg-native block plugin (by Brainstorm Force / Astra) — compare blocks, performance, and plan gates
 - `/sales-generateblocks` — The minimalist, performance-first Gutenberg block plugin (by EDGE22/GeneratePress) — compare its few-primitives model and lean DOM against Kadence's 20+ blocks and design system
+- `/sales-stackable` — A design-focused Gutenberg-native block plugin (by Gambit Technologies) — 42 blocks + Global Design System but no form block/webhooks (Kadence has both); compare design controls and plan gates
 - `/sales-seedprod` — A non-Gutenberg WordPress page/landing-page builder plugin (Theme Builder + coming-soon pages) alternative
 - `/sales-vwo` — A/B testing and heatmap methodology Kadence lacks natively
 - `/sales-audience-growth` — Growing an email list (lead magnets, opt-in strategy) behind a Kadence Advanced Form

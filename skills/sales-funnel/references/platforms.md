@@ -28,6 +28,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Spectra](#in-spectra)
 - [In Kadence Blocks](#in-kadence-blocks)
 - [In GenerateBlocks](#in-generateblocks)
+- [In Stackable](#in-stackable)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -336,6 +337,18 @@ GenerateBlocks is a **minimalist, high-performance Gutenberg block plugin** for 
 - **Plan limits**: Free (WordPress.org, core blocks + Query Loop); **Pro Personal ~$59/yr (1 site)**, **Pro Professional ~$99/yr (up to 500 sites)**, **GeneratePress One ~$149/yr** bundle (GP Premium + GB Pro + GenerateCloud). *(Pricing best-effort — verify.)* Dynamic Data, Global Styles, the template/asset library, device visibility, and the advanced design controls are **Pro**; Pro features can degrade if the license lapses.
 - **Gotchas**: the **few-blocks model is the learning curve** (Container + Grid compose everything — no ready-made widgets, unlike Kadence/Stackable); **GenerateBlocks 2.0 was a rewrite** (dynamic tags, unified Query Loop, new Styles engine — pre-2.0 tutorials mislead); block CSS is generated per page so **regenerate assets + clear cache** after a migration/major update or inner pages render unstyled; no native A/B testing/heatmaps (add VWO/Clarity).
 - **Best for**: performance-conscious WordPress owners/developers who want the **leanest possible** funnel pages and full design control from primitives, on their own hosting/SEO, pairing a form plugin + cart + ESP. If you want dozens of ready-made widget blocks choose Kadence/Stackable; if you need a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In Stackable
+
+Stackable is a **design-focused, Gutenberg-native block plugin** for WordPress (by **Gambit Technologies / gambitph**; GPLv3, 200k+ installs, 4.9★, among the lightest block plugins). Like Spectra/Kadence/GenerateBlocks it **extends** the native block editor, so funnel *pages* are built as standard WordPress blocks — its angle is rich design controls + a Global Design System with a lean footprint. It is **not** an all-in-one and, notably, has **no form block, popup builder, header/footer builder, or WooCommerce blocks.** For full platform help, use `/sales-stackable`.
+
+- **Pages & blocks**: **42 blocks (free)** across Essential (Columns, Heading, Text, Image, Button, Icon), Special (Carousel, Tabs, Accordion, Timeline, Map, Pricing, Testimonial, Count Up, Progress), and Section (Hero, Call to Action, Feature/Feature Grid, Card, Team, Blog Posts) — plus the **Design Library** (375+ patterns; ~107 free), **Global Design System** (Global Colors/Typography, block defaults), theme.json/block-theme support, and responsive editing. **Pro** adds **Dynamic Content** (bind to ACF/Metabox/JetEngine), **Motion Effects**, **Conditional Display**, **Role Manager**, and per-block **Custom CSS**.
+- **Lead capture**: **no form block** — pair a third-party form plugin and use its ESP/webhook delivery. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart and **no WooCommerce blocks** — add commerce via WooCommerce or a WooCommerce funnel plugin (CartFlows/FunnelKit). For strategy use `/sales-checkout`.
+- **Automation**: no hosted REST API or outbound webhook (it's a WP plugin). Surface = the **WordPress core REST API** (block markup is `stackable/`-namespaced in `post_content`, Application-Password auth) + the documented **`stackable_force_css_load`** filter (force-load Stackable's frontend CSS) and the WordPress `render_block` filter. GPLv3 source on GitHub for deeper extension; no Zapier/Make app.
+- **Plan limits**: Free (WordPress.org, all 42 blocks + Global Design System); **Premium ~$49/yr** and **All Access Pass ~$89/yr**, both starting at **1 site** with 10/Unlimited and Lifetime toggles; 30-day money-back. *(Pricing best-effort — verify.)* Dynamic Content, Motion Effects, Conditional Display, Role Manager, per-block Custom CSS, and the expanded Design Library are **Pro**; Pro features can degrade if the license lapses.
+- **Gotchas**: the **v2→v3 migration** is the #1 footgun (v3 was a rewrite; v2 blocks persist as separate blocks gated in Settings → Migration — test on staging); **blocks not showing in editor** (JS conflict/stale build/v2 loading off); **styles missing on dynamically-injected markup** (use `stackable_force_css_load`); major-update regressions can need a rollback; no native A/B testing/heatmaps (add VWO/Clarity).
+- **Best for**: WordPress owners/designers who want **rich design control on native Gutenberg** with a lean footprint and their own hosting/SEO, bolting on a form plugin + cart + ESP. If you need built-in forms/popups choose Spectra/Kadence/aBlocks; if you want a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 

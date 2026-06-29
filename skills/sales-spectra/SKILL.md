@@ -76,6 +76,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-cartflows` — WordPress/WooCommerce funnel + checkout builder by the same makers (Brainstorm Force); Spectra builds the pages, CartFlows adds the cart/upsells
 - `/sales-kadence` — The closest rival: another Gutenberg-native block plugin (by StellarWP) — compare blocks, performance, plan gates, and developer hooks
 - `/sales-generateblocks` — The minimalist, performance-first Gutenberg block plugin (by EDGE22/GeneratePress) — compare its few-primitives model and lean DOM against Spectra's 30+ blocks
+- `/sales-stackable` — Another Gutenberg-native block plugin (by Gambit Technologies) — design-focused with 42 blocks but no form/popup builder (Spectra ships both); compare blocks, plan gates, and developer hooks
 - `/sales-seedprod` — Another WordPress page/landing-page builder plugin (a non-Gutenberg alternative with Theme Builder + coming-soon pages)
 - `/sales-vwo` — A/B testing and heatmap methodology Spectra lacks natively
 - `/sales-audience-growth` — Growing an email list (lead magnets, opt-in strategy) behind a Spectra form
