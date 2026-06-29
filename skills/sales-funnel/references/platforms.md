@@ -25,6 +25,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Instapage](#in-instapage)
 - [In Convertri](#in-convertri)
 - [In SeedProd](#in-seedprod)
+- [In Beaver Builder](#in-beaver-builder)
 - [In Spectra](#in-spectra)
 - [In Kadence Blocks](#in-kadence-blocks)
 - [In GenerateBlocks](#in-generateblocks)
@@ -303,6 +304,18 @@ SeedProd is a self-hosted **WordPress** drag-and-drop website + landing-page bui
 - **Plan limits**: Basic $79/yr (1 site, 50 templates), Plus $199 (3 sites, +Theme Builder), Pro $399 (5 sites, 300+ templates, +Zapier, +Dynamic Text), Elite $599 (100 sites, +WooCommerce, +Domain Mapping). Annual, **intro-priced — renews at full rate**; free version on WordPress.org.
 - **Gotchas**: Coming-soon/maintenance mode can lock the whole site (and you) out even after deactivating — toggle off + clear cache *before* deactivating; **no native A/B testing/heatmaps/analytics** (add VWO/Clarity); WooCommerce + Domain Mapping are **Elite-only**; nested-div output can hurt Core Web Vitals on heavy pages.
 - **Best for**: WordPress owners who want pages + a full theme under their own hosting/SEO control without a hosted SaaS, and who'll bolt on a cart + ESP. If you need a built-in cart or programmatic page creation via REST, choose an all-in-one (ClickFunnels/Kartra) or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In Beaver Builder
+
+Beaver Builder is a **standalone, drag-and-drop WordPress page builder** (by **FastLine Media**) — unlike SeedProd it's a mature builder known for **stability, clean/semantic markup, and low lock-in**; unlike Spectra/Kadence it's **not** Gutenberg-native (it builds pages as **Rows → Columns → Modules** in its own live front-end editor over any theme). It builds the funnel's *pages*; it is **not** an all-in-one (no native cart, no email sequences, no A/B testing). For full platform help, use `/sales-beaver-builder`.
+
+- **Pages & modules**: Live front-end editor with **Rows/Columns** layout + **Modules** (Heading, Photo, Button, Gallery, Slider, Tabs, HTML, **Subscribe Form**, Posts…), reusable **Templates** and **Saved Rows/Modules** (optionally **global**), and the lightweight **Beaver Builder Theme**. **Beaver Themer** (on all paid tiers) adds dynamic **headers/footers/archives/singular/404** templates with **Field Connections** (WordPress/custom-field/**ACF**/EDD/The Events Calendar/**WooCommerce** data) and a **Loop Builder** for dynamic listings.
+- **Lead capture**: the built-in **Subscribe Form** module writes to a connected ESP (Mailchimp etc.; extend services via `fl_builder_subscribe_form_services`); for arbitrary destinations use a third-party form plugin + Zapier. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart — build/customize **WooCommerce** templates with Themer (WooCommerce is the cart), or pair with a WooCommerce funnel plugin (CartFlows officially supports Beaver Builder for step design / FunnelKit) for order bumps + upsells. For strategy use `/sales-checkout`.
+- **Automation**: **no hosted REST API or outbound webhook** (it's a WP plugin). The real developer surface is a **PHP API** — **custom modules** (extend `FLBuilderModule`, register with `FLBuilder::register_module()`) + a large **`fl_builder_*` hooks/filters** surface (searchable Hooks Reference at hooks.wpbeaverbuilder.com) — plus the **WordPress core REST API/WP-CLI** (a page's layout is `post_content` + the serialized **`_fl_builder_data`** post meta — best-effort, undocumented; parse server-side). For event-driven flows hook `save_post`/`publish` and POST yourself.
+- **Plan limits**: Starter ~$89/yr (1 site), Plus ~$179 (3), Professional ~$299 (50, +Multisite), Unlimited ~$546 (∞, +White Labeling); **Themer + Loop Builder + WooCommerce ship on all paid tiers**; free **Lite** (WordPress.org) = reduced modules, no Themer/templates. *(Pricing best-effort — verify.)*
+- **Gotchas**: after a migration the builder can be **deactivated on all pages except the home page** → run a **serialized-data-safe search-replace** (WP-CLI `search-replace --all-tables`) + clear cache + re-save; **"not working after upgrading"** = cache/stale-CSS or plugin/theme conflict (update BB+Themer+Theme together, clear caches, re-save); clean markup ≠ auto-fast — **big pages still load/edit slowly** (optimize images, cache, split pages); **multisite = Professional+**, **white label = Unlimited-only**; no native A/B testing/heatmaps (add VWO/Clarity). **Upside: deactivating BB leaves text cleanly in the default editor** (low lock-in vs block plugins).
+- **Best for**: freelancers/agencies who want a **stable, clean-markup** builder with predictable client handoffs and low lock-in, building pages under their own hosting/SEO and bolting on a cart (WooCommerce/CartFlows) + ESP. If you want the leanest Gutenberg-native output choose Spectra/GenerateBlocks; if you need a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Spectra
 
