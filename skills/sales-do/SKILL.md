@@ -72,6 +72,7 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-checkout` | Checkout optimization (ThriveCart, SamCart, Stripe, Shopify, etc.) |
 | `/sales-multichannel-selling` | Multichannel & marketplace selling — sell one catalog on Amazon/eBay/Etsy/Walmart/TikTok Shop/Google/Meta from one store backend, oversell prevention, channel-manager selection (LitCommerce, Sellbrite, Codisto, CedCommerce, Channable) |
 | `/sales-merchant-of-record` | Merchant of Record / payments-provider selection (Paddle vs Lemon Squeezy vs Polar vs Creem vs Stripe; MoR vs self-managed tax) |
+| `/sales-subscription-billing` | Recurring-billing engine selection & operation (Chargebee, Recurly, Maxio, Zuora, Stripe Billing, Orb, Lago, Zoho Billing); usage-based/metered pricing, dunning, proration, revenue recognition — stay seller of record, keep tax in-house |
 | `/sales-digital-products` | Digital product sales (Gumroad, Podia, Payhip, Lemon Squeezy, etc.) |
 | `/sales-affiliate-program` | Affiliate programs (PartnerStack, Refersion, ShareASale, GrooveAffiliate) |
 | `/sales-influencer-marketing` | Influencer marketing (Modash, GRIN, Upfluence, CreatorIQ, Aspire, etc.) |

@@ -98,6 +98,24 @@ the seller of record**.
   the fee delta on a MoR is large and you can absorb the compliance burden. Stripe Billing/Invoicing is the
   strongest for complex B2B.
 
+## Billing engines (Chargebee / Recurly / Maxio) — NOT a MoR, but adjacent
+
+A **subscription-billing engine** sits **on top of** a processor (usually Stripe) and adds recurring-billing
+depth — flexible catalog/pricing, dunning, proration, revenue recognition — but it is **NOT a Merchant of
+Record**. With a billing engine you stay the **seller of record** and still own tax registration/remittance
+(same liability as bare Stripe). It's the path for teams that want **billing depth while keeping tax in-house**
+(or pairing with a tax engine like Anrok/Avalara).
+
+- **Chargebee** — broadest subscription + usage billing, dunning (Smart Retry), proration, RevRec (add-on);
+  orchestrates 40+ gateways. Free Starter (cumulative ~$250K cap → 0.75%), Performance ~$7,188/yr. **Platform
+  skill:** `/sales-chargebee`.
+- **Recurly** — churn/recovery-focused billing engine (from ~$149/mo + fees).
+- **Maxio** — B2B SaaS billing tied to RevOps + revenue recognition (ex-Chargify + SaaSOptics).
+
+**Decision shortcut:** want tax remittance off your plate → **MoR** (Paddle/LS/Polar/Creem/Dodo). Want billing
+depth but keep tax in-house → **billing engine** (Chargebee/Recurly/Maxio) on your own gateway. For choosing
+*among billing engines* (incl. Stripe Billing/Zuora/Orb/Lago), use **`/sales-subscription-billing`**.
+
 ## When to choose MoR vs self-managed (Stripe)
 
 - **Choose a MoR (Paddle/LS/Polar/Creem)** when: you sell **internationally** and don't want to register/file
@@ -117,3 +135,4 @@ the seller of record**.
 - **Scaling into B2B/enterprise, deepest tax coverage, invoicing:** Paddle.
 - **Creator selling one-off digital products:** Gumroad.
 - **Have finance ops / need control / mostly domestic:** Stripe + Stripe Tax (self-managed).
+- **Want billing depth but keep tax in-house (not a MoR):** Chargebee/Recurly/Maxio on your own gateway — choose among them with `/sales-subscription-billing`.

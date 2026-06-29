@@ -48,6 +48,8 @@ assumptions, then ask 1–2 critical clarifiers.
 | Checkout-conversion optimization (order bumps, upsells, cart recovery) | `/sales-checkout {question}` |
 | Subscription churn / dunning / retention tactics | `/sales-membership {question}` |
 | Two-sided **marketplace** seller payouts (paying out many suppliers) | `/sales-marketplace-payouts {question}` |
+| Choosing a **billing engine** (stay seller of record, keep tax in-house): Chargebee/Recurly/Maxio/Stripe Billing/Zuora/Orb/Lago | `/sales-subscription-billing {question}` |
+| **Chargebee**-specific API/webhooks/config | `/sales-chargebee {question}` |
 
 Otherwise, answer from the framework below.
 
@@ -110,6 +112,8 @@ If you discover something not covered here, append it to `references/learnings.m
 - `/sales-dodo-payments` — Dodo Payments platform help (developer-first MoR — full REST API, 9 SDKs, framework adapters, Standard-Webhooks signing, CLI + MCP server; ~4% + $0.40/txn)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (MoR for indie/self-serve SaaS, license keys, API)
 - `/sales-gumroad` — Gumroad platform help (creator MoR marketplace, digital products)
+- `/sales-subscription-billing` — Choosing & operating a billing engine (Chargebee/Recurly/Maxio/Stripe Billing/Zuora/Orb/Lago) when you stay seller of record and keep tax in-house — the *other* billing decision next to MoR
+- `/sales-chargebee` — Chargebee platform help (subscription-billing engine on your own gateway — NOT a MoR; API/webhooks, dunning, proration, RevRec)
 - `/sales-checkout` — Checkout-conversion optimization across tools (order bumps, upsells, cart recovery)
 - `/sales-membership` — Subscription retention, churn, and dunning strategy
 - `/sales-marketplace-payouts` — Paying out many suppliers in a two-sided marketplace (the supply side)
