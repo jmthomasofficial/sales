@@ -9,6 +9,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Shopify](#in-shopify)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
+- [In Wix eCommerce](#in-wix-ecommerce)
 
 ## In Jotform
 
@@ -77,3 +78,12 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation = REST APIs + an in-code event system, NOT outbound webhooks**: read/write via the **Admin API** (`/admin/...`) and **Store API** (`/store/...`); auth via **JWT Bearer** (from `/auth/{actor}/{provider}`), **admin API key in `Authorization: Basic`**, or **cookie session**; storefront calls need the **`x-publishable-api-key`** header. **There is no outbound-webhook UI** — to notify a CRM on purchase you write a **subscriber** (`src/subscribers/order-placed.ts`, `config.event = "order.placed"`) and make the HTTP call yourself (add your own retries/signing/logging), or install a community webhook plugin. Use the **Redis Event Module** in production (the default Local one loses events on restart).
 - **Watch for**: a real dev setup (Postgres + Redis + Node) and learning curve; **v1 vs v2** drift in tutorials/SDKs (v2 = `@medusajs/js-sdk` + `@medusajs/framework`). Pagination is `limit`/`offset` with a `count` total. **Platform skill**: `/sales-medusa`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
 - **Best for**: developers / GTM engineers / makers who want to own a fee-free, fully customizable store backend and are comfortable running (or paying Medusa Cloud to run) the infra. For a no-code store or a single-product checkout, a SaaS backend or dedicated cart is simpler.
+
+## In Wix eCommerce
+
+- **Commerce inside a no-code website builder, not a standalone cart**: Wix eCommerce (Wix Stores) owns the storefront, catalog, orders, and a **custom checkout** (Wix Payments or Stripe/PayPal) on the same platform as your site, bookings, and POS. Pick Wix when a solopreneur/small store wants design freedom + an easy store in one place; pick a dedicated cart (ThriveCart/SamCart) for a high-converting single-product checkout, or Shopify/BigCommerce for a store built to scale.
+- **eCommerce is plan-gated**: selling requires the **Core plan (~$29/mo)** or higher — the **Light (~$17/mo)** plan can't run a store. **Advanced shipping + automated sales tax are Business (~$39/mo)+**, and **abandoned-cart recovery / advanced merchandising are paywalled above entry** — confirm the conversion lever you need isn't gated before subscribing. No extra Wix platform fee on **Wix Payments** (you still pay the processor rate).
+- **Conversion levers**: custom checkout fields, currency rules, coupons/discounts, subscriptions, and one-tap wallets are built in; deeper order-bump/upsell flows lean on App Market apps or **Wix Headless** rather than a native bump checkbox. Multichannel selling (Instagram/Facebook/eBay/Amazon) syncs the same catalog.
+- **Automation = REST + signed-JWT webhooks**: read/write via the **Stores Products v3** API (`/stores/v3/products/query`) and **eCommerce Orders** API (`/ecom/v1/orders/search`) at `www.wixapis.com`; auth is an **API key** (`Authorization` + `wix-site-id`) for self-managed/headless or **OAuth** for 3rd-party apps. Webhooks (Order Approved/Updated/Canceled) arrive as a **signed JWT** you verify with the app public key — respond 200 within **1250 ms**, dedupe (duplicates + out-of-order happen), and follow up with a GET since payloads can be partial. Not a Merchant of Record — you own tax.
+- **Watch for**: a **JS-heavy** front end (slower loads, Core Web Vitals/SEO risk), **template lock-in** (changing template after publishing can lose content), and a **walled garden** with no clean store export — budget for migration pain if you outgrow it. **Platform skill**: `/sales-wix`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
+- **Best for**: solopreneurs and small/service-plus-store sellers who want a no-code site + store + checkout in one bill and will automate against the API. For scale, B2B, or fee-free growth, Shopify/BigCommerce; for a pure single-product checkout, a dedicated cart.

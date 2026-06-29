@@ -37,6 +37,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In GutenKit](#in-gutenkit)
 - [In Superb Addons](#in-superb-addons)
 - [In Jotform](#in-jotform)
+- [In Wix](#in-wix)
 - [In Other Tools](#in-other-tools)
 
 ## In Groove.cm (Detailed)
@@ -482,6 +483,13 @@ Typeform is a conversational form and survey builder — not a full funnel build
 - **Watch-outs**: WordPress + WooCommerce required; the REST API is the **Automations** (contacts) side only; `api_key` is a query param (leak risk); webhook payload schemas aren't fully published; sold as two plugins (each Free + Pro) combined in **bundles** (Plus/Professional/Elite, ~$99.50–$399/yr — best-effort).
 - **Vs WPFunnels/CartFlows**: FunnelKit's edge is the **built-in CRM/email-SMS automation engine** (vs checkout-only CartFlows, or WPFunnels' bundled Mail Mint).
 - **Best for**: WooCommerce sellers who want a funnel builder **and** a native CRM/automation + cart-recovery stack in one, with a real contacts API. **Platform skill**: `/sales-funnelkit`.
+
+## In Wix
+
+- **No-code website builder with native commerce, not a pure funnel tool**: Wix builds full sites, landing pages, and an online store (Wix Stores) on one drag-and-drop platform. Use it for a funnel when you want the landing pages, store, and site under one roof; reach for a dedicated funnel builder (ClickFunnels/Systeme.io) when you want step-by-step funnels with native upsell/downsell flows.
+- **Commerce is plan-gated**: selling needs the **Core plan (~$29/mo)+** — the cheapest **Light (~$17/mo)** plan can't run a store; advanced shipping/tax are **Business+**.
+- **Automation**: REST APIs (**Stores Products v3**, **eCommerce Orders**) at `www.wixapis.com`, **API-key or OAuth** auth, and **signed-JWT webhooks** (verify with the app public key, respond 200 within 1250 ms). **Wix Headless** lets you build a custom front end on the same APIs.
+- **Watch for**: a **JS-heavy** front end (Core Web Vitals / SEO risk), **template lock-in** after publishing, and no clean store export. **Platform skill**: `/sales-wix`. For checkout-conversion strategy across tools use `/sales-checkout`.
 
 ## In Other Tools
 

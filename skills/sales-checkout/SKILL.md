@@ -20,7 +20,7 @@ Before making recommendations, understand the situation. Ask the user for any mi
 - **Product type**: Digital product, course, SaaS, physical product, coaching/service, membership?
 - **Price point**: What is the main offer price? Are there multiple tiers?
 - **Current conversion rate**: What percentage of visitors who reach checkout actually complete the purchase? (Industry benchmarks: 30-50% for warm traffic landing on a checkout page; 1-3% for cold traffic on a full sales page with embedded checkout.)
-- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
+- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, BigCommerce, Medusa, Wix eCommerce, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
 
 For platform-specific checkout guidance (Jotform, Builderall SuperCheckout, etc.), see `references/platforms.md`.
 - **Payment processors**: Stripe, PayPal, Authorize.net, or others? Are both credit card and PayPal enabled?
@@ -144,6 +144,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-shopify` — Shopify platform help (full commerce backend: products/orders/customers/checkout; GraphQL Admin API + HMAC-signed webhooks; Checkout Extensibility is Plus-tier; REST legacy)
 - `/sales-bigcommerce` — BigCommerce platform help (open-SaaS commerce backend: products/orders/customers/checkout; REST Management API v3 + legacy v2 Orders, GraphQL Storefront/Admin; thin no-HMAC webhooks; $0 fee on embedded payments; not a Merchant of Record)
 - `/sales-medusa` — Medusa platform help (open-source MIT headless commerce engine: self-host or Medusa Cloud; Admin/Store REST APIs, JWT/API-key/session auth; events + subscribers instead of native outbound webhooks; 0% GMV fee; not a Merchant of Record)
+- `/sales-wix` — Wix eCommerce platform help (no-code website builder + native store: Stores v3 + eCommerce Orders REST APIs, API-key/OAuth auth, signed-JWT webhooks; eCommerce gated to Core+; JS-heavy SEO/perf + template lock-in caveats; not a Merchant of Record)
 - `/sales-merchant-of-record` — Choosing a Merchant of Record / payments provider (Paddle vs Lemon Squeezy vs Polar vs Stripe; MoR vs self-managed tax)
 - `/sales-vwo` — VWO platform help (A/B test checkout pages, heatmaps, session recordings, form analytics)
 - `/sales-jotform` — Jotform platform help (payment forms, order forms, donation collection — simpler than dedicated checkout tools)
