@@ -31,6 +31,7 @@ tax), see `/sales-merchant-of-record`.
 | **Orb** | Usage metering as the product | Native (event metering) | Via gateway | External | Custom | Accurate metering first; pair with rest of stack |
 | **Lago** | Open-source control, no revenue tax | Native | Yes | External | Open-source (self-host) or cloud | You own Postgres/Redis/upgrades |
 | **Zoho Billing** | SMB already in Zoho | Yes (basic) | Yes | Basic | Low, suite-bundled | Tight Zoho integration; lighter on advanced needs |
+| **Swell** (commerce platform, not a bolt-on engine) | Storefront + subscriptions in one — DTC/subscription brands | Limited | Yes (built-in) | External | $29–$2,250/mo (annual sales caps; no transaction fee) | Native subscription engine baked into an API-first commerce backend — pause/resume, separate billing/fulfillment schedules. Use *instead of* bolting Recharge/Chargebee onto a separate cart. See `/sales-swell`. Subscriptions gated to Basic+ |
 
 **Adjacent metering tool:** **Metronome** — usage/event-metering and billing for usage-heavy infra/AI products
 (similar lane to Orb). Worth a look when metering accuracy and scale dominate.
@@ -74,4 +75,5 @@ materiality at scale — not a small fee delta.
 - **Usage metering is the product →** Orb or Metronome.
 - **Open-source / data ownership / no revenue tax →** Lago.
 - **SMB already in Zoho →** Zoho Billing.
+- **Want subscriptions native in your storefront (one platform for commerce + billing, no bolt-on engine) →** a commerce backend with a built-in subscription engine like **Swell** (see `/sales-swell`), rather than wiring a standalone engine onto a separate cart.
 - **Want tax remittance off your plate →** not a billing-engine decision; go to `/sales-merchant-of-record`.

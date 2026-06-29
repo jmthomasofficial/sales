@@ -14,6 +14,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Square Online](#in-square-online)
 - [In Squarespace](#in-squarespace)
 - [In Sellfy](#in-sellfy)
+- [In Swell](#in-swell)
 
 ## In Jotform
 
@@ -125,3 +126,13 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation = webhooks + Zapier, NO REST API**: there is **no public REST CRUD API** to create/read products or orders. React to sales via **outbound webhooks** (New Order, Subscription Bought/Canceled, Cart Abandoned, Email Subscribe/Unsubscribe, Contact Form — JSON POST, money in **cents**, **no HMAC** so secure with a secret URL path + dedupe on `id`) or the **Zapier API token** (`sellfy.com/user/integrations/apps/zapier`; Completed-payment/Refund/Reversed triggers). No backfill endpoint — persist every event on arrival.
 - **Not a Merchant of Record**: Sellfy does not remit VAT/GST — you own international tax. For global tax handled, see `/sales-merchant-of-record`. **Platform skill**: `/sales-sellfy`.
 - **Best for**: solo creators selling digital downloads, merch, or subscriptions who want a quick store with file protection and event-driven automation. For checkout-conversion optimization or programmatic commerce, look elsewhere.
+
+## In Swell
+
+- **API-first headless commerce backend, not a drop-in cart**: Swell owns products, carts, orders, and checkout, and you build the storefront — hosted (visual block builder or Liquid theme, Shopify-tag compatible) or fully headless (swell-js/GraphQL). Its differentiator vs Shopify/BigCommerce is a **native subscription engine** (pause/resume, dunning, separate billing-vs-fulfillment schedules) plus flexible **custom data models**, with **no per-transaction platform fee**. Pick it when a developer/maker wants a programmable backend with built-in subscriptions; pick a dedicated cart (ThriveCart/SamCart) for a single high-converting checkout page.
+- **Checkout = hosted or headless via API**: there's a Swell-hosted checkout, or you drive the full cart/checkout flow yourself through the Frontend API (swell-js / GraphQL) — order bumps/upsells are something you build against the cart, not a UI checkbox. Money is stored as decimals in the store currency (not cents).
+- **Two API keys, two scopes**: a **secret key** for the Backend REST API (`https://api.swell.store`, server-side, `swell-node`/`swell-php` over **port 8443**) and a **public key** for the Frontend API (swell-js or GraphQL at `https://<store-id>.swell.store/graphql/v2`, browser-safe). Never ship the secret key to the client.
+- **Webhooks are thin and unsigned**: configure in **Developer → Webhooks** on events like `order.created`/`subscription.created`; the JSON payload carries `{model, type, data:{id}}` so you **GET the full record** by id. **No HMAC** — verify with Swell's **IP allowlist** + a secret URL/header, return **2xx within 10s**, and note hooks **auto-disable** after repeated failures (~3 days). No MCP server as of 2026-06.
+- **Mind the plan gates and caps**: **subscriptions need Basic+** ($79/mo), **multi-currency/price-lists need Standard+** ($299/mo); Starter is $29/mo. Each tier has a **monthly API-request cap** (100K/500K/2M; **$5 per 100K over**) and an **annual sales cap** with revenue-ceiling overage (2%→0.4%) — a busy headless storefront can burn the request cap, so cache reads. **Not a Merchant of Record** — you own tax; for global tax handled, see `/sales-merchant-of-record`.
+- **Watch for**: digital-only carts historically still **force a shipping address** (set product `delivery` accordingly and handle it in storefront logic); **no custom SMTP**; reviewers report **rough API docs/support** on niche areas; and the **subscription-migration footgun** — never pass `$migrate: true` when importing active subscribers (it skips billing-schedule events). **Platform skill**: `/sales-swell`; for the recurring-billing-engine decision (Swell vs Recharge/Chargebee/Stripe Billing), see `/sales-subscription-billing`.
+- **Best for**: developers and makers who want a managed, API-first commerce backend with first-class subscriptions and custom data models, and will build the storefront. For self-hosted/open-source instead, compare `/sales-medusa` and `/sales-saleor`; for a turnkey hosted store, `/sales-shopify` or `/sales-bigcommerce`.

@@ -121,6 +121,7 @@ If you discover something not covered here, append it to `references/learnings.m
 - `/sales-chargebee` — Chargebee platform help (API/webhooks, Product Catalog 1.0→2.0, dunning, proration, RevRec)
 - `/sales-merchant-of-record` — MoR vs self-managed tax selection (who remits VAT/GST — the *other* billing decision)
 - `/sales-checkout` — Checkout-conversion optimization across tools (order bumps, upsells, cart recovery)
+- `/sales-swell` — Swell platform help (API-first commerce backend with a *native* subscription engine — pause/resume, dunning, separate billing/fulfillment schedules; an alternative to bolting a standalone engine onto a separate cart)
 - `/sales-membership` — Subscription retention, churn, and win-back strategy beyond billing mechanics
 - `/sales-integration` — Wiring a billing engine into a CRM, warehouse, or other tools (webhooks, iPaaS)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
