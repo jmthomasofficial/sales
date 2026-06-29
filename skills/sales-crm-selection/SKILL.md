@@ -1,6 +1,6 @@
 ---
 name: sales-crm-selection
-description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Keap, Ontraport, EngageBay, Salesmate, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, weighing an all-in-one CRM + marketing automation tool, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
+description: "CRM comparison, selection, and migration strategy for startups — evaluates Attio, HubSpot, Salesforce, Keap, Ontraport, EngageBay, Salesmate, Insightly, Maximizer, Folk, Pipedrive, Close, Zoho, and spreadsheets. Use when choosing a first CRM, deciding if you've outgrown spreadsheets, comparing CRMs for a small team, weighing an all-in-one CRM + marketing automation tool, picking a CRM for a financial-advisory or regulated team, planning a CRM migration, figuring out when to upgrade from free tier, or evaluating whether you need Salesforce yet. Do NOT use for Attio-specific config or API (use /sales-attio), CRM data cleanup (use /sales-data-hygiene), or outbound sequences (use /sales-cadence)."
 argument-hint: "[describe your CRM selection question — e.g., 'which CRM for a 5-person SaaS startup' or 'should I switch from spreadsheets']"
 license: MIT
 version: 1.0.0
@@ -58,6 +58,7 @@ Ask the user:
 | Pipedrive-specific setup, API v1/v2, webhooks, custom-field hashes, token rate limits | `/sales-pipedrive {user's question}` |
 | Salesmate-specific setup, v4 API (accessToken/x-linkname headers, offset pagination, 1500 calls/hour), Sandy AI, sequences, calling/SMS, Smart Flow | `/sales-salesmate {user's question}` |
 | Insightly-specific setup, REST API v3.1 (pod base URL, Base64 Basic auth, top/skip/count_total pagination, plan-gated daily quota), workflow-automation webhooks, opportunity→project, custom objects | `/sales-insightly {user's question}` |
+| Maximizer-specific setup, Octopus API (POST-RPC /Read /Create /Update /Delete, Scope/Criteria/Configuration.Drivers, base64 Keys, PAT/OAuth2, per-edition rate limits), Webhooks API, Financial Advisor edition, cloud vs on-premise | `/sales-maximizer {user's question}` |
 | CRM data cleanup, deduplication, record matching | `/sales-data-hygiene {user's question}` |
 | Building outbound sequences across platforms | `/sales-cadence {user's question}` |
 | Contact enrichment for CRM records | `/sales-enrich {user's question}` |
@@ -85,6 +86,7 @@ You no longer need the comparison reference — focus on the user's specific sit
 - **Growth stage, needs marketing automation + CRM + service**: HubSpot (paid tiers)
 - **Enterprise, complex org, dedicated admin available, 50+ reps**: Salesforce
 - **Budget-conscious, need breadth of features**: Zoho CRM
+- **Financial advisors / wealth / insurance, or needs on-premise**: Maximizer (Financial Advisor edition — households, family connections, compliance)
 
 ### Spreadsheet-to-CRM transition signals
 
@@ -146,6 +148,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-bitrix24` — Bitrix24 platform help — free-forever all-in-one suite (CRM + tasks + contact center + sites), method-based REST API (`crm.*` via `/rest/{user}/{code}/{method}`), inbound/outbound webhooks, OAuth, batch, MCP; cloud or self-hosted on-prem
 - `/sales-salesmate` — Salesmate platform help — AI sales CRM with built-in calling/SMS, sequences, Smart Flow, and Sandy AI copilot; v4 REST API (`{linkname}.salesmate.io/apis/`, `accessToken`+`x-linkname` headers, offset pagination, 1500 calls/hour, no inbound webhooks)
 - `/sales-insightly` — Insightly platform help — unified CRM + project management + marketing + service; REST API v3.1 (pod base URL, Base64 Basic auth, top/skip/count_total pagination, plan-gated daily quota 1k–100k, ETag/If-Match), workflow-automation webhooks (Professional+); opportunity→project, no email sequencing
+- `/sales-maximizer` — Maximizer platform help — Canadian cloud/on-premise sales + financial-services CRM; Octopus API (POST-RPC /Read /Create /Update /Delete, Scope/Criteria/Configuration.Drivers, base64 Keys, PAT/OAuth2, per-edition rate limits) + Webhooks API (2-second/3-attempt delivery); Financial Advisor edition (households, family connections)
 - `/sales-data-hygiene` — CRM data quality — deduplication, record matching, enrichment automation
 - `/sales-enrich` — Contact enrichment — emails, phones, company data, bulk enrichment
 - `/sales-cadence` — Outbound sequence design — multi-channel cadences across platforms

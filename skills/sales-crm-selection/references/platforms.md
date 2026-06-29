@@ -18,6 +18,7 @@ Detailed comparison of CRM platforms for startups, organized by platform. Best-e
 - [EngageBay](#engagebay)
 - [Salesmate](#salesmate)
 - [Insightly](#insightly)
+- [Maximizer](#maximizer)
 - [Spreadsheets](#spreadsheets)
 
 ## Decision Matrix
@@ -409,6 +410,31 @@ Pipedrive moved to a new 4-plan structure in 2025 (the old Essential/Advanced/Pr
 **Best for**: SMB/mid-market **services businesses** (agencies, consultancies, professional services) that want one tool for the deal *and* the delivery project, and that can live without native email sequencing. Not for outbound-heavy teams needing built-in cadences or teams needing deep native reporting.
 
 **Developer / platform-specific help**: For Insightly's REST API v3.1 (pod-specific base URL, Base64 Basic auth, `top`/`skip`/`count_total` pagination, plan-gated daily quota, ETag/`If-Match`, `CUSTOMFIELDS` array) or its workflow-automation webhooks, use `/sales-insightly`.
+
+## Maximizer
+
+**Positioning**: Long-standing Canadian CRM (cloud "CRM Live" or **on-premise**) for SMB sales teams and, distinctively, **financial-services / wealth-advisory** firms (maximizer.com). Its differentiator is a purpose-built **Financial Advisor edition** — households, investment/insurance data views, family-connection visualization, compliance — at a fraction of Salesforce Financial Services Cloud's price. A Pipedrive/Salesforce alternative for **regulated and advisory teams** of roughly 5–50 seats, and one of the few remaining mainstream CRMs offering a self-hosted option.
+
+**Strengths**:
+- **Financial-services depth** out of the box (households, family connections, investment/insurance views) without a $325/user enterprise platform
+- **Cloud or on-premise** deployment — useful for firms with data-residency or compliance constraints
+- Tight **Microsoft Outlook / 365** email + calendar integration; clean leads-vs-deals separation; Dynamic Pipeline with methodologies
+- Solid **Octopus API** (Maximizer.Web.Data, REST/JSON) + a separate **Webhooks API**, plus a Power BI connector for reporting
+
+**Weaknesses**:
+- **Email logging is click-heavy** — linking individual sent emails and syncing multiple mailboxes is a recurring complaint; thin native email automation
+- **Reporting is cumbersome** for complex/multi-dimensional needs; teams export to Power BI/warehouse
+- **Learning curve / dated UI** and reports of slow loading are the top review gripes
+- Integrations beyond the Microsoft stack can be painful; **no free tier** (30-day trial), and the annual-license "rental" model raised effective cost vs. older perpetual licensing
+- **Webhooks are fragile** — 2-second ACK, 3-attempt drop, no documented HMAC
+
+**Pricing** (best-effort, annual billing; monthly ~10–20% higher; no free tier):
+- **Base / For Sales** ~$65/user/mo · **Sales Leader** ~$79 · **Financial Advisor** ~$79–100 · **On-premise** quote
+- API rate limits are **per-edition**: Core ~30 calls/10s, Business/Financial ~90/30s, Enterprise custom
+
+**Best for**: Financial advisors, insurance agents, credit unions, and SMB sales teams that want advisor/household features or an on-premise option, and can accept dated UX and click-heavy email logging. Not for outbound-heavy teams needing rich sequencing, or teams wanting modern UX and deep native reporting.
+
+**Developer / platform-specific help**: For Maximizer's Octopus API (POST-RPC `/Read` `/Create` `/Update` `/Delete`, Scope/Criteria/`Configuration.Drivers` query syntax, base64 record Keys, PAT/OAuth2 auth, per-edition rate limits) or its Webhooks API (targets + subscriptions, 2-second/3-attempt delivery), use `/sales-maximizer`.
 
 ## Spreadsheets
 
