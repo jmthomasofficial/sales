@@ -24,6 +24,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Landingi](#in-landingi)
 - [In Instapage](#in-instapage)
 - [In Convertri](#in-convertri)
+- [In SeedProd](#in-seedprod)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -284,6 +285,18 @@ Convertri is a speed-focused funnel + landing-page builder ("world's fastest") w
 - **Plan limits**: Convert $99/mo (100 pages, 5 domains, 250k impressions/mo), Scale ~$199/mo (unlimited pages, 10 domains, 500k impressions, membership + video hosting + A/B testing + DTR), Maximize $299/mo (unlimited everything, client sub-accounts, page importer, custom HTML). **Impression overage $30/250k**; video bandwidth 100GB/mo then $10/100GB; 14-day trial.
 - **Gotchas**: Zapier times out if a funnel has too many pages (keep **≤20 pages/funnel**); impression-metered pricing surprises high-traffic users; $99/mo entry is steep vs LanderLab/Carrd.
 - **Best for**: marketers/sellers who want fast pages **plus** a built-in cart + members area in one tool without a REST API. If you need programmatic page creation, choose Landingi/Instapage (REST API) or a WordPress builder (CartFlows/FunnelKit/WPFunnels) instead.
+
+## In SeedProd
+
+SeedProd is a self-hosted **WordPress** drag-and-drop website + landing-page builder plugin (by Awesome Motive) — the WordPress-native alternative to hosted builders like Leadpages/Unbounce/Instapage. It builds the funnel's *pages* (opt-in, sales, webinar, thank-you, coming-soon, 404) and can replace the whole theme; it is **not** an all-in-one (no native cart, no email sequences, no A/B testing). For full platform help, use `/sales-seedprod`.
+
+- **Pages & theme**: Drag-and-drop builder (90+ Pro blocks), 300+ templates, **Theme Builder** (headers/footers/templates — Plus+), Smart Sections (reusable blocks), built-in **Coming Soon / Maintenance / 404 / Login** pages, and **Dynamic Text** (Pro+) for ad-to-page message match.
+- **Lead capture**: Opt-in blocks write subscribers to **13 native ESPs** (Mailchimp, ConvertKit/Kit, ActiveCampaign, Brevo, AWeber, Drip, GetResponse, MailerLite…) on all tiers, with reCAPTCHA spam protection — pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: No native cart — renders **WooCommerce** (Elite only) and **Easy Digital Downloads** product/cart/checkout blocks via shortcodes, or embed/redirect to ThriveCart/SamCart. For commerce strategy use `/sales-checkout`.
+- **Automation**: No public outbound REST API or webhook. Surface = the **WordPress Abilities API** (WP 6.9 + SeedProd 6.20.0+) exposing 8 named actions (`get-status`, `toggle-coming-soon`/`-maintenance`, `list-pages`, `save-page`, `toggle-theme`, `import-theme`, `activate-license`) to AI tools/REST clients; **permission filters** (`add_filter`) for capability gating; **shortcodes**; and **Zapier** (3000+, Pro+). Lead data exits via the ESP/Zapier.
+- **Plan limits**: Basic $79/yr (1 site, 50 templates), Plus $199 (3 sites, +Theme Builder), Pro $399 (5 sites, 300+ templates, +Zapier, +Dynamic Text), Elite $599 (100 sites, +WooCommerce, +Domain Mapping). Annual, **intro-priced — renews at full rate**; free version on WordPress.org.
+- **Gotchas**: Coming-soon/maintenance mode can lock the whole site (and you) out even after deactivating — toggle off + clear cache *before* deactivating; **no native A/B testing/heatmaps/analytics** (add VWO/Clarity); WooCommerce + Domain Mapping are **Elite-only**; nested-div output can hurt Core Web Vitals on heavy pages.
+- **Best for**: WordPress owners who want pages + a full theme under their own hosting/SEO control without a hosted SaaS, and who'll bolt on a cart + ESP. If you need a built-in cart or programmatic page creation via REST, choose an all-in-one (ClickFunnels/Kartra) or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 
