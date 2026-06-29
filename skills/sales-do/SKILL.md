@@ -70,6 +70,7 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-newsletter` | Newsletter monetization (Substack, Beehiiv, Ghost, Kit, Paved) |
 | `/sales-audience-growth` | Email list growth and lead magnets |
 | `/sales-checkout` | Checkout optimization (ThriveCart, SamCart, Stripe, Shopify, etc.) |
+| `/sales-multichannel-selling` | Multichannel & marketplace selling — sell one catalog on Amazon/eBay/Etsy/Walmart/TikTok Shop/Google/Meta from one store backend, oversell prevention, channel-manager selection (LitCommerce, Sellbrite, Codisto, CedCommerce, Channable) |
 | `/sales-merchant-of-record` | Merchant of Record / payments-provider selection (Paddle vs Lemon Squeezy vs Polar vs Creem vs Stripe; MoR vs self-managed tax) |
 | `/sales-digital-products` | Digital product sales (Gumroad, Podia, Payhip, Lemon Squeezy, etc.) |
 | `/sales-affiliate-program` | Affiliate programs (PartnerStack, Refersion, ShareASale, GrooveAffiliate) |
