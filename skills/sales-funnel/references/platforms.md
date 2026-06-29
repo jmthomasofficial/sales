@@ -27,6 +27,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In SeedProd](#in-seedprod)
 - [In Spectra](#in-spectra)
 - [In Kadence Blocks](#in-kadence-blocks)
+- [In GenerateBlocks](#in-generateblocks)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -323,6 +324,18 @@ Kadence Blocks is a **Gutenberg page-builder block plugin** for WordPress (by **
 - **Plan limits**: Free (WordPress.org, 20+ blocks); **Kadence Blocks Pro** (standalone, ~$89/yr historical) or the unified Kadence bundles **Essentials ~$99 / Pro ~$299 / Elite ~$499** per year. *(Pricing best-effort — verify.)* Advanced Query Loop, Dynamic Content, form webhooks, Design Library, and Kadence AI are **Pro**.
 - **Gotchas**: **dynamic block CSS can regenerate per request** and slow TTFB (set CSS output to External File + enable Performance tools + cache); editor can **load blank** (JS conflict/stale build — update + clear cache); **child-theme/custom CSS won't show in the editor** (enqueue via `add_editor_style()`); **caching/optimization plugins can break styles** (exclude Kadence handles); some blocks still need jQuery; no native A/B testing/heatmaps (add VWO/Clarity).
 - **Best for**: WordPress owners who want to build funnel pages **on native Gutenberg** with rich design controls and their own hosting/SEO control, bolting on a cart (WooCommerce/CartFlows) and ESP. If you need a built-in cart, programmatic page creation via a hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In GenerateBlocks
+
+GenerateBlocks is a **minimalist, high-performance Gutenberg block plugin** for WordPress (by **EDGE22 Studios** — the GeneratePress makers; 200k+ installs). Like Spectra/Kadence it **extends** the native block editor, but its philosophy is the opposite of feature-breadth: a **few composable primitives** (Container, Grid) you build everything from, for the **leanest DOM/CSS** of the block plugins. It is **not** an all-in-one — no native cart, no email, no A/B testing, no form block. For full platform help, use `/sales-generateblocks`.
+
+- **Pages & blocks**: ~9 blocks (free) — **Container** (flexbox) and **Grid** layout primitives, Headline, Button, Image, and **Query Loop**. There are no one-off widget blocks (pricing table/testimonial) — you compose them. **Pro** adds **Dynamic Data** (bind to post title/excerpt/meta/ACF/terms/author/featured image), **Global Styles**, 150+ templates/asset library, device visibility, shape dividers, gradients, scroll effects, and custom attributes.
+- **Lead capture**: **no form block and no webhook** — pair a third-party form plugin and use its ESP/webhook delivery. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart — it builds the pages; add commerce via WooCommerce or a WooCommerce funnel plugin (CartFlows/FunnelKit). For strategy use `/sales-checkout`.
+- **Automation**: no hosted REST API or outbound webhook (it's a WP plugin). Surface = the **WordPress core REST API** (block markup is `generateblocks/`-namespaced in `post_content`, Application-Password auth) + public filters — `generateblocks_dynamic_tag_output` (2.0+), `generateblocks_dynamic_content_output` (1.x), `generateblocks_image_url`, `generateblocks_dynamic_image_fallback`, `generateblocks_do_content` — plus the **`GenerateBlocks_Register_Dynamic_Tag`** class (2.0+) to register your own dynamic data source.
+- **Plan limits**: Free (WordPress.org, core blocks + Query Loop); **Pro Personal ~$59/yr (1 site)**, **Pro Professional ~$99/yr (up to 500 sites)**, **GeneratePress One ~$149/yr** bundle (GP Premium + GB Pro + GenerateCloud). *(Pricing best-effort — verify.)* Dynamic Data, Global Styles, the template/asset library, device visibility, and the advanced design controls are **Pro**; Pro features can degrade if the license lapses.
+- **Gotchas**: the **few-blocks model is the learning curve** (Container + Grid compose everything — no ready-made widgets, unlike Kadence/Stackable); **GenerateBlocks 2.0 was a rewrite** (dynamic tags, unified Query Loop, new Styles engine — pre-2.0 tutorials mislead); block CSS is generated per page so **regenerate assets + clear cache** after a migration/major update or inner pages render unstyled; no native A/B testing/heatmaps (add VWO/Clarity).
+- **Best for**: performance-conscious WordPress owners/developers who want the **leanest possible** funnel pages and full design control from primitives, on their own hosting/SEO, pairing a form plugin + cart + ESP. If you want dozens of ready-made widget blocks choose Kadence/Stackable; if you need a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 
