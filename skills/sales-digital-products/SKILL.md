@@ -102,6 +102,14 @@ Printful adds a **physical merch channel** alongside your digital products — p
 - **Shipping caveat**: US/EU orders ~5 days, worldwide can be 10–14 — if 30%+ of buyers are international, weigh **Gelato** (local print network) instead.
 - **Automation**: v2 REST API (Bearer token, 120 req/60s leaky bucket) + 19 signed webhook events; community MCP server for Claude/Cursor. For setup/integration, use `/sales-printful`.
 
+### In CustomCat (budget US print-on-demand)
+CustomCat is the **margin-first POD alternative** — lowest base prices and fastest US production, with branding and reach traded away:
+- **Fulfillment model**: in-house production in Detroit (1–3 business-day turnaround — the fastest of the big three), so you carry no inventory. Decoration via DIGISOFT™ (DTG/DTF), embroidery, and dye sublimation across 200+ products.
+- **The two big trade-offs vs Printful**: **no private-label branding** (products keep the manufacturer's tags — no custom neck labels or packing slips) and **US-only fulfillment** (international shipping runs 1–4 weeks). Pick CustomCat for cheap domestic merch; pick Printful for branded unboxing, or **Gelato** for fast international.
+- **How it connects**: store connectors for **Shopify/Etsy/WooCommerce/BigCommerce** (fewer than Printful's 20+), CSV upload, or **headless via the REST API** (`customcat-beta.mylocker.net/api/v1/`).
+- **Pricing**: **Lite $0** (full catalog at standard wholesale), **Pro $30/mo or $300/yr (≈$25/mo, 60-day trial)** for **20–40% off** the catalog, **Enterprise** custom (30–50% off + custom API). Pro only pays off once its discount on your monthly volume beats $30. Back print adds $5/line item. Not a Merchant of Record (you own tax).
+- **Automation**: REST API with **read-only + read-write keys** (a read-only key on a write call = `403`), `order_id` as the idempotency key, and **6 unsigned webhook topics** (verify the echoed read-only key + keep a `/order/status` polling backup). For setup/integration, use `/sales-customcat`.
+
 *You no longer need the platform guide details — focus on the user's specific situation.*
 
 ## Step 4 — Actionable guidance
@@ -149,6 +157,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (payments, subscriptions, license keys, tax compliance as merchant of record)
 - `/sales-sellfy` — Sellfy platform help (creator storefront: digital products, print-on-demand merch, subscriptions; 0% fee with annual sales-volume caps; PDF stamping; webhooks + Zapier, no REST API; not a MoR)
 - `/sales-printful` — Printful platform help (print-on-demand merch fulfillment; REST API v2 + signed webhooks, mockup generator, store connectors; Free vs Growth plan; SKU/sync-variant and failed-order troubleshooting)
+- `/sales-customcat` — CustomCat platform help (budget US print-on-demand; lowest base prices + 1–3 day production, no private-label branding, US-only; REST API with read/write keys + 6 unsigned webhook topics; Lite vs Pro plan)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples

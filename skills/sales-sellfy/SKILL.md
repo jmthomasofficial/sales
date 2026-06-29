@@ -88,6 +88,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-affiliate-program` — Affiliate program design (commissions, recruitment, tracking)
 - `/sales-payhip` — Payhip platform help (digital downloads, courses, all-features-on-free-tier alternative)
 - `/sales-gumroad` — Gumroad platform help (digital products, license keys, MoR tax handling)
+- `/sales-customcat` — CustomCat platform help (budget standalone US print-on-demand fulfillment if you want cheaper merch than Sellfy's built-in POD)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
 ## Examples

@@ -73,6 +73,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 ## Related skills
 
 - `/sales-digital-products` — Digital-product & POD strategy: pricing, validation, launch, and **choosing between Printful/Printify/Gelato/Gooten**
+- `/sales-customcat` — CustomCat platform help (the budget POD alternative — lowest base prices + fastest US production, but no private-label branding and US-only fulfillment)
 - `/sales-checkout` — Checkout-page optimization (order bumps, upsells, cart abandonment) for the store that fronts Printful
 - `/sales-merchant-of-record` — Tax/VAT handling on merch sales
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
