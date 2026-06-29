@@ -72,6 +72,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ## Related skills
 
 - `/sales-funnel` — Funnel strategy, page structure, and builder selection across tools (Elementor, ClickFunnels, Leadpages, Instapage, WordPress builders)
+- `/sales-spectra` — Gutenberg-native WordPress block builder plugin — an alternative that extends the block editor instead of replacing the theme
+- `/sales-kadence` — Kadence Blocks: a Gutenberg page-builder block plugin (by StellarWP) — another self-hosted WordPress alternative that extends the block editor
 - `/sales-instapage` — Instapage platform help — a hosted post-click/landing-page alternative with a REST API and A/B testing
 - `/sales-leadpages` — Leadpages platform help — a hosted budget landing-page alternative
 - `/sales-vwo` — A/B testing and heatmap methodology SeedProd lacks natively

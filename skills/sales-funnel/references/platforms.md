@@ -26,6 +26,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Convertri](#in-convertri)
 - [In SeedProd](#in-seedprod)
 - [In Spectra](#in-spectra)
+- [In Kadence Blocks](#in-kadence-blocks)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -310,6 +311,18 @@ Spectra is a **Gutenberg-native** WordPress website/page builder plugin (by **Br
 - **Plan limits**: Free (WordPress.org, 30+ blocks), **Spectra Pro** (~$49–69/yr, lifetime ~$199), **Essential Toolkit** (~$79–119/yr, +Astra Pro), **Business Toolkit** (~$149–159/yr, +SureFeedback/CartFlows/etc.). Annual + intro-priced; 14-day refund. *(Pricing best-effort — verify.)*
 - **Gotchas**: editor can be **slow/freezing on long posts** (esp. Spectra Pro); **Spectra CSS may not load on inner pages** (regenerate assets + set CSS file generation, clear cache); Post Grid/Taxonomy blocks can render distorted in templates; **Pro-only blocks fall back to fallback content** if Pro is deactivated/expires; no native A/B testing/heatmaps (add VWO/Clarity).
 - **Best for**: WordPress owners who want to build funnel pages **on native Gutenberg** with lean DOM output and their own hosting/SEO control, bolting on a cart (CartFlows/WooCommerce) and ESP. If you need a built-in cart, programmatic page creation via REST, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In Kadence Blocks
+
+Kadence Blocks is a **Gutenberg page-builder block plugin** for WordPress (by **StellarWP / Liquid Web**; 600k+ installs, GPLv2, open source). Like Spectra it **extends** the native block editor rather than replacing it, so funnel *pages* are built as standard WordPress blocks — it's the closest Spectra/GenerateBlocks rival. It is **not** an all-in-one — no native cart (beyond WooCommerce/Shop Kit), no email sequences, no A/B testing. For full platform help, use `/sales-kadence`.
+
+- **Pages & blocks**: 20+ blocks (free) — **Row Layout/Section** flexbox containers, **Advanced Form**, Advanced Gallery, Tabs, Accordion, Posts, Testimonials, Info Box, Icon List, Countdown, Count Up, Table of Contents, Lottie — plus the **Design Library** of pre-built patterns. **Pro** adds **Advanced Query Loop**, **Dynamic Content** (bind to post meta/ACF/MetaBox/WooCommerce), Advanced Slider, Modal, Post/Product Carousel, Animate on Scroll, Custom Fonts, and **Kadence AI** section generation.
+- **Lead capture**: the **Advanced Form** block sends to native ESP/CRM integrations, or — on **Pro** — pushes an **outbound webhook** (Actions After Submit / Submit Actions → **WebHook** → Webhook URL + Map Fields) to any URL, commonly Zapier/Make. No HMAC/retry on the webhook; make the consumer idempotent. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart — it builds the pages; add commerce via WooCommerce (Kadence **Shop Kit** enhances it) or pair with a WooCommerce funnel plugin (CartFlows/FunnelKit) for checkout + upsells. For strategy use `/sales-checkout`.
+- **Automation**: no hosted REST API or outbound platform webhook (it's a WP plugin). Surface = the **WordPress core REST API** (block markup is `kadence/`-namespaced in `post_content`, Application-Password auth) + public hooks/filters — `kadence_blocks_posts_query_args` (Posts block query), `kadence_blocks_pro_query_loop_query_vars` (Advanced Query Loop, Pro), `kadence_element_display` (Hooked Elements), `kadence_blocks_table_data_scope_attributes`.
+- **Plan limits**: Free (WordPress.org, 20+ blocks); **Kadence Blocks Pro** (standalone, ~$89/yr historical) or the unified Kadence bundles **Essentials ~$99 / Pro ~$299 / Elite ~$499** per year. *(Pricing best-effort — verify.)* Advanced Query Loop, Dynamic Content, form webhooks, Design Library, and Kadence AI are **Pro**.
+- **Gotchas**: **dynamic block CSS can regenerate per request** and slow TTFB (set CSS output to External File + enable Performance tools + cache); editor can **load blank** (JS conflict/stale build — update + clear cache); **child-theme/custom CSS won't show in the editor** (enqueue via `add_editor_style()`); **caching/optimization plugins can break styles** (exclude Kadence handles); some blocks still need jQuery; no native A/B testing/heatmaps (add VWO/Clarity).
+- **Best for**: WordPress owners who want to build funnel pages **on native Gutenberg** with rich design controls and their own hosting/SEO control, bolting on a cart (WooCommerce/CartFlows) and ESP. If you need a built-in cart, programmatic page creation via a hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 

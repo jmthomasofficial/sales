@@ -128,7 +128,7 @@ Use these as baselines — not guarantees. Benchmarks assume warm-to-lukewarm tr
 ---
 ## Step 3: Platform-Specific Guidance
 
-For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, CartFlows, WPFunnels, FunnelKit, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Landingi, Instapage, Convertri, SeedProd, Spectra, Jotform, Typeform, etc.), see references/platforms.md.
+For platform-specific funnel building guidance (Groove.cm, ClickFunnels, GoHighLevel, Kartra, Systeme.io, WordPress, CartFlows, WPFunnels, FunnelKit, Closum, Mailchimp, GetResponse, Kit, SendPulse, VWO, Leadpages, Unbounce, Landingi, Instapage, Convertri, SeedProd, Spectra, Kadence Blocks, Jotform, Typeform, etc.), see references/platforms.md.
 
 ---
 ## Step 4: Actionable Guidance
@@ -270,6 +270,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-instapage` — Instapage platform help (premium AI landing + post-click platform — AdMap, A/B testing, AI Experiments, Personalization/DTR, heatmaps; REST API + per-form submit webhook; the high-end Unbounce alternative)
 - `/sales-seedprod` — SeedProd platform help (self-hosted WordPress page + Theme Builder plugin — coming-soon/maintenance pages, 13 ESP integrations, Dynamic Text, WordPress Abilities API; the WordPress-native Leadpages/Unbounce alternative, no native cart or A/B testing)
 - `/sales-spectra` — Spectra platform help (Gutenberg-native WordPress website/page builder plugin by Brainstorm Force, formerly Ultimate Addons for Gutenberg — 30+ blocks, flexbox Container, Starter Templates, Popup Builder, Coming Soon mode; Pro Loop Builder/Dynamic Content/display conditions/white label. No hosted REST API — extend via WP hooks/filters (`uagb_post_query_args_*`, `spectra_pro_rest_api_get_controllers`); extends rather than replaces Gutenberg, lean DOM, no native cart or A/B testing)
+- `/sales-kadence` — Kadence Blocks platform help (Gutenberg page-builder block plugin by StellarWP — 20+ free blocks incl. Row Layout/Section containers + Advanced Form; Pro Advanced Query Loop, Dynamic Content (ACF/MetaBox/WooCommerce), Design Library + Kadence AI. No hosted REST API — extend via WP hooks/filters (`kadence_blocks_posts_query_args`, `kadence_blocks_pro_query_loop_query_vars`, `kadence_element_display`) and Advanced Form webhooks (Pro). The closest Spectra/GenerateBlocks rival; dynamic-CSS performance tuning, no native cart or A/B testing)
 - `/sales-convertri` — Convertri platform help (speed-focused funnel + landing-page builder with a free-form editor, built-in cart/upsells, and membership delivery; no public REST API — Zapier API key + custom webhooks with `cverify` SHA-1 signing; impression-metered pricing)
 - `/sales-sendpulse` — SendPulse platform help (landing pages, email, SMS, chatbots, Automation 360)
 - `/sales-audience-growth` — Growing an email list (lead magnets, cross-promotion, referral programs)
