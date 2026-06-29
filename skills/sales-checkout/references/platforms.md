@@ -16,6 +16,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Squarespace](#in-squarespace)
 - [In Sellfy](#in-sellfy)
 - [In Swell](#in-swell)
+- [In EverShop](#in-evershop)
 
 ## In Jotform
 
@@ -145,3 +146,12 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Mind the plan gates and caps**: **subscriptions need Basic+** ($79/mo), **multi-currency/price-lists need Standard+** ($299/mo); Starter is $29/mo. Each tier has a **monthly API-request cap** (100K/500K/2M; **$5 per 100K over**) and an **annual sales cap** with revenue-ceiling overage (2%→0.4%) — a busy headless storefront can burn the request cap, so cache reads. **Not a Merchant of Record** — you own tax; for global tax handled, see `/sales-merchant-of-record`.
 - **Watch for**: digital-only carts historically still **force a shipping address** (set product `delivery` accordingly and handle it in storefront logic); **no custom SMTP**; reviewers report **rough API docs/support** on niche areas; and the **subscription-migration footgun** — never pass `$migrate: true` when importing active subscribers (it skips billing-schedule events). **Platform skill**: `/sales-swell`; for the recurring-billing-engine decision (Swell vs Recharge/Chargebee/Stripe Billing), see `/sales-subscription-billing`.
 - **Best for**: developers and makers who want a managed, API-first commerce backend with first-class subscriptions and custom data models, and will build the storefront. For self-hosted/open-source instead, compare `/sales-medusa` and `/sales-saleor`; for a turnkey hosted store, `/sales-shopify` or `/sales-bigcommerce`.
+
+## In EverShop
+
+- **Open-source all-in-one backend, not a drop-in cart**: EverShop (GPL-3.0, Node.js/TypeScript/React/GraphQL on PostgreSQL) ships the **storefront + admin + API in one self-hosted project** — the fastest OSS commerce option to stand up, vs the headless-only Medusa/Vendure/Saleor. Its checkout is the built-in cart→order flow you drive through the **REST cart API** (`/api/carts/...`, `/api/cart/mine/...` → `/api/carts/{id}/checkout`); order bumps/upsells are something you **build against the cart**, not a UI checkbox. Pick it when a developer/maker wants a free, fully-owned store on a Node stack; pick a dedicated cart (ThriveCart/SamCart) for a single high-converting checkout page.
+- **REST for writes, GraphQL for reads**: create/update/delete (products, orders, carts) go through REST and address resources by **`uuid`**; **reading** data is **GraphQL** (there's no broad REST list/get). Built-in payments: Stripe, PayPal, Cash on Delivery.
+- **JWT auth, 15-minute admin token**: `POST /api/user/tokens` (admin) / `/api/customer/tokens` (customer) → `{accessToken, refreshToken}`, sent as `Authorization: Bearer <token>`; the admin access token expires in **15 min** (`JWT_ADMIN_TOKEN_EXPIRY`) so long jobs must refresh. Endpoints are **private by default**.
+- **No outbound webhooks**: there is no webhook-URL field — react to in-process events (`order_placed`, `inventory_updated`, …) with a code **subscriber** in an extension that `fetch()`es out (you own retries/idempotency), or poll orders via GraphQL. **Not a Merchant of Record** — you own tax; for global tax handled, see `/sales-merchant-of-record`. **Platform skill**: `/sales-evershop`.
+- **Self-host only (no managed cloud yet)**: needs **Node 20+ + PostgreSQL 13+**, run under pm2/systemd; large catalogs want 8 GB+ RAM. Software is free with no per-sale fee.
+- **Best for**: developers/makers who want a free, self-hosted, bundled store (storefront+admin+API together) and are fine running Node + Postgres. For a headless engine instead, compare `/sales-medusa`/`/sales-saleor`; for a PHP stack, `/sales-bagisto`; for a turnkey hosted store, `/sales-shopify`.
