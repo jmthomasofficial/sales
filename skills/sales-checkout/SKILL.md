@@ -20,7 +20,7 @@ Before making recommendations, understand the situation. Ask the user for any mi
 - **Product type**: Digital product, course, SaaS, physical product, coaching/service, membership?
 - **Price point**: What is the main offer price? Are there multiple tiers?
 - **Current conversion rate**: What percentage of visitors who reach checkout actually complete the purchase? (Industry benchmarks: 30-50% for warm traffic landing on a checkout page; 1-3% for cold traffic on a full sales page with embedded checkout.)
-- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, BigCommerce, Medusa, Wix eCommerce, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
+- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, BigCommerce, Medusa, Saleor, Wix eCommerce, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
 
 For platform-specific checkout guidance (Jotform, Builderall SuperCheckout, etc.), see `references/platforms.md`.
 - **Payment processors**: Stripe, PayPal, Authorize.net, or others? Are both credit card and PayPal enabled?
@@ -144,6 +144,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-shopify` — Shopify platform help (full commerce backend: products/orders/customers/checkout; GraphQL Admin API + HMAC-signed webhooks; Checkout Extensibility is Plus-tier; REST legacy)
 - `/sales-bigcommerce` — BigCommerce platform help (open-SaaS commerce backend: products/orders/customers/checkout; REST Management API v3 + legacy v2 Orders, GraphQL Storefront/Admin; thin no-HMAC webhooks; $0 fee on embedded payments; not a Merchant of Record)
 - `/sales-medusa` — Medusa platform help (open-source MIT headless commerce engine: self-host or Medusa Cloud; Admin/Store REST APIs, JWT/API-key/session auth; events + subscribers instead of native outbound webhooks; 0% GMV fee; not a Merchant of Record)
+- `/sales-saleor` — Saleor platform help (open-source BSD-3, GraphQL-first headless commerce: self-host or Saleor Cloud; single GraphQL endpoint, JWT/OIDC + long-lived App tokens, JWKS; native sync/async webhooks with JWS-RS256 signatures — HMAC deprecated; checkoutCreate → orderCreateFromCheckout; not a Merchant of Record)
 - `/sales-wix` — Wix eCommerce platform help (no-code website builder + native store: Stores v3 + eCommerce Orders REST APIs, API-key/OAuth auth, signed-JWT webhooks; eCommerce gated to Core+; JS-heavy SEO/perf + template lock-in caveats; not a Merchant of Record)
 - `/sales-square-online` — Square Online platform help (free-to-start store unified with Square POS: Catalog/Orders/Inventory/Payments APIs, Bearer/OAuth auth with 30-day token expiry, HMAC webhooks over URL+body, official MCP server; POS↔online inventory-sync/oversell caveat; site builder is UI-only; not a Merchant of Record)
 - `/sales-multichannel-selling` — Selling one catalog across marketplaces (Amazon/eBay/Etsy/Walmart/TikTok Shop) from your store backend — channel selection, oversell prevention, and channel-manager tools (LitCommerce/Sellbrite/Codisto). Use this when the question is about *adding sales channels*, not optimizing the checkout itself.

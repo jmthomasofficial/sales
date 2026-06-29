@@ -9,6 +9,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Shopify](#in-shopify)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
+- [In Saleor](#in-saleor)
 - [In Wix eCommerce](#in-wix-ecommerce)
 - [In Square Online](#in-square-online)
 
@@ -79,6 +80,14 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation = REST APIs + an in-code event system, NOT outbound webhooks**: read/write via the **Admin API** (`/admin/...`) and **Store API** (`/store/...`); auth via **JWT Bearer** (from `/auth/{actor}/{provider}`), **admin API key in `Authorization: Basic`**, or **cookie session**; storefront calls need the **`x-publishable-api-key`** header. **There is no outbound-webhook UI** — to notify a CRM on purchase you write a **subscriber** (`src/subscribers/order-placed.ts`, `config.event = "order.placed"`) and make the HTTP call yourself (add your own retries/signing/logging), or install a community webhook plugin. Use the **Redis Event Module** in production (the default Local one loses events on restart).
 - **Watch for**: a real dev setup (Postgres + Redis + Node) and learning curve; **v1 vs v2** drift in tutorials/SDKs (v2 = `@medusajs/js-sdk` + `@medusajs/framework`). Pagination is `limit`/`offset` with a `count` total. **Platform skill**: `/sales-medusa`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
 - **Best for**: developers / GTM engineers / makers who want to own a fee-free, fully customizable store backend and are comfortable running (or paying Medusa Cloud to run) the infra. For a no-code store or a single-product checkout, a SaaS backend or dedicated cart is simpler.
+
+## In Saleor
+
+- **Open-source (BSD-3), GraphQL-first headless commerce you self-host or run on Saleor Cloud**: like Medusa, Saleor owns catalog, channels, checkout, orders, and customers in code you control — a developer platform (Python/Django), not a turnkey store or drop-in cart. **No per-sale fee when self-hosted.** **Not a Merchant of Record** — you own tax (wire a tax app like Avalara via the tax webhooks). Pick Saleor when you want a GraphQL-first backend with **native outbound webhooks** and are comfortable running infra; pick a hosted SaaS (Shopify/BigCommerce) or a drop-in cart (ThriveCart/SamCart) if you don't want to.
+- **Checkout is a multi-step GraphQL mutation flow you build**: `checkoutCreate` (keyed by **variant IDs**, not product IDs — variants hold inventory + price — plus a `channel`) → email/address updates → `checkoutDeliveryMethodUpdate` → payment/transaction → **`orderCreateFromCheckout` (requires an APP token)** → `orderMarkAsPaid`. Order bumps/upsells/A-B-tested carts aren't native checkbox features — implement them or wire a dedicated cart in front. Pricing/availability is **per-channel**.
+- **Automation = one GraphQL endpoint + native webhooks (unlike Medusa)**: read/write via `https://{store}.saleor.cloud/graphql/` (no REST). Auth is **JWT** — **Users** via `tokenCreate` (short-lived access + refresh), **Apps** via long-lived tokens (most management mutations are app-permissioned); verify against the **JWKS** at `/.well-known/jwks.json`. Saleor **has native outbound webhooks** (sync + async, 160+ events, payloads shaped by a GraphQL `subscription`), so you register a webhook URL on an App — no need to write subscribers like Medusa. Pagination is **Relay cursors** (`first`/`after` + `pageInfo`).
+- **Watch for**: webhook **`Saleor-Signature` is JWS RS256 (detached payload) by default; HMAC SHA-256 is deprecated** — verify against the **raw body** (use `@saleor/app-sdk`'s `withWebhookSignatureVerified`); **sync webhooks are on the critical path** (~20s round-trip cap). Self-host needs **Postgres + Redis/Celery + Django**; the **`saleor-platform` repo is dev-only** (not production) and `ALLOWED_HOSTS` misconfig → "Invalid host header". **Saleor Cloud Sandbox is free but non-commercial**; commercial Cloud starts at **Select ~$1,599/mo** (mid-market+ pricing), so the **self-host OSS path is the maker fit**. **Platform skill**: `/sales-saleor`; to choose a MoR for global tax instead, see `/sales-merchant-of-record`.
+- **Best for**: developers / GTM engineers who want a GraphQL-first, fee-free, fully customizable store backend with built-in webhooks and will run (or pay Saleor Cloud to run) the infra. Compare with Medusa (Node/REST, no webhook UI) and Vendure. For a no-code store or single-product checkout, a SaaS backend or dedicated cart is simpler.
 
 ## In Wix eCommerce
 
