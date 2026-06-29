@@ -29,6 +29,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Kadence Blocks](#in-kadence-blocks)
 - [In GenerateBlocks](#in-generateblocks)
 - [In Stackable](#in-stackable)
+- [In Nexter Blocks](#in-nexter-blocks)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -349,6 +350,18 @@ Stackable is a **design-focused, Gutenberg-native block plugin** for WordPress (
 - **Plan limits**: Free (WordPress.org, all 42 blocks + Global Design System); **Premium ~$49/yr** and **All Access Pass ~$89/yr**, both starting at **1 site** with 10/Unlimited and Lifetime toggles; 30-day money-back. *(Pricing best-effort — verify.)* Dynamic Content, Motion Effects, Conditional Display, Role Manager, per-block Custom CSS, and the expanded Design Library are **Pro**; Pro features can degrade if the license lapses.
 - **Gotchas**: the **v2→v3 migration** is the #1 footgun (v3 was a rewrite; v2 blocks persist as separate blocks gated in Settings → Migration — test on staging); **blocks not showing in editor** (JS conflict/stale build/v2 loading off); **styles missing on dynamically-injected markup** (use `stackable_force_css_load`); major-update regressions can need a rollback; no native A/B testing/heatmaps (add VWO/Clarity).
 - **Best for**: WordPress owners/designers who want **rich design control on native Gutenberg** with a lean footprint and their own hosting/SEO, bolting on a form plugin + cart + ESP. If you need built-in forms/popups choose Spectra/Kadence/aBlocks; if you want a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In Nexter Blocks
+
+Nexter Blocks is an **all-in-one, Gutenberg-native WordPress ecosystem** (by **POSIMYTH Innovations**; WordPress.org slug `the-plus-addons-for-block-editor`, GPLv3, ~10k+ installs). Like Spectra/Kadence/GenerateBlocks/Stackable it **extends** the native block editor, so funnel *pages* are built as standard WordPress blocks — but its angle is **feature breadth**: it bundles a form builder, popup builder, mega menu, and header/theme builder that lean plugins lack, plus a native **MCP server** for AI page building. It is **not** an all-in-one *business* suite — no native cart/checkout engine, no email sequences, no A/B testing. For full platform help, use `/sales-nexter`.
+
+- **Pages & blocks**: **90+ blocks** (~45 free) across layout/containers, typography, pricing tables, countdowns, tabs/accordions, post grids/carousels, testimonials, social feeds, maps, animated SVGs — plus 1000+ templates, in-editor **AI (ChatGPT + Gemini)**, a **Popup Builder** (6 types, 10+ triggers), **Mega Menu**, and **Header/Theme Builder**. **Pro** adds **Dynamic Content** (ACF/Toolset/Pods), WooCommerce blocks, Lottie/Spline/scroll animations, GA4/Pixel blocks, and **White Label**.
+- **Lead capture**: the built-in **Form Builder** (9 field types; login/registration/password-reset) sends to its configured integration (e.g. **Mailchimp**, Pro); **no native webhook** — for arbitrary destinations pair a form plugin or route via the ESP. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart — WooCommerce blocks (Pro) display products; add commerce via WooCommerce + a funnel plugin (CartFlows/FunnelKit) for checkout + upsells. For strategy use `/sales-checkout`.
+- **Automation**: no hosted REST API or outbound webhook (it's a WP plugin). Surface = **Nexter Abilities**, a native **MCP server** exposing **115 tools** (68 free/47 Pro + workflow/CRUD/inspection) to Claude/Cursor/VS Code — token-auth scoped to post types + abilities — plus the **WordPress core REST API** (block markup is **`tpgb/`-namespaced**, best-effort, in `post_content`, Application-Password auth) and performance flags (`tpgb_defer_css_js`, `tpgb_delay_css_js`).
+- **Plan limits**: Free (WordPress.org, ~45 blocks + Form Builder + AI + 68 MCP abilities); **Starter ~$39/yr (1 site)**, **Professional ~$89/yr (5 sites, +Theme Builder +White Label)**, **Studio ~$129/yr (unlimited)**; Lifetime $139/$249/$349; Agency Bundle ~$399/yr. *(Pricing best-effort — verify.)* Theme Builder/White Label are Professional+; Dynamic Content/WooCommerce blocks/advanced animations are Pro.
+- **Gotchas**: "blocks not showing" = not in the Gutenberg Block Editor / plugin-JS conflict / stale cache; **v4.7.0 converted all blocks to ApiVersion 3** (major-update boundary — back up + staging); performance claims (1 CSS+1 JS/page) are real but third-party tests still show ~0.2–0.35s overhead (use the defer/delay flags + cache); Pro blocks fall back if the license lapses; the `tpgb/` namespace is best-effort (copy real markup); no native A/B testing/heatmaps (add VWO/Clarity).
+- **Best for**: WordPress owners who want **one Gutenberg ecosystem** (blocks + forms + popups + theme builder) on native blocks with their own hosting/SEO, and who want **AI page building via MCP**. If you want the leanest possible footprint choose GenerateBlocks/Stackable; if you need a built-in cart, hosted REST API, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 
