@@ -25,6 +25,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Instapage](#in-instapage)
 - [In Convertri](#in-convertri)
 - [In SeedProd](#in-seedprod)
+- [In Spectra](#in-spectra)
 - [In Jotform](#in-jotform)
 - [In Other Tools](#in-other-tools)
 
@@ -297,6 +298,18 @@ SeedProd is a self-hosted **WordPress** drag-and-drop website + landing-page bui
 - **Plan limits**: Basic $79/yr (1 site, 50 templates), Plus $199 (3 sites, +Theme Builder), Pro $399 (5 sites, 300+ templates, +Zapier, +Dynamic Text), Elite $599 (100 sites, +WooCommerce, +Domain Mapping). Annual, **intro-priced — renews at full rate**; free version on WordPress.org.
 - **Gotchas**: Coming-soon/maintenance mode can lock the whole site (and you) out even after deactivating — toggle off + clear cache *before* deactivating; **no native A/B testing/heatmaps/analytics** (add VWO/Clarity); WooCommerce + Domain Mapping are **Elite-only**; nested-div output can hurt Core Web Vitals on heavy pages.
 - **Best for**: WordPress owners who want pages + a full theme under their own hosting/SEO control without a hosted SaaS, and who'll bolt on a cart + ESP. If you need a built-in cart or programmatic page creation via REST, choose an all-in-one (ClickFunnels/Kartra) or a hosted builder with an API (Landingi/Instapage) instead.
+
+## In Spectra
+
+Spectra is a **Gutenberg-native** WordPress website/page builder plugin (by **Brainstorm Force** — Astra/CartFlows makers; formerly Ultimate Addons for Gutenberg, 1M+ installs). It **extends** the native block editor rather than replacing it (the contrast with Elementor/Divi and even SeedProd), so funnel *pages* are built as standard WordPress blocks. It is **not** an all-in-one — no native cart, no email sequences, no A/B testing. For full platform help, use `/sales-spectra`.
+
+- **Pages & blocks**: 30+ blocks (free) — flexbox **Container**, Post Grid/Carousel, Sliders, Forms, FAQ/Schema, Countdown, Testimonials — plus **Starter Templates**, **Popup Builder**, **Coming Soon mode**, animations, local Google Fonts (GDPR), Global Styles, and Spectra AI. **Pro** adds **Loop Builder**, **Dynamic Content** (bind to post meta/ACF), **display conditions**, role permissions, and white label.
+- **Lead capture**: Form/Newsletter blocks with reCAPTCHA write to email/ESP via the configured integration; **no native webhook** — for arbitrary destinations route through a connected form plugin (Gravity Forms/FluentForms) or the ESP. Pair with `/sales-email-marketing` for the sequence.
+- **Checkout**: no native cart — it builds the pages; add commerce via WooCommerce/SureCart blocks or pair with **CartFlows** (same makers) for funnel checkout + upsells. For strategy use `/sales-checkout`.
+- **Automation**: no hosted REST API or outbound webhook (it's a WP plugin). Surface = the **WordPress REST API** (block markup is `uagb/`-namespaced in `post_content`) + Spectra's **public actions/filters** — `render_block`, `uagb_post_query_args_grid/masonry/carousel` (Post block queries), `spectra_slider_params`, `spectra_countdown_context`, `spectra_pro_gs_theme_colors`, and `spectra_pro_rest_api_get_controllers` (register a custom REST controller, Pro v2); design-library role gating via `ast_block_template_capability_additional_roles`.
+- **Plan limits**: Free (WordPress.org, 30+ blocks), **Spectra Pro** (~$49–69/yr, lifetime ~$199), **Essential Toolkit** (~$79–119/yr, +Astra Pro), **Business Toolkit** (~$149–159/yr, +SureFeedback/CartFlows/etc.). Annual + intro-priced; 14-day refund. *(Pricing best-effort — verify.)*
+- **Gotchas**: editor can be **slow/freezing on long posts** (esp. Spectra Pro); **Spectra CSS may not load on inner pages** (regenerate assets + set CSS file generation, clear cache); Post Grid/Taxonomy blocks can render distorted in templates; **Pro-only blocks fall back to fallback content** if Pro is deactivated/expires; no native A/B testing/heatmaps (add VWO/Clarity).
+- **Best for**: WordPress owners who want to build funnel pages **on native Gutenberg** with lean DOM output and their own hosting/SEO control, bolting on a cart (CartFlows/WooCommerce) and ESP. If you need a built-in cart, programmatic page creation via REST, or split testing, choose an all-in-one (ClickFunnels/Kartra), a WooCommerce funnel plugin (CartFlows/FunnelKit), or a hosted builder with an API (Landingi/Instapage) instead.
 
 ## In Jotform
 
