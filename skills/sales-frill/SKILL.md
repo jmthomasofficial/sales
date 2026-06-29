@@ -74,6 +74,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-customer-feedback` — Voice-of-customer / survey program strategy across tools (Frill is a feedback-board option) — program design, tool selection
 - `/sales-featureos` — FeatureOS (formerly Hellonext) platform help — the closest like-for-like feedback-board competitor (boards + roadmap + changelog + knowledge base); differs on API auth (`API-KEY` header + `page`/`per_page` vs Frill's Bearer + cursor) and unsigned dashboard webhooks. Install: `npx skills add sales-skills/sales --skill sales-featureos`
+- `/sales-sleekplan` — AI feedback board (auto-categorization/duplicate merging) with an MCP server; the AI-forward affordable alternative to Frill. Install: `npx skills add sales-skills/sales --skill sales-sleekplan`
+- `/sales-userjot` — UserJot platform help — AI-first feedback board + MCP server, no per-seat pricing (Canny/Productboard alternative); contrast with Frill on webhook signing (Frill is **HMAC-SHA256-signed** + cursor pagination vs UserJot's unpublished scheme) and the `/requests` post resource. Install: `npx skills add sales-skills/sales --skill sales-userjot`
 - `/sales-noisely` — AI feedback aggregation across reviews/social/support (complement: Frill = solicited boards, Noisely = unsolicited mining)
 - `/sales-customer-reviews` — Public review generation strategy
 - `/sales-integration` — Connecting Frill to a CRM/PM tool via API/webhooks/Zapier
