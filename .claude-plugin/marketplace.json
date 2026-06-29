@@ -225,6 +225,7 @@
       "name": "funnels-digital",
       "description": "Funnels, digital products and scheduling",
       "skills": [
+        "./skills/sales-bagisto",
         "./skills/sales-beaver-builder",
         "./skills/sales-bigcommerce",
         "./skills/sales-breakdance",
