@@ -94,6 +94,14 @@ Sellfy is a creator storefront for digital products, print-on-demand merch, phys
 - **Automation**: no public REST API — only outbound webhooks + a Zapier API token. Fine for event-driven CRM sync, not for programmatic catalog management.
 - **Best for**: creators who want a quick all-in-one store (downloads + merch + subscriptions) with file protection. Compare with Payhip (all features on free tier, EU/UK VAT handled) and Gumroad (full MoR tax). For setup, use `/sales-sellfy`.
 
+### In Printful (print-on-demand merch)
+Printful adds a **physical merch channel** alongside your digital products — print-on-demand apparel, accessories, and all-over print with no inventory:
+- **Fulfillment model**: you upload designs, Printful prints and ships on demand. It owns its fulfillment (more consistent quality + in-house branding/embroidery) vs Printify, which brokers a provider network. No upfront inventory cost.
+- **How it connects**: plug it into a store (Shopify/WooCommerce/Etsy/Wix/Squarespace) so orders auto-fulfill, or run **headless via its REST API** (create orders, generate mockups, quote shipping). Always order by `catalog_variant_id`, not product id.
+- **Pricing**: Free $0 (509 products, unlimited stores). Growth $24.99/mo — **free above $12K/yr sales** — for up to 33% off product pricing + 9% off branding. Add-ons cost per item (inside label $0.99, outside label $2.49, premium image $1, embroidery digitization $2.95–$6.50). Your margin = retail − (base + fulfillment + shipping).
+- **Shipping caveat**: US/EU orders ~5 days, worldwide can be 10–14 — if 30%+ of buyers are international, weigh **Gelato** (local print network) instead.
+- **Automation**: v2 REST API (Bearer token, 120 req/60s leaky bucket) + 19 signed webhook events; community MCP server for Claude/Cursor. For setup/integration, use `/sales-printful`.
+
 *You no longer need the platform guide details — focus on the user's specific situation.*
 
 ## Step 4 — Actionable guidance
@@ -140,6 +148,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-gumroad` — Gumroad platform help (digital products, license keys, Discover marketplace, API, webhooks)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (payments, subscriptions, license keys, tax compliance as merchant of record)
 - `/sales-sellfy` — Sellfy platform help (creator storefront: digital products, print-on-demand merch, subscriptions; 0% fee with annual sales-volume caps; PDF stamping; webhooks + Zapier, no REST API; not a MoR)
+- `/sales-printful` — Printful platform help (print-on-demand merch fulfillment; REST API v2 + signed webhooks, mockup generator, store connectors; Free vs Growth plan; SKU/sync-variant and failed-order troubleshooting)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples

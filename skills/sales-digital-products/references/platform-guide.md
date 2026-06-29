@@ -113,6 +113,15 @@
 - **Strengths**: Built-in funnel builder (GroovePages), affiliate management (GrooveAffiliate), order bumps, upsells
 - **Limitations**: Platform stability concerns, smaller ecosystem
 
+### In Printful (print-on-demand merch)
+- **Product types**: Physical print-on-demand merch — apparel, accessories, home goods, all-over print — printed and shipped on demand (no inventory)
+- **Pricing**: Free $0 (509 products, unlimited stores); Growth $24.99/mo, free above $12K/yr in sales (up to 33% off product pricing, 9% off branding). You pay base + fulfillment + shipping per order; retail margin is yours
+- **Add-ons (per item)**: inside label $0.99, outside label $2.49, premium image $1, embroidery digitization $2.95–$6.50 (one-time)
+- **Delivery**: connects to a store (Shopify/WooCommerce/Etsy/Wix/Squarespace) for auto-fulfillment, or runs headless via REST API; orders use `catalog_variant_id`
+- **Strengths**: owns its fulfillment (consistent quality, in-house branding/embroidery), strong store connectors, full v2 REST API + 19 signed webhook events + mockup generator
+- **Limitations**: worldwide shipping can be 10–14 days (consider Gelato for heavy international); base costs can be higher than network brokers like Printify; merch only, not digital files
+- **Best for**: creators adding a merch line to a digital catalog, or developers building a headless merch store. See `/sales-printful` for full platform help.
+
 ### In Shopify
 - **Product types**: Digital downloads (via app), courses (via app)
 - **Pricing**: From $39/mo + payment processing
@@ -136,6 +145,7 @@
 | All-in-one with email + community | Podia |
 | Upsells, order bumps, funnels | Groove or ThriveCart |
 | Physical + digital products | Shopify |
+| Print-on-demand merch alongside downloads | Printful (or Printify/Gelato) |
 
 ## Revenue benchmarks
 
