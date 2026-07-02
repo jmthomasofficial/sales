@@ -18,6 +18,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Sellfy](#in-sellfy)
 - [In Swell](#in-swell)
 - [In EverShop](#in-evershop)
+- [In SendOwl](#in-sendowl)
 
 ## In Jotform
 
@@ -164,3 +165,11 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **No outbound webhooks**: there is no webhook-URL field — react to in-process events (`order_placed`, `inventory_updated`, …) with a code **subscriber** in an extension that `fetch()`es out (you own retries/idempotency), or poll orders via GraphQL. **Not a Merchant of Record** — you own tax; for global tax handled, see `/sales-merchant-of-record`. **Platform skill**: `/sales-evershop`.
 - **Self-host only (no managed cloud yet)**: needs **Node 20+ + PostgreSQL 13+**, run under pm2/systemd; large catalogs want 8 GB+ RAM. Software is free with no per-sale fee.
 - **Best for**: developers/makers who want a free, self-hosted, bundled store (storefront+admin+API together) and are fine running Node + Postgres. For a headless engine instead, compare `/sales-medusa`/`/sales-saleor`; for a PHP stack, `/sales-bagisto`; for a turnkey hosted store, `/sales-shopify`.
+
+## In SendOwl
+
+- **A secure-delivery cart for digital goods, not a storefront or a conversion-optimized cart**: SendOwl's checkout sells and *delivers* downloads/software/audio/video with buy buttons, cart, bundles, discounts, and post-purchase upsells. Its differentiator is **delivery security** (download-limit + link-expiry, **PDF stamping**, **license keys**) — the reason to reach for it is "customers keep sharing my download link," not "I need the highest-converting single-product checkout page" (for that, a dedicated cart like ThriveCart/SamCart). This is the poster-child answer to the download-protection problem: layer expiry+limit+stamping and gate real access off the purchase webhook in your own app, since links are still shareable.
+- **Conversion levers**: order/cart upsells and promo codes exist; there's no deep A/B-testing or funnel builder. Payments run through **Stripe, PayPal, or Square** — SendOwl is the cart/delivery layer, not the processor.
+- **Pricing (best-effort, 2026)**: subscription model, **no free tier**, **no per-transaction platform fee** — Launch $39/mo, Grow $87, Scale $159, Business $299+. Plans cap **orders/year and sales/year** (Launch ~$10k, Grow ~$36k, Scale ~$100k); crossing a cap forces an upgrade. **All features on every plan** (API, subscriptions, stamping, license keys, upsells, affiliates). Reviewers report **abrupt, large price increases**. **Not a Merchant of Record** — you own VAT/GST; for global tax handled, see `/sales-merchant-of-record`.
+- **Automation = REST API + HMAC-signed webhooks**: full REST CRUD (Basic Auth with API key:secret; **orders live on `/api/v1_3/`**, everything else `/api/v1/`; ~1 req/sec limit; page with `per_page=50`). Outbound **webhooks** cover 14 order/subscription events with an **`X-SENDOWL-HMAC-SHA256`** signature (verify over the **raw** body) and 10 retries with exponential backoff. Read the event from the header, the order state from the body; dedupe on `order.id`. **Platform skill**: `/sales-sendowl`.
+- **Best for**: creators selling downloadable/licensed products who prioritize file protection and event-driven automation over storefront design or checkout-page optimization. Compare with `/sales-sellfy` (creator store + merch), and for digital-product pricing/launch strategy see `/sales-digital-products`.

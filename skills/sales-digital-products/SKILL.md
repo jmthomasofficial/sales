@@ -110,6 +110,14 @@ CustomCat is the **margin-first POD alternative** — lowest base prices and fas
 - **Pricing**: **Lite $0** (full catalog at standard wholesale), **Pro $30/mo or $300/yr (≈$25/mo, 60-day trial)** for **20–40% off** the catalog, **Enterprise** custom (30–50% off + custom API). Pro only pays off once its discount on your monthly volume beats $30. Back print adds $5/line item. Not a Merchant of Record (you own tax).
 - **Automation**: REST API with **read-only + read-write keys** (a read-only key on a write call = `403`), `order_id` as the idempotency key, and **6 unsigned webhook topics** (verify the echoed read-only key + keep a `/order/status` polling backup). For setup/integration, use `/sales-customcat`.
 
+### In SendOwl
+SendOwl is the **delivery-security-first** option — built to sell and *securely deliver* downloads, not to be a storefront:
+- **Delivery protection is the differentiator**: per-product download limits + link expiry, **PDF stamping** (embeds the buyer's identity to deter sharing), and **license keys** for software. The most common reason to pick SendOwl over Gumroad/Payhip is "customers keep sharing my link."
+- **Pricing (best-effort, 2026)**: subscription model, **no free tier**, **no per-transaction fee** — Launch $39/mo, Grow $87, Scale $159, Business $299+. Plans cap **orders/year and sales/year** (Launch ~$10k, Grow ~$36k, Scale ~$100k); crossing a cap forces an upgrade. **All features on every plan** (API, subscriptions, stamping, license keys, upsells, affiliates). Reviewers report **abrupt, large price increases** — keep a migration path ready.
+- **Hosts links, not files**: historically ~250-file cap; host large media externally (S3/Bunny/Cloudflare) and deliver the link through SendOwl. Not a Merchant of Record (you own VAT/GST).
+- **Automation**: full **REST API** (Basic Auth; orders on `/api/v1_3/`, everything else `/api/v1/`, ~1 req/sec) + **HMAC-signed webhooks** (`X-SENDOWL-HMAC-SHA256`, 14 order/subscription events, 10 retries). Strong for syncing sales into a CRM/warehouse.
+- **Best for**: creators selling downloads/software/ebooks/audio/video who prioritize file protection over storefront design. For setup/integration, use `/sales-sendowl`.
+
 *You no longer need the platform guide details — focus on the user's specific situation.*
 
 ## Step 4 — Actionable guidance
@@ -158,6 +166,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-sellfy` — Sellfy platform help (creator storefront: digital products, print-on-demand merch, subscriptions; 0% fee with annual sales-volume caps; PDF stamping; webhooks + Zapier, no REST API; not a MoR)
 - `/sales-printful` — Printful platform help (print-on-demand merch fulfillment; REST API v2 + signed webhooks, mockup generator, store connectors; Free vs Growth plan; SKU/sync-variant and failed-order troubleshooting)
 - `/sales-customcat` — CustomCat platform help (budget US print-on-demand; lowest base prices + 1–3 day production, no private-label branding, US-only; REST API with read/write keys + 6 unsigned webhook topics; Lite vs Pro plan)
+- `/sales-sendowl` — SendOwl platform help (delivery-security-first: download-limit/expiry links, PDF stamping, license keys, subscriptions, drip; REST API + HMAC-signed webhooks; subscription pricing with annual order/sales caps, no free tier)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`
 
 ## Examples
