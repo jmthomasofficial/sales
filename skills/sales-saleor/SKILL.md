@@ -69,6 +69,7 @@ If you discover a gotcha or fix not in `references/learnings.md`, append it ther
 
 - `/sales-checkout` — Checkout-conversion strategy across carts (order bumps, upsells, cart-abandonment recovery) and platform selection.
 - `/sales-medusa` — The other dev-favorite open-source headless engine (Node.js/REST); compare if you're choosing between self-hostable backends. Medusa has no native outbound webhooks; Saleor does.
+- `/sales-spree` — Open-source (BSD-3) headless engine on Ruby on Rails with REST APIs and native outbound webhooks; compare by stack (Ruby vs Python) and API style (REST vs Saleor's GraphQL).
 - `/sales-shopify` — The leading hosted commerce backend; compare against Saleor's open-source/self-hosted model.
 - `/sales-bigcommerce` — API-first open-SaaS backend; another platform-selection comparison point.
 - `/sales-merchant-of-record` — Whether to use a MoR (Paddle, Lemon Squeezy) for global tax instead of self-managing (Saleor is not a MoR).
