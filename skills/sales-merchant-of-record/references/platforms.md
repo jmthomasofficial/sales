@@ -79,6 +79,23 @@ one with real **B2B invoicing / purchase-order / net-terms** support.
 - **Weaknesses:** younger vendor (longevity/enterprise-coverage risk vs Paddle); confirm tax-jurisdiction depth + B2B invoicing if you need them.
 - **Best for:** developers/AI-SaaS founders who want MoR tax handling **with a Stripe-grade API/SDK + MCP** and don't need Paddle's enterprise depth. **Platform skill:** `/sales-dodo-payments`.
 
+## FastSpring
+
+**Positioning:** Established, enterprise-heritage all-in-one MoR for **SaaS, downloadable software, games, and
+digital goods** — deep B2B features and a long track record (3,200+ customers incl. Adobe, Intel, Rovio).
+- **Fee:** **quote-based / negotiable** — no public rate card. Reported rates ≈ **8.9%** or **5.9% + $0.95** per
+  transaction, assigned by their **sales team** based on transaction type + volume; no monthly fee, no minimum.
+  **Effective subscription rates often reach ~10–12%+** on low/mid-ticket recurring charges.
+- **Strengths:** mature MoR (tax remittance across 200+ regions / 35+ currencies); strong **B2B** — digital
+  invoicing, **interactive quotes with e-signatures**, POs; built-in **affiliate** network; **Store Builder
+  Library** (JS popup/embedded checkout); solid **REST API** (`api.fastspring.com`, HTTP Basic) + **HMAC-SHA256
+  webhooks** (`X-FS-Signature`); Salesforce/HubSpot connectors.
+- **Weaknesses:** **opaque quote-based pricing** slows evaluation; **keeps its fee on refunds** (top complaint);
+  effective subscription cost is high for low-ticket plans; product/UX feels heavier for PLG teams; mixed support
+  reviews; legacy **Classic API deprecated** (build on the modern API).
+- **Best for:** software/SaaS/games sellers who want a **proven enterprise-grade MoR with B2B invoicing/quotes**
+  and can negotiate a rate — less ideal for lowest-fee indie subscriptions. **Platform skill:** `/sales-fastspring`.
+
 ## Gumroad
 
 **Positioning:** Creator-first MoR marketplace for digital products (less of a SaaS-subscription tool).
@@ -133,6 +150,7 @@ depth but keep tax in-house → **billing engine** (Chargebee/Recurly/Maxio) on 
 - **Self-serve SaaS, great DX, will stay simple:** Lemon Squeezy.
 - **Devtool/OSS audience, DX over fee:** Polar.
 - **Scaling into B2B/enterprise, deepest tax coverage, invoicing:** Paddle.
+- **Software/games/SaaS wanting a proven enterprise MoR with B2B quotes/invoicing (negotiate the rate):** FastSpring.
 - **Creator selling one-off digital products:** Gumroad.
 - **Have finance ops / need control / mostly domestic:** Stripe + Stripe Tax (self-managed).
 - **Want billing depth but keep tax in-house (not a MoR):** Chargebee/Recurly/Maxio on your own gateway — choose among them with `/sales-subscription-billing`.

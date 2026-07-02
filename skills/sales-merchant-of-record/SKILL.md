@@ -1,6 +1,6 @@
 ---
 name: sales-merchant-of-record
-description: "Merchant of Record (MoR) and payments-provider selection for SaaS and digital products — when to let a MoR (Paddle, Lemon Squeezy, Polar, Creem, Gumroad) handle global sales tax/VAT for you vs running a self-managed processor (Stripe + Stripe Tax), and which provider fits. Use when deciding how to bill global customers, unsure whether a Merchant of Record should own tax compliance or you should manage it yourself, comparing Paddle vs Lemon Squeezy vs Polar vs Creem vs Stripe on fees and tax coverage, worried about EU VAT / US sales tax / GST nexus, picking a billing provider for a new SaaS, the ~5% MoR fee feeling high, or weighing a costly switch between providers. Do NOT use for Paddle-specific API/config (use /sales-paddle), Lemon Squeezy-specific setup (use /sales-lemonsqueezy), checkout-conversion optimization (use /sales-checkout), subscription churn/dunning tactics (use /sales-membership), or two-sided marketplace seller payouts (use /sales-marketplace-payouts)."
+description: "Merchant of Record (MoR) and payments-provider selection for SaaS and digital products — when to let a MoR (Paddle, Lemon Squeezy, FastSpring, Polar, Creem, Gumroad) handle global sales tax/VAT for you vs running a self-managed processor (Stripe + Stripe Tax), and which provider fits. Use when deciding how to bill global customers, unsure whether a Merchant of Record should own tax compliance or you should manage it yourself, comparing Paddle vs Lemon Squeezy vs Polar vs Creem vs Stripe on fees and tax coverage, worried about EU VAT / US sales tax / GST nexus, picking a billing provider for a new SaaS, the ~5% MoR fee feeling high, or weighing a costly switch between providers. Do NOT use for Paddle-specific API/config (use /sales-paddle), Lemon Squeezy-specific setup (use /sales-lemonsqueezy), checkout-conversion optimization (use /sales-checkout), subscription churn/dunning tactics (use /sales-membership), or two-sided marketplace seller payouts (use /sales-marketplace-payouts)."
 argument-hint: "[describe your billing/tax situation — e.g., 'MoR vs Stripe for a global SaaS' or 'Paddle vs Lemon Squeezy for B2B']"
 license: MIT
 version: 1.0.0
@@ -21,7 +21,7 @@ Ask the user (lead with a best-effort answer if they've already told you most of
 
 1. **What's the decision?**
    - A) MoR vs self-managed (Stripe) — the strategic call
-   - B) Which MoR — Paddle vs Lemon Squeezy vs Polar vs Creem vs Gumroad
+   - B) Which MoR — Paddle vs Lemon Squeezy vs FastSpring vs Dodo vs Polar vs Creem vs Gumroad
    - C) Switching providers — is it worth it / how painful
    - D) Tax-compliance worry — VAT/GST/sales-tax nexus and who's liable
 
@@ -56,8 +56,8 @@ Otherwise, answer from the framework below.
 ## Step 3 — Provider comparison reference
 
 **Read `references/platforms.md`** for the full comparison — the MoR-vs-processor distinction, the decision
-matrix (Paddle / Lemon Squeezy / Polar / Creem / Gumroad / Stripe), per-provider fees, tax coverage, B2B
-support, and switching costs.
+matrix (Paddle / Lemon Squeezy / Polar / Creem / Gumroad / Stripe) plus the FastSpring and Dodo Payments
+sections, per-provider fees, tax coverage, B2B support, and switching costs.
 
 Answer using only the relevant section. Don't dump the whole reference.
 
@@ -79,6 +79,7 @@ Answer using only the relevant section. Don't dump the whole reference.
 - **Self-serve SaaS, great DX, staying simple:** Lemon Squeezy (now Stripe-owned).
 - **Devtool/OSS audience, DX over fee:** Polar (highest fee, ~10%).
 - **Scaling into B2B/enterprise — POs, net terms, deepest tax coverage:** Paddle.
+- **Software/games/SaaS wanting a proven enterprise MoR with B2B quotes/invoicing (rate is negotiated):** FastSpring — mind the quote-based pricing and that refunds keep the fee.
 - **Creator selling one-off digital products with a marketplace:** Gumroad.
 
 ### Don't churn providers lightly
@@ -109,6 +110,7 @@ If you discover something not covered here, append it to `references/learnings.m
 ## Related skills
 
 - `/sales-paddle` — Paddle platform help (MoR API/webhooks, Billing vs Classic, tax/fee model)
+- `/sales-fastspring` — FastSpring platform help (enterprise-heritage MoR — REST API/HMAC webhooks, Store Builder Library, B2B invoicing/quotes; quote-based ~5.9%+$0.95 / 8.9% fee)
 - `/sales-dodo-payments` — Dodo Payments platform help (developer-first MoR — full REST API, 9 SDKs, framework adapters, Standard-Webhooks signing, CLI + MCP server; ~4% + $0.40/txn)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (MoR for indie/self-serve SaaS, license keys, API)
 - `/sales-gumroad` — Gumroad platform help (creator MoR marketplace, digital products)
