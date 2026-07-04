@@ -4,6 +4,10 @@
 
 Some requests are ambiguous. Apply these rules:
 
+**General rule — named platform + platform-specific problem → the platform skill.** When the user NAMES a specific tool (Fathom, Printify, SamCart, Ecwid, …) AND describes a problem specific to using it — a broken sync, API/webhook/auth question, bot behavior, plan/billing mechanics — route to that platform's skill (`/sales-{platform}`) if one exists, even when a strategy skill's description overlaps the domain. Strategy skills win only when the user is choosing between tools or asking tool-agnostic method questions.
+
+- **"Fathom"** → `/sales-fathom` for platform help (transcripts not syncing to HubSpot/Salesforce, webhook HMAC, bot blocked, API pipeline, plan tiers). If comparing Fathom to other note-takers → `/sales-note-taker`. If reviewing a specific call → `/sales-call-review`.
+
 - **"Write an email"** → Whether it's first-touch outreach or following up on an existing conversation → `/sales-cadence`.
 - **"Email"** → `/cold-email` for marketing-style cold outreach, `/email-sequence` for automated flows, `/sales-cadence` for 1:1 sales emails and follow-ups.
 - **"Proposal"** → If writing a one-off Qwilr proposal page → `/sales-proposal-page`. If designing reusable templates for the team → `/sales-proposal-template`. If interpreting proposal analytics/engagement → `/sales-proposal-analytics`. If general (non-Qwilr) proposal strategy, pricing, SOWs → `/sales-proposal-page`. Ask which.

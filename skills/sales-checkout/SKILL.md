@@ -20,7 +20,7 @@ Before making recommendations, understand the situation. Ask the user for any mi
 - **Product type**: Digital product, course, SaaS, physical product, coaching/service, membership?
 - **Price point**: What is the main offer price? Are there multiple tiers?
 - **Current conversion rate**: What percentage of visitors who reach checkout actually complete the purchase? (Industry benchmarks: 30-50% for warm traffic landing on a checkout page; 1-3% for cold traffic on a full sales page with embedded checkout.)
-- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Ecwid, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, BigCommerce, Medusa, Saleor, Wix eCommerce, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
+- **Checkout tool**: Which platform are they using? (GrooveSell, ThriveCart, SamCart, Ecwid, Snipcart, Stripe Checkout, Paddle, Gumroad, Shopify Checkout, BigCommerce, Medusa, Saleor, Wix eCommerce, WooCommerce, Lemon Squeezy, PayKickstart, Jotform, or another.)
 
 For platform-specific checkout guidance (Jotform, Builderall SuperCheckout, etc.), see `references/platforms.md`.
 - **Payment processors**: Stripe, PayPal, Authorize.net, or others? Are both credit card and PayPal enabled?
@@ -143,6 +143,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-thrivecart` — ThriveCart platform help (lifetime-license cart: order bumps, 1-click upsells, affiliate center, Event Subscription API/webhooks; Pro+ $295/yr gating; no download protection; Learn deprecated)
 - `/sales-samcart` — SamCart platform help (subscription-priced cart: order bumps/upsells/A-B testing on Pro, Subscription Saver dunning, Affiliate Center; read-mostly REST API in private beta + unsigned Notify URL webhooks)
 - `/sales-ecwid` — Ecwid platform help (embeddable store/checkout for existing sites; REST v3 + HMAC-signed webhooks with the client_secret signing footgun; plan-gated API; 0% platform fees)
+- `/sales-snipcart` — Snipcart platform help (developer-first JS cart for static/JAMstack sites; data-item-* products, crawler price validation, REST API + token-validated webhooks, official MCP server; 2% or ~$20/mo)
 - `/sales-shopify` — Shopify platform help (full commerce backend: products/orders/customers/checkout; GraphQL Admin API + HMAC-signed webhooks; Checkout Extensibility is Plus-tier; REST legacy)
 - `/sales-bigcommerce` — BigCommerce platform help (open-SaaS commerce backend: products/orders/customers/checkout; REST Management API v3 + legacy v2 Orders, GraphQL Storefront/Admin; thin no-HMAC webhooks; $0 fee on embedded payments; not a Merchant of Record)
 - `/sales-medusa` — Medusa platform help (open-source MIT headless commerce engine: self-host or Medusa Cloud; Admin/Store REST APIs, JWT/API-key/session auth; events + subscribers instead of native outbound webhooks; 0% GMV fee; not a Merchant of Record)

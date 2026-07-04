@@ -11,6 +11,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In SamCart](#in-samcart)
 - [In Shopify](#in-shopify)
 - [In Ecwid](#in-ecwid)
+- [In Snipcart](#in-snipcart)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
 - [In Saleor](#in-saleor)
@@ -83,6 +84,14 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation**: REST v3 (`app.ecwid.com/api/v3/{storeId}`, Bearer `secret_*`/`public_*` tokens, **600 req/min per token**, `Retry-After` on 429) + **HMAC-signed webhooks** (`X-Ecwid-Webhook-Signature` = Base64(HMAC-SHA256(`{eventCreated}.{eventId}`, **`client_secret`** — NOT the `secret_*` token)); thin payloads, re-fetch the entity.
 - **Caveats**: embedded widget adds JS weight (4s+ product pages in reviews), QuickBooks sync is one-way (inventory doesn't flow back), cancellation flow is friction-heavy, and EU B2B e-invoicing (mandatory Sept 2026) readiness is unconfirmed.
 - **vs the field**: Square Online for a free tier + unified in-person inventory; Snipcart for a dev-first JS cart on static/headless sites; Shopify when you're building the store from scratch. **Platform skill**: `/sales-ecwid`.
+
+## In Snipcart
+
+- **A cart you code, not a store you configure**: drop a JS snippet on any static/JAMstack/custom site (Hugo/Gatsby/Next/Astro/WordPress) and define products as `data-item-*` HTML attributes — Snipcart injects cart + checkout. The developer-side answer to "add checkout to what I built"; Ecwid is the widget-store answer for non-coders.
+- **Pricing = max(~$20/mo, 2% of sales)** + gateway fees; every feature on the one plan, free forever in Test mode. At volume, compare the 2% against flat-fee carts.
+- **The crawler is the security model — and the #1 failure**: checkout validates prices by fetching each `data-item-url` server-side; SPA/headless-CMS pages throw `product-crawling-failed` unless you serve a JSON crawling endpoint or SSR. Four attributes are mandatory (`id/price/name/url`).
+- **Automation**: REST API (`app.snipcart.com/api`, **Basic auth — key as username, empty password**), webhooks verified by **token callback** (`X-Snipcart-RequestToken` → `GET /api/requestvalidation/{token}`; no HMAC, no documented retries — keep a polling backup), JS SDK, and an **official hosted MCP server** (~38 tools, `X-Snipcart-Api-Key` header) for Claude Code/Cursor.
+- **Synchronous shipping/tax webhooks** run inside the buyer's checkout — endpoint latency = checkout latency. **Platform skill**: `/sales-snipcart`.
 
 ## In Shopify
 
