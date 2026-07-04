@@ -12,6 +12,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Shopify](#in-shopify)
 - [In Ecwid](#in-ecwid)
 - [In Snipcart](#in-snipcart)
+- [In Foxy](#in-foxy)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
 - [In Saleor](#in-saleor)
@@ -92,6 +93,13 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **The crawler is the security model — and the #1 failure**: checkout validates prices by fetching each `data-item-url` server-side; SPA/headless-CMS pages throw `product-crawling-failed` unless you serve a JSON crawling endpoint or SSR. Four attributes are mandatory (`id/price/name/url`).
 - **Automation**: REST API (`app.snipcart.com/api`, **Basic auth — key as username, empty password**), webhooks verified by **token callback** (`X-Snipcart-RequestToken` → `GET /api/requestvalidation/{token}`; no HMAC, no documented retries — keep a polling backup), JS SDK, and an **official hosted MCP server** (~38 tools, `X-Snipcart-Api-Key` header) for Claude Code/Cursor.
 - **Synchronous shipping/tax webhooks** run inside the buyer's checkout — endpoint latency = checkout latency. **Platform skill**: `/sales-snipcart`.
+
+## In Foxy
+
+- **Hosted cart/checkout layer with signed products**: add-to-cart links/forms live on your site (Webflow is the flagship pairing), Foxy hosts cart + checkout + receipt. Products are secured by **HMAC link/form signing** (unsigned links let buyers edit `price=`) — the static/CDN-friendly alternative to Snipcart's crawler validation. ~20 years in service; 100+ gateways, any-frequency subscriptions, donations, configurable products.
+- **Pricing (best-effort, sources conflict)**: plan fee (entry ~$20–25/mo up to Advanced ~$300/Enterprise ~$2,000) + **1% per transaction, min 5¢, capped ~7.5–35¢ by plan** — the cap beats uncapped 2% carts at real basket sizes. Gateway fees additional.
+- **Automation**: **hAPI** — hypermedia REST (OAuth 2.0, HATEOAS link relations like `fx:transactions`, official `@foxy.io/sdk`); **HMAC-signed JSON webhooks** (`Foxy-Webhook-Signature`, hex, raw body) with real retry semantics — **11 retries/hour then auto-deactivation after 12 straight failures**; admin refeed replays missed events.
+- **Caveats**: cart/checkout/receipt are Foxy-hosted and styled via template sets (won't match your site untouched — top complaint), dated admin (new beta), second dashboard to run, steep option surface. **Platform skill**: `/sales-foxy`.
 
 ## In Shopify
 

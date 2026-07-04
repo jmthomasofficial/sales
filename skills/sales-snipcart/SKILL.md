@@ -76,6 +76,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 
 - `/sales-checkout` — Cart/checkout platform selection (Snipcart vs Ecwid vs Foxy vs Shopify Buy Button) and conversion strategy
 - `/sales-ecwid` — Ecwid platform help (the widget-store alternative — hosted storefront UI instead of markup-defined products)
+- `/sales-foxy` — Foxy platform help (the signed-links alternative — HMAC-signed cart links instead of crawler validation; hosted checkout pages)
 - `/sales-digital-products` — Digital-product strategy (Snipcart delivers digital goods; pricing/launch live here)
 - `/sales-merchant-of-record` — Tax/VAT handling (Snipcart automates tax calc but is not a Merchant of Record)
 - `/sales-subscription-billing` — Recurring billing strategy across platforms
