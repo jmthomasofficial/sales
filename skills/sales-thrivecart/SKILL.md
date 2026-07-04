@@ -81,6 +81,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
+- `/sales-samcart` — SamCart platform help (the subscription-priced competitor: modern templates, Subscription Saver dunning, Affiliate Center on Pro; $79–199/mo vs ThriveCart's lifetime license)
 - `/sales-checkout` — Checkout-conversion strategy across tools (ThriveCart vs SamCart vs Lemon Squeezy; order bumps, upsells, cart recovery)
 - `/sales-membership` — Course/membership strategy + picking an LMS (the ThriveCart Learn replacement decision)
 - `/sales-affiliate-program` — Designing an affiliate program across tools — pairs with ThriveCart's built-in Affiliate Center (Pro+)

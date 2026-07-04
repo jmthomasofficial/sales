@@ -6,6 +6,9 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 
 - [In Jotform](#in-jotform)
 - [In Builderall (SuperCheckout)](#in-builderall-supercheckout)
+- [In Paddle (Merchant of Record)](#in-paddle-merchant-of-record)
+- [In ThriveCart](#in-thrivecart)
+- [In SamCart](#in-samcart)
 - [In Shopify](#in-shopify)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
@@ -63,6 +66,14 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation**: event-driven — **standard webhooks** (all account events) or the **Event Subscription API** (targeted); grant access on `order.success`, revoke on `order.refund`/`order.subscription_cancelled`. **No HMAC** — validate the shared `thrivecart_secret`; dedupe on `order_id`; match offers by numeric product id. REST API (token/OAuth, 60 req/min, PHP SDK).
 - **Caveats**: **no download/link protection** (gate files in your own app), and **ThriveCart Learn is deprecated** (→ ThriveAcademy) so don't build new course delivery on it.
 - **vs SamCart**: ThriveCart = own-it-forever lifetime; SamCart = $79–199/mo but includes affiliates at base and you keep recurring payments only while subscribed. **Platform skill**: `/sales-thrivecart`.
+
+## In SamCart
+
+- **Conversion-first hosted cart on subscription pricing**: checkout templates, **order bumps + 1-click upsells**, checkout A/B testing, cart-abandonment recovery, **Subscription Saver dunning**, and a built-in **Affiliate Center** — the rent-it rival to ThriveCart's own-it-forever license. Core **$79/mo** vs Pro **$199/mo** (25% off annual), 7-day trial.
+- **Pro gating is the catch**: order bumps, 1-click upsells, A/B testing, Affiliate Center, and custom checkout branding all require **Pro** — Core is checkout + courses + AI tools only. Model expected bump/upsell AOV lift against the $120/mo gap.
+- **Automation**: **read-mostly REST API** (`api.samcart.com/v1`, `sc-api` key header, official OpenAPI spec — **private beta, key issued by support**) for orders/charges/customers/subscriptions + refund/cancel/scheduleCancel; **Notify URL webhooks** (~15 triggers: checkout charged/failed, product purchased/refunded, subscription charged/failed/canceled/delinquent/recovered, course events) — **unsigned, no documented retries**: tokenize the endpoint URL, verify payloads via the API, keep a polling backup.
+- **Caveats**: recurring payment methods **don't port off SamCart** (subscribers must re-consent elsewhere — plan before scaling recurring revenue); billing-after-cancellation is the loudest public complaint, so build self-serve cancellation on `scheduleCancel` + the canceled webhook; products/checkouts are UI-only (no create API).
+- **vs ThriveCart**: SamCart = modern templates + ongoing development for $79–199/mo; ThriveCart = $495–790 one-time but affiliate center/dunning/tax are Pro+ ($295/yr). **Platform skill**: `/sales-samcart`.
 
 ## In Shopify
 
