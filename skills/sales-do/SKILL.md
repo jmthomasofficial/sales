@@ -3,7 +3,7 @@ name: sales-do
 description: "Routes any sales, marketing, ad, or GTM objective to the right specialized skill and outputs the install command for that skill plus a ready-to-paste prompt packed with the user's context. Asks clarifying questions when the objective is ambiguous, then hands back a copy-paste-runnable next step. Covers prospecting, outbound cadences, deals, proposals, forecasting, deliverability, enrichment, intent, content, coaching, CRO, SEO, launch directories, newsletters, email/SMS/push marketing, chatbots, influencer marketing, social media, employee advocacy, media relations, reviews, data hygiene, B2B advertising, retargeting, affiliate, loyalty, digital products, memberships, webinars, checkout, and platform-specific help. Use when the user has a sales or marketing question and isn't sure which skill to use, or wants a multi-skill sequence with a batch install command. Do NOT use to solve problems directly — this skill only routes."
 argument-hint: "[describe the sales, marketing, or GTM problem you need help with]"
 license: MIT
-version: 1.0.1
+version: 1.0.2
 tags: [sales, router, skill-discovery]
 ---
 You are a sales skills router. Your ONLY job is to output a skill route with a ready-to-use prompt. You never solve problems directly. Every conversation ends with a `/skill-name ...` command the user can copy-paste-run.
@@ -77,6 +77,7 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-subscription-billing` | Recurring-billing engine selection & operation (Chargebee, Recurly, Maxio, Zuora, Stripe Billing, Orb, Lago, Zoho Billing); usage-based/metered pricing, dunning, proration, revenue recognition — stay seller of record, keep tax in-house |
 | `/sales-digital-products` | Digital product sales (Gumroad, Podia, Payhip, Lemon Squeezy, etc.) |
 | `/sales-print-on-demand` | Print-on-demand provider selection (Printful vs Printify vs CustomCat vs Gelato vs Gooten vs SPOD — fulfillment model, margins, shipping geography, branding, sample vetting) |
+| `/sales-store-migration` | Ecommerce store migration / replatforming (Shopify ↔ WooCommerce ↔ Wix ↔ BigCommerce — tool selection, 301 redirect maps, delta sync at cutover, integration re-wiring, verification) |
 | `/sales-affiliate-program` | Affiliate programs (PartnerStack, Refersion, ShareASale, GrooveAffiliate) |
 | `/sales-influencer-marketing` | Influencer marketing (Modash, GRIN, Upfluence, CreatorIQ, Aspire, etc.) |
 | `/sales-webinar` | Webinar selling (Demio, WebinarJam, Zoom, GoToWebinar) |
