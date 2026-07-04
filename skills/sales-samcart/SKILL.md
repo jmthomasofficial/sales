@@ -3,7 +3,7 @@ name: sales-samcart
 description: "SamCart platform help — hosted checkout/cart for digital-product creators (conversion templates, order bumps, 1-click upsells, A/B testing, Subscription Saver dunning, Affiliate Center) with a read-mostly REST API (api.samcart.com/v1, sc-api key header, official OpenAPI spec — private beta, key via support) and unsigned Notify URL webhooks (~15 triggers). Use when integrating SamCart orders/subscriptions into a CRM or data warehouse, a Notify URL webhook needs verification or a polling backup, canceling or scheduling subscription cancellation via the API, watching failed charges and dunning recovery, deciding between Core ($79/mo) and Pro ($199/mo — upsells, order bumps, A/B testing and affiliates are Pro-gated), attributing funnel/upsell/affiliate revenue, or planning a migration off SamCart when recurring payments can't port. Do NOT use for checkout-conversion strategy across carts (use /sales-checkout) or digital-product pricing/launch strategy (use /sales-digital-products)."
 argument-hint: "[describe what you need help with in SamCart]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, digital-products, checkout, platform]
 github: "https://github.com/samcart"
 ---
@@ -56,7 +56,7 @@ Answer using only the relevant section — don't dump the full reference.
 - **Treat webhooks as hints, the API as truth.** Notify URL payloads are unsigned — verify by re-fetching the order/subscription with your `sc-api` key before granting access or moving money.
 - **The API reads; the UI writes.** You can pull orders/charges/customers/subscriptions and refund/cancel — but products, pages, bumps, and upsells are configured only in the UI (or via Zapier/Make actions).
 - **Build self-serve cancellation on `scheduleCancel`.** Billing-after-cancellation is SamCart's loudest public complaint — a logged, API-driven cancel path plus the `Subscription Canceled` webhook protects both you and your buyers.
-- **Model Pro-gating before committing.** Order bumps, upsells, A/B testing, and the Affiliate Center — the features SamCart markets — need Pro ($199/mo).
+- **Model Pro-gating before committing.** Order bumps, upsells, A/B testing, and the Affiliate Center — the features SamCart markets — need Pro ($199/mo). Always present plan pricing as best-effort and tell the user to verify current numbers at samcart.com/pricing — SamCart has restructured plans before.
 
 If you discover a gotcha or tip not in `references/learnings.md`, append it there with today's date.
 

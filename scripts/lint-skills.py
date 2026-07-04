@@ -21,6 +21,7 @@ Output severities:
     INFO   — informational (staleness, non-standard fields)
 """
 import argparse
+import sys
 import json
 import os
 import re
@@ -343,6 +344,59 @@ def lint_skill(slug, path):
     return issues, meta
 
 
+
+# ---- corpus-level consistency (replaces generate-catalog.py's role) ----
+# Every sales-* skill must be routable (catalog entry), installable
+# (marketplace.json), and discoverable (README) — and no surface may
+# reference a skill that doesn't exist.
+
+CATALOG_ALLOWLIST = {"sales-do"}  # the router itself is not a catalog entry
+
+def corpus_consistency_checks(slugs):
+    """Returns list of (severity, rule, msg) for cross-surface drift."""
+    issues = []
+    skills = set(slugs)
+
+    cat_dir = os.path.join(SKILLS, "sales-do", "references", "catalog")
+    cat = set()
+    if os.path.isdir(cat_dir):
+        for fn in os.listdir(cat_dir):
+            if not fn.endswith(".md"):
+                continue
+            with open(os.path.join(cat_dir, fn), encoding="utf-8") as fh:
+                for m in re.finditer(r"^## /(sales-[a-z0-9-]+)", fh.read(), re.M):
+                    cat.add(m.group(1))
+
+    mkt = set()
+    mp_path = os.path.join(ROOT, ".claude-plugin", "marketplace.json")
+    if os.path.exists(mp_path):
+        try:
+            with open(mp_path, encoding="utf-8") as fh:
+                mp = json.load(fh)
+            for plugin in mp.get("plugins", []):
+                for ref in plugin.get("skills", []):
+                    mkt.add(ref.rstrip("/").split("/")[-1])
+        except json.JSONDecodeError as e:
+            issues.append(("ERROR", "marketplace-json", f"marketplace.json invalid JSON: {e}"))
+
+    rd = set()
+    rd_path = os.path.join(ROOT, "README.md")
+    if os.path.exists(rd_path):
+        with open(rd_path, encoding="utf-8") as fh:
+            rd = set(re.findall(r"`/(sales-[a-z0-9-]+)`", fh.read()))
+
+    for slug in sorted(skills - cat - CATALOG_ALLOWLIST):
+        issues.append(("ERROR", "catalog-missing", f"{slug}: no `## /{slug}` entry in any sales-do catalog file"))
+    for slug in sorted(cat - skills):
+        issues.append(("ERROR", "catalog-orphan", f"catalog references /{slug} but skills/{slug}/ does not exist"))
+    for slug in sorted(skills - mkt):
+        issues.append(("ERROR", "marketplace-missing", f"{slug}: not in any marketplace.json plugin skills array"))
+    for slug in sorted(mkt - skills):
+        issues.append(("ERROR", "marketplace-orphan", f"marketplace.json references {slug} but skills/{slug}/ does not exist"))
+    for slug in sorted(skills - rd):
+        issues.append(("WARN", "readme-missing", f"{slug}: no `/{slug}` mention in README.md"))
+    return issues
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="write full JSON report to this path")
@@ -364,6 +418,16 @@ def main():
             rule_counts[(sev, rule)] = rule_counts.get((sev, rule), 0) + 1
         report.append({"slug": slug, "meta": meta,
                        "issues": [{"sev": s, "rule": r, "msg": m} for s, r, m in issues]})
+
+    corpus_issues = corpus_consistency_checks(slugs)
+    for sev, rule, msg in corpus_issues:
+        sev_counts[sev] += 1
+        rule_counts[(sev, rule)] = rule_counts.get((sev, rule), 0) + 1
+    if corpus_issues:
+        print("Corpus consistency issues:")
+        for sev, rule, msg in corpus_issues:
+            print(f"  {sev:5}  [{rule}] {msg}")
+        print()
 
     # ---- console summary ----
     print(f"Linted {len(slugs)} skills  |  "
@@ -405,6 +469,10 @@ def main():
                        "rule_counts": {f"{s}/{r}": n for (s, r), n in rule_counts.items()},
                        "skills": report}, fh, indent=2)
         print(f"\nWrote JSON report: {args.json}")
+
+    # CI gate: fail the build when any ERROR exists
+    if sev_counts.get("ERROR", 0) > 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
