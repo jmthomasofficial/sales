@@ -3,7 +3,7 @@ name: sales-gohighlevel
 description: "GoHighLevel (HighLevel) platform help — all-in-one agency/SMB business OS: CRM + sales pipelines, funnels/websites, email/SMS/WhatsApp, workflows, calendars, reputation, payments, memberships, conversation AI, and white-label SaaS resale (gohighlevel.com). Covers the v2 REST API (base services.leadconnectorhq.com, OAuth 2.0 or Private Integration Tokens, required Version: 2021-07-28 header), 50+ outbound webhooks (Ed25519 X-GHL-Signature), and sub-accounts/snapshots. Use when building a v2 API or webhook integration, a Private Integration Token's scopes are too narrow, hitting the 100-requests/10-second rate limit, syncing contacts/opportunities/conversations into or out of GHL, verifying webhook signatures, setting up sub-accounts or snapshots for clients, configuring SaaS-mode rebilling, or choosing Starter $97 vs Unlimited $297 vs SaaS Pro $497. Do NOT use for choosing a CRM across vendors (use /sales-crm-selection) or funnel strategy across tools (use /sales-funnel)."
 argument-hint: "[describe what you need help with in GoHighLevel]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, crm, all-in-one, agency, platform]
 github: "https://github.com/GoHighLevel"
 ---
@@ -39,7 +39,7 @@ Skip-ahead rule: if the user's prompt already provides enough context, skip to S
 | Email marketing strategy (deliverability, sequences) | `/sales-email-marketing {question}` |
 | SMS marketing strategy / compliance | `/sales-sms-marketing {question}` |
 | Appointment-scheduling strategy across tools | `/sales-meeting-scheduler {question}` |
-| Reviews / reputation strategy | `/sales-reviews {question}` |
+| Reviews / reputation strategy | `/sales-customer-reviews {question}` |
 | Chatbot / conversational marketing strategy | `/sales-chatbot {question}` |
 | Connecting GHL to other tools (architecture) | `/sales-integration {question}` |
 
@@ -86,7 +86,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 - `/sales-email-marketing` — Email marketing strategy (sequences, deliverability)
 - `/sales-sms-marketing` — SMS marketing strategy and compliance
 - `/sales-meeting-scheduler` — Appointment scheduling strategy across tools
-- `/sales-reviews` — Reputation and review-generation strategy
+- `/sales-customer-reviews` — Reputation and review-generation strategy
 - `/sales-integration` — Connecting GoHighLevel to other tools (webhooks, Zapier, Make, middleware)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 

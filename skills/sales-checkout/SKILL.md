@@ -3,7 +3,7 @@ name: sales-checkout
 description: "Optimizes BUYER-side checkout pages, upsells, order bumps, payment collection, and cart abandonment recovery — increase average order value and reduce checkout friction. Use when checkout conversion rate is too low, cart abandonment is high, average order value isn't growing, not sure which checkout platform to pick, payment plans not converting, or buyers dropping off at the payment step. Do NOT use for full funnel strategy (use /sales-funnel), email follow-up after purchase (use /sales-email-marketing), affiliate tracking on sales (use /sales-affiliate-program), or supply-side / seller-side marketplace payouts to 1099 workers, sellers, drivers, or creators (use /sales-marketplace-payouts). For Groove-specific help, use /sales-groove."
 argument-hint: "[describe your checkout question — e.g., 'add an order bump to my checkout' or 'reduce cart abandonment']"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, checkout, payments, conversion, ecommerce]
 ---
 # Checkout Optimization
@@ -142,6 +142,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-paddle` — Paddle platform help (Merchant-of-Record checkout + subscriptions + global tax; Billing API, HMAC webhooks)
 - `/sales-thrivecart` — ThriveCart platform help (lifetime-license cart: order bumps, 1-click upsells, affiliate center, Event Subscription API/webhooks; Pro+ $295/yr gating; no download protection; Learn deprecated)
 - `/sales-samcart` — SamCart platform help (subscription-priced cart: order bumps/upsells/A-B testing on Pro, Subscription Saver dunning, Affiliate Center; read-mostly REST API in private beta + unsigned Notify URL webhooks)
+- `/sales-checkoutpage` — Checkout Page platform help (no-code Stripe checkout builder for digital products/subscriptions/payment plans/event tickets; 0% platform fee with sales-volume-cap pricing; REST API + unsigned conversion webhooks with decimal-string money + a native MCP server at mcp.checkoutpage.com; Stripe-only; not a Merchant of Record)
 - `/sales-ecwid` — Ecwid platform help (embeddable store/checkout for existing sites; REST v3 + HMAC-signed webhooks with the client_secret signing footgun; plan-gated API; 0% platform fees)
 - `/sales-snipcart` — Snipcart platform help (developer-first JS cart for static/JAMstack sites; data-item-* products, crawler price validation, REST API + token-validated webhooks, official MCP server; 2% or ~$20/mo)
 - `/sales-foxy` — Foxy platform help (hosted cart/checkout layer, Webflow's usual upgrade path; HMAC-signed links + hAPI hypermedia API + signed webhooks with retry/auto-deactivate semantics; 1% capped per-transaction fee)

@@ -9,6 +9,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In Paddle (Merchant of Record)](#in-paddle-merchant-of-record)
 - [In ThriveCart](#in-thrivecart)
 - [In SamCart](#in-samcart)
+- [In Checkout Page](#in-checkout-page)
 - [In Shopify](#in-shopify)
 - [In Ecwid](#in-ecwid)
 - [In Snipcart](#in-snipcart)
@@ -77,6 +78,14 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation**: **read-mostly REST API** (`api.samcart.com/v1`, `sc-api` key header, official OpenAPI spec — **private beta, key issued by support**) for orders/charges/customers/subscriptions + refund/cancel/scheduleCancel; **Notify URL webhooks** (~15 triggers: checkout charged/failed, product purchased/refunded, subscription charged/failed/canceled/delinquent/recovered, course events) — **unsigned, no documented retries**: tokenize the endpoint URL, verify payloads via the API, keep a polling backup.
 - **Caveats**: recurring payment methods **don't port off SamCart** (subscribers must re-consent elsewhere — plan before scaling recurring revenue); billing-after-cancellation is the loudest public complaint, so build self-serve cancellation on `scheduleCancel` + the canceled webhook; products/checkouts are UI-only (no create API).
 - **vs ThriveCart**: SamCart = modern templates + ongoing development for $79–199/mo; ThriveCart = $495–790 one-time but affiliate center/dunning/tax are Pro+ ($295/yr). **Platform skill**: `/sales-samcart`.
+
+## In Checkout Page
+
+- **No-code Stripe checkout builder with 0% platform fees, priced by sales volume**: Checkout Page bolts a branded checkout (order bumps, 1-click upsells, cart-abandonment recovery) onto your Stripe account for digital products, subscriptions, payment plans, pay-what-you-want, **and event tickets** — plus standalone form/lead capture. The cheaper, subscription-priced peer to ThriveCart/SamCart; reach for it when a maker wants a fast, API-and-MCP-driven checkout without a lifetime license. **Not a Merchant of Record** — it runs on your Stripe account, so you own tax (Stripe Tax available).
+- **Volume-cap pricing, not feature gates**: ~99% of features are on every plan (Launch ~$24/mo annual up to ~$3K/mo sales; Grow ~$83/mo across ~$10K→$100K+ volume tiers; Enterprise custom) — crossing a plan's **monthly sales ceiling** forces an upgrade, so forecast sales, not features. 0% Checkout Page fee (Stripe's ~2.9%+30¢ still applies). Pricing best-effort — verify at checkoutpage.com/pricing.
+- **Automation = REST API + conversion webhooks + a native MCP server**: REST at `https://api.checkoutpage.com/v1` (Bearer key, cursor pagination `starting_after`/`ending_before`, **500 req/min store + 100 req/min key** → 429) covering checkout-pages, payments, subscriptions, events/tickets/bookings, customers, forms, coupons, invoices, tax-rates, files. **Webhooks** send a `conversion` event with `object: payment|subscription|submission` — **money is a decimal string** (`"23.99"`, not cents), **no documented HMAC/retries** (tokenize the URL + re-fetch via API to verify, dedupe on `orderId`), and `livemode` separates test from live. Stripe object ids are echoed for reconciliation.
+- **Native MCP server for agentic checkout**: `https://mcp.checkoutpage.com` (OAuth, 13 tools) — `claude mcp add --transport http checkoutpage https://mcp.checkoutpage.com`. Because forms + Stripe checkout share one MCP, an AI assistant can build a paid event-registration page (ticket + attendee fields + coupon) end-to-end from a prompt — its standout edge over form-only builders.
+- **Caveats**: **Stripe-only** (no PayPal/other gateway), deep design customization is thinner than a full ecommerce platform, and it's not built for large catalogs/inventory. **Platform skill**: `/sales-checkoutpage`; for global tax handled instead, see `/sales-merchant-of-record`.
 
 ## In Ecwid
 

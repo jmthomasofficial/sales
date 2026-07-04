@@ -3,7 +3,7 @@ name: sales-prestashop
 description: "PrestaShop platform help — open-source, self-hosted PHP/MySQL commerce platform for developers, agencies, and makers: products/combinations, orders, customers, carts, stock, taxes, CMS, multistore, and a 300+ feature back office extended by modules and a hook system. Its CRUD Webservice REST API sits at `/api/` with HTTP Basic auth (32-character key, empty password) and XML-or-JSON output. Use when enabling the Webservice and generating an API key, a call 401s because the Authorization header is stripped (CGIPassAuth/.htaccess), building a product/order/stock sync to a CRM or warehouse, reacting to a new order when there are no native webhooks (module hook, a Webhooks module, or polling), a 1-Click or PHP-8 upgrade breaking overrides/modules, or choosing PrestaShop Classic vs Hosted vs Shopify/WooCommerce/OpenCart/Magento. Do NOT use for cross-cart checkout-conversion strategy (use /sales-checkout) or picking a Merchant of Record for global tax (use /sales-merchant-of-record)."
 argument-hint: "[describe what you need help with in PrestaShop — e.g. 'sync products in via the Webservice API' or 'notify my CRM on a new order without webhooks']"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, checkout, ecommerce, platform]
 github: "https://github.com/PrestaShop"
 ---
@@ -72,7 +72,7 @@ If you discover a gotcha or fix not in `references/learnings.md`, append it ther
 ## Related skills
 
 - `/sales-checkout` — Checkout-conversion strategy across carts (order bumps, upsells, cart-abandonment recovery) and high-level platform selection.
-- `/sales-woocommerce` — *(if present)* the other big self-hosted PHP store (WordPress plugin) — compare data ownership, REST API + webhooks, and ecosystem.
+- **WooCommerce** — the other big self-hosted PHP store (WordPress plugin); compare data ownership, REST API + webhooks, and ecosystem. For cart-platform selection across tools, use `/sales-checkout`.
 - `/sales-bagisto` — Open-source **Laravel/PHP** commerce framework — the other PHP-stack option; also no native outbound webhooks (Laravel events instead of PrestaShop hooks).
 - `/sales-evershop` — Open-source Node/TypeScript commerce platform — contrast the JS stack + in-process event subscribers with PrestaShop's PHP + hook system.
 - `/sales-medusa` — Open-source headless Node/TS commerce engine — compare against PrestaShop's bundled storefront+admin+API.
