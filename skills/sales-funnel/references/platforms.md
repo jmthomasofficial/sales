@@ -38,6 +38,7 @@ Detailed per-platform funnel setup — page builders, checkout integration, A/B 
 - [In Superb Addons](#in-superb-addons)
 - [In Jotform](#in-jotform)
 - [In Wix](#in-wix)
+- [In Framer](#in-framer)
 - [In Other Tools](#in-other-tools)
 
 ## In Groove.cm (Detailed)
@@ -490,6 +491,13 @@ Typeform is a conversational form and survey builder — not a full funnel build
 - **Commerce is plan-gated**: selling needs the **Core plan (~$29/mo)+** — the cheapest **Light (~$17/mo)** plan can't run a store; advanced shipping/tax are **Business+**.
 - **Automation**: REST APIs (**Stores Products v3**, **eCommerce Orders**) at `www.wixapis.com`, **API-key or OAuth** auth, and **signed-JWT webhooks** (verify with the app public key, respond 200 within 1250 ms). **Wix Headless** lets you build a custom front end on the same APIs.
 - **Watch for**: a **JS-heavy** front end (Core Web Vitals / SEO risk), **template lock-in** after publishing, and no clean store export. **Platform skill**: `/sales-wix`. For checkout-conversion strategy across tools use `/sales-checkout`.
+
+## In Framer
+
+- **Design-first AI site builder** — Figma-like canvas, AI design agents (Wireframer), CMS Collections, built-in A/B testing; the fastest design-to-published-landing-page path and a favorite for startup marketing sites/portfolios. Commerce is embed-only (Snipcart/Foxy/payment links).
+- **The two structural trades**: **no code export** (leaving = rebuilding — keep CMS mirrored externally and design sources in Figma) and **SEO ceilings** (no JSON-LD authoring, no hreflang; robots.txt Pro-gated) — if rich results or multilingual SEO drive revenue, weigh Webflow/WordPress instead.
+- **Plan gates**: CMS ~100 items on Basic / ~1,000 per collection on Pro; per-seat editors (~$20/mo) and per-language localization (~$20–40/mo each) stack on plan fees (Basic ~$10 / Pro ~$30 / Scale ~$100+, best-effort — 2026 repriced repeatedly).
+- **Automation**: **Server API** (open beta — `framer-api` npm, API key in site settings, WebSocket; sync CMS from Notion/Airtable, publish programmatically, drive from Claude Code/Cursor) + Plugin API + Fetch. For setup/integration, use `/sales-framer`.
 
 ## In Other Tools
 

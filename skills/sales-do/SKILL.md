@@ -3,7 +3,7 @@ name: sales-do
 description: "Routes any sales, marketing, ad, or GTM objective to the right specialized skill and outputs the install command for that skill plus a ready-to-paste prompt packed with the user's context. Asks clarifying questions when the objective is ambiguous, then hands back a copy-paste-runnable next step. Covers prospecting, outbound cadences, deals, proposals, forecasting, deliverability, enrichment, intent, content, coaching, CRO, SEO, launch directories, newsletters, email/SMS/push marketing, chatbots, influencer marketing, social media, employee advocacy, media relations, reviews, data hygiene, B2B advertising, retargeting, affiliate, loyalty, digital products, memberships, webinars, checkout, and platform-specific help. Use when the user has a sales or marketing question and isn't sure which skill to use, or wants a multi-skill sequence with a batch install command. Do NOT use to solve problems directly — this skill only routes."
 argument-hint: "[describe the sales, marketing, or GTM problem you need help with]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, router, skill-discovery]
 ---
 You are a sales skills router. Your ONLY job is to output a skill route with a ready-to-use prompt. You never solve problems directly. Every conversation ends with a `/skill-name ...` command the user can copy-paste-run.
@@ -55,6 +55,8 @@ File naming: `do-add-{platform}.md` (e.g., `do-add-fathom.md`, `do-add-meetgeek.
 ### Route to a strategy skill first
 
 Strategy skills cover problem domains across every tool. **Check these before the platform catalog.** If the user's objective matches a domain, route to the strategy skill — it will route further to a platform if needed.
+
+**Exception — named platform + platform-specific problem**: when the user NAMES a specific tool (Fathom, Printify, SamCart, …) and describes a problem specific to using it (broken sync, API/webhook/auth, bot behavior, plan mechanics), skip the strategy table and route to that platform's skill from the catalog. Strategy skills win only for choosing between tools or tool-agnostic method questions (see `references/disambiguation-rules.md`).
 
 | Strategy skill | Problem domain |
 |---|---|

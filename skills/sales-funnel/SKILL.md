@@ -246,6 +246,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 
 ## Related Skills
 
+- `/sales-framer` — Framer platform help (design-first AI site builder; Server API for agent-driven CMS/publishing; no-code-export lock-in and SEO-gap trade-offs)
 - `/sales-clickfunnels` — ClickFunnels platform help (the category-defining all-in-one funnel builder, ClickFunnels 2.0 — funnels, checkout/upsells, email/Workflows, courses, Backpack affiliates; V2 REST API + signed webhooks)
 - `/sales-cartflows` — CartFlows platform help (lean checkout-first WordPress/WooCommerce funnel builder by Brainstorm Force — modern checkout layouts, dynamic order bumps, one-click upsells/downsells, A/B testing; no built-in CRM/email; no hosted REST API — WP-CLI, personalization + offer-JS shortcodes, WP hooks, OttoKit/Zapier, Cart Abandonment Recovery webhooks; funnel revenue read via WooCommerce orders; free + Pro/Suite/lifetime)
 - `/sales-wpfunnels` — WPFunnels platform help (WordPress funnel builder for WooCommerce — funnel canvas, order bumps, one-click upsells, A/B testing, bundled Mail Mint email; no REST API, per-funnel webhooks + WooCommerce order hooks; CartFlows/FunnelKit competitor, free Lite + Pro)
