@@ -10,6 +10,7 @@ Detailed per-platform checkout setup — payment integration, order flow, upsell
 - [In ThriveCart](#in-thrivecart)
 - [In SamCart](#in-samcart)
 - [In Shopify](#in-shopify)
+- [In Ecwid](#in-ecwid)
 - [In BigCommerce](#in-bigcommerce)
 - [In Medusa](#in-medusa)
 - [In Saleor](#in-saleor)
@@ -74,6 +75,14 @@ SuperCheckout is the native e-commerce/checkout module inside the Builderall all
 - **Automation**: **read-mostly REST API** (`api.samcart.com/v1`, `sc-api` key header, official OpenAPI spec — **private beta, key issued by support**) for orders/charges/customers/subscriptions + refund/cancel/scheduleCancel; **Notify URL webhooks** (~15 triggers: checkout charged/failed, product purchased/refunded, subscription charged/failed/canceled/delinquent/recovered, course events) — **unsigned, no documented retries**: tokenize the endpoint URL, verify payloads via the API, keep a polling backup.
 - **Caveats**: recurring payment methods **don't port off SamCart** (subscribers must re-consent elsewhere — plan before scaling recurring revenue); billing-after-cancellation is the loudest public complaint, so build self-serve cancellation on `scheduleCancel` + the canceled webhook; products/checkouts are UI-only (no create API).
 - **vs ThriveCart**: SamCart = modern templates + ongoing development for $79–199/mo; ThriveCart = $495–790 one-time but affiliate center/dunning/tax are Pro+ ($295/yr). **Platform skill**: `/sales-samcart`.
+
+## In Ecwid
+
+- **Embeddable commerce, not a store builder**: Ecwid (by Lightspeed) drops a full store — catalog, cart, checkout — into any site you already run (WordPress/Wix/Squarespace/custom HTML) via a JS widget, plus a hosted Instant Site. The answer to "add checkout to the site I already rank with" without replatforming. **0% platform transaction fees** on all plans (processor fees apply).
+- **Plan gates decide feasibility**: Free = 10 products, **no API, no digital goods, no variations**; Venture (~$29/mo) unlocks digital products + 100 products; Business (~$49) variations + 2,500; Unlimited (~$119). Pricing changed 2026-03 and has risen since the Lightspeed acquisition — verify before recommending.
+- **Automation**: REST v3 (`app.ecwid.com/api/v3/{storeId}`, Bearer `secret_*`/`public_*` tokens, **600 req/min per token**, `Retry-After` on 429) + **HMAC-signed webhooks** (`X-Ecwid-Webhook-Signature` = Base64(HMAC-SHA256(`{eventCreated}.{eventId}`, **`client_secret`** — NOT the `secret_*` token)); thin payloads, re-fetch the entity.
+- **Caveats**: embedded widget adds JS weight (4s+ product pages in reviews), QuickBooks sync is one-way (inventory doesn't flow back), cancellation flow is friction-heavy, and EU B2B e-invoicing (mandatory Sept 2026) readiness is unconfirmed.
+- **vs the field**: Square Online for a free tier + unified in-person inventory; Snipcart for a dev-first JS cart on static/headless sites; Shopify when you're building the store from scratch. **Platform skill**: `/sales-ecwid`.
 
 ## In Shopify
 

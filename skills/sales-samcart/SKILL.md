@@ -1,9 +1,9 @@
 ---
 name: sales-samcart
-description: "SamCart platform help — hosted checkout/cart for digital-product creators (conversion templates, order bumps, 1-click upsells, A/B testing, Subscription Saver dunning, Affiliate Center) with a read-mostly REST API (api.samcart.com/v1, sc-api key header, official OpenAPI spec — private beta, key via support) and unsigned Notify URL webhooks (~15 triggers). Use when integrating SamCart orders/subscriptions into a CRM or data warehouse, a Notify URL webhook needs verification or a polling backup, canceling or scheduling subscription cancellation via the API, watching failed charges and dunning recovery, deciding between Core ($79/mo) and Pro ($199/mo — upsells, order bumps, A/B testing and affiliates are Pro-gated), attributing funnel/upsell/affiliate revenue, or planning a migration off SamCart when recurring payments can't port. Do NOT use for checkout-conversion strategy across carts (use /sales-checkout) or digital-product pricing/launch strategy (use /sales-digital-products)."
+description: "SamCart platform help — hosted checkout/cart for digital-product creators (conversion templates, order bumps, 1-click upsells, A/B testing, Subscription Saver dunning, Affiliate Center) with a read-mostly REST API (api.samcart.com/v1, sc-api key header, official OpenAPI spec — private beta, key via support) and unsigned Notify URL webhooks (~15 triggers). Use when integrating SamCart orders/subscriptions into a CRM or data warehouse, a Notify URL webhook needs verification or a polling backup, canceling or scheduling subscription cancellation via the API, watching failed charges and dunning recovery, deciding between Core and Pro (upsells, order bumps, A/B testing and affiliates are Pro-gated), attributing funnel/upsell/affiliate revenue, or planning a migration off SamCart when recurring payments can't port. Do NOT use for checkout-conversion strategy across carts (use /sales-checkout) or digital-product pricing/launch strategy (use /sales-digital-products)."
 argument-hint: "[describe what you need help with in SamCart]"
 license: MIT
-version: 1.0.1
+version: 1.0.2
 tags: [sales, digital-products, checkout, platform]
 github: "https://github.com/samcart"
 ---
