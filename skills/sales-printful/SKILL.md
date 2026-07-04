@@ -1,6 +1,6 @@
 ---
 name: sales-printful
-description: "Printful platform help — print-on-demand merch fulfillment for creators/brands (apparel, accessories, all-over print) with a REST API (v2 beta + v1), signed webhooks, mockup generator, and store connectors for Shopify/WooCommerce/Etsy/Wix. Use when orders aren't appearing in Printful or SKUs aren't matching sync variants, an order is stuck in the failed state, a Printful webhook never fired and you need a polling backup, shipping takes too long and customers complain, building a headless store that creates orders via the API, generating product mockups programmatically, or choosing between the Free and Growth plans. Do NOT use for choosing between POD providers like Printify/Gelato/Gooten (use /sales-digital-products) or general digital-product pricing/launch strategy (use /sales-digital-products)."
+description: "Printful platform help — print-on-demand merch fulfillment for creators/brands (apparel, accessories, all-over print) with a REST API (v2 beta + v1), signed webhooks, mockup generator, and store connectors for Shopify/WooCommerce/Etsy/Wix. Use when orders aren't appearing in Printful or SKUs aren't matching sync variants, an order is stuck in the failed state, a Printful webhook never fired and you need a polling backup, shipping takes too long and customers complain, building a headless store that creates orders via the API, generating product mockups programmatically, or choosing between the Free and Growth plans. Do NOT use for choosing between POD providers like Printify/Gelato/Gooten (use /sales-print-on-demand) or general digital-product pricing/launch strategy (use /sales-digital-products)."
 argument-hint: "[describe what you need help with in Printful]"
 license: MIT
 version: 1.0.0
@@ -33,7 +33,7 @@ Skip-ahead rule: if the user's prompt already has enough context, go straight to
 
 | If the user's question is about… | Route to |
 |---|---|
-| Which POD provider to pick (Printful vs Printify/Gelato/Gooten/SPOD) | `/sales-digital-products {question}` |
+| Which POD provider to pick (Printful vs Printify/Gelato/Gooten/SPOD) | `/sales-print-on-demand {question}` |
 | Digital-product pricing, validation, launch strategy | `/sales-digital-products {question}` |
 | Checkout-page conversion (order bumps, upsells, cart abandonment) | `/sales-checkout {question}` |
 | Tax / Merchant-of-Record obligations on merch sales | `/sales-merchant-of-record {question}` |
@@ -63,7 +63,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 
 *Best-effort from research (2026-06) — review these, especially plan-gated features and integration details that may have changed.*
 
-- **Fulfillment + shipping is slow on default routing** — US/EU orders commonly land in ~5 days but worldwide can be 10–14. If 30%+ of buyers are international, that's a real CX problem; Gelato's local network is the usual answer (compare via `/sales-digital-products`).
+- **Fulfillment + shipping is slow on default routing** — US/EU orders commonly land in ~5 days but worldwide can be 10–14. If 30%+ of buyers are international, that's a real CX problem; Gelato's local network is the usual answer (compare via `/sales-print-on-demand`).
 - **SKU / sync-variant mismatch silently drops orders** — if store orders aren't appearing in Printful, the product SKU must match Printful's `sync_variant_id`. This is the #1 store-integration failure.
 - **`draft` orders are never charged or fulfilled** — you must `POST /orders/{id}/confirm`. Many "Printful didn't ship my order" cases are unconfirmed drafts.
 - **Growth plan billing flips at $12K/yr sales** — the $24.99/mo becomes free above that threshold; below it, the per-product discount may not cover the subscription.
@@ -72,7 +72,9 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 
 ## Related skills
 
-- `/sales-digital-products` — Digital-product & POD strategy: pricing, validation, launch, and **choosing between Printful/Printify/Gelato/Gooten**
+- `/sales-print-on-demand` — POD provider selection: **choosing between Printful/Printify/CustomCat/Gelato/Gooten/SPOD** and multi-provider routing
+- `/sales-digital-products` — Digital-product & merch strategy: pricing, validation, launch
+- `/sales-printify` — Printify platform help (the broker-network alternative — 1,300+ products, lowest base costs, per-provider quality vetting)
 - `/sales-customcat` — CustomCat platform help (the budget POD alternative — lowest base prices + fastest US production, but no private-label branding and US-only fulfillment)
 - `/sales-checkout` — Checkout-page optimization (order bumps, upsells, cart abandonment) for the store that fronts Printful
 - `/sales-merchant-of-record` — Tax/VAT handling on merch sales

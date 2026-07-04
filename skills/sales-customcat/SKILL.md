@@ -1,6 +1,6 @@
 ---
 name: sales-customcat
-description: "CustomCat platform help — budget US (Detroit) print-on-demand fulfillment for creators/sellers (apparel, drinkware, home décor) via DIGISOFT DTG/DTF, embroidery, and dye sublimation, with 1–3 day production, a REST API (catalog, orders, shipping, webhooks), and store connectors for Shopify/Etsy/WooCommerce/BigCommerce. Use when CustomCat orders aren't syncing from your store, an API write call returns 403 because you used the read-only key, an order fails with a duplicate-order/out-of-stock/AVS-address error, a CustomCat order-shipped webhook needs a polling backup, you're building a headless order pipeline against customcat-beta.mylocker.net, modeling whether Pro ($30/mo) beats Lite's free wholesale pricing, or you need branded/private-label merch (CustomCat can't do it). Do NOT use for choosing between POD providers like Printful/Printify/Gelato (use /sales-digital-products) or general digital-product pricing/launch strategy (use /sales-digital-products)."
+description: "CustomCat platform help — budget US (Detroit) print-on-demand fulfillment for creators/sellers (apparel, drinkware, home décor) via DIGISOFT DTG/DTF, embroidery, and dye sublimation, with 1–3 day production, a REST API (catalog, orders, shipping, webhooks), and store connectors for Shopify/Etsy/WooCommerce/BigCommerce. Use when CustomCat orders aren't syncing from your store, an API write call returns 403 because you used the read-only key, an order fails with a duplicate-order/out-of-stock/AVS-address error, a CustomCat order-shipped webhook needs a polling backup, you're building a headless order pipeline against customcat-beta.mylocker.net, modeling whether Pro ($30/mo) beats Lite's free wholesale pricing, or you need branded/private-label merch (CustomCat can't do it). Do NOT use for choosing between POD providers like Printful/Printify/Gelato (use /sales-print-on-demand) or general digital-product pricing/launch strategy (use /sales-digital-products)."
 argument-hint: "[describe what you need help with in CustomCat]"
 license: MIT
 version: 1.0.0
@@ -32,7 +32,7 @@ Skip-ahead rule: if the user's prompt already has enough context, go straight to
 
 | If the user's question is about… | Route to |
 |---|---|
-| Which POD provider to pick (CustomCat vs Printful/Printify/Gelato/SPOD) | `/sales-digital-products {question}` |
+| Which POD provider to pick (CustomCat vs Printful/Printify/Gelato/SPOD) | `/sales-print-on-demand {question}` |
 | Digital-product pricing, validation, launch strategy | `/sales-digital-products {question}` |
 | Checkout-page conversion (order bumps, upsells, cart abandonment) | `/sales-checkout {question}` |
 | Tax / Merchant-of-Record obligations on merch sales | `/sales-merchant-of-record {question}` |
@@ -55,7 +55,7 @@ Answer using only the relevant section — don't dump the full reference.
 - **Your `order_id` is the idempotency key.** Resubmitting the same `order_id` returns `400 Duplicate Order`. Generate a unique id per order and treat a duplicate response as "already accepted," not a failure.
 - **Webhooks are NOT signed — verify by the echoed read-only key and keep a polling backup.** Unlike Printful, CustomCat doesn't HMAC-sign payloads; it embeds your read-only `api_key` in the body. Confirm that value and still poll `GET /order/status/{order_id}` so a dropped `order-shipped` event never loses a notification.
 - **CustomCat charges you per order, then ships.** A `400 Charge Failed` means the payment method on file was declined — fix billing before resubmitting. Model margin = retail − (base + fulfillment + shipping + any back-print/$5 fee).
-- **No private-label branding.** Products keep the manufacturer's tags (Gildan, Bella+Canvas, etc.). If white-label unboxing matters, CustomCat can't do it — Printful can (compare via `/sales-digital-products`).
+- **No private-label branding.** Products keep the manufacturer's tags (Gildan, Bella+Canvas, etc.). If white-label unboxing matters, CustomCat can't do it — Printful can (compare via `/sales-print-on-demand`).
 
 If you discover a gotcha or tip not in `references/learnings.md`, append it there with today's date.
 
@@ -64,7 +64,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 *Best-effort from research (2026-06) — review these, especially plan-gated features and pricing that may have changed.*
 
 - **No custom branding / private labeling** — products ship with the original manufacturer's brand tags and no custom packing slips or neck labels. This is the single biggest difference from Printful; for branded merch, choose Printful/Printify instead.
-- **US-only fulfillment; international is slow** — all production is in Detroit. Domestic ships in 3–5 days, but international can take 1–4 weeks. If 30%+ of buyers are international, weigh **Gelato**'s local print network (compare via `/sales-digital-products`).
+- **US-only fulfillment; international is slow** — all production is in Detroit. Domestic ships in 3–5 days, but international can take 1–4 weeks. If 30%+ of buyers are international, weigh **Gelato**'s local print network (compare via `/sales-print-on-demand`).
 - **403 Forbidden = read-only key on a write op** — the most common API failure. Switch to the read-write key for order/webhook calls.
 - **`400 Duplicate Order`** — the `order_id` was already processed. Use a unique id per order and make submission idempotent.
 - **AVS rejects bad US addresses** — `Invalid Shipping Address` / `Conflicting ZIP Code/city/state` come back with a `suggestions` array; surface the suggestion to the buyer rather than blindly resubmitting.
@@ -74,7 +74,9 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 
 ## Related skills
 
-- `/sales-digital-products` — Digital-product & POD strategy: pricing, validation, launch, and **choosing between CustomCat/Printful/Printify/Gelato/SPOD**
+- `/sales-print-on-demand` — POD provider selection: **choosing between CustomCat/Printful/Printify/Gelato/Gooten/SPOD** and multi-provider routing
+- `/sales-digital-products` — Digital-product & merch strategy: pricing, validation, launch
+- `/sales-printify` — Printify platform help (the broker-network alternative — 1,300+ products, lowest base costs, per-provider quality vetting)
 - `/sales-printful` — Printful platform help (the branded, multi-region POD alternative — owns fulfillment, private labels, signed v2 webhooks)
 - `/sales-sellfy` — Sellfy platform help (creator storefront with built-in POD if you want store + merch in one tool)
 - `/sales-checkout` — Checkout-page optimization (order bumps, upsells, cart abandonment) for the store that fronts CustomCat

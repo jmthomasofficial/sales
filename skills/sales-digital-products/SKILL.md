@@ -102,6 +102,14 @@ Printful adds a **physical merch channel** alongside your digital products — p
 - **Shipping caveat**: US/EU orders ~5 days, worldwide can be 10–14 — if 30%+ of buyers are international, weigh **Gelato** (local print network) instead.
 - **Automation**: v2 REST API (Bearer token, 120 req/60s leaky bucket) + 19 signed webhook events; community MCP server for Claude/Cursor. For setup/integration, use `/sales-printful`.
 
+### In Printify (broker-network print-on-demand)
+Printify is the **catalog-and-margin play** — the biggest POD catalog (1,300+ products) at the lowest base costs, via a network of ~141 third-party print providers:
+- **Fulfillment model**: broker — you pick a print provider per product; each has its own costs, locations, quality, and speed. Cheapest tees in the category (~$7 vs Printful ~$8.20), but quality varies **by provider** — sample-vet before scaling, and re-sample bestsellers quarterly.
+- **How it connects**: connectors for Shopify/Etsy/TikTok Shop/Amazon/eBay/Walmart/WooCommerce/Wix/Squarespace, or **headless via the REST API** (official OpenAPI spec; HMAC-signed webhooks via `X-Pfy-Signature`).
+- **Pricing**: Free $0 (unlimited products). Premium ~$29/mo for up to 20% off base costs — pays off above ~$145/mo in base-cost spend. Not a Merchant of Record.
+- **Branding trade-off**: limited white-label options vs Printful — pick Printify for margin/catalog, Printful for branded unboxing.
+- For provider selection across Printful/Printify/CustomCat/Gelato, use `/sales-print-on-demand`; for setup/integration, use `/sales-printify`.
+
 ### In CustomCat (budget US print-on-demand)
 CustomCat is the **margin-first POD alternative** — lowest base prices and fastest US production, with branding and reach traded away:
 - **Fulfillment model**: in-house production in Detroit (1–3 business-day turnaround — the fastest of the big three), so you carry no inventory. Decoration via DIGISOFT™ (DTG/DTF), embroidery, and dye sublimation across 200+ products.
@@ -164,7 +172,9 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-gumroad` — Gumroad platform help (digital products, license keys, Discover marketplace, API, webhooks)
 - `/sales-lemonsqueezy` — Lemon Squeezy platform help (payments, subscriptions, license keys, tax compliance as merchant of record)
 - `/sales-sellfy` — Sellfy platform help (creator storefront: digital products, print-on-demand merch, subscriptions; 0% fee with annual sales-volume caps; PDF stamping; webhooks + Zapier, no REST API; not a MoR)
+- `/sales-print-on-demand` — POD provider selection strategy (Printful vs Printify vs CustomCat vs Gelato vs Gooten vs SPOD — fulfillment model, margins, shipping geography, branding, sample vetting)
 - `/sales-printful` — Printful platform help (print-on-demand merch fulfillment; REST API v2 + signed webhooks, mockup generator, store connectors; Free vs Growth plan; SKU/sync-variant and failed-order troubleshooting)
+- `/sales-printify` — Printify platform help (broker-network POD: 1,300+ products, ~141 print providers; REST API + OpenAPI spec, HMAC-signed webhooks, API sales channel; provider quality vetting; Free vs Premium)
 - `/sales-customcat` — CustomCat platform help (budget US print-on-demand; lowest base prices + 1–3 day production, no private-label branding, US-only; REST API with read/write keys + 6 unsigned webhook topics; Lite vs Pro plan)
 - `/sales-sendowl` — SendOwl platform help (delivery-security-first: download-limit/expiry links, PDF stamping, license keys, subscriptions, drip; REST API + HMAC-signed webhooks; subscription pricing with annual order/sales caps, no free tier)
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do`

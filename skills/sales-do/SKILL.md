@@ -74,6 +74,7 @@ Strategy skills cover problem domains across every tool. **Check these before th
 | `/sales-merchant-of-record` | Merchant of Record / payments-provider selection (Paddle vs Lemon Squeezy vs Polar vs Creem vs Stripe; MoR vs self-managed tax) |
 | `/sales-subscription-billing` | Recurring-billing engine selection & operation (Chargebee, Recurly, Maxio, Zuora, Stripe Billing, Orb, Lago, Zoho Billing); usage-based/metered pricing, dunning, proration, revenue recognition — stay seller of record, keep tax in-house |
 | `/sales-digital-products` | Digital product sales (Gumroad, Podia, Payhip, Lemon Squeezy, etc.) |
+| `/sales-print-on-demand` | Print-on-demand provider selection (Printful vs Printify vs CustomCat vs Gelato vs Gooten vs SPOD — fulfillment model, margins, shipping geography, branding, sample vetting) |
 | `/sales-affiliate-program` | Affiliate programs (PartnerStack, Refersion, ShareASale, GrooveAffiliate) |
 | `/sales-influencer-marketing` | Influencer marketing (Modash, GRIN, Upfluence, CreatorIQ, Aspire, etc.) |
 | `/sales-webinar` | Webinar selling (Demio, WebinarJam, Zoom, GoToWebinar) |
