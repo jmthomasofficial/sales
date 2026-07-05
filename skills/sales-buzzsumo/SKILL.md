@@ -1,9 +1,9 @@
 ---
 name: sales-buzzsumo
-description: "BuzzSumo platform help — content intelligence, trending topic discovery, content performance research, journalist database (700K+), influencer identification, monitoring alerts, and Search/Account/Backlinks REST APIs. Use when BuzzSumo search results are returning irrelevant content and you need better query filters, trending feeds aren't showing topics relevant to your niche, journalist database isn't surfacing the right reporters for your pitch, API call limits are exhausting too quickly on your plan, you need to pull BuzzSumo data into your dashboard or CRM via the API, content analysis isn't showing accurate share counts, or you're unsure whether BuzzSumo is worth $199/mo vs cheaper alternatives. Do NOT use for social listening strategy across tools (use /sales-social-listening) or media relations strategy (use /sales-media-relations)."
+description: "BuzzSumo platform help — content intelligence, trending topic discovery, content performance research, journalist database (700K+), influencer identification, monitoring alerts, and Search/Account/Backlinks REST APIs. Use when BuzzSumo search results are returning irrelevant content and you need better query filters, trending feeds aren't showing topics relevant to your niche, journalist database isn't surfacing the right reporters for your pitch, API call limits are exhausting too quickly on your plan, you need to pull BuzzSumo data into your dashboard or CRM via the API, content analysis isn't showing accurate share counts, or you're unsure whether BuzzSumo's paid plans are worth it vs cheaper alternatives. Do NOT use for social listening strategy across tools (use /sales-social-listening) or media relations strategy (use /sales-media-relations)."
 argument-hint: "[describe your BuzzSumo question — e.g., 'find trending content in my niche' or 'pull content data via API']"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, content-research, media-monitoring, platform]
 github: "https://github.com/BuzzSumo"
 ---
