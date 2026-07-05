@@ -1,9 +1,9 @@
 ---
 name: sales-bluemail
-description: "BlueMail platform help — free cross-platform email and calendar app with unified inbox, GemAI AI writing/summarization, email clustering, Later Board task deferral, team collaboration, works with Gmail/Outlook/Exchange/iCloud/Yahoo/IMAP on Windows/Mac/Linux/Android/iOS (Free, Plus ~$5/mo, Team ~$12/mo, Enterprise custom). Use when setting up BlueMail with multiple email accounts or migrating from another client, BlueMail running slow or laggy with many accounts, emails not syncing or sent items stuck, GemAI drafts not generating or Plus plan required, choosing between BlueMail free vs Plus vs Team plans, comparing BlueMail to Spark Mail or eM Client or Superhuman, BlueMail email clustering not grouping correctly, or BlueMail calendar not showing events. Do NOT use for comparing AI email assistants broadly (use /sales-do). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
+description: "BlueMail platform help — free cross-platform email and calendar app with unified inbox, GemAI AI writing/summarization, email clustering, Later Board task deferral, team collaboration, works with Gmail/Outlook/Exchange/iCloud/Yahoo/IMAP on Windows/Mac/Linux/Android/iOS (Free, plus paid Plus/Team/Enterprise custom). Use when setting up BlueMail with multiple email accounts or migrating from another client, BlueMail running slow or laggy with many accounts, emails not syncing or sent items stuck, GemAI drafts not generating or Plus plan required, choosing between BlueMail free vs Plus vs Team plans, comparing BlueMail to Spark Mail or eM Client or Superhuman, BlueMail email clustering not grouping correctly, or BlueMail calendar not showing events. Do NOT use for comparing AI email assistants broadly (use /sales-do). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
 argument-hint: "[describe what you need help with in BlueMail]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-client, ai-email, productivity, platform]
 github: "https://github.com/bluemail-pro"
 ---
