@@ -1,9 +1,9 @@
 ---
 name: sales-ecomswap
-description: "Ecomswap platform help — boutique sell-side M&A brokerage for profitable Shopify, Amazon FBA, DTC, SaaS, newsletter, and content-site founders, with curated private listings, a 50K+ verified buyer network, free confidential valuation, and end-to-end LOI-to-close support. Use when selling a profitable ecommerce or Shopify business above the $200K net-profit floor, deciding between a self-serve marketplace (Acquire.com, Flippa) and a full-service broker, preparing for a broker-led confidential valuation, understanding the SDE-based profit-multiple methodology Ecomswap uses, figuring out how the curated buyer-sourcing process works, or comparing Ecomswap against Empire Flippers, FE International, Quiet Light, and Motion Invest. Do NOT use for cross-marketplace selection strategy (use /sales-side-project-valuation)."
+description: "Ecomswap platform help — boutique sell-side M&A brokerage for profitable Shopify, Amazon FBA, DTC, SaaS, newsletter, and content-site founders, with curated private listings, a 50K+ verified buyer network, free confidential valuation, and end-to-end LOI-to-close support. Use when selling a profitable ecommerce or Shopify business above its low-six-figure net-profit floor, deciding between a self-serve marketplace (Acquire.com, Flippa) and a full-service broker, preparing for a broker-led confidential valuation, understanding the SDE-based profit-multiple methodology Ecomswap uses, figuring out how the curated buyer-sourcing process works, or comparing Ecomswap against Empire Flippers, FE International, Quiet Light, and Motion Invest. Do NOT use for cross-marketplace selection strategy (use /sales-side-project-valuation)."
 argument-hint: "[describe what you need help with on Ecomswap]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, marketplace, ecommerce, shopify, acquisition, exit, platform]
 ---
 # Ecomswap Platform Help
