@@ -3,7 +3,7 @@ name: sales-audience-growth
 description: "Grows an email list or newsletter audience — lead magnets, content upgrades, cross-promotion, referral programs, social-to-email conversion, SEO-to-email, viral loops, opt-in optimization. Use when subscriber growth has stalled, lead magnets aren't converting, referral program isn't driving signups, opt-in forms have low conversion rates, or social followers aren't joining your email list. Do NOT use for sending emails to your list (use /sales-email-marketing), monetizing your newsletter (use /sales-newsletter), or platform-specific setup (use /sales-kit, /sales-mailchimp, etc.)."
 argument-hint: "[describe your audience growth question or goal]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, audience, lead-magnet, list-building, growth]
 ---
 # Audience Growth
@@ -128,7 +128,7 @@ Ask the user:
 
 ## Step 3 — Platform-specific guidance
 
-For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, InboxReads, MutualGro, ReferralKit, ReferralHero, KickoffLabs, UpViral, LaunchList, Waitlister, Waitlistly, Referlist, Tuemilio, GetWaitlist, Refind, Customers.ai, etc.), see references/platforms.md.
+For platform-specific audience growth features (Kit, Beehiiv, SparkLoop, Mailchimp, Substack, Omnisend, ActiveCampaign, GetResponse, Unbounce, Leadpages, Ghost, ZoomInfo FormComplete, Clearbit, SendPulse, AdRoll, Lettergrowth, Collab Match, InboxReads, MutualGro, ReferralKit, ReferralHero, KickoffLabs, UpViral, LaunchList, Waitlister, Waitlistly, Referlist, Tuemilio, GetWaitlist, Refind, Viral Loops, Referral Factory, RafflePress, ShortStack, SweepWidget, Customers.ai, etc.), see references/platforms.md.
 
 ## Step 4 — Actionable guidance
 
@@ -229,6 +229,7 @@ This skill covers a strategy domain across many platforms. **Before pointing the
 - `/sales-upviral` — UpViral platform help (viral sweepstakes, giveaways, waiting lists, milestone referral programs with REST API + Callback-URL webhooks, IP-based fraud detection, A/B testing; API gated to Business $119/mo annual+, Starter $79/mo has no API)
 - `/sales-rafflepress` — RafflePress platform help (WordPress giveaway/contest plugin, 30+ entry actions, refer-a-friend, outbound webhooks (no HMAC, social-action data excluded) + Zapier "New Contestant Created" + 15+ native ESPs; no REST API, free Lite + one-time Pro ~$299)
 - `/sales-shortstack` — ShortStack platform help (standalone SaaS contest/giveaway/quiz/refer-a-friend campaign platform — Entries API `entries.shortstack.com` with Token auth + SIGNED webhooks (X-Ss-Signature HMAC) + native Mailchimp/HubSpot/Salesforce/Zapier; free-forever plan + paid tiers)
+- `/sales-sweepwidget` — SweepWidget platform help (cheap, high-limit giveaway/contest/sweepstakes builder, 100+ entry methods across 30+ social platforms — read+write REST API `sweepwidgetapi.com/sw_api/` with Bearer auth + 50/page `page_start` + HMAC-SHA256 signed webhooks `X-SweepWidget-Signature`, both Enterprise-gated; free-forever plan, native ESP/Zapier/JS-callback on lower tiers)
 - `/sales-launchlist` — LaunchList platform help (viral pre-launch waitlist with one-time lifetime pricing $0–$79+, gamified referrals + position inflation, no public API — form POST + webhooks/Zapier at Grow $79+)
 - `/sales-waitlister` — Waitlister platform help (pre-launch waitlists with built-in email broadcasts, REST API + 5 HMAC-signed webhook events at Growth $49/mo, unlimited subscribers from $15/mo, no Zapier)
 - `/sales-waitlistly` — Waitlistly platform help (validation-first hosted waitlist landing pages, custom domains, on-signup webhooks → Zapier/Make/Slack/your own API, free to start, no public REST API)

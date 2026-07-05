@@ -34,6 +34,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In Tuemilio](#in-tuemilio)
 - [In GetWaitlist](#in-getwaitlist)
 - [In Refind](#in-refind)
+- [In SweepWidget](#in-sweepwidget)
 
 ### In Kit
 - **Landing pages**: Unlimited on all plans (including free) — use for lead magnets
@@ -482,3 +483,10 @@ Customers.ai uses identity resolution (X-Ray pixel) to grow ecommerce email list
 - **Automation surface**: a real **Entries API** (`GET https://entries.shortstack.com/entries`, **`Authorization: Token token=`** header, `per_page` ≤5000, `sort`/`direction`, `{data:[...]}` response — reads entries; campaigns are UI-built) **and a SIGNED real-time webhook** on each new entry (**`X-Ss-Signature`** = HMAC of body + secret — verify it; a positive vs RafflePress/WPFunnels which have no HMAC), plus a **Webhooks management API**, sandbox, native **Mailchimp/HubSpot/Salesforce**, and Zapier. No MCP.
 - **Watch-outs**: campaigns aren't API-created (UI only); help center is Cloudflare-protected so the full endpoint catalog/payload schema needs in-account confirmation; contests attract fake/disposable entries (validate before the auto winner-draw); tiers scale to enterprise.
 - **Best for**: marketers who want a **standalone, brand-grade contest/giveaway tool with a proper Entries API + signed webhook** (not tied to WordPress), with a free tier to start. **Platform skill**: `/sales-shortstack`.
+
+### In SweepWidget
+
+- **Standalone giveaway/contest/sweepstakes builder** with **100+ entry methods across 30+ social platforms** (follows, likes, shares, comments, email subscribe, refer-a-friend, custom fields, leaderboards, photo/video, API-verified actions, crypto/NFT airdrops), instant rewards/coupons/locked prizes, and list capture. Unlimited entries + unlimited contests on all plans; pitched as a lower-cost, higher-limit Gleam/ShortStack alternative. **Free-forever** plan up to **Enterprise**.
+- **Automation surface**: a **read+write REST API** (base **`https://sweepwidgetapi.com/sw_api/`**, **`Authorization: Bearer`** or `api_key` param/field; **50 rows/page** via `page_start`) — reads `/entries` `/users` `/winners` `/giveaways` `/user-entries`, writes `create-giveaway`/`update-giveaway`/`new-entry`/`add-manual-entries`/`create-entry-method`/`create-prize`/`create-reward` — **and HMAC-SHA256 SIGNED webhooks** (**`X-SweepWidget-Signature`** = `sha256=` HMAC of raw body; events `entry_submitted`/`task_completed`/`all_entries_completed`), plus client-side JavaScript callbacks, 38+ native email/ESP integrations, Zapier, WordPress plugin, Shopify app.
+- **Watch-outs**: the **REST API and server-side webhooks are Enterprise-plan-only** (below Enterprise use native ESP/Zapier/JS callbacks); free plan **truncates entrant data past 10 users** and has no verified entries; some entry methods (YouTube likes/comments) are **honor-system / unverifiable**; anti-spam device fingerprinting occasionally **false-positives** (cleared via support, not API); giveaways attract fake/self-referral entries — validate before rewarding.
+- **Best for**: marketers/creators who want a **cheap, high-limit giveaway tool** with a real read+write API + signed webhook once on Enterprise, or native ESP/Zapier sync on lower tiers. **Platform skill**: `/sales-sweepwidget`.

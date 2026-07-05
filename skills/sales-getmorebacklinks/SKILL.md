@@ -1,9 +1,9 @@
 ---
 name: sales-getmorebacklinks
-description: "GetMoreBacklinks platform help — managed directory submission service for startups. Use when deciding whether to pay for directory submissions vs doing it yourself, comparing GetMoreBacklinks plans (Starter $87 vs Business $187), setting expectations for DR improvement timeline, evaluating if a managed submission service is worth it for your budget, or troubleshooting why directory submissions didn't improve rankings. Do NOT use for DIY directory submission strategy (use /sales-launch-directory). Do NOT use for backlink analysis or SEO audits (use /sales-semrush)."
+description: "GetMoreBacklinks platform help — managed directory submission service for startups. Use when deciding whether to pay for directory submissions vs doing it yourself, comparing GetMoreBacklinks plans (Starter vs Business), setting expectations for DR improvement timeline, evaluating if a managed submission service is worth it for your budget, or troubleshooting why directory submissions didn't improve rankings. Do NOT use for DIY directory submission strategy (use /sales-launch-directory). Do NOT use for backlink analysis or SEO audits (use /sales-semrush)."
 argument-hint: "[describe what you need help with — plan selection, expectations, DIY vs managed decision]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, seo, backlinks, directory-submission, platform]
 ---
 
