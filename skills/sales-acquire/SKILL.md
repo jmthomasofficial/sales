@@ -1,9 +1,9 @@
 ---
 name: sales-acquire
-description: "Acquire.com marketplace help — the curated startup acquisition marketplace (formerly MicroAcquire) with 500K+ verified buyers, $2B+ in verified funds, and $500M+ in closed deal volume. Covers seller listing setup and tier selection, buyer plan comparison (Basic/Premium/Platinum), monthly listing fees and closing commissions (8%/7%/6% sliding by deal size), NDA workflow, LOI and asset purchase agreement templates, Escrow.com integration, customer success manager support, and timeline expectations for SaaS exits. Use when listing a bootstrapped SaaS for sale, deciding between Acquire.com and Flippa or Empire Flippers, figuring out if your MRR qualifies for the platform, preparing a data room for due diligence, reviewing a buyer's LOI, or understanding the new seller fee structure introduced in April 2024. Do NOT use for side project valuation strategy across marketplaces (use /sales-side-project-valuation) or selling content sites/ecommerce stores (use Flippa or Empire Flippers)."
+description: "Acquire.com marketplace help — the curated startup acquisition marketplace (formerly MicroAcquire) with 500K+ verified buyers and a large pool of verified buyer funds and closed deal volume. Covers seller listing setup and tier selection, buyer plan comparison (Basic/Premium/Platinum), monthly listing fees and closing commissions (8%/7%/6% sliding by deal size), NDA workflow, LOI and asset purchase agreement templates, Escrow.com integration, customer success manager support, and timeline expectations for SaaS exits. Use when listing a bootstrapped SaaS for sale, deciding between Acquire.com and Flippa or Empire Flippers, figuring out if your MRR qualifies for the platform, preparing a data room for due diligence, reviewing a buyer's LOI, or understanding the recent seller fee structure change. Do NOT use for side project valuation strategy across marketplaces (use /sales-side-project-valuation) or selling content sites/ecommerce stores (use Flippa or Empire Flippers)."
 argument-hint: "[describe what you need help with on Acquire.com]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, marketplace, saas, acquisition, exit, platform]
 ---
 # Acquire.com Platform Help

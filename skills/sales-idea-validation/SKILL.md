@@ -3,7 +3,7 @@ name: sales-idea-validation
 description: "Validating a startup or product idea before you build it — the methodology plus the AI-validator tool landscape for first-time founders, makers, and vibe coders. Covers the validate-before-you-code workflow (problem and demand research, customer interviews, market sizing, willingness-to-pay), the crucial gap between an AI \"idea score\" and real demand, and how to run a fake-door / smoke test, a pre-sale, and a waitlist to get evidence real people want it. Use when you want to validate a startup idea, decide whether an idea is worth building, get a build-or-don't-build verdict, avoid building something nobody wants, interpret an AI validation score, run a smoke test or fake-door test, pre-sell before building, or choose between AI idea-validation tools (Validator AI, DimeADozen, IdeaProof, Trend Seeker, and similar). Do NOT use for growing a pre-launch waitlist audience (use /sales-audience-growth) or building the landing page itself (use /sales-funnel)."
 argument-hint: "[describe your idea and what evidence you have so far]"
 license: MIT
-version: 1.0.4
+version: 1.0.5
 tags: [sales, validation, pre-launch, strategy]
 ---
 
@@ -76,6 +76,7 @@ Two different jobs — don't confuse them:
 | **InstantPersonas** (`/sales-instantpersonas`) | AI persona generator | Named buyer/user personas + website-perception "Insights" + competitor-persona discovery from a short description; UI tool, no API — a generated *persona* is not validated demand. |
 | **aicofounder** (`/sales-aicofounder`) | AI co-pilot (grounded validator) | Phased idea→launch workspace; multi-agent Reddit/X demand research (grounded, stronger than pure-LLM) + planning agent; UI tool, no API — a generated plan is not validated demand. |
 | **IdeaProof** (`/sales-ideaproof`) | AI validator (+ pre-launch suite) | 120s viability score + GO/NO-GO, then bundles plan/brand/logo/pitch/ads; credit-based, UI-only/no API. Score runs high (~78 median) — treat as directional, not demand. |
+| **ReadySetLaunch** (`/sales-readysetlaunch`) | AI validator (interrogation-style) | "Launch Control" walks 13 questions across 7 pillars and **surfaces gaps in weak answers instead of a feel-good score** (anti-gaslighting); deliberately slow (~30–45 min), credit-based/no subscription, UI-only/no API. The gaps are the value; still an AI gut check, not demand. |
 | **WorthBuild** | AI validator | Fast AI market analysis / build-or-don't reports; varying depth and free tiers. |
 | **Trend Seeker** (`/sales-trendseeker`) | Real demand signal | Reddit-based demand discovery + evidence scoring — closer to real behavior than a pure LLM opinion. |
 | **A landing page + waitlist** (`/sales-funnel`, `/sales-audience-growth`) | Real demand test | The actual smoke test; where a go/no-go is earned. |
@@ -95,7 +96,9 @@ the decision.
   IdeaProof, …) give an instant opinion that can be confidently wrong; real-demand tests (a landing
   page + waitlist, or Reddit-signal tools like Trend Seeker) measure what strangers actually do — the
   decision belongs to the latter. From any AI validator, **keep the structured parts (competitor list,
-  risks, positioning, customer-objection simulation) to sharpen the pitch and discard the verdict.**
+  risks, positioning, customer-objection simulation) to sharpen the pitch and discard the verdict.** A
+  gap-surfacing *interrogator* (ReadySetLaunch, which flags weak pillars instead of a feel-good score) is
+  still AI opinion — its gaps are a sharpening tool, not demand; the go/no-go stays with real behavior.
 - **Anchor the decision on real behavior, not an AI score.** Whatever tool the user ran, tell them an
   AI validator is a directional gut check that can hallucinate — the go/no-go must rest on a stranger
   taking an action (waitlist email, "buy" click, or a pre-order). Route the real test to
@@ -131,6 +134,7 @@ the decision.
 
 - `/sales-validator-ai` — Validator AI platform help (free AI idea validator: score, market size, customer simulation)
 - `/sales-ideaproof` — IdeaProof platform help (120s AI validation + pre-launch suite — viability score/GO-NO-GO, then plan/brand/logo/pitch/ads; credit-based, UI-only)
+- `/sales-readysetlaunch` — ReadySetLaunch platform help (interrogation-style validator — 13 questions across 7 pillars that surfaces gaps instead of an inflated score; credit-based/no subscription, UI-only)
 - `/sales-founderpal` — FounderPal platform help (solopreneur AI marketing suite with a free idea validator; a generated strategy is not validated demand)
 - `/sales-instantpersonas` — InstantPersonas platform help (AI buyer/user-persona generator + website-perception insights; a generated persona is not validated demand)
 - `/sales-aicofounder` — aicofounder platform help (AI co-founder with phased idea→launch workflow + grounded Reddit/X demand research; a generated plan is not validated demand)
