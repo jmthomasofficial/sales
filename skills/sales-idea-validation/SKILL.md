@@ -3,7 +3,7 @@ name: sales-idea-validation
 description: "Validating a startup or product idea before you build it — the methodology plus the AI-validator tool landscape for first-time founders, makers, and vibe coders. Covers the validate-before-you-code workflow (problem and demand research, customer interviews, market sizing, willingness-to-pay), the crucial gap between an AI \"idea score\" and real demand, and how to run a fake-door / smoke test, a pre-sale, and a waitlist to get evidence real people want it. Use when you want to validate a startup idea, decide whether an idea is worth building, get a build-or-don't-build verdict, avoid building something nobody wants, interpret an AI validation score, run a smoke test or fake-door test, pre-sell before building, or choose between AI idea-validation tools (Validator AI, DimeADozen, IdeaProof, Trend Seeker, and similar). Do NOT use for growing a pre-launch waitlist audience (use /sales-audience-growth) or building the landing page itself (use /sales-funnel)."
 argument-hint: "[describe your idea and what evidence you have so far]"
 license: MIT
-version: 1.0.10
+version: 1.0.11
 tags: [sales, validation, pre-launch, strategy]
 ---
 
@@ -71,7 +71,7 @@ Two different jobs — don't confuse them:
 | Tool | Job | Notes |
 |---|---|---|
 | **Validator AI** (`/sales-validator-ai`) | AI validator | Free core validator + score, market size, competitor + customer-simulation; paid Accelerator/Pro. UI tool, no public API. |
-| **DimeADozen** | AI validator | One-time, citation-backed "build or don't build" report you buy and keep. |
+| **DimeADozen** (`/sales-dimeadozen`) | AI validator | **One-time, keep-forever** report (no subscription, credits never expire): free 4-dimension idea score → a 200+ page "build or don't build" report with a named comp-set, unit-economics/retention math, and a marketed 800+ citations — but **citation verifiability and comp-set relevance are disputed** (niche ideas benchmarked against irrelevant giants). UI-only; API is Enterprise/custom only. |
 | **Preuve AI** (`/sales-preuve`) | AI validator (source-linked) | 10 agents + a cross-validator search 50+ live sources and **cite every claim**; conservative viability score (median ~55), competitor map, pivots. Free Reality Check → one-time Founder Report; a **Radar** subscription re-scans over time. UI-only, no API — a citation shows the problem is *discussed*, not that anyone will *pay*. |
 | **FounderPal** (`/sales-founderpal`) | AI marketing suite (+ validator) | Solopreneur marketing tools (strategy, persona, value prop) with a free idea validator; UI tool, no API — a generated *strategy* is not validated demand. |
 | **InstantPersonas** (`/sales-instantpersonas`) | AI persona generator | Named buyer/user personas + website-perception "Insights" + competitor-persona discovery from a short description; UI tool, no API — a generated *persona* is not validated demand. |
@@ -139,6 +139,7 @@ the decision.
 
 - `/sales-validator-ai` — Validator AI platform help (free AI idea validator: score, market size, customer simulation)
 - `/sales-preuve` — Preuve AI platform help (source-linked validator — 10 agents cite every claim across 50+ live sources, conservative viability score, plus a Radar monitoring tier; UI-only, no API)
+- `/sales-dimeadozen` — DimeADozen platform help (one-time, keep-forever validation report — free 4-dimension score → a 200+ page build-or-don't-build report with a named comp-set + unit-economics math and a marketed 800+ citations; citation verifiability and comp-set relevance disputed; UI-only, API is Enterprise/custom only)
 - `/sales-ideaproof` — IdeaProof platform help (120s AI validation + pre-launch suite — viability score/GO-NO-GO, then plan/brand/logo/pitch/ads; credit-based, UI-only)
 - `/sales-informly` — Informly platform help (AI idea validation + a 75+ page report bundle — MVP roadmap, landing page, marketing/sales, pitch deck, fundraising; priced per report, UI-only/no API)
 - `/sales-readysetlaunch` — ReadySetLaunch platform help (interrogation-style validator — 13 questions across 7 pillars that surfaces gaps instead of an inflated score; credit-based/no subscription, UI-only)
@@ -174,8 +175,9 @@ of building is spent only after a stranger signals real demand.
 
 ### Example 3: Which validation tool for a go/no-go?
 **User says**: "Is there one tool that just tells me build-or-don't-build?"
-**Skill does**: Separates AI validators (Validator AI free gut check; DimeADozen citation-backed
-one-time report) from real-demand tools (Trend Seeker's Reddit signal; a landing page + waitlist),
+**Skill does**: Separates AI validators (Validator AI free gut check; DimeADozen's one-time,
+keep-forever report — with the caveat its citations and comp-set need vetting) from real-demand tools
+(Trend Seeker's Reddit signal; a landing page + waitlist),
 recommends using an AI validator to sharpen the pitch and a demand test to decide, and warns that any
 single AI verdict can be confidently wrong — cross-check with a second source.
 **Result**: The user picks a two-step stack (AI sharpen → real-demand decide) instead of trusting one score.

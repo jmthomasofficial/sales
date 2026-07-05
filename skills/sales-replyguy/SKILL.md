@@ -1,9 +1,9 @@
 ---
 name: sales-replyguy
-description: "ReplyGuy platform help — AI-powered social mention generation across Twitter, Reddit, and LinkedIn with keyword monitoring, automated reply drafting, and natural product placement. Use when ReplyGuy replies sound too robotic and keep getting downvoted or deleted, your Reddit account got banned after using ReplyGuy auto-replies, mentions aren't being found for your keywords and the dashboard shows zero matches, you want to switch from full auto-reply to manual review mode on Twitter, reply quota is running out before the month ends, you're comparing ReplyGuy vs KeyMentions vs ThreadRadar for Reddit engagement, or you're not sure whether ReplyGuy is safe to use on Reddit after the 2024 ownership change. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening)."
+description: "ReplyGuy platform help — AI-powered social mention generation across Twitter, Reddit, and LinkedIn with keyword monitoring, automated reply drafting, and natural product placement. Use when ReplyGuy replies sound too robotic and keep getting downvoted or deleted, your Reddit account got banned after using ReplyGuy auto-replies, mentions aren't being found for your keywords and the dashboard shows zero matches, you want to switch from full auto-reply to manual review mode on Twitter, reply quota is running out before the month ends, you're comparing ReplyGuy vs KeyMentions vs ThreadRadar for Reddit engagement, or you're not sure whether ReplyGuy is safe to use on Reddit after its recent ownership change. Do NOT use for social listening strategy across tools (use /sales-social-listening) or choosing between Reddit monitoring platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in ReplyGuy — e.g., 'my Reddit account got banned']"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, social-listening, reddit, platform]
 ---
 
