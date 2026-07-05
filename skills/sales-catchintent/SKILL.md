@@ -1,9 +1,9 @@
 ---
 name: sales-catchintent
-description: "CatchIntent platform help — AI-powered B2B buyer-intent monitoring, now LinkedIn-exclusive (Reddit/X/HN/Bluesky sunset in 2026-05). Detects 8 intent signals (job changes, funding, hiring, exec moves, acquisitions, competitor engagement, keywords, ICP-fit), scores leads (Warmth/ICP/Intent/Recency), drafts openers, Bedrock-powered enrichment, HubSpot CRM push (Pipedrive/Close/Zoho coming), 27-tool OAuth MCP server at engine.catchintent.com/mcp for Claude/Cursor/Codex, alerts via Email/Slack/Discord/Telegram. Use when tuning intent monitoring, managing lead-volume quotas (Growth 1k / Scale 4k / Enterprise 25k+ leads/mo), MCP server connection isn't working with Claude or Cursor, CRM push isn't reaching HubSpot, drafted openers sound generic, or comparing CatchIntent vs Octolens vs Syften vs Brand24. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
+description: "CatchIntent platform help — AI-powered B2B buyer-intent monitoring, now LinkedIn-exclusive (Reddit/X/HN/Bluesky now sunset). Detects 8 intent signals (job changes, funding, hiring, exec moves, acquisitions, competitor engagement, keywords, ICP-fit), scores leads (Warmth/ICP/Intent/Recency), drafts openers, Bedrock-powered enrichment, HubSpot CRM push (Pipedrive/Close/Zoho coming), 27-tool OAuth MCP server at engine.catchintent.com/mcp for Claude/Cursor/Codex, alerts via Email/Slack/Discord/Telegram. Use when tuning intent monitoring, managing lead-volume quotas (Growth 1k / Scale 4k / Enterprise 25k+ leads/mo), MCP server connection isn't working with Claude or Cursor, CRM push isn't reaching HubSpot, drafted openers sound generic, or comparing CatchIntent vs Octolens vs Syften vs Brand24. Do NOT use for social listening strategy across tools or choosing between social listening platforms (use /sales-social-listening)."
 argument-hint: "[describe what you need help with in CatchIntent]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, social-listening, intent-signals, lead-generation, platform]
 github: "https://github.com/CatchIntent"
 ---

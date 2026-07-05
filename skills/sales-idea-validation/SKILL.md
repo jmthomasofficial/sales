@@ -1,0 +1,181 @@
+---
+name: sales-idea-validation
+description: "Validating a startup or product idea before you build it — the methodology plus the AI-validator tool landscape for first-time founders, makers, and vibe coders. Covers the validate-before-you-code workflow (problem and demand research, customer interviews, market sizing, willingness-to-pay), the crucial gap between an AI \"idea score\" and real demand, and how to run a fake-door / smoke test, a pre-sale, and a waitlist to get evidence real people want it. Use when you want to validate a startup idea, decide whether an idea is worth building, get a build-or-don't-build verdict, avoid building something nobody wants, interpret an AI validation score, run a smoke test or fake-door test, pre-sell before building, or choose between AI idea-validation tools (Validator AI, DimeADozen, IdeaProof, Trend Seeker, and similar). Do NOT use for growing a pre-launch waitlist audience (use /sales-audience-growth) or building the landing page itself (use /sales-funnel)."
+argument-hint: "[describe your idea and what evidence you have so far]"
+license: MIT
+version: 1.0.0
+tags: [sales, validation, pre-launch, strategy]
+---
+
+# Idea Validation
+
+Help the user find out whether real people want their idea **before** they spend weeks building it.
+Tool-agnostic: covers the evidence ladder (problem → demand → willingness-to-pay), how to read an AI
+"idea score" without being fooled by it, and how to run cheap real-world tests (smoke test, pre-sale,
+waitlist). The core message: **an AI validator is a gut check, not proof — proof is a stranger taking
+an action (an email, a click on "buy", a pre-order).**
+
+## Step 1 — Gather context
+
+Ask only what you can't infer:
+
+1. **What's the idea, in one sentence?** Who's it for and what problem does it solve?
+2. **What evidence do you already have?** (multi-select) A hunch · talked to potential users · an AI
+   validation score · a landing page · a waitlist · someone offered to pay.
+3. **What's the real question you're trying to answer?**
+   - A) Is this problem real / painful enough? (problem validation)
+   - B) Do enough people want a solution? (demand validation)
+   - C) Will they pay, and how much? (willingness-to-pay)
+   - D) Should I build this at all — go / no-go?
+4. **How much time/money before you'd build?** (Most validation costs under a few hundred dollars and
+   1–3 weeks.) And **can you build it yourself** (vibe coder) or are you paying someone?
+
+Skip-ahead: if the user already has a landing page and just wants to test demand, jump to Step 3's
+smoke-test section.
+
+## Step 2 — The validation method (the evidence ladder)
+
+Climb from cheapest/weakest to strongest evidence. Stop as soon as you have a clear no; keep going for a yes.
+
+1. **Problem research (cheap, weak alone).** Confirm the problem exists and hurts: read where your
+   users already complain (Reddit, niche communities, support forums, review sites), search volume,
+   and existing paid alternatives. *No existing solutions* is usually a red flag (no market), not a gold mine.
+2. **Customer conversations (do ~10).** Talk to real target users about their problem — **not your
+   idea**. Ask about the last time they hit the problem and what they did. People are polite about
+   ideas and honest about their past behavior; mine the behavior.
+3. **AI idea validation (instant, directional).** Run the idea through an AI validator for a fast
+   structured second opinion (score, market size, competitors, risks, GTM angle). Treat it as a
+   **hypothesis generator and blind-spot check, not evidence** — the model can sound confident about
+   things it invented. Use it to sharpen the pitch and find competitors, then go get real signal.
+4. **Demand test / smoke test (real signal).** A fake-door / smoke-test landing page describes the
+   product as if it exists and measures whether strangers take an action — join a waitlist or click
+   "Get started / Buy". Drive a little traffic (a community post, a small ad budget) and read the
+   conversion. A commonly cited bar is **~5%+ of targeted visitors** taking the action = active demand.
+5. **Willingness-to-pay / pre-sale (strongest).** Ask for money before it's built: a pre-order, a
+   "pay $X now for lifetime/50% off", a paid pilot. **Credit cards are the truth** — a pre-sale that
+   converts beats any score. Refund cleanly if you decide not to build.
+
+**How much signal is enough?** More committed = more evidence. An email < a click on "buy" < a card
+entered. One pre-sale from a stranger outweighs a 9/10 AI score. Decide a go/no-go threshold *before*
+you run the test so you don't rationalize a weak result.
+
+## Step 3 — Tool landscape
+
+Two different jobs — don't confuse them:
+
+- **AI idea validators** (instant AI opinion on the idea): fast, broad, directional; the risk is
+  confident hallucination. Good for a first-pass gut check, competitor list, and pitch sharpening.
+- **Real-demand tools** (measure what strangers actually do): landing-page builders + waitlists +
+  ads + pre-sale checkout. This is where truth lives.
+
+| Tool | Job | Notes |
+|---|---|---|
+| **Validator AI** (`/sales-validator-ai`) | AI validator | Free core validator + score, market size, competitor + customer-simulation; paid Accelerator/Pro. UI tool, no public API. |
+| **DimeADozen** | AI validator | One-time, citation-backed "build or don't build" report you buy and keep. |
+| **IdeaProof / aicofounder / FounderPal / WorthBuild** | AI validator | Fast AI market analysis / go-no-go reports; varying depth and free tiers. |
+| **Trend Seeker** (`/sales-trendseeker`) | Real demand signal | Reddit-based demand discovery + evidence scoring — closer to real behavior than a pure LLM opinion. |
+| **A landing page + waitlist** (`/sales-funnel`, `/sales-audience-growth`) | Real demand test | The actual smoke test; where a go/no-go is earned. |
+
+**Read the AI score critically.** Two validators will disagree on the same idea, and an LLM will
+happily rationalize a bad idea. Use AI for structure and blind spots; use a smoke test / pre-sale for
+the decision.
+
+## Step 4 — Actionable guidance
+
+- **Lay out the evidence ladder cheapest-first.** Give the user the ordered sequence — problem
+  research → ~10 behavior-focused customer conversations → an AI validation (directional) → a
+  fake-door / smoke-test landing page → a pre-sale (willingness-to-pay) — and tell them to stop at the
+  first clear *no* and keep climbing on a *yes*. Cheaper/weaker signal first, strongest (money) last.
+- **Sort every tool into "AI opinion" vs "measures real behavior," and keep the validator's structured
+  outputs.** When the user names a tool, classify it: AI idea validators (Validator AI, DimeADozen,
+  IdeaProof, …) give an instant opinion that can be confidently wrong; real-demand tests (a landing
+  page + waitlist, or Reddit-signal tools like Trend Seeker) measure what strangers actually do — the
+  decision belongs to the latter. From any AI validator, **keep the structured parts (competitor list,
+  risks, positioning, customer-objection simulation) to sharpen the pitch and discard the verdict.**
+- **Anchor the decision on real behavior, not an AI score.** Whatever tool the user ran, tell them an
+  AI validator is a directional gut check that can hallucinate — the go/no-go must rest on a stranger
+  taking an action (waitlist email, "buy" click, or a pre-order). Route the real test to
+  `/sales-funnel` (build the page) and `/sales-audience-growth` (drive & capture signups).
+- **Push toward willingness-to-pay early.** The strongest cheap signal is money: propose a pre-sale or
+  paid pilot ("pay now to lock in lifetime/50% off"), and refund if they don't ship. A single paying
+  stranger outweighs a 9/10 score.
+- **Set the go/no-go threshold before testing.** Have the user commit to a number first (e.g. "≥5% of
+  targeted visitors join, or ≥N pre-orders") so a weak result can't be rationalized after the fact.
+- **Validate the problem by past behavior, not the idea.** In interviews, ask about the last time they
+  hit the problem and what they did — people flatter ideas but reveal truth in behavior. Aim for ~10 conversations.
+- **Cross-check any AI validator with a second source.** Run a second validator or a real demand signal
+  (e.g. `/sales-trendseeker` for Reddit demand); disagreement between them is the useful information.
+- **Treat "no competitors" as a warning, not a win** — usually it means no market or bad search, not a
+  clear field. Have them look harder for how people solve it today (including spreadsheets and duct tape).
+
+## Gotchas
+
+*Best-effort from research (2026-07) — the AI-validator tool set churns fast; verify current tiers.*
+
+- **AI validators hallucinate with confidence.** A high score is not demand; the model can invent
+  market sizes and "validate" almost anything. Always follow with a real-behavior test.
+- **Two tools, two verdicts.** Idea validators disagree on the same input — no single score is truth.
+- **Vanity signups aren't willingness-to-pay.** Free waitlist emails are weak; a card/pre-order is strong.
+  Weight your evidence by how much it costs the person to give.
+- **Surveys lie, behavior doesn't.** "Would you use this?" over-reports; a click on "buy" or money down
+  under-reports honestly. Prefer observed actions to stated intentions.
+- **"No competition" usually = no market.** Reframe the absence of alternatives as a demand red flag.
+- **Don't outsource the decision to a bot.** The tools inform; the go/no-go is a threshold the founder
+  sets and a test the market answers.
+
+## Related skills
+
+- `/sales-validator-ai` — Validator AI platform help (free AI idea validator: score, market size, customer simulation)
+- `/sales-trendseeker` — Trend Seeker platform help (Reddit-based demand discovery + evidence scoring — a real-signal validator)
+- `/sales-audience-growth` — Grow a pre-launch waitlist and capture demand once you're testing
+- `/sales-funnel` — Build the smoke-test / fake-door landing page the demand test runs on
+- `/sales-customer-feedback` — Collect and prioritize feedback once you have early users
+- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
+
+## Examples
+
+### Example 1: "My AI validator gave it 8/10 — should I build?"
+**User says**: "Validator AI scored my idea 8 out of 10 with a big market size. Good to go?"
+**Skill does**: Reframes the score as a directional gut check that can be confidently wrong, not proof
+of demand; keeps the useful parts (competitor list, GTM angle, pitch sharpening) and prescribes the
+real test — a smoke-test landing page with a defined ≥5%-join threshold, then a pre-sale for
+willingness-to-pay — routing the build to `/sales-funnel` and signups to `/sales-audience-growth`.
+**Result**: The founder gets a go/no-go from stranger behavior instead of betting weeks on a number.
+
+### Example 2: Cheapest way to know if anyone wants it (developer/automation-minded maker)
+**User says**: "I can vibe-code the MVP in a weekend, but how do I know it's worth it first?"
+**Skill does**: Lays out the evidence ladder cheapest-first — problem research + ~10 behavior-focused
+interviews, a fast AI validation for structure/competitors, then a fake-door landing page measuring
+"Get started" clicks, and finally a pre-sale — with a pre-committed go/no-go threshold, so a weekend
+of building is spent only after a stranger signals real demand.
+**Result**: A concrete, under-$100 validation plan that gates the build on evidence, not enthusiasm.
+
+### Example 3: Which validation tool for a go/no-go?
+**User says**: "Is there one tool that just tells me build-or-don't-build?"
+**Skill does**: Separates AI validators (Validator AI free gut check; DimeADozen citation-backed
+one-time report) from real-demand tools (Trend Seeker's Reddit signal; a landing page + waitlist),
+recommends using an AI validator to sharpen the pitch and a demand test to decide, and warns that any
+single AI verdict can be confidently wrong — cross-check with a second source.
+**Result**: The user picks a two-step stack (AI sharpen → real-demand decide) instead of trusting one score.
+
+## Troubleshooting
+
+### "The AI said my idea is great but I'm not sure I believe it"
+**Symptom**: A glowing AI validation the founder senses is too easy.
+**Cause**: LLM validators pattern-match to plausible-sounding encouragement and can invent supporting
+"facts" (market size, demand) — a high score reflects the model, not the market.
+**Solution**: Keep the structured outputs (competitors, risks, positioning), discard the verdict, and
+earn a real one: run a smoke test to a pre-set conversion threshold and attempt a pre-sale. Cross-check
+with a second validator or `/sales-trendseeker`.
+
+### Lots of waitlist signups but unsure it means anything
+**Symptom**: The fake-door page collected emails but the founder doesn't trust the signal.
+**Cause**: A free email is low-commitment; it shows curiosity, not willingness to pay.
+**Solution**: Escalate commitment — add a "reserve your spot for $X" or pre-order step, or ask a subset
+to hop on a paid pilot. Weight the decision on the paid conversions, not the raw email count.
+
+### Can't tell if the problem is real
+**Symptom**: Interviews are friendly but inconclusive.
+**Cause**: The questions asked about the *idea* ("would you use this?") instead of *behavior*.
+**Solution**: Re-run ~10 conversations asking about the last time they hit the problem and what they
+actually did/spent to solve it. Existing paid workarounds = real problem; shrugs = no pain, no market.
