@@ -1,9 +1,9 @@
 ---
 name: sales-em-client
-description: "eM Client platform help — cross-platform desktop email client with calendar, tasks, contacts, PGP/S/MIME encryption, AI writing assistance, message translation, mass mail, and tracking pixel blocking. Works with Gmail, Outlook, Exchange, iCloud, Yahoo, and any IMAP provider on Windows, macOS, Android, and iOS (Free 2 accounts, Personal ~$30/yr, Business ~$40/device/yr, one-time purchase available). Use when setting up eM Client with multiple email accounts or migrating from Outlook or Thunderbird, eM Client running slow or crashing or emails taking forever to load, calendar not syncing between eM Client and Google or Exchange, eM Client search not finding emails you know exist, choosing between eM Client free vs Personal vs Business plans, or configuring PGP encryption or S/MIME in eM Client. Do NOT use for comparing AI email assistants broadly (use /sales-do). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
+description: "eM Client platform help — cross-platform desktop email client with calendar, tasks, contacts, PGP/S/MIME encryption, AI writing assistance, message translation, mass mail, and tracking pixel blocking. Works with Gmail, Outlook, Exchange, iCloud, Yahoo, and any IMAP provider on Windows, macOS, Android, and iOS (Free 2 accounts, paid Personal and Business tiers, one-time purchase available). Use when setting up eM Client with multiple email accounts or migrating from Outlook or Thunderbird, eM Client running slow or crashing or emails taking forever to load, calendar not syncing between eM Client and Google or Exchange, eM Client search not finding emails you know exist, choosing between eM Client free vs Personal vs Business plans, or configuring PGP encryption or S/MIME in eM Client. Do NOT use for comparing AI email assistants broadly (use /sales-do). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
 argument-hint: "[describe what you need help with in eM Client]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-client, productivity, platform]
 github: "https://github.com/niclas-nicemedia"
 ---
