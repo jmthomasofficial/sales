@@ -3,7 +3,7 @@ name: sales-idea-validation
 description: "Validating a startup or product idea before you build it — the methodology plus the AI-validator tool landscape for first-time founders, makers, and vibe coders. Covers the validate-before-you-code workflow (problem and demand research, customer interviews, market sizing, willingness-to-pay), the crucial gap between an AI \"idea score\" and real demand, and how to run a fake-door / smoke test, a pre-sale, and a waitlist to get evidence real people want it. Use when you want to validate a startup idea, decide whether an idea is worth building, get a build-or-don't-build verdict, avoid building something nobody wants, interpret an AI validation score, run a smoke test or fake-door test, pre-sell before building, or choose between AI idea-validation tools (Validator AI, DimeADozen, IdeaProof, Trend Seeker, and similar). Do NOT use for growing a pre-launch waitlist audience (use /sales-audience-growth) or building the landing page itself (use /sales-funnel)."
 argument-hint: "[describe your idea and what evidence you have so far]"
 license: MIT
-version: 1.0.7
+version: 1.0.8
 tags: [sales, validation, pre-launch, strategy]
 ---
 
@@ -72,6 +72,7 @@ Two different jobs — don't confuse them:
 |---|---|---|
 | **Validator AI** (`/sales-validator-ai`) | AI validator | Free core validator + score, market size, competitor + customer-simulation; paid Accelerator/Pro. UI tool, no public API. |
 | **DimeADozen** | AI validator | One-time, citation-backed "build or don't build" report you buy and keep. |
+| **Preuve AI** (`/sales-preuve`) | AI validator (source-linked) | 10 agents + a cross-validator search 50+ live sources and **cite every claim**; conservative viability score (median ~55), competitor map, pivots. Free Reality Check → one-time Founder Report; a **Radar** subscription re-scans over time. UI-only, no API — a citation shows the problem is *discussed*, not that anyone will *pay*. |
 | **FounderPal** (`/sales-founderpal`) | AI marketing suite (+ validator) | Solopreneur marketing tools (strategy, persona, value prop) with a free idea validator; UI tool, no API — a generated *strategy* is not validated demand. |
 | **InstantPersonas** (`/sales-instantpersonas`) | AI persona generator | Named buyer/user personas + website-perception "Insights" + competitor-persona discovery from a short description; UI tool, no API — a generated *persona* is not validated demand. |
 | **aicofounder** (`/sales-aicofounder`) | AI co-pilot (grounded validator) | Phased idea→launch workspace; multi-agent Reddit/X demand research (grounded, stronger than pure-LLM) + planning agent; UI tool, no API — a generated plan is not validated demand. |
@@ -135,6 +136,7 @@ the decision.
 ## Related skills
 
 - `/sales-validator-ai` — Validator AI platform help (free AI idea validator: score, market size, customer simulation)
+- `/sales-preuve` — Preuve AI platform help (source-linked validator — 10 agents cite every claim across 50+ live sources, conservative viability score, plus a Radar monitoring tier; UI-only, no API)
 - `/sales-ideaproof` — IdeaProof platform help (120s AI validation + pre-launch suite — viability score/GO-NO-GO, then plan/brand/logo/pitch/ads; credit-based, UI-only)
 - `/sales-informly` — Informly platform help (AI idea validation + a 75+ page report bundle — MVP roadmap, landing page, marketing/sales, pitch deck, fundraising; priced per report, UI-only/no API)
 - `/sales-readysetlaunch` — ReadySetLaunch platform help (interrogation-style validator — 13 questions across 7 pillars that surfaces gaps instead of an inflated score; credit-based/no subscription, UI-only)

@@ -3,7 +3,7 @@ name: sales-waalaxy
 description: "Waalaxy platform help — LinkedIn + email outreach automation (Chrome extension) for solopreneurs and small teams: prospect lists from LinkedIn Search/Sales Navigator, 99+ ready-made sequences with auto follow-ups, an Email Finder, enrichment, a LinkedIn Inbox. Developer surface: REST API (base `https://developers.waalaxy.com`, `Bearer` key from CRM Sync settings) to list prospect lists + campaigns and import/enroll prospects (`POST /prospects/addProspectFromIntegration`, needs a LinkedIn URL + `origin`); plus Make/Zapier/n8n and HubSpot/Pipedrive sync — API gated to Advanced/Business plans. Use when importing prospects via the API, enrolling LinkedIn leads into a campaign automatically, wiring Waalaxy to HubSpot/Pipedrive/Make, your LinkedIn account got restricted or invites stopped sending, hitting the monthly invitation cap, or choosing Waalaxy vs lemlist/La Growth Machine. Do NOT use for outbound cadence strategy across tools (use /sales-cadence) or email deliverability/warmup (use /sales-deliverability)."
 argument-hint: "[describe what you need help with in Waalaxy]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, outbound, cadence, platform]
 ---
 
@@ -31,7 +31,7 @@ Skip-ahead rule: if the user's prompt already provides enough context, skip to S
 |---|---|
 | Outbound **sequence/cadence strategy** across tools (channels, timing, copy) | `/sales-cadence {question}` |
 | Email **deliverability / warmup** for the email channel | `/sales-deliverability {question}` |
-| LinkedIn outreach **strategy** / social selling across tools | `/sales-linkedin {question}` |
+| LinkedIn outreach **strategy** / social selling across tools | `/sales-cadence {question}` |
 | Building/cleaning a **prospect list** across data sources | `/sales-prospect-list {question}` |
 | Generic iPaaS wiring to a CRM/other app | `/sales-integration {question}` |
 
@@ -73,9 +73,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
-- `/sales-cadence` — Outbound sequence/cadence strategy across tools (Waalaxy is one of the LinkedIn-first platforms covered) — channel mix, timing, copy, tool selection vs lemlist/LGM/Expandi
-- `/sales-linkedin` — LinkedIn outreach / social-selling strategy across tools (Waalaxy automates the execution)
-- `/sales-prospect-list` — Building/cleaning prospect lists across data sources before importing into Waalaxy
+- `/sales-cadence` — Outbound sequence/cadence strategy across tools (Waalaxy is one of the LinkedIn-first platforms covered) — channel mix, timing, copy, tool selection vs lemlist/LGM/Expandi- `/sales-prospect-list` — Building/cleaning prospect lists across data sources before importing into Waalaxy
 - `/sales-deliverability` — Email warmup + inbox placement for Waalaxy's email channel
 - `/sales-integration` — Wiring Waalaxy into a CRM via the API / Make / Zapier / n8n
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
@@ -89,7 +87,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 2: My LinkedIn account got restricted
 **User says**: "I started a Waalaxy campaign and LinkedIn restricted my account within a day."
-**Skill does**: Explains that Waalaxy is a Chrome-extension tool acting on the real LinkedIn session, so over-aggressive volume trips LinkedIn's limits. Recommends pausing campaigns, respecting the monthly invite cap (Free 80 / Pro 300 / Advanced+Business 800) and Waalaxy's daily ramp, warming a new/low-activity account slowly, and personalizing connection notes. Routes the broader strategy: "run: `/sales-linkedin recover a restricted LinkedIn account and set safe daily limits`."
+**Skill does**: Explains that Waalaxy is a Chrome-extension tool acting on the real LinkedIn session, so over-aggressive volume trips LinkedIn's limits. Recommends pausing campaigns, respecting the monthly invite cap (Free 80 / Pro 300 / Advanced+Business 800) and Waalaxy's daily ramp, warming a new/low-activity account slowly, and personalizing connection notes. Routes the broader strategy: "run: `/sales-cadence recover a restricted LinkedIn account and set safe daily limits`."
 **Result**: A safer sending posture and a recovery plan.
 
 ### Example 3: Waalaxy vs lemlist vs La Growth Machine
@@ -112,4 +110,4 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ### Invites/messages stopped sending mid-campaign
 **Symptom**: A campaign stalls and no new actions fire.
 **Cause**: You hit the monthly invitation cap, the daily ramp limit, the LinkedIn account is restricted, or the Chrome extension/computer was offline (extension-based execution needs the browser running).
-**Solution**: Check remaining monthly invites for your plan, ensure the extension is installed and LinkedIn is logged in, and look for a LinkedIn restriction banner. For volume/timing strategy use `/sales-cadence`; for restriction recovery use `/sales-linkedin`.
+**Solution**: Check remaining monthly invites for your plan, ensure the extension is installed and LinkedIn is logged in, and look for a LinkedIn restriction banner. For volume/timing strategy use `/sales-cadence`; for restriction recovery use `/sales-cadence`.

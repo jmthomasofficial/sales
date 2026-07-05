@@ -3,7 +3,7 @@ name: sales-phantombuster
 description: "PhantomBuster (phantombuster.com) platform help — code-free web/LinkedIn automation + scraping + lead-gen: 'Phantoms' (LinkedIn search export, scrapers, auto-connect, email finder), Flows that chain them, AI Agents + a cloud LinkedIn Leads database. Developer surface: a REST API (base phantombuster.com/api/v2, X-Phantombuster-Key-1 header) to launch agents (POST /agent/{id}/launch → container id) and fetch run results (/containers/fetch-result-object), plus the Leads storage and per-agent webhooks (secret param, 11s timeout) on run completion. Billed by execution time + slots; API on all paid plans. Use when launching a Phantom or fetching its scraped output via the API, wiring a run-finished webhook, handling the async agent→container model, managing slots/execution-time, or LinkedIn cookie/safety issues. Do NOT use for prospect-list / lead-sourcing strategy across tools (use /sales-prospect-list), enrichment strategy across vendors (use /sales-enrich), or outbound cadence strategy (use /sales-cadence)."
 argument-hint: "[describe what you need help with in PhantomBuster]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, prospecting, automation, platform]
 github: "https://github.com/phantombuster"
 ---
@@ -33,7 +33,7 @@ Skip-ahead rule: if the user's prompt already provides enough context, skip to S
 | Prospect-list / lead-sourcing **strategy** across tools (which scraper, ICP) | `/sales-prospect-list {question}` |
 | Contact **enrichment** strategy across vendors | `/sales-enrich {question}` |
 | Outbound **sequence/cadence** for the leads you scrape | `/sales-cadence {question}` |
-| LinkedIn outreach **strategy** / account safety across tools | `/sales-linkedin {question}` |
+| LinkedIn outreach **strategy** / account safety across tools | `/sales-cadence {question}` |
 
 When routing, give the exact command, e.g. "This is a strategy question — run: `/sales-prospect-list build a LinkedIn ICP list safely`".
 
@@ -53,7 +53,7 @@ Focus on the user's specific situation:
 - **Use a webhook, not tight polling.** Set the per-agent webhook (Advanced Notification Settings). It POSTs on completion — but **verify the `secret` query param** (webhooks can't send custom headers) and **return 200 within 11s** (ack fast, process async) or it's treated as an error.
 - **Auth is the `X-Phantombuster-Key-1` header.** From Workspace settings, shown once. Anyone with it can launch your agents — keep it server-side, rotate if leaked.
 - **Mind slots + execution time.** Phantom **slots** = concurrent automations (5/15/50 by tier); **execution time** = monthly run-hours (20/80/300). Long scrapes eat hours; you can't run more concurrent Phantoms than your slots. API is on all paid plans.
-- **Scraping runs as you (session cookie).** Phantoms use your LinkedIn `li_at` cookie — runs act as your account, so respect human-like limits to avoid restriction, and refresh the cookie when it expires. For account-safety strategy, route to `/sales-linkedin`.
+- **Scraping runs as you (session cookie).** Phantoms use your LinkedIn `li_at` cookie — runs act as your account, so respect human-like limits to avoid restriction, and refresh the cookie when it expires. For account-safety strategy, route to `/sales-cadence`.
 - **It's a scraper/automator, not a CRM/sequencer.** Pipe the scraped leads to your CRM/sequencer (or Clay) — for outreach design use `/sales-cadence`.
 
 If you discover a gotcha, workaround, or tip not covered in `references/learnings.md`, append it there.
@@ -74,9 +74,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 - `/sales-prospect-list` — Prospect-list / lead-sourcing strategy across tools (PhantomBuster is one of the scrapers) — which tool, ICP, list hygiene
 - `/sales-enrich` — Contact/account enrichment strategy across vendors (pair scraped leads with enrichment)
-- `/sales-cadence` — Outbound sequence strategy for the leads you scrape
-- `/sales-linkedin` — LinkedIn outreach / account-safety strategy across tools
-- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
+- `/sales-cadence` — Outbound sequence strategy for the leads you scrape- `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 
 ## Examples
 
@@ -92,7 +90,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ### Example 3: My LinkedIn account got a warning from PhantomBuster
 **User says**: "LinkedIn flagged my account after running Phantoms — what happened?"
-**Skill does**: Explains Phantoms run **as your account** via your **session cookie**, so aggressive volumes (connects/messages/scrapes) trigger LinkedIn's limits. Recommends staying within human-like daily caps, spacing launches, not maxing connection requests, refreshing the cookie when it expires, and warming new accounts. Routes account-safety strategy: "run: `/sales-linkedin safe LinkedIn automation limits`."
+**Skill does**: Explains Phantoms run **as your account** via your **session cookie**, so aggressive volumes (connects/messages/scrapes) trigger LinkedIn's limits. Recommends staying within human-like daily caps, spacing launches, not maxing connection requests, refreshing the cookie when it expires, and warming new accounts. Routes account-safety strategy: "run: `/sales-cadence safe LinkedIn automation limits`."
 **Result**: Safer automation settings and a recovery plan.
 
 ## Troubleshooting
