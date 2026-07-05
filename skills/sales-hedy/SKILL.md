@@ -1,9 +1,9 @@
 ---
 name: sales-hedy
-description: "Hedy AI platform help — real-time AI meeting coach with live coaching suggestions, transcription in 30+ languages, REST API at api.hedy.bot/v1, webhooks (HMAC-SHA256), MCP server, Zapier/n8n automation, pricing tiers (Free/Pro $12.99/Lifetime $299). Use when setting up Hedy for a sales team, configuring real-time coaching prompts and session contexts, building automations with the Hedy API or webhooks, connecting Hedy to CRM via Zapier or n8n, choosing between Hedy and other AI note-takers (Fathom, Granola, Cluely), troubleshooting iOS mic cutouts or Intel Mac crashes, or setting up the MCP server for Claude or ChatGPT. Do NOT use for reviewing a single call for coaching (use /sales-call-review) or comparing note-taker platforms broadly (use /sales-note-taker)."
+description: "Hedy AI platform help — real-time AI meeting coach with live coaching suggestions, transcription in 30+ languages, REST API at api.hedy.bot/v1, webhooks (HMAC-SHA256), MCP server, Zapier/n8n automation, and Free/Pro/Lifetime pricing tiers. Use when setting up Hedy for a sales team, configuring real-time coaching prompts and session contexts, building automations with the Hedy API or webhooks, connecting Hedy to CRM via Zapier or n8n, choosing between Hedy and other AI note-takers (Fathom, Granola, Cluely), troubleshooting iOS mic cutouts or Intel Mac crashes, or setting up the MCP server for Claude or ChatGPT. Do NOT use for reviewing a single call for coaching (use /sales-call-review) or comparing note-taker platforms broadly (use /sales-note-taker)."
 argument-hint: "[describe what you need help with in Hedy]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, note-taker, platform]
 github: "https://github.com/HedyAI"
 ---

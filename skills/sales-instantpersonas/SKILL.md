@@ -116,6 +116,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 ## Related skills
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full persona/validator tool landscape (use this to actually decide build-or-not)
+- `/sales-personagen` — PersonaGen platform help (a sibling prompt-only AI persona generator — detailed personas + content prompts organized into projects/feature-wise sections; UI-only/no API)
 - `/sales-founderpal` — FounderPal platform help (broader solopreneur AI marketing suite — strategy, persona, value prop, idea validator)
 - `/sales-validator-ai` — Validator AI platform help (a dedicated free AI idea validator — the score-and-report sibling)
 - `/sales-content` — Content-marketing strategy across tools (turn persona insights into a content plan)
