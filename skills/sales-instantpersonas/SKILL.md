@@ -1,9 +1,9 @@
 ---
 name: sales-instantpersonas
-description: "InstantPersonas (instantpersonas.com) platform help — a free-to-try AI buyer/user-persona generator for marketers, founders, and solopreneurs: describe your product or audience and it generates named, detailed personas (demographics, goals, pain points), plus website-perception \"Insights\" (how a persona sees your page), competitor-persona discovery, and SEO content ideas. Also ships free no-signup micro-tools (headline analyzer, keyword/hashtag finders). UI-only with no documented public API. Use when generating a buyer or user persona for a project, turning a thin description into a usable persona, using its website-perception or competitor-persona analysis, deciding between the free tools and the paid plan, judging whether a generated persona is accurate, or asking whether it has an API to export/automate personas. Do NOT use for the validate-before-building method or comparing persona/idea tools across the market (use /sales-idea-validation), or content strategy across tools (use /sales-content)."
+description: "InstantPersonas (instantpersonas.com) platform help — a free-to-try AI buyer/user-persona generator for marketers, founders, and solopreneurs, and its free sibling User Persona (userpersona.dev): describe your product or audience and it generates named personas (demographics, goals, pain points), plus website-perception \"Insights\" (how a persona sees your page), competitor-persona discovery, and SEO content ideas. Also ships free no-signup micro-tools (headline analyzer, keyword/hashtag finders). UI-only with no public API. Use when generating a buyer or user persona, turning a thin description into a usable persona, using its website-perception or competitor-persona analysis, deciding free vs paid, judging whether a generated persona is accurate, or asking whether it (or userpersona.dev) has an API. Do NOT use for the validate-before-building method or comparing persona/idea tools across the market (use /sales-idea-validation), or content strategy across tools (use /sales-content)."
 argument-hint: "[describe what you need help with in InstantPersonas]"
 license: MIT
-version: 1.0.0
+version: 1.1.0
 tags: [sales, marketing, pre-launch, platform]
 ---
 
@@ -18,6 +18,13 @@ also ships a set of **free no-signup micro-tools** (headline analyzer, Google ke
 Instagram hashtag finder, guest-post finder, share-preview optimizer, topical authority). It's a fast
 persona/marketing copilot, **not a substitute for real demand validation**, and it has **no
 documented public API** (a UI tool).
+
+The same maker also runs **User Persona (userpersona.dev)** — a **free, no-signup, single-tool front
+door** that does just the core persona generation (describe a product → get one editable persona,
+save-as-image only). It's the free tier of this same product family; InstantPersonas is the upgraded
+version that adds Insights, competitor personas, SEO ideas, and the paid plan. Treat questions about
+"User Persona" / userpersona.dev as the same tool at its free entry point — the guidance below applies
+identically (userpersona.dev also has no API and no account/export beyond a screenshot).
 
 ## Step 1 — Gather context
 
@@ -99,7 +106,11 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
   your audience/product description is what makes the output useful.
 - **"Insights" / competitor personas are simulations.** How a persona "perceives" your page or what a
   competitor "targets" is an AI guess — confirm with real user testing, don't treat it as measured.
-- **No documented public API.** It's a web tool; don't plan integrations or batch jobs around it.
+- **No documented public API.** It's a web tool; don't plan integrations or batch jobs around it —
+  the same holds for the free **userpersona.dev** front door.
+- **userpersona.dev is the free tier of the same product, not a different tool.** Same maker; it does
+  only the core persona generation, no account, save-as-image only. Don't treat it as a separate
+  vendor — the persona-is-a-hypothesis / no-API / feed-rich-input guidance is identical.
 - **Pricing is best-effort.** Confirm current plans/trial/guarantee live; start with the free tools.
 
 ## Related skills

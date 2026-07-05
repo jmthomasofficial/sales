@@ -1,9 +1,9 @@
 ---
 name: sales-sponsorleads
-description: "SponsorLeads platform help — curated Airtable database of companies actively sponsoring newsletters, with decision-maker emails and LinkedIn profiles, weekly new leads, filtering and export. Use when you need a list of companies that sponsor newsletters, want decision-maker contacts for sponsor outreach, trying to figure out which brands are spending on newsletter ads, unsure whether SponsorLeads is worth $97/mo vs free alternatives like SponsorGap or Paved, or need to export sponsor leads into your outreach tool. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved)."
+description: "SponsorLeads platform help — curated Airtable database of companies actively sponsoring newsletters, with decision-maker emails and LinkedIn profiles, weekly new leads, filtering and export. Use when you need a list of companies that sponsor newsletters, want decision-maker contacts for sponsor outreach, trying to figure out which brands are spending on newsletter ads, unsure whether SponsorLeads's subscription is worth it vs free alternatives like SponsorGap or Paved, or need to export sponsor leads into your outreach tool. Do NOT use for general newsletter monetization strategy (use /sales-newsletter) or newsletter sponsorship marketplace transactions (use /sales-paved)."
 argument-hint: "[describe your newsletter sponsor prospecting question]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, newsletter, sponsorship, platform]
 ---
 

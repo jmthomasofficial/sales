@@ -11,6 +11,15 @@ derived analyses (website perception, competitor targeting, niche opportunities,
 Its differentiator vs a generic chatbot is a persona-first, ready-to-use output format and a suite of
 free lead-magnet micro-tools. It is a **UI-only web app** — there is no documented public API.
 
+**Free front door — User Persona (userpersona.dev):** the same maker runs a stripped-down, **free,
+no-signup** tool at `userpersona.dev` ("Made with ❤️ in Canada, © 2024") that does only the core
+persona generation — enter a short product/service description, get one persona (demographics,
+behavior, motivations, goals) with click-to-edit fields, and **save it as an image** (there is no
+account, no export beyond a screenshot, and no API). It is the free entry point of this same product
+family; upgrading to `instantpersonas.com` unlocks the Insights, competitor-persona, SEO-idea, and
+paid modules below. Everything in this guide about persona quality and the no-API reality applies to
+userpersona.dev unchanged.
+
 ## Capabilities & automation surface
 
 | Module | What it produces | Automation surface |
