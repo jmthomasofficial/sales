@@ -1,9 +1,9 @@
 ---
 name: sales-fastmail
-description: "Fastmail platform help — independent privacy-respecting email with full JMAP API, custom domains, Masked Email aliases, calendar/contacts/files, OAuth 2.0, IMAP/SMTP/CardDAV/CalDAV, and a community MCP server (Individual ~$5/mo, Business ~$5/user/mo, no ads). Use when setting up Fastmail with a custom domain, JMAP API calls failing or session auth not working, building automations against the JMAP API in Python or JavaScript, Masked Email aliases not creating or hitting rate limits, comparing Fastmail to Proton Mail or Gmail or Hey for solopreneur email, migrating from Gmail or Outlook, calendar not syncing with Google Calendar, connecting the Fastmail MCP server to Claude Desktop, choosing between Individual and Business plans, or why Fastmail has no native Zapier or Make integration. Do NOT use for AI email drafting or inbox triage (use /sales-superhuman or /sales-shortwave), team shared inbox with ticketing (use /sales-hiver or /sales-missive), or end-to-end encrypted email (use /sales-proton-mail)."
+description: "Fastmail platform help — independent privacy-respecting email with full JMAP API, custom domains, Masked Email aliases, calendar/contacts/files, OAuth 2.0, IMAP/SMTP/CardDAV/CalDAV, and a community MCP server (paid Individual and Business plans, no ads). Use when setting up Fastmail with a custom domain, JMAP API calls failing or session auth not working, building automations against the JMAP API in Python or JavaScript, Masked Email aliases not creating or hitting rate limits, comparing Fastmail to Proton Mail or Gmail or Hey for solopreneur email, migrating from Gmail or Outlook, calendar not syncing with Google Calendar, connecting the Fastmail MCP server to Claude Desktop, choosing between Individual and Business plans, or why Fastmail has no native Zapier or Make integration. Do NOT use for AI email drafting or inbox triage (use /sales-superhuman or /sales-shortwave), team shared inbox with ticketing (use /sales-hiver or /sales-missive), or end-to-end encrypted email (use /sales-proton-mail)."
 argument-hint: "[describe what you need help with in Fastmail]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-provider, api, jmap, privacy, platform]
 github: "https://github.com/fastmail"
 ---
