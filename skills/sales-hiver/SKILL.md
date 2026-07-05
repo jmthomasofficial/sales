@@ -1,9 +1,9 @@
 ---
 name: sales-hiver
-description: "Hiver platform help — Gmail-native help desk that turns shared inboxes into a multichannel support system with AI copilot, SLA tracking, and workflow automations (Free-$49/user/mo). Use when setting up Hiver shared inboxes for a Google Workspace team, Hiver automations not triggering or emails not being assigned, Hiver is slow or lagging with high email volume, comparing Hiver to Front or Freshdesk or Help Scout for shared inbox, choosing between Hiver Free/Lite/Growth/Pro plans, or connecting Hiver to Salesforce or Slack via Zapier. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for contact center or CCaaS selection (use /sales-ccaas-selection)."
+description: "Hiver platform help — Gmail-native help desk that turns shared inboxes into a multichannel support system with AI copilot, SLA tracking, and workflow automations. Use when setting up Hiver shared inboxes for a Google Workspace team, Hiver automations not triggering or emails not being assigned, Hiver is slow or lagging with high email volume, comparing Hiver to Front or Freshdesk or Help Scout for shared inbox, choosing between Hiver Free/Lite/Growth/Pro plans, or connecting Hiver to Salesforce or Slack via Zapier. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for contact center or CCaaS selection (use /sales-ccaas-selection)."
 argument-hint: "[describe what you need help with in Hiver]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, help-desk, shared-inbox, customer-service, platform]
 github: "https://github.com/Hiverhq"
 ---

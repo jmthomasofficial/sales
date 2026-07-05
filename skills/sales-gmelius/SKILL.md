@@ -1,9 +1,9 @@
 ---
 name: sales-gmelius
-description: "Gmelius platform help — Gmail-native AI email collaboration with Meli AI assistant, shared inboxes, Kanban boards, automation rules, sequences, and team analytics ($19-$40/user/mo). Use when Gmelius is slow or lagging in Gmail with high email volume, shared inbox emails are not being assigned or automations are not triggering, comparing Gmelius to Hiver or Front for Gmail team collaboration, setting up Meli AI assistant for email drafting and sorting, building integrations with the Gmelius REST API or Zapier, or choosing between Meli/Growth/Pro plans. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for non-Gmail shared inbox needs (use /sales-helpdesk-selection)."
+description: "Gmelius platform help — Gmail-native AI email collaboration with Meli AI assistant, shared inboxes, Kanban boards, automation rules, sequences, and team analytics. Use when Gmelius is slow or lagging in Gmail with high email volume, shared inbox emails are not being assigned or automations are not triggering, comparing Gmelius to Hiver or Front for Gmail team collaboration, setting up Meli AI assistant for email drafting and sorting, building integrations with the Gmelius REST API or Zapier, or choosing between Meli/Growth/Pro plans. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for non-Gmail shared inbox needs (use /sales-helpdesk-selection)."
 argument-hint: "[describe what you need help with in Gmelius]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, shared-inbox, email-collaboration, ai-assistant, platform]
 github: "https://github.com/gmelius"
 ---
