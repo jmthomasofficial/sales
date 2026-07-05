@@ -113,6 +113,7 @@ If you discover a gotcha or tip not in `references/learnings.md`, append it ther
 ## Related skills
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full business-plan/validator landscape (use this to actually decide build-or-not; a generated plan is a document, not demand)
+- `/sales-plannit` — Plannit AI platform help (the closest sibling — an AI business-plan generator, now rebranded AIGenerator.com, with a questionnaire → 15–20 page plan, financial projections, a pitch deck, and — unlike VentureKit — real-time team collaboration; UI-only/no public API)
 - `/sales-venturusai` — VenturusAI platform help (framework-driven validator — SWOT/PESTEL/Porter/VRIO + sizing/financials/pitch deck; the analysis-report sibling to VentureKit's full-plan generator)
 - `/sales-informly` — Informly platform help (one freeform idea → a 75+ page PDF report bundle; per-report pricing, the document-generator sibling)
 - `/sales-ideaproof` — IdeaProof platform help (120s viability score + pre-launch suite; the fast-score sibling)
