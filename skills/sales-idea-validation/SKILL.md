@@ -3,7 +3,7 @@ name: sales-idea-validation
 description: "Validating a startup or product idea before you build it — the methodology plus the AI-validator tool landscape for first-time founders, makers, and vibe coders. Covers the validate-before-you-code workflow (problem and demand research, customer interviews, market sizing, willingness-to-pay), the crucial gap between an AI \"idea score\" and real demand, and how to run a fake-door / smoke test, a pre-sale, and a waitlist to get evidence real people want it. Use when you want to validate a startup idea, decide whether an idea is worth building, get a build-or-don't-build verdict, avoid building something nobody wants, interpret an AI validation score, run a smoke test or fake-door test, pre-sell before building, or choose between AI idea-validation tools (Validator AI, DimeADozen, IdeaProof, Trend Seeker, and similar). Do NOT use for growing a pre-launch waitlist audience (use /sales-audience-growth) or building the landing page itself (use /sales-funnel)."
 argument-hint: "[describe your idea and what evidence you have so far]"
 license: MIT
-version: 1.0.8
+version: 1.0.9
 tags: [sales, validation, pre-launch, strategy]
 ---
 
@@ -79,6 +79,7 @@ Two different jobs — don't confuse them:
 | **IdeaProof** (`/sales-ideaproof`) | AI validator (+ pre-launch suite) | 120s viability score + GO/NO-GO, then bundles plan/brand/logo/pitch/ads; credit-based, UI-only/no API. Score runs high (~78 median) — treat as directional, not demand. |
 | **Informly** (`/sales-informly`) | AI validator (+ report bundle) | One freeform idea → a 75+ page PDF: viability score + ~11 reports (MVP roadmap, landing page, marketing/sales, competitive positioning, pitch deck, fundraising, pivot). Priced **per report ($29.99 one-time, no subscription/credits)**; UI-only/no API, PDF export only. No independent scoring rubric — plans "assume Go, not No-Go." |
 | **ReadySetLaunch** (`/sales-readysetlaunch`) | AI validator (interrogation-style) | "Launch Control" walks 13 questions across 7 pillars and **surfaces gaps in weak answers instead of a feel-good score** (anti-gaslighting); deliberately slow (~30–45 min), credit-based/no subscription, UI-only/no API. The gaps are the value; still an AI gut check, not demand. |
+| **SoloLaunch** (`/sales-sololaunch`) | AI startup builder (asset kit) | One-line idea → a "startup foundation": names, taglines, logo/brand, market analysis, an **interactive timeline/roadmap**, and marketing strategy. Priced as a **monthly subscription** (free Starter → paid Pro), unlike one-time/credit siblings; UI-only/no API — a generated foundation is not validated demand. (Note: sololaunch.**app**, the co-pilot; sololaunch.**ai** is a separate launch directory → `/sales-launch-directory`.) |
 | **WorthBuild** | AI validator | Fast AI market analysis / build-or-don't reports; varying depth and free tiers. |
 | **BuildOrNot** (`/sales-buildornot`) | Discovery data + AI evaluator | Idea *discovery*: browsable datasets of AI tools/startups ranked by revenue & growth, Reddit ideas, revenue records, trending topics — plus a free single-prompt AI evaluator. The data is a shortlist/competitor scan (scraped, verify numbers); the AI take is directional, not demand. UI-only, no API. |
 | **Trend Seeker** (`/sales-trendseeker`) | Real demand signal | Reddit-based demand discovery + evidence scoring — closer to real behavior than a pure LLM opinion. |
@@ -144,6 +145,7 @@ the decision.
 - `/sales-instantpersonas` — InstantPersonas platform help (AI buyer/user-persona generator + website-perception insights; a generated persona is not validated demand)
 - `/sales-aicofounder` — aicofounder platform help (AI co-founder with phased idea→launch workflow + grounded Reddit/X demand research; a generated plan is not validated demand)
 - `/sales-buildornot` — BuildOrNot platform help (startup-idea discovery data platform + free single-prompt AI evaluator — datasets of revenue-ranked tools, Reddit ideas, and trending topics; the data is a shortlist, the AI take is not demand)
+- `/sales-sololaunch` — SoloLaunch platform help (AI startup builder/co-pilot — one-line idea → names, logo/brand, market analysis, an interactive timeline, and marketing strategy; monthly subscription, UI-only/no API; a generated startup foundation is not validated demand)
 - `/sales-trendseeker` — Trend Seeker platform help (Reddit-based demand discovery + evidence scoring — a real-signal validator)
 - `/sales-audience-growth` — Grow a pre-launch waitlist and capture demand once you're testing
 - `/sales-funnel` — Build the smoke-test / fake-door landing page the demand test runs on

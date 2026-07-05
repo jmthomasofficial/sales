@@ -1,9 +1,9 @@
 ---
 name: sales-temi
-description: "Temi platform help — budget AI transcription at $0.25/min (Rev's automated engine). Use when uploading audio or video files for cheap batch transcription, integrating Temi REST API into a transcript pipeline, comparing Temi vs Sonix vs Rev vs Otter for batch transcription pricing, troubleshooting Temi accuracy with accents or multiple speakers, debugging Temi mobile app sync or billing issues, or choosing between Temi pay-as-you-go and Rev human transcription. Do NOT use for live meeting recording or real-time transcription (Temi is upload-only — use /sales-note-taker for live meeting tools)."
+description: "Temi platform help — budget AI transcription at a low pay-as-you-go per-minute rate (Rev's automated engine). Use when uploading audio or video files for cheap batch transcription, integrating Temi REST API into a transcript pipeline, comparing Temi vs Sonix vs Rev vs Otter for batch transcription pricing, troubleshooting Temi accuracy with accents or multiple speakers, debugging Temi mobile app sync or billing issues, or choosing between Temi pay-as-you-go and Rev human transcription. Do NOT use for live meeting recording or real-time transcription (Temi is upload-only — use /sales-note-taker for live meeting tools)."
 argument-hint: "[describe what you need help with in Temi]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, transcription, platform]
 ---
 
