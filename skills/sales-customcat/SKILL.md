@@ -1,9 +1,9 @@
 ---
 name: sales-customcat
-description: "CustomCat platform help — budget US (Detroit) print-on-demand fulfillment for creators/sellers (apparel, drinkware, home décor) via DIGISOFT DTG/DTF, embroidery, and dye sublimation, with 1–3 day production, a REST API (catalog, orders, shipping, webhooks), and store connectors for Shopify/Etsy/WooCommerce/BigCommerce. Use when CustomCat orders aren't syncing from your store, an API write call returns 403 because you used the read-only key, an order fails with a duplicate-order/out-of-stock/AVS-address error, a CustomCat order-shipped webhook needs a polling backup, you're building a headless order pipeline against customcat-beta.mylocker.net, modeling whether Pro ($30/mo) beats Lite's free wholesale pricing, or you need branded/private-label merch (CustomCat can't do it). Do NOT use for choosing between POD providers like Printful/Printify/Gelato (use /sales-print-on-demand) or general digital-product pricing/launch strategy (use /sales-digital-products)."
+description: "CustomCat platform help — budget US (Detroit) print-on-demand fulfillment for creators/sellers (apparel, drinkware, home décor) via DIGISOFT DTG/DTF, embroidery, and dye sublimation, with 1–3 day production, a REST API (catalog, orders, shipping, webhooks), and store connectors for Shopify/Etsy/WooCommerce/BigCommerce. Use when CustomCat orders aren't syncing from your store, an API write call returns 403 because you used the read-only key, an order fails with a duplicate-order/out-of-stock/AVS-address error, a CustomCat order-shipped webhook needs a polling backup, you're building a headless order pipeline against customcat-beta.mylocker.net, modeling whether the Pro plan beats Lite's free wholesale pricing, or you need branded/private-label merch (CustomCat can't do it). Do NOT use for choosing between POD providers like Printful/Printify/Gelato (use /sales-print-on-demand) or general digital-product pricing/launch strategy (use /sales-digital-products)."
 argument-hint: "[describe what you need help with in CustomCat]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, digital-products, platform]
 ---
 

@@ -1,9 +1,9 @@
 ---
 name: sales-clean-email
-description: "Clean Email platform help — cross-platform inbox cleanup tool with bulk actions, Auto Clean rules, True Unsubscriber, Smart Folders, and Privacy Monitor ($9.99/mo or $29.99/yr, works with Gmail/Outlook/Yahoo/iCloud/any IMAP). Use when inbox is overloaded with thousands of old emails and need bulk cleanup, newsletters and promotional emails burying important messages, setting up Auto Clean rules to automatically sort incoming emails, Unsubscriber not actually removing you from mailing lists, accidentally deleted important emails during bulk cleanup, email storage full and need to free space fast, comparing Clean Email to SaneBox or Unroll.me or Mailstrom for inbox cleanup, or Privacy Monitor alerting about data breaches. Do NOT use for AI email reply drafting or voice-trained composition (use /sales-fyxer or /sales-superhuman). Do NOT use for meeting note-taking (use /sales-note-taker)."
+description: "Clean Email platform help — cross-platform inbox cleanup tool with bulk actions, Auto Clean rules, True Unsubscriber, Smart Folders, and Privacy Monitor (paid subscription, works with Gmail/Outlook/Yahoo/iCloud/any IMAP). Use when inbox is overloaded with thousands of old emails and need bulk cleanup, newsletters and promotional emails burying important messages, setting up Auto Clean rules to automatically sort incoming emails, Unsubscriber not actually removing you from mailing lists, accidentally deleted important emails during bulk cleanup, email storage full and need to free space fast, comparing Clean Email to SaneBox or Unroll.me or Mailstrom for inbox cleanup, or Privacy Monitor alerting about data breaches. Do NOT use for AI email reply drafting or voice-trained composition (use /sales-fyxer or /sales-superhuman). Do NOT use for meeting note-taking (use /sales-note-taker)."
 argument-hint: "[describe what you need help with in Clean Email]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-management, inbox-cleanup, unsubscribe, platform]
 ---
 

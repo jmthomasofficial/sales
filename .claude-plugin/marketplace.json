@@ -659,6 +659,7 @@
       "name": "social-media-pr",
       "description": "Social media, PR and advocacy",
       "skills": [
+        "./skills/sales-aicofounder",
         "./skills/sales-audience-growth",
         "./skills/sales-awario",
         "./skills/sales-bazzly",
