@@ -119,6 +119,7 @@ pricing move, so verify at personagen.app.*
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full persona/validator tool landscape (use this to actually decide build-or-not)
 - `/sales-instantpersonas` — InstantPersonas / User Persona platform help (a sibling prompt-only persona generator that also adds website-perception "Insights" and competitor personas)
+- `/sales-personadeck` — Personadeck platform help (a sibling prompt-only persona generator with an explicit User-vs-Negative persona-type choice, personality-trait predictions, and PDF-only export)
 - `/sales-founderpal` — FounderPal platform help (broader solopreneur AI marketing suite that includes a buyer-persona generator)
 - `/sales-content` — Content-marketing strategy across tools (turn persona insights into a content plan)
 - `/sales-audience-growth` — Grow a pre-launch waitlist and capture real demand
