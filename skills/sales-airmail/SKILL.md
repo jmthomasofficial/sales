@@ -1,9 +1,9 @@
 ---
 name: sales-airmail
-description: "Airmail platform help — Apple-exclusive email client with customizable swipe actions, multi-step Custom Actions, Smart Inbox, Send Later, snooze, AppleScript automation, Siri Shortcuts, Objective-C plugin framework, S/MIME and GPG encryption, Privacy Mode with local-only processing (Free 1 account / Pro ~$9/mo or ~$49/yr via App Store). Use when setting up Airmail across Mac iPhone iPad and Apple Watch, custom swipe actions or multi-step Custom Actions not working as expected, comparing Airmail to Spark Mail or Superhuman or Apple Mail, Airmail crashing or sync broken between Mac and iPhone, wondering if Airmail Pro subscription is worth upgrading from free, automating Airmail with AppleScript or Siri Shortcuts, or Airmail plugin development with the Objective-C framework. Do NOT use for cross-platform email clients on Windows or Android (use /sales-bluemail or /sales-em-client). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
+description: "Airmail platform help — Apple-exclusive email client with customizable swipe actions, multi-step Custom Actions, Smart Inbox, Send Later, snooze, AppleScript automation, Siri Shortcuts, Objective-C plugin framework, S/MIME and GPG encryption, Privacy Mode with local-only processing (Free 1 account / paid Pro tier via App Store). Use when setting up Airmail across Mac iPhone iPad and Apple Watch, custom swipe actions or multi-step Custom Actions not working as expected, comparing Airmail to Spark Mail or Superhuman or Apple Mail, Airmail crashing or sync broken between Mac and iPhone, wondering if Airmail Pro subscription is worth upgrading from free, automating Airmail with AppleScript or Siri Shortcuts, or Airmail plugin development with the Objective-C framework. Do NOT use for cross-platform email clients on Windows or Android (use /sales-bluemail or /sales-em-client). Do NOT use for team shared inbox with ticketing (use /sales-hiver or /sales-missive)."
 argument-hint: "[describe what you need help with in Airmail]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-client, productivity, platform]
 github: "https://github.com/Airmail"
 ---
