@@ -1,9 +1,9 @@
 ---
 name: sales-bitrix24
-description: "Bitrix24 (bitrix24.com) platform help — free-forever all-in-one business suite with a full CRM (leads, deals, pipelines/funnels, contacts, companies, Smart Process Automation), plus tasks/projects, omnichannel contact center, sites/store builder, marketing, and collaboration; cloud or self-hosted on-prem. Method-based REST API (`/rest/{user_id}/{webhook_code}/{method}`) with inbound + outbound webhooks, OAuth 2.0 for apps, a 740+ app Market, and an MCP server. Use when adding/updating leads or deals via the API or a webhook, reacting to CRM events (ONCRMDEALADD/UPDATE) with outbound webhooks, batching calls to dodge rate limits, choosing inbound webhook vs OAuth, mapping pipelines/stages (CATEGORY_ID/STAGE_ID), migrating onto the free plan as a Keap/Ontraport alternative, or deciding cloud vs on-prem. Do NOT use for CRM selection across vendors (use /sales-crm-selection), CRM/RevOps strategy across tools (use /sales-crm), or generic iPaaS wiring (use /sales-integration)."
+description: "Bitrix24 (bitrix24.com) platform help — free-forever all-in-one business suite with a full CRM (leads, deals, pipelines/funnels, contacts, companies, Smart Process Automation), plus tasks/projects, omnichannel contact center, sites/store builder, marketing, and collaboration; cloud or self-hosted on-prem. Method-based REST API (`/rest/{user_id}/{webhook_code}/{method}`) with inbound + outbound webhooks, OAuth 2.0 for apps, a 740+ app Market, and an MCP server. Use when adding/updating leads or deals via the API or a webhook, reacting to CRM events (ONCRMDEALADD/UPDATE) with outbound webhooks, batching calls to dodge rate limits, choosing inbound webhook vs OAuth, mapping pipelines/stages (CATEGORY_ID/STAGE_ID), migrating onto the free plan as a Keap/Ontraport alternative, or deciding cloud vs on-prem. Do NOT use for CRM selection or RevOps strategy across vendors (use /sales-crm-selection), or generic iPaaS wiring (use /sales-integration)."
 argument-hint: "[describe what you need help with in Bitrix24]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, crm, platform]
 github: "https://github.com/bitrix24"
 ---
@@ -30,8 +30,7 @@ Skip-ahead rule: if the user's prompt already provides enough context, skip to S
 
 | If the question is about... | Route to... |
 |---|---|
-| **Choosing** a CRM across vendors (Bitrix24 vs HubSpot/Pipedrive/Zoho/Keap) | `/sales-crm-selection {question}` |
-| CRM / RevOps **strategy** across tools (pipeline design, forecasting, ops) | `/sales-crm {question}` |
+| **Choosing** a CRM across vendors (Bitrix24 vs HubSpot/Pipedrive/Zoho/Keap), or CRM/RevOps strategy tradeoffs across tools | `/sales-crm-selection {question}` |
 | Generic iPaaS wiring to an ESP/other app | `/sales-integration {question}` |
 | Omnichannel/contact-center or marketing **strategy** | `/sales-do {describe the goal}` |
 
@@ -73,7 +72,8 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 ## Related skills
 
 - `/sales-crm-selection` — Choosing a CRM across vendors (Bitrix24 vs HubSpot/Pipedrive/Zoho/Keap/Ontraport) — selection strategy, free-tier tradeoffs
-- `/sales-crm` — CRM / RevOps strategy across tools (pipeline design, data hygiene, forecasting)
+- `/sales-forecast` — Pipeline forecasting & RevOps analytics on top of your CRM data
+- `/sales-data-hygiene` — Keeping CRM records clean (dedupe, enrichment, normalization)
 - `/sales-integration` — Wiring Bitrix24 into an ESP/other app via webhooks/OAuth/Zapier
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
 

@@ -3,7 +3,7 @@ name: sales-lagrowthmachine
 description: "La Growth Machine (lagrowthmachine.com) platform help — multichannel B2B outbound automation across LinkedIn, email, and X: sequenced campaigns (conditions, branches, A-B), per-identity safety limits, waterfall lead enrichment, lookalike + LinkedIn intent signals, a shared inbox, AI copy + AI voice, and outcome tracking. Developer surface: REST API (apiv2.lagrowthmachine.com/flow, apikey query param) to enroll leads into audiences (POST /flow/leads), list campaigns/audiences/identities, and create inbox webhooks for real-time reply events; native HubSpot/Clay/Make/Slack, Zapier/n8n, and an MCP server — API/webhooks gated to the Ultimate plan. Use when enrolling leads via the API, wiring inbox webhooks (create a CRM contact on reply), managing identities/safety limits, building a multichannel sequence, or choosing LGM vs lemlist. Do NOT use for outbound cadence strategy across tools (use /sales-cadence), email deliverability/warmup (use /sales-deliverability), or generic iPaaS wiring (use /sales-integration)."
 argument-hint: "[describe what you need help with in La Growth Machine]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, outbound, cadence, platform]
 github: "https://github.com/lagrowthmachine"
 ---
@@ -32,7 +32,6 @@ Skip-ahead rule: if the user's prompt already provides enough context, skip to S
 |---|---|
 | Outbound **sequence/cadence strategy** across tools (channels, timing, copy) | `/sales-cadence {question}` |
 | Email **deliverability / warmup** for the email channel | `/sales-deliverability {question}` |
-| LinkedIn outreach **strategy** / social selling across tools | `/sales-linkedin {question}` |
 | Generic iPaaS wiring to a CRM/other app | `/sales-integration {question}` |
 
 When routing, give the exact command, e.g. "This is a strategy question — run: `/sales-cadence design a LinkedIn + email multichannel sequence`".
@@ -72,8 +71,7 @@ If you discover a gotcha, workaround, or tip not covered in `references/learning
 
 ## Related skills
 
-- `/sales-cadence` — Outbound sequence/cadence strategy across tools (LGM is one of the multichannel platforms covered) — channel mix, timing, copy, tool selection vs lemlist/Waalaxy/Apollo
-- `/sales-linkedin` — LinkedIn outreach / social-selling strategy across tools (LGM automates the execution)
+- `/sales-cadence` — Outbound & LinkedIn/multichannel sequence/cadence strategy across tools (LGM is one of the multichannel platforms covered) — channel mix, timing, copy, tool selection vs lemlist/Waalaxy/Apollo
 - `/sales-deliverability` — Email warmup + inbox placement for LGM's email channel
 - `/sales-integration` — Wiring LGM into a CRM via the API / inbox webhooks / Zapier / n8n
 - `/sales-do` — Not sure which skill to use? The router matches any sales objective to the right skill. Install: `npx skills add sales-skills/sales --skill sales-do -a claude-code`
