@@ -1,9 +1,9 @@
 ---
 name: sales-11x
-description: "11x.ai platform help — AI digital workers for revenue operations: Alice (AI SDR for outbound prospecting via email, LinkedIn, phone) and Julian (AI phone/chat agent, formerly 'Mike', for inbound qualification + consented outbound across phone, chat, SMS, WhatsApp). Use when Alice's outreach personalization feels generic, campaign reply rates are below expectations, CRM sync with Salesforce/HubSpot/Pipedrive/Zoho not working, wondering if 11x is worth the annual contract cost (Alice Growth $3,750/mo, Julian voice $5,333/mo), phone agent not handling objections well, want to connect 11x to your stack via API, or evaluating 11x vs AiSDR vs Artisan vs Salesforge for AI SDR. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability)."
+description: "11x.ai platform help — AI digital workers for revenue operations: Alice (AI SDR for outbound prospecting via email, LinkedIn, phone) and Julian (AI phone/chat agent, formerly 'Mike', for inbound qualification + consented outbound across phone, chat, SMS, WhatsApp). Use when Alice's outreach personalization feels generic, campaign reply rates are below expectations, CRM sync with Salesforce/HubSpot/Pipedrive/Zoho not working, wondering if 11x is worth the annual contract cost (Growth tier, priced per product), phone agent not handling objections well, want to connect 11x to your stack via API, or evaluating 11x vs AiSDR vs Artisan vs Salesforge for AI SDR. Do NOT use for general outbound cadence design (use /sales-cadence) or general email deliverability strategy (use /sales-deliverability)."
 argument-hint: "[describe your 11x.ai question — e.g., 'Alice messages sound too generic' or 'should I choose 11x or AiSDR']"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, ai-sdr, outbound, cold-email, platform]
 ---
 

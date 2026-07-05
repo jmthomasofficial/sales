@@ -268,8 +268,8 @@
         "./skills/sales-litextension",
         "./skills/sales-medusa",
         "./skills/sales-meeting-scheduler",
-        "./skills/sales-membership",
         "./skills/sales-memberful",
+        "./skills/sales-membership",
         "./skills/sales-memberstack",
         "./skills/sales-membervault",
         "./skills/sales-merchant-of-record",
@@ -310,6 +310,7 @@
         "./skills/sales-vimcal",
         "./skills/sales-webinar",
         "./skills/sales-wix",
+        "./skills/sales-woocommerce",
         "./skills/sales-wpfunnels",
         "./skills/sales-xperiencify",
         "./skills/sales-zenler"
