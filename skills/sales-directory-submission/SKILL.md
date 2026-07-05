@@ -1,9 +1,9 @@
 ---
 name: sales-directory-submission
-description: "Directory submission service comparison — helps choose between managed, automated, and hybrid directory submission services (GetMoreBacklinks, ListingBott, LaunchDirectories, StartupSubmit, SubmitSaaS, AutoSaaSLaunch, SubmitJuice). Covers DIY vs managed decision, service model comparison (done-for-you manual vs AI-automated vs self-serve Chrome extension), pricing analysis ($29-$999 one-time), delivery speed, directory count and quality, DR improvement expectations, and ROI framework. Use when overwhelmed by how many submission services exist, not sure if managed submissions are worth paying for, comparing GetMoreBacklinks to ListingBott or other services, trying to decide between doing submissions yourself or outsourcing, or want to understand realistic DR improvement from paid submissions. Do NOT use for DIY directory submission strategy (use /sales-launch-directory). Do NOT use for a specific submission service's features (use the platform skill, e.g. /sales-getmorebacklinks)."
+description: "Directory submission service comparison — helps choose between managed, automated, and hybrid directory submission services (GetMoreBacklinks, ListingBott, LaunchDirectories, StartupSubmit, SubmitSaaS, AutoSaaSLaunch, SubmitJuice). Covers DIY vs managed decision, service model comparison (done-for-you manual vs AI-automated vs self-serve Chrome extension), pricing analysis (one-time fees across a wide range), delivery speed, directory count and quality, DR improvement expectations, and ROI framework. Use when overwhelmed by how many submission services exist, not sure if managed submissions are worth paying for, comparing GetMoreBacklinks to ListingBott or other services, trying to decide between doing submissions yourself or outsourcing, or want to understand realistic DR improvement from paid submissions. Do NOT use for DIY directory submission strategy (use /sales-launch-directory). Do NOT use for a specific submission service's features (use the platform skill, e.g. /sales-getmorebacklinks)."
 argument-hint: "[describe your directory submission question — budget, goal, timeline]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, seo, backlinks, directory-submission, strategy]
 ---
 
