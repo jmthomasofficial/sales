@@ -3,7 +3,7 @@ name: sales-bizplanr
 description: "Bizplanr (bizplanr.ai) platform help — a free AI business-plan generator that turns a short questionnaire into a full structured plan (executive summary, market analysis, marketing strategy, operations, basic financials) in about five minutes, plus standalone SWOT/competitor/financial-model/one-page generators, an AI business advisor, and iOS/Android apps. Use when generating or editing a plan in Bizplanr, interpreting its AI-written financial projections, fixing a plan that reads generic or lacks depth for a niche, deciding whether the free tier is enough or the one-time paid workspace is worth it, getting Word/Excel export instead of PDF-only, telling bizplanr.ai apart from the similarly named BizPlanner.ai, or asking whether it has an API to export or automate plans. Do NOT use for the tool-agnostic validate-before-building method or comparing business-plan tools across the market (use /sales-idea-validation), or building the smoke-test landing page (use /sales-funnel)."
 argument-hint: "[describe what you need help with in Bizplanr]"
 license: MIT
-version: 1.0.1
+version: 1.0.2
 tags: [sales, validation, pre-launch, platform]
 ---
 
@@ -18,8 +18,8 @@ advisor** you can chat with to refine sections, a **sample-plans** library, and 
 core generator and PDF download are **free (no credit card)**; a **one-time paid workspace** unlocks the
 guided section-by-section editor, advanced forecasting, and Word/Excel export. It's **UI-only — no public
 API**. (Naming: **bizplanr.ai** is this tool; **bizplanner.ai** — "BizPlanner AI" — is a *different* paid
-product [one-time payment + AI-word top-ups, no free tier, a 30% affiliate], and **bizplanaipro.com** is
-another — don't conflate them.)
+product [one-time payment + AI-word top-ups, no free tier, a 30% affiliate], and **bizplanaipro.com** — "BizPlan AI Pro"
+(`/sales-bizplanaipro`), a credit-based generator — is another; don't conflate them.)
 
 ## Step 1 — Gather context
 
@@ -122,7 +122,8 @@ and free-export formats move. Verify at bizplanr.ai/pricing.*
   download. Automate with an LLM API instead.
 - **Namesake collision.** **bizplanr.ai** (this — free + one-time paid) vs **bizplanner.ai** ("BizPlanner AI",
   a separate paid product — one-time payment + AI-word top-ups, no free tier, a 30% affiliate — see
-  `/sales-bizplanner`) vs **bizplanaipro.com** — don't merge their pricing, features, or affiliate claims.
+  `/sales-bizplanner`) vs **bizplanaipro.com** ("BizPlan AI Pro" — a credit-based generator with an AI Coach,
+  see `/sales-bizplanaipro`) — don't merge their pricing, features, or affiliate claims.
 - **A generated plan is not validated demand.** It will produce a confident plan for an unwanted idea — settle
   the go/no-go with a real behavior test (smoke test / pre-sale), not the plan.
 
@@ -130,6 +131,7 @@ and free-export formats move. Verify at bizplanr.ai/pricing.*
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full business-plan/validator landscape (use this to actually decide build-or-not; a generated plan is a document, not demand)
 - `/sales-bizplanner` — BizPlanner AI (bizplanner.ai) — the near-namesake *paid* generator (one-time payment + AI-word top-ups, no free tier, 30% affiliate); don't confuse the two domains
+- `/sales-bizplanaipro` — BizPlan AI Pro (bizplanaipro.com) — the third near-namesake, a *credit-based* generator (credit packs that never expire) bundling a Startup Idea Validator, an AI Business Coach, and AI Decision Analysis; don't confuse the domains
 - `/sales-plannit` — Plannit AI (now AIGenerator.com) platform help (the closest sibling — questionnaire → a 15–20 page plan with marketing assets and real-time team collaboration; UI-only/no API)
 - `/sales-venturekit` — VentureKit platform help (AI business-planning software angled at lender/SBA-ready funding docs, with a built-in LLC-formation service; UI-only/no API)
 - `/sales-upmetrics` — Upmetrics platform help (mature, team-oriented suite — deeper multi-year forecasting, plan-vs-actuals, QuickBooks/Xero import, white-label consultant tier; UI-only/no API)

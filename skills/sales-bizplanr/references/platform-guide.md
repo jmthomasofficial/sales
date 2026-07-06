@@ -142,6 +142,8 @@ with a direct LLM call (Recipe 2) and treat the output as a draft to edit, not a
 - **bizplanr.ai** — *this* tool: free AI business-plan generator + a **one-time** paid workspace.
 - **bizplanner.ai** ("BizPlanner AI") — a **separate** product with a **subscription** model and a **30%
   affiliate** program. Reviews and pricing do **not** transfer.
-- **bizplanaipro.com** ("BizPlan AI Pro") — another similarly named separate tool.
+- **bizplanaipro.com** ("BizPlan AI Pro", `/sales-bizplanaipro`) — another separate tool: a **credit-based,
+  pay-per-use** generator (credit packs that never expire) bundling a Startup Idea Validator, an AI Business
+  Coach, and AI Decision Analysis. Reviews and pricing do **not** transfer.
 
 Always confirm the exact domain before quoting pricing or features.
