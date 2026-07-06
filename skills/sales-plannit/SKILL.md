@@ -118,6 +118,7 @@ reachability move. The live site's TLS cert was expired at research time; verify
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full business-plan/validator landscape (use this to actually decide build-or-not; a generated plan is a document, not demand)
 - `/sales-venturekit` — VentureKit platform help (the closest sibling — AI business-planning software with lender-ready financial forecasts and an LLC-formation service; no team collaboration, unlike Plannit)
+- `/sales-upmetrics` — Upmetrics platform help (mature business-planning suite — deeper multi-year forecasting and plan-vs-actuals tracking than Plannit, plus QuickBooks/Xero import and a Professional/white-label consultant tier; also has real-time collaboration; UI-only/no public API)
 - `/sales-venturusai` — VenturusAI platform help (framework-driven validator — SWOT/PESTEL/Porter/VRIO + sizing/financials/pitch deck; the analysis-report sibling)
 - `/sales-informly` — Informly platform help (one idea → a 75+ page PDF report bundle; the per-report document-generator sibling)
 - `/sales-funnel` — Build the smoke-test / fake-door landing page the real demand test runs on
