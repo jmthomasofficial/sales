@@ -3,7 +3,7 @@ name: sales-bizplanr
 description: "Bizplanr (bizplanr.ai) platform help — a free AI business-plan generator that turns a short questionnaire into a full structured plan (executive summary, market analysis, marketing strategy, operations, basic financials) in about five minutes, plus standalone SWOT/competitor/financial-model/one-page generators, an AI business advisor, and iOS/Android apps. Use when generating or editing a plan in Bizplanr, interpreting its AI-written financial projections, fixing a plan that reads generic or lacks depth for a niche, deciding whether the free tier is enough or the one-time paid workspace is worth it, getting Word/Excel export instead of PDF-only, telling bizplanr.ai apart from the similarly named BizPlanner.ai, or asking whether it has an API to export or automate plans. Do NOT use for the tool-agnostic validate-before-building method or comparing business-plan tools across the market (use /sales-idea-validation), or building the smoke-test landing page (use /sales-funnel)."
 argument-hint: "[describe what you need help with in Bizplanr]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, validation, pre-launch, platform]
 ---
 
@@ -17,8 +17,9 @@ executive summary, market analysis, marketing strategy, operations, and **basic 
 advisor** you can chat with to refine sections, a **sample-plans** library, and **iOS/Android apps**. The
 core generator and PDF download are **free (no credit card)**; a **one-time paid workspace** unlocks the
 guided section-by-section editor, advanced forecasting, and Word/Excel export. It's **UI-only — no public
-API**. (Naming: **bizplanr.ai** is this tool; **bizplanner.ai** — "BizPlanner AI" — is a *different*,
-subscription product, and **bizplanaipro.com** is another — don't conflate them.)
+API**. (Naming: **bizplanr.ai** is this tool; **bizplanner.ai** — "BizPlanner AI" — is a *different* paid
+product [one-time payment + AI-word top-ups, no free tier, a 30% affiliate], and **bizplanaipro.com** is
+another — don't conflate them.)
 
 ## Step 1 — Gather context
 
@@ -90,9 +91,10 @@ You no longer need the platform guide — focus on the user's specific situation
   **UI-only: no public API, no webhooks, no Zapier/Make, no MCP**. The only export is the plan itself,
   downloaded manually (PDF free; Word/Excel on the paid workspace). For programmatic plan generation, **call
   an LLM API directly** instead.
-- **Clear up the bizplanr.ai vs bizplanner.ai mix-up.** If the user cites a subscription price, a 30%
-  affiliate program, or features you don't recognize, they're likely on **bizplanner.ai ("BizPlanner AI")** or
-  **bizplanaipro.com** — separate products with confusingly similar names. Confirm which domain they're on so
+- **Clear up the bizplanr.ai vs bizplanner.ai mix-up.** If the user cites a paid-to-generate tool with **no
+  free tier**, a **30% affiliate program**, or features you don't recognize, they're likely on
+  **bizplanner.ai ("BizPlanner AI")** or **bizplanaipro.com** — separate products with confusingly similar
+  names. Confirm which domain they're on so
   reviews, pricing, and tips don't cross-contaminate — and because all pricing here is **best-effort**, tell
   them to **confirm the current tiers and export formats on bizplanr.ai** rather than trusting a review's numbers.
 - **Separate "make it investor-ready" from "is this idea validated."** A polished plan is a *document*, not
@@ -119,14 +121,15 @@ and free-export formats move. Verify at bizplanr.ai/pricing.*
 - **No public API / no automation.** UI-only: no API, webhooks, Zapier/Make, or MCP. Export is a manual
   download. Automate with an LLM API instead.
 - **Namesake collision.** **bizplanr.ai** (this — free + one-time paid) vs **bizplanner.ai** ("BizPlanner AI",
-  a separate subscription product with a 30% affiliate) vs **bizplanaipro.com** — don't merge their pricing,
-  features, or affiliate claims.
+  a separate paid product — one-time payment + AI-word top-ups, no free tier, a 30% affiliate — see
+  `/sales-bizplanner`) vs **bizplanaipro.com** — don't merge their pricing, features, or affiliate claims.
 - **A generated plan is not validated demand.** It will produce a confident plan for an unwanted idea — settle
   the go/no-go with a real behavior test (smoke test / pre-sale), not the plan.
 
 ## Related skills
 
 - `/sales-idea-validation` — The tool-agnostic validate-before-building method + the full business-plan/validator landscape (use this to actually decide build-or-not; a generated plan is a document, not demand)
+- `/sales-bizplanner` — BizPlanner AI (bizplanner.ai) — the near-namesake *paid* generator (one-time payment + AI-word top-ups, no free tier, 30% affiliate); don't confuse the two domains
 - `/sales-plannit` — Plannit AI (now AIGenerator.com) platform help (the closest sibling — questionnaire → a 15–20 page plan with marketing assets and real-time team collaboration; UI-only/no API)
 - `/sales-venturekit` — VentureKit platform help (AI business-planning software angled at lender/SBA-ready funding docs, with a built-in LLC-formation service; UI-only/no API)
 - `/sales-upmetrics` — Upmetrics platform help (mature, team-oriented suite — deeper multi-year forecasting, plan-vs-actuals, QuickBooks/Xero import, white-label consultant tier; UI-only/no API)
@@ -158,9 +161,10 @@ go/no-go is a real demand signal (landing-page analytics), not a generated plan 
 
 ### Example 3: "Bizplanr wants a subscription and my plan reads generic"
 **User says**: "A Bizplanr review mentions a monthly subscription and a 30% affiliate, but my plan is really generic. What gives?"
-**Skill does**: Flags the **namesake collision** — a monthly subscription and 30% affiliate point to
+**Skill does**: Flags the **namesake collision** — a paid-to-generate tool with a 30% affiliate points to
 **bizplanner.ai ("BizPlanner AI")**, a *different* product, not **bizplanr.ai** (free + a one-time paid
-workspace) — and asks which domain they're on so reviews/pricing don't cross-contaminate. Then fixes the
+workspace); a monthly-subscription mention is likely a separate similarly named tool entirely — and asks
+which domain they're on so reviews/pricing don't cross-contaminate. Then fixes the
 generic output: the cause is thin input, so feed a **detailed** description (exact customer, the specific
 problem, how it's solved today, business model, pricing) and **edit the draft heavily**, especially the
 competitive and operations sections.

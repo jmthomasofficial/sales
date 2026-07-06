@@ -1,9 +1,9 @@
 ---
 name: sales-missive
-description: "Missive platform help — collaborative team inbox merging email, SMS, WhatsApp, Instagram, live chat into a shared workspace with internal threads, collaborative drafting, task management, and rules-based automations ($14-36/user/mo). Use when setting up Missive shared inboxes for a team, Missive search not finding old emails or conversations, team can't see assigned emails or archiving affects everyone, connecting Missive to a CRM or other tools via API or Zapier, comparing Missive to Front or Hiver or Help Scout for shared inbox, or choosing between Missive Starter/Productive/Business plans. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for contact center or CCaaS selection (use /sales-ccaas-selection)."
+description: "Missive platform help — collaborative team inbox merging email, SMS, WhatsApp, Instagram, live chat into a shared workspace with internal threads, collaborative drafting, task management, and rules-based automations across tiered per-user plans. Use when setting up Missive shared inboxes for a team, Missive search not finding old emails or conversations, team can't see assigned emails or archiving affects everyone, connecting Missive to a CRM or other tools via API or Zapier, comparing Missive to Front or Hiver or Help Scout for shared inbox, or choosing between Missive Starter/Productive/Business plans. Do NOT use for comparing help desk platforms broadly (use /sales-helpdesk-selection). Do NOT use for contact center or CCaaS selection (use /sales-ccaas-selection)."
 argument-hint: "[describe what you need help with in Missive]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, shared-inbox, team-email, collaboration, platform]
 github: "https://github.com/missive"
 ---

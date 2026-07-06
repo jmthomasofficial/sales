@@ -1,9 +1,9 @@
 ---
 name: sales-hey
-description: "Hey platform help — opinionated privacy-first email service by 37signals with Screener sender approval, Imbox/Feed/Paper Trail organization, spy pixel blocking, and no AI by design ($99/yr personal, $12/user/mo domains). Use when setting up Hey for the first time and wondering if the workflow fits, frustrated that you can't import old emails into Hey, Hey search isn't finding emails you know exist, trying to decide between Hey and Superhuman or Shortwave or Fastmail, wondering if $999/yr for custom domain is worth it vs Hey for Domains at $12/user/mo, or comparing Hey's anti-AI philosophy to AI-powered alternatives. Do NOT use for AI email drafting (use /sales-superhuman or /sales-shortwave). Do NOT use for email deliverability for outbound (use /sales-deliverability)."
+description: "Hey platform help — opinionated privacy-first email service by 37signals with Screener sender approval, Imbox/Feed/Paper Trail organization, spy pixel blocking, and no AI by design, sold as a flat annual personal plan and a per-user Hey for Domains plan. Use when setting up Hey for the first time and wondering if the workflow fits, frustrated that you can't import old emails into Hey, Hey search isn't finding emails you know exist, trying to decide between Hey and Superhuman or Shortwave or Fastmail, weighing whether Hey's flat personal plan or the premium custom-domain tier is worth it vs Hey for Domains, or comparing Hey's anti-AI philosophy to AI-powered alternatives. Do NOT use for AI email drafting (use /sales-superhuman or /sales-shortwave). Do NOT use for email deliverability for outbound (use /sales-deliverability)."
 argument-hint: "[describe what you need help with in Hey]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, email-client, privacy, platform]
 ---
 
