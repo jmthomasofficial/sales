@@ -1,9 +1,9 @@
 ---
 name: sales-quickhunt
-description: "Quickhunt (quickhunt.app) platform help — affordable all-in-one customer-feedback suite for SaaS: feedback boards (ideas + upvoting/comments), public roadmap, changelog, in-app messages, knowledge base, AI assistant, and live chat — a Canny/Frill/Featurebase/Upvoty alternative with a genuinely free lifetime tier. Developer surface: the REST API is gated to the top Premium plan ($99/mo) and undocumented, integrations (Slack/Zapier/viaSocket/GitHub/HubSpot/Jira) are Growth-tier ($49/mo), and there's no MCP server — so it's mostly a no-code intake tool. Use when getting feedback out of Quickhunt without an API, wiring it into Slack/Jira/GitHub/HubSpot via Zapier or viaSocket, embedding the widget, mapping statuses to a roadmap and shipping a changelog, picking a plan (Free/Starter $29/Growth $49/Premium $99), or choosing Quickhunt vs Frill/UserJot/Canny. Do NOT use for VoC survey-program strategy (use /sales-customer-feedback) or public review generation (use /sales-customer-reviews)."
+description: "Quickhunt (quickhunt.app) platform help — affordable all-in-one customer-feedback suite for SaaS: feedback boards (ideas + upvoting/comments), public roadmap, changelog, in-app messages, knowledge base, AI assistant, and live chat — a Canny/Frill/Featurebase/Upvoty alternative with a genuinely free lifetime tier. Developer surface: the REST API is gated to the top Premium plan and undocumented, integrations (Slack/Zapier/viaSocket/GitHub/HubSpot/Jira) are Growth-tier, and there's no MCP server — so it's mostly a no-code intake tool. Use when getting feedback out of Quickhunt without an API, wiring it into Slack/Jira/GitHub/HubSpot via Zapier or viaSocket, embedding the widget, mapping statuses to a roadmap and shipping a changelog, picking a plan (Free/Starter/Growth/Premium), or choosing Quickhunt vs Frill/UserJot/Canny. Do NOT use for VoC survey-program strategy (use /sales-customer-feedback) or public review generation (use /sales-customer-reviews)."
 argument-hint: "[describe what you need help with in Quickhunt]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, customer-feedback, product, platform]
 github: "https://github.com/QuickHUnt"
 ---

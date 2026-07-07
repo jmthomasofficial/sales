@@ -1,9 +1,9 @@
 ---
 name: sales-referlist
-description: "Referlist platform help — no-code pre-launch waitlist with gamified Dropbox/Robinhood-style referrals (referlist.co): visitors join, see their place in line, and move up the queue by sharing a unique referral link. Use when adding a viral referral waitlist to a landing page without coding, embedding Referlist on Webflow/Squarespace/Wix or in a React/Next.js app via the npm SDK, fixing a Next.js 'window is not defined' SSR error from the SDK, the manual window.referlist.addToWaitlist(domain, email, referralCode) call not crediting referrals or moving people up, using the REST API (Pro plan) to add signups / look up an email's place in line / list the whole waitlist, exporting signups to Mailchimp/Airtable/CSV, seeding a waitlist so it doesn't look empty, or choosing Free vs Growth $29 vs Pro $59 vs Enterprise. Do NOT use for general list-growth strategy across platforms (use /sales-audience-growth) or picking the ESP you broadcast the launch from (use /sales-email-marketing)."
+description: "Referlist platform help — no-code pre-launch waitlist with gamified Dropbox/Robinhood-style referrals (referlist.co): visitors join, see their place in line, and move up the queue by sharing a unique referral link. Use when adding a viral referral waitlist to a landing page without coding, embedding Referlist on Webflow/Squarespace/Wix or in a React/Next.js app via the npm SDK, fixing a Next.js 'window is not defined' SSR error from the SDK, the manual window.referlist.addToWaitlist(domain, email, referralCode) call not crediting referrals or moving people up, using the REST API (Pro plan) to add signups / look up an email's place in line / list the whole waitlist, exporting signups to Mailchimp/Airtable/CSV, seeding a waitlist so it doesn't look empty, or choosing between the Free, Growth, Pro, and Enterprise plans. Do NOT use for general list-growth strategy across platforms (use /sales-audience-growth) or picking the ESP you broadcast the launch from (use /sales-email-marketing)."
 argument-hint: "[describe what you need help with in Referlist]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, waitlist, referral-program, viral-marketing, platform]
 ---
 
