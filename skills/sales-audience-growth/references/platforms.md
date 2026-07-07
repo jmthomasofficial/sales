@@ -30,6 +30,7 @@ Detailed per-platform audience growth features — opt-in forms, landing pages, 
 - [In LaunchList](#in-launchlist)
 - [In Waitlister](#in-waitlister)
 - [In Waitlistly](#in-waitlistly)
+- [In Preshiplist](#in-preshiplist)
 - [In Referlist](#in-referlist)
 - [In Tuemilio](#in-tuemilio)
 - [In GetWaitlist](#in-getwaitlist)
@@ -388,6 +389,17 @@ Waitlistly (waitlistly.live) is a fast, **validation-first** hosted waitlist lan
 - **Webhook caveat**: payload schema is **not published** — log a real delivery and map from it; no documented signing or retries, so use an unguessable endpoint and dedupe on a stable id
 - **Not an ESP**: capture-only — send launch/nurture emails through your own ESP (wire signups over via the webhook from day one)
 - **Best for**: makers/solopreneurs who want the quickest possible idea-validation page on a custom domain, free to start. For a documented API + built-in broadcasts use Waitlister; for an unauthenticated signup API + leaderboard use GetWaitlist; for one-time pricing use LaunchList
+
+### In Preshiplist
+
+Preshiplist (preshiplist.co) is a no-code pre-launch waitlist builder for SaaS/app makers — "the fastest way to create waitlists for SaaS and Apps." Its differentiator: unlike capture-only tools, it **sends the launch/nurture emails itself** via built-in drip sequences, so it doubles as a lightweight ESP. The most closed member of the family — no programmatic surface at all. For full platform help, use `/sales-preshiplist`.
+
+- **Pricing**: tiers named but exact figures unpublished (launch pricing) — Free (**draft-only, can't publish/collect**), Chill Builder (1 product, publish + unlimited signups/drips, custom domain, CSV), Serious Builder (unlimited products + portfolio metrics), Lifetime Partner (one-time). Refunds 30/60/90-day. Treat prices as best-effort
+- **Forms/pages**: hosted waitlist page from 7+ validated templates, custom domains + SSL, AI-written copy, short links, OG images
+- **Email**: **built-in auto-branded drip sequences** (confirmation, launch-day, updates) with deliverability monitoring — it's capture **and** send, no separate ESP needed
+- **Automation surface**: **none** — no public API, no webhooks, no Zapier/Make, no MCP. The **only egress is a manual CSV export**; getting data into a CRM is a batch job over that file, not real-time
+- **Referrals**: no documented referral/leaderboard mechanic — only social-proof signup counts/notifications
+- **Best for**: makers who want a fast waitlist page that also handles the launch email in one closed tool. For on-signup webhooks → Zapier/Make use Waitlistly; for a documented API + signed webhooks use Waitlister; for an unauthenticated signup API + leaderboard use GetWaitlist
 
 ### In Referlist
 

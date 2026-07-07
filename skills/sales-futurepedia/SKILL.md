@@ -1,9 +1,9 @@
 ---
 name: sales-futurepedia
-description: "Futurepedia platform help — largest independent AI tools directory and education platform (5,700+ tools, 500K+ accounts, 2M+ YouTube subscribers, 400K+ monthly professionals). Covers tool submissions (Basic $247 sold out, Verified $497, Enterprise custom), verified badge program, listing optimization, enterprise sponsorship packages (co-branded webinars, YouTube sponsorships, influencer campaigns), and educational content integration. Use when you want your AI tool listed on Futurepedia, wondering if the verified listing is worth $497, or considering Futurepedia sponsorship packages for visibility. Do NOT use for multi-directory launch coordination (use /sales-launch-directory). Do NOT use for other AI directories like Altern (use /sales-altern) or PitchWall (use /sales-pitchwall)."
+description: "Futurepedia platform help — largest independent AI tools directory and education platform (5,700+ tools, 500K+ accounts, 2M+ YouTube subscribers, 400K+ monthly professionals). Covers tool submissions (Basic tier sold out, paid Verified tier, custom Enterprise), verified badge program, listing optimization, enterprise sponsorship packages (co-branded webinars, YouTube sponsorships, influencer campaigns), and educational content integration. Use when you want your AI tool listed on Futurepedia, wondering if the paid verified listing is worth it, or considering Futurepedia sponsorship packages for visibility. Do NOT use for multi-directory launch coordination (use /sales-launch-directory). Do NOT use for other AI directories like Altern (use /sales-altern) or PitchWall (use /sales-pitchwall)."
 argument-hint: "[describe what you need help with on Futurepedia]"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 tags: [sales, product-launch, startup, directory, platform, ai-tools]
 ---
 
